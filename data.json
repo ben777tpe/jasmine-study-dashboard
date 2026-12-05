@@ -1,136 +1,366 @@
 {
   "meta": {
     "studentName": "Jasmine",
-    "termTitle": "八年級上學期・第三次段考",
+    "termTitle": "衝刺班排前 3・校排前 50 動態戰略系統",
     "examDate": "2027-01-13",
     "lastUpdated": "2026-12-05",
     "lastContactBookDate": "2026-12-04",
+    "lastPortalSyncDate": "2026-12-05",
+    "lastWebIntelSyncDate": "2026-12-05",
+    "masterAgentSchedule": "每日 17:30 ＆ 21:30 總管 Agent 自動盤點內外資料更新",
+    "verificationPolicy": "總管 Agent 每日整合學習平台週考五標、聯絡簿、上傳錯題與網路段考教研情報，動態更新首頁戰略、各科弱點與高分打法，並自動生成可列印《弱點強化特訓卷》。",
     "baselineAvg": 82.39,
     "frontTargetAvg": 84.78,
-    "stage1TargetAvg": 85.22,
-    "topTargetAvg": 87.17,
-    "githubOwner": "ben777tpe",
-    "submissionsRepo": "jasmine-submissions"
+    "topBenchmarkAvg": 87.17,
+    "top3TargetAvg": 89.8
   },
+  "strategy": {
+    "updatedAt": "2026-12-05 14:25",
+    "agentSourceNote": "已整合：全學期 25 筆週考五標 ＋ 12/04 聯絡簿 ＋ 講義紅筆錯題 ＋ 7 科網路段考高頻陷阱情報",
+    "headline": "從二段班排 #17・校排 #143 ➔ 衝進班排前 3・校排前 50（目標加權平均 89.8～90.5）",
+    "coreInsight": "交叉比對全學期 25 筆週考與段考紀錄發現：Jasmine 單週實力早已達「全班第 2 名（第 11 週均分 97.0）」與「七下總班排第 7 名（89.33）」！二段滑落至第 17 名並非觀念聽不懂，而是「平時考卷／作業錯題未當週清零（累計 6 次未通過）」加上「跨單元混合題切換失分」，導致多科段考比週考狂掉 8～16 分（理化 90→77、公民 100→84、歷史 94→82、英筆 97→85、國文 89→81）。三段核心戰略就是「鎖住週考分數不漏水」：用 70% 當前弱點變形 ＋ 30% 前單元混合特訓卷，把平時已到手的分數完整搬進段考考場！",
+    "dynamicAllocation": "【本週火力配重】50% 強攻「理化 Ch5 溫標與比熱計算圖表（+60 加權分）」＋ 25% 堵住「國文 L7 注釋默寫與自學選文考卷（+35 加權分）」＋ 15% 清零「英語未來式副詞子句與英卷錯題（+30 加權分）」＋ 10% 穩住數學講義驗算與地理氣候圖表判讀。",
+    "latestIntelSummary": "【今日內外情報連動】聯絡簿預告考「國文 L7 注釋」，已強制置頂於今日必做；針對三段範圍檢索網路名師題庫，已將理化「溫差不加 32／T-t 斜率反比」、英文「spend·cost·pay·take 四大動詞＋when/if 現在式代未來式」、數學「禁同除含 x 因式防漏根」等高鑑別度考點直接寫入下方七科高分指南。",
+    "rankMetrics": [
+      { "label": "二段基準落點", "value": "班排 #17 ｜ 校排 #143", "sub": "加權平均 82.39（全校 353 人）" },
+      { "label": "單週實力鐵證", "value": "週考班排 #2 / 45", "sub": "第 11 週週考均分 97.0 分" },
+      { "label": "校排前 50 門檻", "value": "加權 ≥ 87.2", "sub": "跨越班級頂標 87.17（PR86+）" },
+      { "label": "班排前 3 目標", "value": "加權 89.8+", "sub": "23 權數合計追回 +170～+186 分" }
+    ],
+    "subjectGaps": [
+      {
+        "subject": "理化",
+        "weight": 4,
+        "weeklyAvg": 90.0,
+        "exam2": 77,
+        "drop": -13.0,
+        "target": 92,
+        "weightedGain": "+60 分",
+        "diagnosis": "週考曾拿 96、94，但中段計算圖表週考（80 分）未清零，段考混合題雪崩",
+        "action": "每節配 AI 換數字計算特訓卷，專破自製溫標、T-t 圖斜率與熱平衡散失"
+      },
+      {
+        "subject": "國文",
+        "weight": 5,
+        "weeklyAvg": 89.0,
+        "exam2": 81,
+        "drop": -8.0,
+        "target": 88,
+        "weightedGain": "+35 分",
+        "diagnosis": "作文 77 穩居前標以上；破口在「自學選文考卷」與「國卷訂正」曾未通過",
+        "action": "維持作文免加壓；強制落實每課注釋遮字默寫、自學課文與跨課形音義清零"
+      },
+      {
+        "subject": "英語",
+        "weight": 5,
+        "weeklyAvg": 97.0,
+        "exam2": 88,
+        "drop": -9.0,
+        "target": 94,
+        "weightedGain": "+30 分",
+        "diagnosis": "英聽連兩次 100、週考 96–98；但 11/24 英卷未通過，跨時態混合題失分",
+        "action": "每張學校英卷與文法卷必拍照上傳，針對錯題出跨時態與四大花費動詞短卷"
+      },
+      {
+        "subject": "數學",
+        "weight": 6,
+        "weeklyAvg": 81.7,
+        "exam2": 84,
+        "drop": 2.3,
+        "target": 89,
+        "weightedGain": "+30 分",
+        "diagnosis": "最大權數護城河（高班均 +12.3 分），惟遇單一難單元曾出現 65 分起伏",
+        "action": "緊盯因式分解與一元二次方程式漏根陷阱；單次週考低於 85 立即出靶向卷"
+      },
+      {
+        "subject": "公民 / 歷史 / 地理",
+        "weight": 3,
+        "weeklyAvg": 88.7,
+        "exam2": 79.3,
+        "drop": -9.4,
+        "target": 89.7,
+        "weightedGain": "+31 分",
+        "diagnosis": "公民週考 100→段考 84(-16)、歷史 94→82(-12) 屬短期記憶；地理連兩次卡 72",
+        "action": "地理優先練氣候水文圖表判讀；歷公於考前兩週啟動跨單元比較對照卷鎖記憶"
+      }
+    ],
+    "pillars": [
+      {
+        "title": "① 總管 Agent 每日雙次情報合流（17:30 ＆ 21:30）",
+        "desc": "自動結合學校學習平台最新分數、當日聯絡簿與外部網路名師必考題型，動態改寫首頁每科弱點與拿分步驟。"
+      },
+      {
+        "title": "② 70/30 跨單元弱點特訓卷（解決週考高、段考低）",
+        "desc": "一發現錯題或低於前標的週考，自動開立可列印 Google Doc 特訓卷（70% 當前弱點換數字變形 ＋ 30% 前單元混合題）。"
+      },
+      {
+        "title": "③ 消滅考卷訂正未通過（堵住 6 次未通過破口）",
+        "desc": "學校發回的理講小考、國卷、自學卷、英卷一律拍照上傳，錯題未重算全對前絕不結案。"
+      },
+      {
+        "title": "④ 隔日小考強制插隊 ＋ 未完任務自動順延",
+        "desc": "連動聯絡簿「明日考試」將未完頁數強制拉到今天清零；未寫完的自修任務自動往後順延，絕不凍結堆積。"
+      }
+    ]
+  },
+  "practiceExams": [
+    {
+      "id": "EX-01",
+      "createdAt": "2026-12-05",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "第 01 回：5-1～5-2 溫標比例換算、比熱 T-t 圖斜率與熱平衡散失特訓卷",
+      "questionCount": 25,
+      "durationMin": 30,
+      "reason": "針對講義 p.215 自製溫標紅筆錯題，以及二段理化週考 94→段考 77 的計算與圖表混合盲點設計（單選 16 題＋實驗圖表題組 9 題，分頁後附詳解）。",
+      "docUrl": "https://docs.google.com/document/d/1ylNZQA0J4wUJoBQ8HwBEi97OMDNXrot0zu7jyT-iDso/edit",
+      "status": "pending",
+      "score": null,
+      "feedback": ""
+    }
+  ],
   "subjects": [
     {
       "id": "science",
       "name": "理化",
-      "icon": "🔬",
+      "icon": "⚗️",
       "accent": "#2D7A5F",
-      "textbook": "自修 p.167–248 / 進階 p.207–304",
+      "accentTint": "#EAF5F0",
+      "textbook": "Ch5 溫度與熱 ＋ Ch6 物質的基本結構",
       "weight": 4,
+      "weeklyAvg": 90.0,
       "prevScore": 77,
-      "frontBenchmark": 87,
-      "topBenchmark": 92,
-      "targetScore": 87,
+      "frontBenchmark": 88.4,
+      "topBenchmark": 91.7,
+      "targetScore": 92,
+      "weightedGainTarget": "+60 加權分",
       "priority": "P0",
-      "priorityLabel": "頭號突破",
+      "priorityLabel": "頭號勝負手 (+60加權)",
       "status": "active",
-      "nextAction": "重算進階 p.215 溫標紅筆題 ＋ 寫自修 p.170–171 上傳批改",
-      "note": "Ch5 計算與圖表占高比重，需憑講義與小考實作上傳解鎖進度"
+      "note": "週考實力達 94–96！專破計算變形與跨節混合題，把週考實力完整留到段考。",
+      "currentWeakness": "週考可拿 96、94，但遇計算圖表週考掉至 80、二段掉至 77（-13 分）。目前具體卡關：① 進階講義 p.215「自製溫標」冰點負號與比例反推紅筆錯多題；② 5-2 比熱 T-t 圖斜率與熱平衡「散失熱量百分比」列式易漏；③ 即將進入 Ch6 元素／化合物／混合物分類易混淆。",
+      "howToScoreHigh": [
+        "自製溫標一律畫雙溫度計線段列比例，且認清「溫差 Δ°F 只乘 9/5、絕不加 32」！",
+        "比熱圖表抓死兩鐵律：同熱源同時間「吸熱 H 必 1:1」；同質量下 T-t 線越陡代表「比熱 s 越小」。",
+        "熱平衡必寫完整等式 H放 × (1－散失%) ＝ H吸，先檢查 kg 是否換成 g（×1000），本週末完成《第 01 回特訓卷》實戰鎖分。",
+        "進入 Ch6 熟記「臭氧 O3 與氧氣 O2 皆為元素（同素異形體）」、「離子只增減電子、質子數絕不變」。"
+      ],
+      "webInsights": [
+        {
+          "title": "群英教育：國二理化必考章節與失分原因",
+          "url": "https://chun-ying.com/junior-high-school-physics-chemistry/"
+        },
+        {
+          "title": "鍾傑自然：國二理化三段總複習（熱學～元素週期表）",
+          "url": "https://www.youtube.com/watch?v=IWkGCNJApts"
+        }
+      ]
     },
     {
       "id": "chinese",
       "name": "國文",
       "icon": "📖",
-      "accent": "#C8553D",
-      "textbook": "課堂進度：L7 講義全、L7 注釋與考卷",
+      "accent": "#C2410C",
+      "accentTint": "#FFF1EB",
+      "textbook": "L7 進度＋注釋、自學選文與跨課形音義",
       "weight": 5,
+      "weeklyAvg": 89.0,
       "prevScore": 81,
-      "frontBenchmark": 85,
-      "topBenchmark": 86,
-      "targetScore": 86,
+      "frontBenchmark": 84.9,
+      "topBenchmark": 86.3,
+      "targetScore": 88,
+      "weightedGainTarget": "+35 加權分",
       "priority": "P0",
-      "priorityLabel": "重點修復",
+      "priorityLabel": "重點止血 (+35加權)",
       "status": "active",
-      "nextAction": "上傳 L7 考卷與 L7 注釋小考結果以驗收形音義",
-      "note": "作文 77 已逼近頂標；筆試鎖定形音義、注釋精準度與文言閱讀"
+      "note": "作文 77 穩居前標以上；全力堵住「自學選文考卷」與「跨課字音字形注釋」失分。",
+      "currentWeakness": "作文 77 分已逼近頂標（78.17）不需額外焦慮；真正破口在國文筆試僅 83 分（低於班均標 87），且學習平台紀錄曾出現「10/27 自學二考卷未通過」與「9/7 國卷訂正未通過」，單課背熟但跨課形近字、一字多義與自學選文細節失分。",
+      "howToScoreHigh": [
+        "課本注釋嚴禁「看著答案默唸」：一律改用「遮住釋義手寫關鍵詞」自測，避免段考解釋題因白話近義替換被扣分（今日優先清零 L7 注釋）。",
+        "把三段範圍的「自學選文考卷」列為必考重點，學校發卷當天拍錯題上傳，由 AI 彙整個人專屬《跨課易錯形音義對照卷》。",
+        "文言文閱讀套用「四步拆解法」：先圈主語（省略主詞補回去）→ 抓轉折詞（然／卻／乃）→ 判關鍵字古今義 → 對照主旨；白話長文每段旁標 4 字標籤防細節題誘答。"
+      ],
+      "webInsights": [
+        {
+          "title": "品識學苑：國文段考 6 大複習重點與文言文拆解法",
+          "url": "https://www.pinshiacademy.com/blog/chinese-midterm-unit-exam"
+        },
+        {
+          "title": "大抓周學院：長文段落標籤法與古文主語轉折技巧",
+          "url": "https://school.taiwanbar.cc/posts/cap-chinese-exam"
+        }
+      ]
     },
     {
       "id": "english",
       "name": "英語",
-      "icon": "🌍",
-      "accent": "#3B6E8C",
-      "textbook": "課堂進度：講義 p.154–163、單字 U35、未來式",
+      "icon": "🌐",
+      "accent": "#0369A1",
+      "accentTint": "#EBF6FC",
+      "textbook": "英講 P.154–163、單字 Unit 35、未來式與花費動詞",
       "weight": 5,
+      "weeklyAvg": 97.0,
       "prevScore": 88,
-      "frontBenchmark": 90,
-      "topBenchmark": 92,
-      "targetScore": 92,
+      "frontBenchmark": 90.1,
+      "topBenchmark": 92.8,
+      "targetScore": 94,
+      "weightedGainTarget": "+30 加權分",
       "priority": "P1",
-      "priorityLabel": "衝刺頂標",
+      "priorityLabel": "衝頂收割 (+30加權)",
       "status": "active",
-      "nextAction": "上傳單字 U35 與未來式文法卷批改結果",
-      "note": "英聽 100 滿分！穩住未來式時態變化與單字詞性搭配即可上頂標"
+      "note": "英聽連兩次 100 滿分、週考 96–98；徹底訂正每張英卷跨時態文法錯題即可破頂標。",
+      "currentWeakness": "英聽連兩次 100 滿分、單課週考高達 96～98 分，但二段筆試僅 85 分（落差 -12 分），且 11/24 曾有「英卷未通過」紀錄。失分集中在「跨時態混合文法（未來式副詞子句）」與「句型轉換／介系詞搭配粗心」。",
+      "howToScoreHigh": [
+        "三段第一大必考陷阱：when / before / after / if 引導「時間與條件副詞子句」時，必須用「現在簡單式（主詞三單記得加 -s）」代替未來式 will！",
+        "三段第二大必考題組「花錢花時間四大動詞」先看主詞秒判：人＋spend＋時間/錢＋on N / V-ing；人＋pay＋錢＋for N；物＋cost＋人＋錢；It takes＋人＋時間＋to V。",
+        "徹底消滅英卷未通過：把 12/03 未來式文法卷與每週學校英卷拍照上傳，錯題強制拆解主詞與時間副詞後重寫一遍。"
+      ],
+      "webInsights": [
+        {
+          "title": "題練：八上英文三段總複習（未來式與四大花費動詞）",
+          "url": "https://test-learn.com/exam-review/nani/8a/final"
+        },
+        {
+          "title": "名師精講：國二英文三段 spend/cost/pay/take 必考分辨",
+          "url": "https://www.youtube.com/watch?v=kZMcM2NVRCw"
+        }
+      ]
     },
     {
       "id": "math",
       "name": "數學",
       "icon": "📐",
-      "accent": "#2B59C3",
-      "textbook": "課堂進度：講義 p.140–154",
+      "accent": "#1D4ED8",
+      "accentTint": "#EEF4FF",
+      "textbook": "講義 p.140–154（因式分解、一元二次方程式與統計）",
       "weight": 6,
+      "weeklyAvg": 81.7,
       "prevScore": 84,
-      "frontBenchmark": 82,
-      "topBenchmark": 86,
-      "targetScore": 86,
+      "frontBenchmark": 82.2,
+      "topBenchmark": 86.8,
+      "targetScore": 89,
+      "weightedGainTarget": "+30 加權分",
       "priority": "CORE",
-      "priorityLabel": "核心強項",
+      "priorityLabel": "最大權數護城河 (+30加權)",
       "status": "active",
-      "nextAction": "上傳講義 p.152–154 演練紀錄確認無計算粗心",
-      "note": "已超越前標、高於平均 +12.29 分，維持每日手感與驗算習慣"
+      "note": "二段高於班均 +12.3 分；緊盯週考若有低於 85 分單元立即出靶向強化卷。",
+      "currentWeakness": "全科最高權數（×6）核心強項，二段 84 分超越前標、高於班均 +12.29 分；唯一隱憂是遇到高變形單元時單次週考曾滑落至 65 分（10/22），以及移項正負號、漏根等細節失分。",
+      "howToScoreHigh": [
+        "一元二次方程式三大防漏根鐵律：① 兩邊絕不可直接同除含 x 的因式（必先移項提公因式，防漏掉 x=0 根）；② 題幹寫「一元二次方程式」且二次項含參數 m 時，必先檢查二次項係數 ≠ 0；③ 應用題算出兩根後必代回題意剔除負數或不合解。",
+        "配方法口訣：先把二次項係數化為 1，等號「左右兩邊同時加上（一次項係數一半的平方）」，切忌只加左邊忘記加右邊。",
+        "維持每日數講 3 頁手感（目前推進至 p.154）；只要單次週考低於 85 分，當晚立即上傳考卷觸發 AI 靶向變形卷。"
+      ],
+      "webInsights": [
+        {
+          "title": "段考高鑑別度：因式分解＋一元二次方程式 10 大陷阱",
+          "url": "https://www.youtube.com/watch?v=DfGK3VJ0qDg"
+        },
+        {
+          "title": "御藍教育：國二第三次段考數學考古題與詳解",
+          "url": "https://www.royalblue-education.com/school-exams/sjjh-114a-g8-3"
+        }
+      ]
     },
     {
       "id": "history",
       "name": "歷史",
       "icon": "🏛️",
-      "accent": "#9C6615",
-      "textbook": "課堂進度：精華集 U5 填空",
+      "accent": "#9A3412",
+      "accentTint": "#FDF3EC",
+      "textbook": "精華集 U5 填空（西力衝擊與晚清變局時間軸）",
       "weight": 1,
+      "weeklyAvg": 94.0,
       "prevScore": 82,
-      "frontBenchmark": 94,
-      "topBenchmark": 96,
-      "targetScore": 90,
+      "frontBenchmark": 92.4,
+      "topBenchmark": 96.3,
+      "targetScore": 92,
+      "weightedGainTarget": "+10 加權分",
       "priority": "P1",
-      "priorityLabel": "脈絡補強",
+      "priorityLabel": "防遺忘 (+10加權)",
       "status": "active",
-      "nextAction": "上傳精華集 U5 填空或平時測驗卷",
-      "note": "以時間軸與事件因果對照表取代死背，考前集中刷題"
+      "note": "週考 94–97 極強，段考掉 12 分主因跨朝代混淆，考前用時間軸對照卷鎖分。",
+      "currentWeakness": "單一單元週考高達 94～97 分，但一段 84、二段 82（比週考掉 -12 分），典型「單課背熟、跨章節條約與改革事件先後順序混淆」。",
+      "howToScoreHigh": [
+        "三段晚清四大戰爭與三大改革用「因果鏈」串在同一條時間軸：鴉片戰爭 → 英法聯軍 → 自強運動（器物層次：師夷長技）→ 甲午戰爭馬關條約 → 戊戌變法（制度君主立憲）→ 八國聯軍 → 庚子後新政與立憲。",
+        "史料素養題抓「關鍵時間線索詞」（如總理衙門＝自強運動、公車上書＝甲午戰後、廢除科舉＝庚子後新政），不靠死背年份也能秒判時代。",
+        "考前兩週啟動 AI《晚清條約與改革橫向比較特訓卷》，直接補齊與前標（92.4）的 10 分差距。"
+      ],
+      "webInsights": [
+        {
+          "title": "大抓周學院：108 課綱歷史時空座標軸與史料判讀法",
+          "url": "https://school.taiwanbar.cc/posts/history-notes"
+        },
+        {
+          "title": "國二上歷史三段重點：清末戰爭、自強運動與維新立憲",
+          "url": "https://www.youtube.com/watch?v=8fXAo7iZCpU"
+        }
+      ]
     },
     {
       "id": "civics",
       "name": "公民",
       "icon": "⚖️",
-      "accent": "#6B4E71",
-      "textbook": "三段範圍（隨聯絡簿進度動態匯入）",
+      "accent": "#6D28D9",
+      "accentTint": "#F4F0FF",
+      "textbook": "地方政府、政治參與、選舉原則與政黨利益團體",
       "weight": 1,
+      "weeklyAvg": 100.0,
       "prevScore": 84,
-      "frontBenchmark": 94,
-      "topBenchmark": 96,
-      "targetScore": 92,
+      "frontBenchmark": 93.7,
+      "topBenchmark": 95.9,
+      "targetScore": 95,
+      "weightedGainTarget": "+11 加權分",
       "priority": "P1",
-      "priorityLabel": "觀念釐清",
-      "status": "active",
-      "nextAction": "待聯絡簿派發新單元小考後上傳驗收",
-      "note": "釐清容易混淆的法律與制度名詞比較"
+      "priorityLabel": "防遺忘 (+11加權)",
+      "status": "tracking",
+      "note": "週考曾拿 100 滿分但二段掉至 84；考前以易混概念比較卷防止選項陷阱。",
+      "currentWeakness": "11/10 週考拿 100 滿分、一段也曾拿 98 分，但二段卻掉至 84 分（全科最大落差 -16 分），主因考完週考後未在考前做「相近法律／政治名詞對照」，被情境題誘答。",
+      "howToScoreHigh": [
+        "必考對照表 ①「政黨 vs. 利益團體」：兩者皆關心公共事務，唯一核心分水嶺是「政黨會提名候選人參選、以取得執政權為目標」；利益團體「只施壓遊說、不提名參選執政」。",
+        "必考對照表 ②「選舉四大原則」：普通（滿 20 歲皆有）、平等（一人一票票票等值）、直接（選民親選）、無記名（秘密投票防買票脅迫），看到情境案例先圈關鍵動作再選。",
+        "必考對照表 ③「中央 vs. 地方自治事項與財政稅收（國稅 vs. 地方稅）」，考前 10 天由 AI 出 20 題情境誘答辨析卷鎖住 95+。"
+      ],
+      "webInsights": [
+        {
+          "title": "公民國二上三段重點：地方政府、選舉原則與政黨利益團體",
+          "url": "https://www.youtube.com/watch?v=AmFLL368ZPM"
+        },
+        {
+          "title": "阿摩題庫詳解：政黨與利益團體核心差異必考題",
+          "url": "https://yamol.tw/subject-E694BFE6B2BBE5ADB828E6A682E8A68129E4BE9D-31537.htm"
+        }
+      ]
     },
     {
       "id": "geography",
       "name": "地理",
       "icon": "🗺️",
-      "accent": "#2E86AB",
-      "textbook": "三段範圍（隨聯絡簿進度動態匯入）",
+      "accent": "#0F766E",
+      "accentTint": "#EAF7F5",
+      "textbook": "季風亞洲／東北亞東南亞氣候水文與產業空間判讀",
       "weight": 1,
+      "weeklyAvg": 72.0,
       "prevScore": 72,
-      "frontBenchmark": 76,
-      "topBenchmark": 82,
-      "targetScore": 80,
-      "priority": "P2",
-      "priorityLabel": "圖表強化",
-      "status": "active",
-      "nextAction": "待聯絡簿派發新單元地圖／圖表卷後上傳驗收",
-      "note": "鎖定氣候圖、地形剖面與空間定位判讀"
+      "frontBenchmark": 76.3,
+      "topBenchmark": 81.7,
+      "targetScore": 82,
+      "weightedGainTarget": "+10 加權分",
+      "priority": "P1",
+      "priorityLabel": "圖表破局 (+10加權)",
+      "status": "tracking",
+      "note": "連兩次卡在 72 分；上傳三段範圍後立即針對氣候圖與空間判讀出專屬練習卷。",
+      "currentWeakness": "11/3 週考 72 分、二段段考 72 分（一段 82），是唯一連兩次卡在 70 初頭的結構性圖表弱科，面對「氣候圖座標判讀」與「地形風向迎風坡降水」缺乏固定解題步驟。",
+      "howToScoreHigh": [
+        "氣候圖「兩步秒殺法」：① 先看折線「最冷月均溫」（＞18°C 熱帶、0～18°C 副熱帶、＜0°C 溫帶）；② 再看長條「雨季集中月份與年雨量」（夏雨冬乾＝季風／莽原，全年有雨＝雨林／海洋性）。",
+        "季風風向必畫箭頭：夏季吹偏南／西南季風（暖溼多雨）、冬季吹偏北／東北季風（若經過海洋如日本海側與台灣東北角，迎風坡冬季反而多雨雪！）。",
+        "請拍一張目前地理講義目錄或填充卷上傳，AI 立即生成《地理氣候圖與區域判讀特訓卷》，穩穩拉過頂標 82 分。"
+      ],
+      "webInsights": [
+        {
+          "title": "大抓周學院：國中地理氣候水文判讀與產業空間筆記",
+          "url": "https://school.taiwanbar.cc/posts/geography-notes"
+        }
+      ]
     }
   ],
   "units": [
@@ -140,12 +370,12 @@
       "chapter": "第 5 章：溫度與熱",
       "code": "5-1",
       "title": "溫度與溫度計",
-      "schoolStatus": "進階已寫・待複驗",
-      "schedule": "自修 p.167–171 ｜ 進階 p.207–216",
-      "concepts": "溫度定量定義、液體熱脹冷縮、攝氏溫標（0°C～100°C）、膨脹靈敏度：氣體＞液體＞固體。",
-      "traps": "1. 裝滿水的錐形瓶受熱時，因玻璃先膨脹，細管水柱「先降後升」。\n2. 自製溫標換算：抓（讀數－冰點）÷（沸點－冰點）比例相等（進階 p.215 多題紅筆訂正）。",
-      "stages": { "concept": true, "practice": true, "explain": false },
-      "evidence": "已盤點進階講義 p.207–216 作答；待上傳 p.215 溫標重算與自修 p.170–171 解鎖第 ③ 階"
+      "schoolStatus": "已授課",
+      "schedule": "12/05 (六)",
+      "concepts": "溫度定量定義、液體熱脹冷縮原理、攝氏與華氏溫標、自製溫標線性比例。",
+      "traps": "1. 裝滿水錐形瓶放入熱水液面「先降後升」（放入冰水則「先升後降」）。\n2. 問「溫差上升幾 °F」只乘 9/5，不可加 32！\n3. 自製溫標換算勿忘負號與加回冰點。",
+      "stages": { "concept": true, "practice": false, "explain": false },
+      "evidence": "已開立《弱點強化特訓卷 第 01 回》，待重算 p.215 與完成特訓卷驗收。"
     },
     {
       "id": "sci-5-2",
@@ -153,12 +383,12 @@
       "chapter": "第 5 章：溫度與熱",
       "code": "5-2",
       "title": "熱量與比熱",
-      "schoolStatus": "課堂小考完・待傳考卷",
-      "schedule": "自修 p.172–187 ｜ 進階 p.217–237",
-      "concepts": "熱量公式 H = m × s × ΔT、水比熱 1 最大（難升難降）、海陸風、T-t 加熱圖斜率、熱平衡 H放 = H吸 + H散失。",
-      "traps": "1. 同熱源加熱同時間 → 吸熱相同。\n2. 質量相同時，T-t 圖線越陡代表比熱越「小」。\n3. 熱平衡勿漏算「散失熱量」。",
+      "schoolStatus": "已小考",
+      "schedule": "12/06–12/09",
+      "concepts": "H = m × s × ΔT、水的比熱最大（1.0）、海陸風成因、T-t 加熱圖斜率判讀、熱平衡（H放 = H吸 + H散失）。",
+      "traps": "1. 同一穩定熱源加熱相同時間 → 吸收熱量必為 1：1。\n2. 質量相同時，T-t 圖直線越陡代表比熱越「小」。\n3. 注意公斤換公克（×1000）與散失熱量百分比。",
       "stages": { "concept": true, "practice": false, "explain": false },
-      "evidence": "12/03 聯絡簿已考理講 p.111, p.116；待上傳小考卷與自修 p.177–187 批改驗證"
+      "evidence": "12/03 已考理講 P.111、P.116；搭配《第 01 回特訓卷》實戰驗收。"
     },
     {
       "id": "sci-5-3",
@@ -166,12 +396,12 @@
       "chapter": "第 5 章：溫度與熱",
       "code": "5-3",
       "title": "熱對物質的影響",
-      "schoolStatus": "12/04 課堂進度",
-      "schedule": "自修 p.188–193 ｜ 進階 p.238–249",
-      "concepts": "三態吸放熱、蒸發 vs 沸騰、雙金屬片、4°C 水密度最大、硫酸銅（白→藍）與氯化亞鈷（藍→粉紅）檢驗水。",
-      "traps": "1. 熔點與沸點吸熱時「溫度不變」（水平線段，兩態共存）。\n2. 0°C～4°C 水為「熱縮冷脹」，湖面先結冰、湖底維持 4°C。",
+      "schoolStatus": "12/04 進度",
+      "schedule": "12/10–12/11",
+      "concepts": "三態變化吸放熱、蒸發 vs 沸騰、4°C 水密度最大異常膨脹、含水硫酸銅與氯化亞鈷試紙檢驗水。",
+      "traps": "1. 熔點與沸點吸熱但「溫度不變」（水平線段）。\n2. 0°C～4°C 水為「熱縮冷脹」。\n3. 白煙是小水滴，不是水蒸氣。",
       "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "12/04 聯絡簿派發理講 5-3；待上傳作業與自修 p.191–193 驗證"
+      "evidence": "待上傳自修 p.191–193 與進階講義 p.245–249 驗收。"
     },
     {
       "id": "sci-5-4",
@@ -179,12 +409,12 @@
       "chapter": "第 5 章：溫度與熱",
       "code": "5-4",
       "title": "熱的傳播方式",
-      "schoolStatus": "課堂筆記完成",
-      "schedule": "自修 p.194–201 ｜ 進階 p.250–255",
-      "concepts": "傳導（金屬＞液＞氣）、對流（熱升冷降）、輻射（不需介質光速傳遞）、保溫瓶防三種傳熱構造。",
-      "traps": "1. 真空夾層防「傳導＋對流」，防輻射靠「鍍銀內壁」。\n2. 黑色粗糙表面不只吸熱快，散熱也快。",
-      "stages": { "concept": true, "practice": false, "explain": false },
-      "evidence": "進階講義 p.250–251 已有完整筆記；待上傳自修 p.198–201 與演練 31 解鎖實作"
+      "schoolStatus": "準備預習",
+      "schedule": "12/12 (六)",
+      "concepts": "傳導、對流、輻射、保溫瓶構造原理。",
+      "traps": "1. 真空夾層只防傳導與對流，防輻射靠鍍銀內壁。\n2. 黑色粗糙表面吸熱快、散熱也快。",
+      "stages": { "concept": false, "practice": false, "explain": false },
+      "evidence": "進階講義 p.250–251 已有筆記；待上傳演練 31 與自修 p.198–201。"
     },
     {
       "id": "sci-6-1",
@@ -193,11 +423,11 @@
       "code": "6-1",
       "title": "元素與化合物",
       "schoolStatus": "待授課",
-      "schedule": "自修 p.205–209 ｜ 進階 p.259–265",
-      "concepts": "純物質分元素與化合物；化合物由兩種以上元素以固定比例結合；元素中文命名規則（金／石／氵／气）。",
-      "traps": "1. 食鹽水、空氣是「混合物」；水、食鹽才是「化合物」。\n2. 臭氧（O3）與氧氣（O2）皆為「元素」。",
+      "schedule": "12/15 (二)",
+      "concepts": "純物質（元素／化合物）vs 混合物、元素中文部首命名。",
+      "traps": "臭氧 O3 與氧氣 O2 皆屬「元素」；食鹽水與空氣是「混合物」。",
       "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "尚未驗收（待上傳自修 p.208–209 與演練 32）"
+      "evidence": "尚未授課；待上傳自修 p.208–209 與進階講義 p.263–265。"
     },
     {
       "id": "sci-6-2",
@@ -206,11 +436,11 @@
       "code": "6-2",
       "title": "生活中常見的元素",
       "schoolStatus": "待授課",
-      "schedule": "自修 p.210–218 ｜ 進階 p.266–275",
-      "concepts": "金屬（液態汞 Hg）vs 非金屬（液態溴 Br，例外石墨 C 導電）；常見元素符號與用途。",
-      "traps": "1. 元素符號第一字母大寫、第二字母小寫（Co 鈷 ≠ CO 一氧化碳）。\n2. 石墨是非金屬但可導電。",
+      "schedule": "12/17 (四)",
+      "concepts": "金屬 vs 非金屬性質、常溫液態元素（汞 Hg、溴 Br）、石墨導電例外。",
+      "traps": "元素符號一大寫一小寫（Co 鈷元素 ≠ CO 一氧化碳化合物）。",
       "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "尚未驗收（待上傳自修 p.215–218 與演練 33）"
+      "evidence": "尚未授課；待上傳自修 p.215–218 與進階講義 p.272–275。"
     },
     {
       "id": "sci-6-3",
@@ -219,11 +449,11 @@
       "code": "6-3",
       "title": "物質結構與原子",
       "schoolStatus": "待授課",
-      "schedule": "自修 p.219–226 ｜ 進階 p.276–285",
-      "concepts": "原子核（質子 p+、中子 n0）＋電子 e-；原子序＝質子數＝電中性電子數；質量數＝質子數＋中子數。",
-      "traps": "1. 原子質量集中在原子核，體積由電子活動範圍決定。\n2. 形成離子只增減電子，質子數絕不變。",
+      "schedule": "12/20 (日)",
+      "concepts": "道耳頓原子說、質子／中子／電子、原子序＝質子數、質量數＝質子＋中子。",
+      "traps": "形成離子只增減「電子」，質子數絕不改變。",
       "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "尚未驗收（待上傳自修 p.223–226 與演練 34）"
+      "evidence": "尚未授課；待上傳自修 p.223–226 與進階講義 p.283–285。"
     },
     {
       "id": "sci-6-4",
@@ -232,11 +462,11 @@
       "code": "6-4",
       "title": "週期表",
       "schoolStatus": "待授課",
-      "schedule": "自修 p.227–232 ｜ 進階 p.286–294",
-      "concepts": "依原子序排列，7 週期 18 族；同族化性相似：鹼金屬、鹼土金屬、鹵素、鈍氣。",
-      "traps": "1. 氫（H）在第 1 族但是「非金屬」，非鹼金屬。\n2. 鹼金屬儲放於礦物油中，遇水產生氫氣呈鹼性。",
+      "schedule": "12/23 (三)",
+      "concepts": "依原子序排列、7 週期 18 族、鹼金屬／鹼土金屬／鹵素／鈍氣。",
+      "traps": "氫 H 在第 1 族但屬非金屬（非鹼金屬）；鹼金屬須存於礦物油中。",
       "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "尚未驗收（待上傳自修 p.230–232 與演練 35）"
+      "evidence": "尚未授課；待上傳自修 p.230–232 與進階講義 p.291–294。"
     },
     {
       "id": "sci-6-5",
@@ -245,182 +475,308 @@
       "code": "6-5",
       "title": "分子與化學式",
       "schoolStatus": "待授課",
-      "schedule": "自修 p.233–239 ｜ 進階 p.295–304",
-      "concepts": "單原子分子（鈍氣）、雙原子分子（H2/O2/N2/Cl2）、原子團與化學式讀寫規則。",
-      "traps": "1. 2H2O 代表 2 個水分子，共含 4 氫 2 氧。\n2. 金屬（Fe）與離子化合物（NaCl）非獨立分子。",
+      "schedule": "12/26 (六)",
+      "concepts": "單原子與雙原子分子、化學式係數與下標原子數計算。",
+      "traps": "金屬（Fe）與離子化合物（NaCl）並非獨立分子。",
       "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "尚未驗收（待上傳自修 p.237–239 與演練 36）"
+      "evidence": "尚未授課；待上傳自修 p.237–239 與進階講義 p.301–304。"
     },
     {
-      "id": "chi-L7",
+      "id": "chi-l7",
       "subjectId": "chinese",
-      "chapter": "國文三段範圍",
+      "chapter": "三段課文進度",
       "code": "L7",
-      "title": "第七課（習作、講義全與注釋）",
-      "schoolStatus": "12/03–12/04 進度",
-      "schedule": "國習 L7 ＋ 國講 L7 全 ＋ L7 考卷／注釋小考",
-      "concepts": "第七課課文結構、核心字音字形、課本標準注釋逐字精準記憶、修辭與文意判讀。",
-      "traps": "注釋題須核對關鍵動詞與副詞定義，避免以近義白話字詞自行替換失分。",
+      "title": "第七課（國習＋講義＋注釋＋自學選文防漏）",
+      "schoolStatus": "12/04 進度",
+      "schedule": "小考必清",
+      "concepts": "字音字形精準辨識、L7 重點注釋默寫、修辭與自學課文考卷訂正。",
+      "traps": "避免重演二段「自學考卷未通過」破口；形近字與注釋關鍵詞務必手寫默測。",
       "stages": { "concept": true, "practice": false, "explain": false },
-      "evidence": "聯絡簿已派發國講 L7 全與 L7 卷／注釋考；待上傳考卷批改後解鎖進度"
+      "evidence": "聯絡簿預告考 L7 注釋；優先完成國講 L7 全與注釋默寫。"
     },
     {
-      "id": "chi-L8",
-      "subjectId": "chinese",
-      "chapter": "國文三段範圍",
-      "code": "L8+",
-      "title": "後續課次與語文常識（隨聯絡簿擴充）",
-      "schoolStatus": "待授課",
-      "schedule": "依每日聯絡簿與教材上傳自動載入",
-      "concepts": "後續課次形音義、成語典故與長篇閱讀題組。",
-      "traps": "待上傳三段國文教材目錄或後續小考卷後自動細分。",
-      "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "待教材匯入與考卷上傳"
-    },
-    {
-      "id": "eng-U35",
+      "id": "eng-u35",
       "subjectId": "english",
-      "chapter": "英語三段範圍",
+      "chapter": "三段文法與字彙",
       "code": "U35",
-      "title": "單字書 Unit 35 全（詞性與介系詞搭配）",
-      "schoolStatus": "12/04 已小考",
-      "schedule": "單字書 Unit 35 全",
-      "concepts": "核心單字拼寫、字尾詞性變化（-tion / -ment / -ful / -ly）與動詞片語介系詞搭配。",
-      "traps": "填空題先判斷空格需要名詞、動詞或形容詞，再檢查單複數與時態字尾。",
+      "title": "單字書 Unit 35 ＋ 未來式文法 ＋ 四大花費動詞",
+      "schoolStatus": "12/03 小考",
+      "schedule": "本週驗收",
+      "concepts": "Unit 35 搭配詞、will / be going to 未來式、spend/cost/pay/take 句型轉換。",
+      "traps": "when / if 時間與條件副詞子句須用「現在簡單式」代替未來式。",
       "stages": { "concept": true, "practice": true, "explain": false },
-      "evidence": "12/04 已考 Unit 35 全；待上傳小考卷確認錯字清單解鎖第 ③ 階"
-    },
-    {
-      "id": "eng-future",
-      "subjectId": "english",
-      "chapter": "英語三段範圍",
-      "code": "Gram",
-      "title": "未來式文法與講義 p.154–163",
-      "schoolStatus": "12/04 已考文法卷",
-      "schedule": "英講 p.154–163 ＋ 未來式文法卷",
-      "concepts": "will + 原形動詞 vs. be going to + 原形動詞、來去動詞以現在進行式表未來、時間副詞子句（when / before / after / if）以現在式代替未來式。",
-      "traps": "最大陷阱：when / if 引導的「時間或條件副詞子句」絕對不能用 will，必須用現在簡單式！",
-      "stages": { "concept": true, "practice": false, "explain": false },
-      "evidence": "聯絡簿已完成英講 p.154–163 並考未來式文法卷；待上傳考卷批改解鎖進度"
+      "evidence": "待上傳未來式文法卷與先前未通過之英卷訂正，AI 將據此生成跨時態特訓卷。"
     },
     {
       "id": "math-p140",
       "subjectId": "math",
-      "chapter": "數學三段範圍",
-      "code": "M-1",
-      "title": "數學講義 p.140–151 進度演練",
-      "schoolStatus": "11/27–12/03 完成",
-      "schedule": "數學講義 p.140–151",
-      "concepts": "依課堂每日 2–3 頁穩定推進，維持列式結構清晰與驗算習慣。",
-      "traps": "留意正負號變號、移項與題目所求單位。",
-      "stages": { "concept": true, "practice": true, "explain": false },
-      "evidence": "聯絡簿 p.140–151 已隨堂完成；待上傳週考或錯題照片驗證第 ③ 階"
-    },
-    {
-      "id": "math-p152",
-      "subjectId": "math",
-      "chapter": "數學三段範圍",
-      "code": "M-2",
-      "title": "數學講義 p.152–154 與後續單元",
+      "chapter": "三段講義進度",
+      "code": "P140-154",
+      "title": "數學講義 p.140–154",
       "schoolStatus": "12/04 進度",
-      "schedule": "數學講義 p.152–154",
-      "concepts": "最新課堂進度題型演練與進階應用題拆解。",
-      "traps": "應用題先寫出假設未知數代表的意義，算完代回原題意檢查合理性。",
+      "schedule": "持續推進",
+      "concepts": "維持高班均 +12.3 分核心優勢，嚴防同除含 x 因式漏根與配方法漏加常數。",
+      "traps": "正負號移項、二次項係數不為 0 與應用題負根檢驗。",
       "stages": { "concept": true, "practice": false, "explain": false },
-      "evidence": "12/04 聯絡簿作業 p.152–154；待上傳作答或週考卷驗收"
+      "evidence": "待上傳 p.152–154 作答驗收。"
     },
     {
-      "id": "his-U5",
+      "id": "his-u5",
       "subjectId": "history",
-      "chapter": "歷史三段範圍",
+      "chapter": "三段範圍",
       "code": "U5",
-      "title": "歷史精華集 U5 時代脈絡與填空",
-      "schoolStatus": "已檢查填空",
-      "schedule": "歷史精華集 U5",
-      "concepts": "U5 核心歷史事件背景、導火線、條約／制度變革與歷史影響。",
-      "traps": "注意相似年代事件的先後順序與因果方向，勿將「背景」與「影響」顛倒。",
+      "title": "歷史精華集 U5 填空（晚清變局與改革）",
+      "schoolStatus": "11/26 進度",
+      "schedule": "持續補洞",
+      "concepts": "建立晚清戰爭與改革因果時間軸，消除週考 94→段考 82 的遺忘落差。",
+      "traps": "自強運動（器物）vs 戊戌變法（制度）vs 庚子後新政（廢科舉）混淆。",
       "stages": { "concept": true, "practice": false, "explain": false },
-      "evidence": "聯絡簿已完成精華集 U5 填空；待上傳平時測驗卷驗收"
+      "evidence": "待上傳 U5 講義或小考卷。"
     },
     {
-      "id": "civ-exam3",
+      "id": "civ-t3",
       "subjectId": "civics",
-      "chapter": "公民三段範圍",
-      "code": "C-1",
-      "title": "公民三段核心單元（隨聯絡簿更新）",
-      "schoolStatus": "待派發作業",
-      "schedule": "公民習作與精華集（三段範圍）",
-      "concepts": "三段法律／政治／經濟制度核心定義與生活案例判讀。",
-      "traps": "考題常以新聞情境包裝，先圈出題幹關鍵權利或機關職權再選答案。",
+      "chapter": "三段範圍",
+      "code": "三段",
+      "title": "公民三段進度（地方自治、選舉與政黨利益團體）",
+      "schoolStatus": "聯絡簿追蹤中",
+      "schedule": "依學校進度",
+      "concepts": "專有名詞表格化比較，鎖住週考 100 滿分實力不外洩。",
+      "traps": "政黨（參選執政）與利益團體（僅施壓不參選）核心差異混淆。",
       "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "待聯絡簿派發三段進度與上傳小考卷驗收"
+      "evidence": "收到新範圍或小考後自動展開。"
     },
     {
-      "id": "geo-exam3",
+      "id": "geo-t3",
       "subjectId": "geography",
-      "chapter": "地理三段範圍",
-      "code": "G-1",
-      "title": "地理三段核心單元（隨聯絡簿更新）",
-      "schoolStatus": "待派發作業",
-      "schedule": "地理講義與填充卷（三段範圍）",
-      "concepts": "區域自然環境、氣候圖表與產業經濟特色對照。",
-      "traps": "務必先看圖表縱軸／橫軸單位與風向箭頭，再套用區域特徵。",
+      "chapter": "三段範圍",
+      "code": "三段",
+      "title": "地理三段氣候與水文圖表判讀",
+      "schoolStatus": "聯絡簿追蹤中",
+      "schedule": "依學校進度",
+      "concepts": "突破連兩次 72 分瓶頸，鎖定最冷月均溫、雨季分布與迎風坡降水。",
+      "traps": "座標軸單位與季風風向箭頭判讀失誤。",
       "stages": { "concept": false, "practice": false, "explain": false },
-      "evidence": "待聯絡簿派發三段進度與上傳考卷驗收"
+      "evidence": "上傳三段講義範圍後立即生成第 1 份地理圖表特訓卷。"
     }
   ],
   "dailyTasks": [
-    { "id": "P01", "date": "2026-12-05", "weekday": "六", "subjectId": "science", "subject": "理化", "unit": "5-1 溫度與溫度計", "task": "重算進階講義 p.215 溫標紅筆訂正題 ＋ 寫自修講義 p.170–171", "focus": "確認自製溫標比例換算不再出錯", "status": "assigned", "feedback": "" },
-    { "id": "P02", "date": "2026-12-05", "weekday": "六", "subjectId": "chinese", "subject": "國文", "unit": "L7 全課與注釋", "task": "完成國講 L7 全 ＋ 拍 L7 考卷／注釋小考上傳", "focus": "抓出 L7 形音義與注釋失分點", "status": "assigned", "feedback": "" },
-    { "id": "P03", "date": "2026-12-06", "weekday": "日", "subjectId": "science", "subject": "理化", "unit": "5-2 熱量", "task": "寫自修講義 p.177–179 ＋ 進階講義 p.221–222（演練 28）", "focus": "熟練 H=m×s×ΔT 基礎計算", "status": "assigned", "feedback": "" },
-    { "id": "P04", "date": "2026-12-06", "weekday": "日", "subjectId": "english", "subject": "英語", "unit": "U35 與未來式", "task": "上傳週五單字 U35 考卷與未來式文法卷照片", "focus": "診斷未來式副詞子句與單字詞性盲點", "status": "assigned", "feedback": "" },
-    { "id": "P05", "date": "2026-12-07", "weekday": "一", "subjectId": "science", "subject": "理化", "unit": "5-2 比熱基礎", "task": "寫自修講義 p.184–185（比熱基礎題）", "focus": "分辨比熱大小與溫度升降快慢", "status": "assigned", "feedback": "" },
-    { "id": "P06", "date": "2026-12-08", "weekday": "二", "subjectId": "science", "subject": "理化", "unit": "5-2 比熱進階", "task": "寫自修講義 p.186–187 ＋ 進階講義 p.232–234（演練 29 前半）", "focus": "T-t 加熱斜率圖判讀", "status": "assigned", "feedback": "" },
-    { "id": "P07", "date": "2026-12-09", "weekday": "三", "subjectId": "science", "subject": "理化", "unit": "5-2 熱平衡綜合", "task": "寫進階講義 p.235–237（熱平衡與圖表綜合題）", "focus": "H放 = H吸 + H散失 計算", "status": "assigned", "feedback": "" },
-    { "id": "P08", "date": "2026-12-10", "weekday": "四", "subjectId": "science", "subject": "理化", "unit": "5-3 熱對物質影響", "task": "寫自修講義 p.191–193（三態變化與 4°C 水）", "focus": "熔點沸點水平線段與 0~4°C 水密度曲線", "status": "assigned", "feedback": "" },
-    { "id": "P09", "date": "2026-12-11", "weekday": "五", "subjectId": "science", "subject": "理化", "unit": "5-3 進階題", "task": "寫進階講義 p.245–249（演練 30）", "focus": "雙金屬片彎曲方向與歷屆會考題", "status": "assigned", "feedback": "" },
-    { "id": "P10", "date": "2026-12-12", "weekday": "六", "subjectId": "science", "subject": "理化", "unit": "5-4 熱的傳播", "task": "寫自修講義 p.198–201 ＋ 進階講義 p.252–255（演練 31）", "focus": "傳導、對流、輻射與保溫瓶構造", "status": "assigned", "feedback": "" },
-    { "id": "P11", "date": "2026-12-13", "weekday": "日", "subjectId": "science", "subject": "理化", "unit": "Ch5 總驗收", "task": "寫自修講義 p.202–204（Ch5 自我評量）＋ 進階講義 p.256–257", "focus": "驗收 Ch5 全章掌握度", "status": "assigned", "feedback": "" },
-    { "id": "P12", "date": "2026-12-15", "weekday": "二", "subjectId": "science", "subject": "理化", "unit": "6-1 元素與化合物", "task": "寫自修講義 p.208–209 ＋ 進階講義 p.263–265（演練 32）", "focus": "純物質／混合物分辨與中文命名規則", "status": "assigned", "feedback": "" },
-    { "id": "P13", "date": "2026-12-17", "weekday": "四", "subjectId": "science", "subject": "理化", "unit": "6-2 常見元素", "task": "寫自修講義 p.215–218 ＋ 進階講義 p.272–275（演練 33）", "focus": "金屬／非金屬特性與元素符號大小寫", "status": "assigned", "feedback": "" },
-    { "id": "P14", "date": "2026-12-20", "weekday": "日", "subjectId": "science", "subject": "理化", "unit": "6-3 原子結構", "task": "寫自修講義 p.223–226 ＋ 進階講義 p.283–285（演練 34）", "focus": "質子、中子、電子與離子表格計算", "status": "assigned", "feedback": "" },
-    { "id": "P15", "date": "2026-12-23", "weekday": "三", "subjectId": "science", "subject": "理化", "unit": "6-4 週期表", "task": "寫自修講義 p.230–232 ＋ 進階講義 p.291–294（演練 35）", "focus": "同族元素性質（鹼金屬／鹼土／鹵素／鈍氣）", "status": "assigned", "feedback": "" },
-    { "id": "P16", "date": "2026-12-26", "weekday": "六", "subjectId": "science", "subject": "理化", "unit": "6-5 分子與化學式", "task": "寫自修講義 p.237–239 ＋ 進階講義 p.301–304（演練 36）", "focus": "常見分子、原子團與化學式讀寫", "status": "assigned", "feedback": "" },
-    { "id": "P17", "date": "2026-12-27", "weekday": "日", "subjectId": "science", "subject": "理化", "unit": "Ch6 總驗收", "task": "寫自修講義 p.240–241（Ch6 自我評量）＋ 跨科驗收 p.248", "focus": "驗收 Ch6 全章與跨科主題", "status": "assigned", "feedback": "" }
-  ],
-  "weaknesses": [
-    { "id": "W01", "subjectId": "science", "subject": "理化", "unit": "5-1 溫度與溫度計（進階 p.215）", "category": "實作錯題", "tip": "自製溫標換算先畫兩條平行溫度計線，列比例（讀數－冰點）÷（沸點－冰點）相等，勿硬背公式。", "addedDate": "2026-12-05", "resolved": false, "verifyRule": "待重算 p.215 與自修 p.170–171 全對後由 AI 助教解鎖" },
-    { "id": "W02", "subjectId": "science", "subject": "理化", "unit": "5-2 熱量與比熱", "category": "圖表與公式陷阱", "tip": "T-t 加熱圖質量相同時，直線越陡代表比熱越「小」；熱平衡別漏算散失熱量。", "addedDate": "2026-12-05", "resolved": false, "verifyRule": "待演練 29 與小考卷驗證無誤後解鎖" },
-    { "id": "W03", "subjectId": "science", "subject": "理化", "unit": "5-3 熱對物質的影響", "category": "觀念反直覺", "tip": "熔化與沸騰吸熱時「溫度不變」（水平線段）；0~4°C 水是熱縮冷脹，4°C 密度最大。", "addedDate": "2026-12-05", "resolved": false, "verifyRule": "待自修 p.191–193 與演練 30 批改通過後解鎖" },
-    { "id": "W04", "subjectId": "science", "subject": "理化", "unit": "5-4 熱的傳播方式", "category": "實驗原理陷阱", "tip": "保溫瓶真空夾層防「傳導＋對流」，防輻射靠「鍍銀內壁」；黑色表面吸熱快、散熱也快。", "addedDate": "2026-12-05", "resolved": false, "verifyRule": "待自修 p.198–201 與演練 31 批改通過後解鎖" },
-    { "id": "W05", "subjectId": "english", "subject": "英語", "unit": "未來式文法（副詞子句）", "category": "高頻文法陷阱", "tip": "when / before / after / if 引導的時間與條件副詞子句，必須用「現在簡單式」代替未來式，不可寫 will！", "addedDate": "2026-12-05", "resolved": false, "verifyRule": "待上傳未來式文法卷驗證通過後解鎖" },
-    { "id": "W06", "subjectId": "chinese", "subject": "國文", "unit": "字音字形與課本注釋", "category": "筆試失分主因", "tip": "二段國筆 83 低於均標（87），L7 起注釋須逐字核對關鍵詞性與釋義，錯字列入專屬聽寫清單。", "addedDate": "2026-12-05", "resolved": false, "verifyRule": "待上傳 L7 卷與 L7 注釋小考驗證通過後解鎖" }
-  ],
-  "dailyLogs": [
-    { "id": "L14", "date": "2026-12-04", "weekday": "五", "subjectId": "science", "subject": "理化", "content": "理化講義 5-3", "quiz": "", "status": "assigned" },
-    { "id": "L13", "date": "2026-12-04", "weekday": "五", "subjectId": "chinese", "subject": "國文", "content": "國文講義 L7 全", "quiz": "考國文 L7 注釋", "status": "assigned" },
-    { "id": "L12", "date": "2026-12-04", "weekday": "五", "subjectId": "math", "subject": "數學", "content": "數學講義 p.152–p.154", "quiz": "", "status": "assigned" },
-    { "id": "L11", "date": "2026-12-03", "weekday": "四", "subjectId": "science", "subject": "理化", "content": "理化講義 5-2", "quiz": "考理化講義 P.111、P.116", "status": "verified" },
-    { "id": "L10", "date": "2026-12-03", "weekday": "四", "subjectId": "english", "subject": "英語", "content": "英文講義 P.162–163", "quiz": "考單字書 Unit 35 全及未來式文法卷", "status": "verified" },
-    { "id": "L09", "date": "2026-12-03", "weekday": "四", "subjectId": "chinese", "subject": "國文", "content": "國文習作＋講義 L7", "quiz": "考國文 L7 卷", "status": "verified" },
-    { "id": "L08", "date": "2026-12-03", "weekday": "四", "subjectId": "math", "subject": "數學", "content": "數學講義 p.149–p.151", "quiz": "", "status": "verified" },
-    { "id": "L07", "date": "2026-12-02", "weekday": "三", "subjectId": "english", "subject": "英語", "content": "英文講義 P.158–161", "quiz": "", "status": "verified" },
-    { "id": "L06", "date": "2026-12-02", "weekday": "三", "subjectId": "math", "subject": "數學", "content": "數學講義 p.146–p.148", "quiz": "", "status": "verified" },
-    { "id": "L05", "date": "2026-12-01", "weekday": "二", "subjectId": "english", "subject": "英語", "content": "英文講義 P.154–157", "quiz": "預告週五考單字書 Unit 35 全", "status": "verified" },
-    { "id": "L04", "date": "2026-12-01", "weekday": "二", "subjectId": "chinese", "subject": "國文", "content": "訂正國文段考卷全", "quiz": "", "status": "verified" },
-    { "id": "L03", "date": "2026-12-01", "weekday": "二", "subjectId": "math", "subject": "數學", "content": "數學講義 p.144–p.145", "quiz": "", "status": "verified" },
-    { "id": "L02", "date": "2026-11-30", "weekday": "一", "subjectId": "chinese", "subject": "國文", "content": "訂正月考卷", "quiz": "", "status": "verified" },
-    { "id": "L01", "date": "2026-11-27", "weekday": "五", "subjectId": "math", "subject": "數學", "content": "訂正段考、講義 p.140–p.142", "quiz": "", "status": "verified" }
-  ],
-  "submissions": [
     {
-      "id": "SUB-INIT-01",
+      "id": "T00",
       "date": "2026-12-05",
+      "weekday": "六",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "unitCode": "L7",
+      "title": "國文 L7 講義未完清零 ＋ 注釋遮字默測",
+      "pages": "完成國文講義 L7 全部未完題目訂正 ＋ 遮住課本手寫默測 L7 注釋（迎接聯絡簿預告小考）",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T01",
+      "date": "2026-12-05",
+      "weekday": "六",
       "subjectId": "science",
       "subject": "理化",
-      "title": "進階講義 5-1（p.207–216）＆ 5-4 筆記盤點",
-      "status": "verified",
-      "summary": "AI 助教已完成初始教材盤點：解鎖 5-1 觀念與實作（67%），發現 p.215 自製溫標比例換算錯題，已列入 W01 待重算複驗。"
+      "unitCode": "5-1",
+      "title": "5-1 自製溫標弱點清零",
+      "pages": "遮住紅字重算進階講義 p.215 溫標比例題 ＋ 自修講義 p.170–171（5-1 試題搶先做）",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T02",
+      "date": "2026-12-06",
+      "weekday": "日",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-2",
+      "title": "5-2 熱量基礎演練",
+      "pages": "自修講義 p.177–179（5-2 熱量）＋ 進階講義 p.221–222（演練 28）",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T02B",
+      "date": "2026-12-06",
+      "weekday": "日",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "EX-01",
+      "title": "實戰列印測驗：《弱點強化特訓卷 第 01 回（5-1～5-2）》",
+      "pages": "限時 30 分鐘完成列印特訓卷（共 25 題），寫完拍照上傳由 AI 批改診斷",
+      "status": "pending",
+      "examDocUrl": "https://docs.google.com/document/d/1ylNZQA0J4wUJoBQ8HwBEi97OMDNXrot0zu7jyT-iDso/edit",
+      "feedback": ""
+    },
+    {
+      "id": "T03",
+      "date": "2026-12-07",
+      "weekday": "一",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-2",
+      "title": "5-2 比熱基礎題",
+      "pages": "自修講義 p.184–185（比熱基礎題）",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T04",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-2",
+      "title": "5-2 比熱 T-t 斜率進階題",
+      "pages": "自修講義 p.186–187 ＋ 進階講義 p.232–234（演練 29 前半）",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T05",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-2",
+      "title": "5-2 熱平衡與散失熱量綜合題",
+      "pages": "進階講義 p.235–237（熱平衡與圖表綜合題）",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T06",
+      "date": "2026-12-10",
+      "weekday": "四",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-3",
+      "title": "5-3 三態變化與 4°C 水密度",
+      "pages": "自修講義 p.191–193",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T07",
+      "date": "2026-12-11",
+      "weekday": "五",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-3",
+      "title": "5-3 進階會考題",
+      "pages": "進階講義 p.245–249（演練 30）",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T08",
+      "date": "2026-12-12",
+      "weekday": "六",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-4",
+      "title": "5-4 熱的傳播與保溫瓶原理",
+      "pages": "自修講義 p.198–201 ＋ 進階講義 p.252–255（演練 31）",
+      "status": "pending",
+      "feedback": ""
+    },
+    {
+      "id": "T09",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "Ch5",
+      "title": "Ch5 全章總驗收",
+      "pages": "自修講義 p.202–204（自我評量）＋ 進階講義 p.256–257（科學素養）",
+      "status": "pending",
+      "feedback": ""
     }
-  ]
+  ],
+  "weaknesses": [
+    {
+      "id": "W01",
+      "subjectId": "science",
+      "subject": "理化",
+      "unit": "5-1 自製溫標比例與溫差不加 32 陷阱（已出第 01 回特訓卷）",
+      "category": "講義紅筆錯題",
+      "severity": "high",
+      "tip": "先畫冰點與沸點線段列「(讀數－冰點) ÷ (沸點－冰點) = C ÷ 100」，檢查冰點負號，且問「溫差 Δ°F」只乘 9/5 絕不加 32。",
+      "addedDate": "2026-12-05",
+      "status": "active",
+      "evidence": "進階講義 p.215 多題紅筆訂正；已排入《特訓卷 第 01 回》第 4、5、17–19 題實戰驗收。"
+    },
+    {
+      "id": "W02",
+      "subjectId": "science",
+      "subject": "理化",
+      "unit": "5-2 比熱 T-t 圖斜率與熱平衡散失（週考 80→段考掉分破口）",
+      "category": "跨單元計算斷層",
+      "severity": "high",
+      "tip": "同熱源同時間吸熱必為 1：1；質量相同時 T-t 圖越陡比熱越小；有散失時列「H放 × (1－散失%) ＝ H吸」。",
+      "addedDate": "2026-12-05",
+      "status": "active",
+      "evidence": "學習平台顯示理化週考曾由 96 掉至 80、二段掉至 77；已納入《特訓卷 第 01 回》第 9–16、20–25 題。"
+    },
+    {
+      "id": "W03",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "unit": "自學選文考卷與跨課字音字形注釋（週考 93→段考 81 破口）",
+      "category": "考卷訂正未清零",
+      "severity": "high",
+      "tip": "單課小考可拿 90–93，但「自學課文考卷」與「國卷訂正」曾未通過；每課注釋改採遮字手寫默測，自學選文考卷錯題必重考。",
+      "addedDate": "2026-12-05",
+      "status": "active",
+      "evidence": "學校學習平台紀錄 10/27 自學二考卷未通過、9/7 國卷訂正未通過。"
+    },
+    {
+      "id": "W04",
+      "subjectId": "english",
+      "subject": "英語",
+      "unit": "英卷訂正與未來式副詞子句／花費動詞（週考 98→筆試 85 破口）",
+      "category": "考卷訂正未清零",
+      "severity": "high",
+      "tip": "英聽 100、單課週考 96–98，失分在跨時態混合（when/if 子句用現在式代未來式）與 spend/cost/pay/take 轉換；請把 11/24 與 12/03 英卷拍照上傳以生成專屬文法特訓卷。",
+      "addedDate": "2026-12-05",
+      "status": "active",
+      "evidence": "學校學習平台紀錄 11/24 英卷未通過；二段筆試比週考均分低 12 分。"
+    },
+    {
+      "id": "W05",
+      "subjectId": "geography",
+      "subject": "地理",
+      "unit": "區域地圖與氣候圖表判讀（連兩次卡在 72 分）",
+      "category": "結構性圖表弱項",
+      "severity": "medium",
+      "tip": "看氣候圖先抓「最冷月均溫（18°C / 0°C）」定溫度帶，再看「雨季月份與年雨量」定氣候型；上傳三段範圍後立即生成圖表判讀卷。",
+      "addedDate": "2026-12-05",
+      "status": "active",
+      "evidence": "11/3 週考 72、二段段考 72，距頂標 81.7 差近 10 分。"
+    },
+    {
+      "id": "W06",
+      "subjectId": "civics",
+      "subject": "公民",
+      "unit": "跨章節易混專有名詞遺忘（週考 100→段考 84 落差 -16 分）",
+      "category": "短期記憶消退",
+      "severity": "medium",
+      "tip": "週考拿 100 滿分代表完全讀得懂，但考完未回頭複習；段考前兩週必須做「政黨 vs 利益團體、國稅 vs 地方稅」對照卷防誘答。",
+      "addedDate": "2026-12-05",
+      "status": "active",
+      "evidence": "11/10 週考 100 滿分，二段段考卻掉至 84 分（頂標 95.9）。"
+    }
+  ],
+  "dailyLogs": [
+    { "id": "L15", "date": "2026-12-04", "weekday": "五", "subjectId": "science", "subject": "理化", "content": "理化講義 5-3", "quiz": "", "status": "assigned" },
+    { "id": "L14", "date": "2026-12-04", "weekday": "五", "subjectId": "chinese", "subject": "國文", "content": "國文講義 L7 全", "quiz": "考國文 L7 注釋", "status": "assigned" },
+    { "id": "L13", "date": "2026-12-04", "weekday": "五", "subjectId": "math", "subject": "數學", "content": "數學講義 p.152–p.154", "quiz": "", "status": "assigned" },
+    { "id": "L12", "date": "2026-12-03", "weekday": "四", "subjectId": "science", "subject": "理化", "content": "理化講義 5-2", "quiz": "考理化講義 P.111、P.116", "status": "verified" },
+    { "id": "L11", "date": "2026-12-03", "weekday": "四", "subjectId": "english", "subject": "英語", "content": "英文講義 P.162–163", "quiz": "考單字書 Unit 35 全及未來式文法卷", "status": "verified" },
+    { "id": "L10", "date": "2026-12-03", "weekday": "四", "subjectId": "chinese", "subject": "國文", "content": "國文習作＋講義 L7", "quiz": "考國文 L7 卷", "status": "verified" },
+    { "id": "L09", "date": "2026-12-03", "weekday": "四", "subjectId": "math", "subject": "數學", "content": "數學講義 p.149–p.151", "quiz": "", "status": "verified" }
+  ],
+  "submissions": []
 }
