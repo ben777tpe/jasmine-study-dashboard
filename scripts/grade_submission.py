@@ -122,7 +122,15 @@ def write_split_modules(data: dict):
     MODULES_DIR.mkdir(parents=True, exist_ok=True)
     (MODULES_DIR / "meta.json").write_text(json.dumps(data.get("meta", {}), ensure_ascii=False, indent=2), encoding="utf-8")
     (MODULES_DIR / "schedule.json").write_text(
-        json.dumps({"dailyTasks": data.get("dailyTasks", []), "dailyLogs": data.get("dailyLogs", [])}, ensure_ascii=False, indent=2),
+        json.dumps(
+            {
+                "weeklyQuizzes": data.get("weeklyQuizzes", []),
+                "dailyTasks": data.get("dailyTasks", []),
+                "dailyLogs": data.get("dailyLogs", []),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
     (MODULES_DIR / "strategy.json").write_text(

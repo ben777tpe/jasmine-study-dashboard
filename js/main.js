@@ -26,6 +26,7 @@ let data = null;
 const state = {
   activeModule: 'schedule',
   selectedTrackDate: null,
+  showAllQuizzes: false,
   weaknessFilter: 'all',
   selectedSubjectId: 'science',
   historyTab: 'logs',
@@ -74,6 +75,7 @@ async function loadAllModules() {
       ]);
       return {
         meta,
+        weeklyQuizzes: sched.weeklyQuizzes || [],
         dailyTasks: sched.dailyTasks || [],
         dailyLogs: sched.dailyLogs || [],
         strategy,
@@ -248,6 +250,11 @@ function bindEvents() {
 
   document.querySelectorAll('[data-go-module]').forEach(btn => {
     btn.addEventListener('click', () => setModule(btn.dataset.goModule));
+  });
+
+  document.getElementById('btnToggleAllQuizzes')?.addEventListener('click', () => {
+    state.showAllQuizzes = !state.showAllQuizzes;
+    render();
   });
 
   document.querySelectorAll('[data-select-day]').forEach(btn => {

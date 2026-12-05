@@ -283,6 +283,11 @@ export function buildSevenDayTrack(data, rollingTasks, localUploads) {
       stateText = dayTasks.length ? `預排 ${dayTasks.length} 項` : '彈性複習';
     }
 
+    const dayQuizzes = (data.weeklyQuizzes || []).filter(q => q.date === dStr);
+    const quizTag = dayQuizzes.length
+      ? `週考：${dayQuizzes.map(q => `${q.subject}${q.scope.slice(0, 5)}`).join('、')}`
+      : '';
+
     days.push({
       date: dStr,
       shortDate: dStr.slice(5).replace('-', '/'),
@@ -290,6 +295,7 @@ export function buildSevenDayTrack(data, rollingTasks, localUploads) {
       isToday: dStr === todayStr,
       allDone,
       stateText,
+      quizTag,
       taskCount: dayTasks.length
     });
   }

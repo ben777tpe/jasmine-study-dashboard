@@ -334,14 +334,49 @@
       grid-template-columns: 1fr 1fr;
     }
 
+    /* Weekly Quiz Mini Table */
+    .quiz-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 1.2px solid var(--line);
+    }
+
+    .quiz-table th {
+      background: var(--subtle);
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--border);
+      padding: 5px 8px;
+      text-align: left;
+      font-size: 11.8px;
+      font-weight: 700;
+    }
+
+    .quiz-table td {
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border);
+      padding: 5.5px 8px;
+      font-size: 12.2px;
+      line-height: 1.4;
+      vertical-align: top;
+    }
+
+    .quiz-table th:last-child,
+    .quiz-table td:last-child {
+      border-right: none;
+    }
+
+    .quiz-table tr:last-child td {
+      border-bottom: none;
+    }
+
     .dict-cell {
       display: flex;
       align-items: baseline;
       gap: 8px;
-      padding: 6.5px 11px;
+      padding: 5.5px 10px;
       border-bottom: 1px solid var(--border-light);
       border-right: 1px solid var(--border-light);
-      font-size: 13px;
+      font-size: 12.8px;
     }
 
     .dict-cell:nth-child(2n) {
@@ -440,6 +475,6 @@
 </head>
 <body>
   <div id="printApp"></div>
-  <script type="module" src="./js/print-today.js?v=7.3"></script>
+  <script type="module" src="./js/print-today.js?v=7.4"></script>
 </body>
 </html>

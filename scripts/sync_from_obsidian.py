@@ -149,6 +149,31 @@ def parse_bool(val: str) -> bool:
     return str(val or "").strip().lower() in ("true", "1", "yes", "✓", "done", "已通過")
 
 
+def parse_weekly_quizzes_module(sec_text: str, warnings: list[str]) -> list[dict]:
+    tables = parse_markdown_tables(sec_text)
+    if not tables:
+        return []
+    quizzes: list[dict] = []
+    for r in tables[0]:
+        qid = r.get("ID", "").strip()
+        if not qid:
+            continue
+        quizzes.append(
+            {
+                "id": qid,
+                "week": r.get("週次", "").strip(),
+                "date": r.get("日期", "").strip(),
+                "weekday": r.get("星期", "").strip(),
+                "subjectId": r.get("科目ID", "").strip(),
+                "subject": clean_text(r.get("科目", ""), warnings, f"quiz.{qid}"),
+                "scope": clean_text(r.get("考試範圍", ""), warnings, f"quiz.{qid}"),
+                "prep": clean_text(r.get("怎麼準備（具體教材與重點）", ""), warnings, f"quiz.{qid}"),
+                "prepDays": clean_text(r.get("提前排入課表日", ""), warnings, f"quiz.{qid}"),
+            }
+        )
+    return quizzes
+
+
 def parse_schedule_module(sec_text: str, existing_tasks: list[dict], warnings: list[str]) -> list[dict]:
     tables = parse_markdown_tables(sec_text)
     if not tables:
@@ -467,7 +492,7 @@ def main() -> None:
     parser.add_argument(
         "--module",
         default="all",
-        choices=["all", "schedule", "strategy", "weaknesses", "subjects"],
+        choices=["all", "weekly_quizzes", "schedule", "strategy", "weaknesses", "subjects"],
         help="只更新指定模組或全部模組（預設 all）",
     )
     parser.add_argument("--repo-dir", default=".", help="GitHub repo 根目錄")
@@ -509,6 +534,9 @@ def main() -> None:
     new_data = dict(existing_data)
     new_data["meta"] = meta
 
+    if args.module in ("all", "weekly_quizzes", "schedule") and "weekly_quizzes" in sections:
+        new_data["weeklyQuizzes"] = parse_weekly_quizzes_module(sections["weekly_quizzes"], warnings)
+
     if args.module in ("all", "strategy") and "strategy" in sections:
         new_data["strategy"] = parse_strategy_module(
             sections["strategy"], fm, existing_data.get("strategy", {}), warnings
@@ -541,7 +569,15 @@ def main() -> None:
     # Write split module JSON files + unified data.json
     (modules_dir / "meta.json").write_text(json.dumps(new_data["meta"], ensure_ascii=False, indent=2), encoding="utf-8")
     (modules_dir / "schedule.json").write_text(
-        json.dumps({"dailyTasks": new_data.get("dailyTasks", []), "dailyLogs": new_data.get("dailyLogs", [])}, ensure_ascii=False, indent=2),
+        json.dumps(
+            {
+                "weeklyQuizzes": new_data.get("weeklyQuizzes", []),
+                "dailyTasks": new_data.get("dailyTasks", []),
+                "dailyLogs": new_data.get("dailyLogs", []),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
         encoding="utf-8",
     )
     (modules_dir / "strategy.json").write_text(
@@ -567,10 +603,10 @@ def main() -> None:
 
     print(f"[OK] 已從 Obsidian 主控台同步模組 ({args.module}) ➔ {repo_dir}")
     print(
-        f"     課表 {len(new_data.get('dailyTasks', []))} 項 ｜ "
+        f"     週考 {len(new_data.get('weeklyQuizzes', []))} 場 ｜ "
+        f"課表 {len(new_data.get('dailyTasks', []))} 項 ｜ "
         f"弱點 {len(new_data.get('weaknesses', []))} 項 ｜ "
-        f"單元 {len(new_data.get('units', []))} 個 ｜ "
-        f"聯絡簿 {len(new_data.get('dailyLogs', []))} 筆"
+        f"單元 {len(new_data.get('units', []))} 個"
     )
     for w in warnings:
         print(f"  ! {w}")

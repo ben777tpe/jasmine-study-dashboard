@@ -1,6 +1,7 @@
 import {
   escapeHtml,
   formatInlineMd,
+  parseDateLocal,
   getTodayStr,
   getWeekdayLabel,
   computeRollingTasks
@@ -9,6 +10,12 @@ import {
 let data = null;
 let selectedDate = null;
 let includePracticeBox = true;
+
+function daysBetween(fromStr, toStr) {
+  const a = parseDateLocal(fromStr);
+  const b = parseDateLocal(toStr);
+  return Math.round((b - a) / 86400000);
+}
 
 async function loadData() {
   const bust = Date.now();
@@ -28,6 +35,7 @@ async function loadData() {
       ]);
       return {
         meta,
+        weeklyQuizzes: sched.weeklyQuizzes || [],
         dailyTasks: sched.dailyTasks || [],
         dailyLogs: sched.dailyLogs || [],
         weaknesses,
@@ -58,20 +66,18 @@ function extractDictationItems(dayTasks, units) {
     const blob = `${t.title || ''} ${t.pages || ''}`;
     if (!/(默寫|默測|手寫|聽寫)/.test(blob)) continue;
 
-    // Pattern A: inline word(meaning) pairs e.g. 致（送達）、任（承受）
     const inlineMatches = [...blob.matchAll(/([\u4e00-\u9fa5]{1,4})[（(]([^）)]+)[）)]/g)];
     if (inlineMatches.length >= 4) {
       for (const m of inlineMatches) {
         const word = m[1].trim();
         const ans = m[2].trim();
-        if (!['照課本', '嚴禁', '例如'].some(skip => ans.includes(skip))) {
+        if (!['照課本', '嚴禁', '例如', '或印出'].some(skip => ans.includes(skip))) {
           pairs.push({ word, answer: ans });
         }
       }
       if (pairs.length) return { title: `${t.subject} ${t.unitCode || ''} 手寫默寫格`, pairs };
     }
 
-    // Pattern B: list of words in task e.g. 蕃、染、妖... matched against unit traps
     const listMatch = blob.match(/([：:])\s*([\u4e00-\u9fa5](?:[、/][\u4e00-\u9fa5]){3,})/);
     if (listMatch) {
       const words = listMatch[2].split(/[、/]/).map(w => w.trim()).filter(Boolean);
@@ -103,6 +109,8 @@ function pickRelevantReminders(dayTasks, weaknesses, hasDictation) {
   const matched = [];
   for (const w of weaknesses) {
     if (w.status === 'resolved') continue;
+    // Skip spoiling L7 glosses if dictation grid is already shown
+    if (hasDictation && w.id === 'W03') continue;
     const byId = taskIds.some(tid => String(w.linkedSchedule || '').includes(tid));
     const bySubj = subjectIds.has(w.subjectId);
     if (byId || bySubj) {
@@ -111,25 +119,17 @@ function pickRelevantReminders(dayTasks, weaknesses, hasDictation) {
   }
   matched.sort((a, b) => b.priorityScore - a.priorityScore);
 
-  return matched.slice(0, 3).map(w => {
-    let tipText = w.tip;
-    // If today has dictation box, don't spoil L7 exact glosses in the top reminder box!
-    if (hasDictation && w.id === 'W03') {
-      tipText = '注釋題不能靠大概意思自己造白話詞，要照課本標準字逐字寫準；寫完再翻開最下方對折線逐字核對。';
-    }
-    return {
-      subject: w.subject,
-      unit: w.unit,
-      tip: tipText
-    };
-  });
+  return matched.slice(0, 2).map(w => ({
+    subject: w.subject,
+    unit: w.unit,
+    tip: w.tip
+  }));
 }
 
 function render() {
   const todayStr = getTodayStr();
   const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
 
-  // Collect available dates for dropdown
   const dateSet = new Set([todayStr]);
   for (const t of rolling) {
     if (t.effectiveDate >= todayStr) dateSet.add(t.effectiveDate);
@@ -142,6 +142,14 @@ function render() {
   const dayTasks = rolling.filter(t => t.effectiveDate === selectedDate);
   const wk = getWeekdayLabel(selectedDate);
   const diffDays = Math.max(0, Math.ceil((new Date(data.meta.examDate) - new Date(selectedDate)) / 86400000));
+
+  // Upcoming weekly quizzes within 10 days of selectedDate (max 4 rows to stay cleanly on 1 A4 page)
+  const upcomingQuizzes = (data.weeklyQuizzes || [])
+    .filter(q => {
+      const diff = daysBetween(selectedDate, q.date);
+      return diff >= 0 && diff <= 10;
+    })
+    .slice(0, 4);
 
   const dictInfo = extractDictationItems(dayTasks, data.units || []);
   const reminders = pickRelevantReminders(dayTasks, data.weaknesses || [], Boolean(dictInfo));
@@ -160,13 +168,13 @@ function render() {
           const steps = splitActionSteps(t.pages);
           return `
             <tr>
-              <td style="width:36px;text-align:center;">
+              <td style="width:34px;text-align:center;">
                 <span class="big-check"></span>
               </td>
-              <td style="width:92px;">
+              <td style="width:90px;">
                 <div class="subj-cell">${idx + 1}. ${escapeHtml(t.subject)}</div>
                 ${t.unitCode ? `<span class="unit-sub mono">${escapeHtml(t.unitCode)}</span>` : ''}
-                ${t.quizUrgent ? `<span class="quiz-flag">明日小考</span>` : ''}
+                ${t.quizUrgent ? `<span class="quiz-flag">小考優先</span>` : ''}
               </td>
               <td>
                 <div class="task-item-title">${escapeHtml(t.title)}</div>
@@ -183,7 +191,7 @@ function render() {
                     .join('')}
                 </ul>
               </td>
-              <td class="self-check-col" style="width:128px;">
+              <td class="self-check-col" style="width:124px;">
                 <div>□ 全對順暢</div>
                 <div>□ 訂正後懂了</div>
                 <div>卡關題號：______</div>
@@ -194,17 +202,62 @@ function render() {
         .join('')
     : `
       <tr>
-        <td colspan="4" style="text-align:center;padding:20px;color:var(--ink-muted);">
+        <td colspan="4" style="text-align:center;padding:16px;color:var(--ink-muted);">
           這天目前沒有待辦項目。
         </td>
       </tr>
     `;
 
+  const weeklyQuizHtml = upcomingQuizzes.length
+    ? `
+      <section>
+        <div class="sec-head">
+          <div class="sec-title">近期學校週考範圍 ＆ 準備檢核（接下來 10 天內）</div>
+          <div class="sec-hint">週一國文・週二社會・週三英語・週四數學・週五理化</div>
+        </div>
+        <table class="quiz-table">
+          <thead>
+            <tr>
+              <th style="width:98px;">考試日</th>
+              <th style="width:155px;">科目與週考範圍</th>
+              <th>考前準備重點（已拆入課表日）</th>
+              <th style="width:68px;text-align:center;">考前自檢</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${upcomingQuizzes
+              .map(q => {
+                const dLeft = daysBetween(selectedDate, q.date);
+                const badge = dLeft === 0 ? '今天考' : dLeft === 1 ? '明天考' : `${dLeft}天後`;
+                return `
+                  <tr>
+                    <td class="mono" style="white-space:nowrap;">
+                      <strong>${escapeHtml(q.date.slice(5).replace('-', '/'))}(${escapeHtml(q.weekday)})</strong>
+                      <div style="font-size:11px;color:var(--ink-muted);">${escapeHtml(badge)}</div>
+                    </td>
+                    <td>
+                      <strong>${escapeHtml(q.subject)}</strong>：${escapeHtml(q.scope)}
+                    </td>
+                    <td>
+                      ${formatInlineMd(q.prep)}
+                      <span class="mono" style="color:var(--ink-muted);font-size:11px;">［課表：${escapeHtml(q.prepDays)}］</span>
+                    </td>
+                    <td style="text-align:center;white-space:nowrap;">□ 就緒</td>
+                  </tr>
+                `;
+              })
+              .join('')}
+          </tbody>
+        </table>
+      </section>
+    `
+    : '';
+
   const remindersHtml = reminders.length
     ? `
       <section>
         <div class="sec-head">
-          <div class="sec-title">動筆前先看一眼（今日避錯重點）</div>
+          <div class="sec-title">今日寫題避錯提醒</div>
         </div>
         <div class="reminder-box">
           ${reminders
@@ -233,7 +286,7 @@ function render() {
         <section>
           <div class="sec-head">
             <div class="sec-title">${escapeHtml(dictInfo.title)}</div>
-            <div class="sec-hint">寫完再用紅筆對照最下方課本標準字訂正</div>
+            <div class="sec-hint">照課本原字寫，寫完再翻開最下方折線逐字核對</div>
           </div>
           <div class="practice-box">
             <div class="dict-grid">
@@ -250,9 +303,6 @@ function render() {
                 )
                 .join('')}
             </div>
-            <div class="scratch-area" style="min-height:36px;">
-              算式／卡住題號筆記：
-            </div>
           </div>
         </section>
       `;
@@ -261,7 +311,7 @@ function render() {
       if (keyPairs.length) {
         answerStripHtml = `
           <div class="fold-answer">
-            <div class="fold-label">✂ 寫之前可先把下面這條往後折，默寫完再翻開逐字核對（錯字請用紅筆重寫一次）：</div>
+            <div class="fold-label">✂ 默寫前可先把下條往後折，寫完再翻開紅筆對照（錯字重寫一次）：</div>
             <div class="upside-down-key">
               【標準注釋核對】${keyPairs.map((p, i) => `${i + 1}.${escapeHtml(p.word)}＝${escapeHtml(p.answer)}`).join(' ｜ ')}
             </div>
@@ -276,7 +326,7 @@ function render() {
             <div class="sec-hint">計算題請寫出完整等式與單位，方便拍照檢查哪一步卡住</div>
           </div>
           <div class="practice-box">
-            <div class="scratch-area" style="min-height:145px;">
+            <div class="scratch-area" style="min-height:110px;">
               題號與算式紀錄：
             </div>
           </div>
@@ -305,7 +355,7 @@ function render() {
         <div>
           <h1 class="sheet-title">${escapeHtml(data.meta.studentName || 'Jasmine')} 今日讀書任務單</h1>
           <div class="sheet-subtitle mono">
-            日期：${escapeHtml(selectedDate)}（星期${escapeHtml(wk)}） · 離三段 ${diffDays} 天
+            日期：${escapeHtml(selectedDate)}（星期${escapeHtml(wk)}） · 離期末考 ${diffDays} 天（1/18～1/20）
           </div>
         </div>
         <div class="time-box mono">
@@ -331,6 +381,8 @@ function render() {
           <tbody>${taskRowsHtml}</tbody>
         </table>
       </section>
+
+      ${weeklyQuizHtml}
 
       ${remindersHtml}
 
