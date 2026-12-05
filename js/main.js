@@ -7,17 +7,17 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   showToast
-} from './utils.js?v=7.6';
-import { renderScheduleModule } from './modules/schedule.js?v=7.6';
-import { renderStrategyModule } from './modules/strategy.js?v=7.6';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=7.6';
-import { renderSubjectsModule } from './modules/subjects.js?v=7.6';
+} from './utils.js?v=7.7';
+import { renderScheduleModule } from './modules/schedule.js?v=7.7';
+import { renderStrategyModule } from './modules/strategy.js?v=7.7';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=7.7';
+import { renderSubjectsModule } from './modules/subjects.js?v=7.7';
 import {
   renderUploadModal,
   renderSettingsModal,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=7.6';
+} from './modules/upload.js?v=7.7';
 
 const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
 

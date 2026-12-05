@@ -5,7 +5,7 @@ import {
   saveGhConfig,
   addLocalUpload,
   showToast
-} from '../utils.js?v=7.6';
+} from '../utils.js?v=7.7';
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -64,68 +64,69 @@ async function compressImageIfNeeded(file) {
   });
 }
 
-async function checkRepoWriteAccess(owner, repo, token) {
-  const res = await fetch(
-    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
-    {
-      headers: {
-        Authorization: `Bearer ${token}`,
-        Accept: 'application/vnd.github+json'
-      },
-      cache: 'no-store'
-    }
-  );
+/**
+ * 真實檢測 Token 是否具備「寫入檔案 (Contents: write)」權限：
+ * 注意：公開庫的 GET /repos/{owner}/{repo} 會回傳帳號本身的 push:true，無法反映 Fine-Grained Token 是否漏勾 Contents: write！
+ * 因此改用不產生任何 commit 的乾跑檢測（傳入假 sha 觸發 422/409 代表已通過寫入權限閘門；若回 403/404 代表 Token 無寫入權限）。
+ */
+async function probeRealWritePermission(owner, repo, branch, token) {
+  const probeUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/submissions/.perm_probe`;
+  const res = await fetch(probeUrl, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      Accept: 'application/vnd.github+json',
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      message: 'probe-write-permission',
+      content: '',
+      sha: '0000000000000000000000000000000000000000',
+      branch: branch || 'main'
+    })
+  });
+
   if (res.status === 401) {
     return { ok: false, reason: 'bad_token' };
   }
-  if (!res.ok) {
-    return { ok: false, reason: 'not_found', status: res.status };
+  if (res.status === 403) {
+    return { ok: false, reason: 'read_only' };
   }
-  const info = await res.json();
-  const canPush = Boolean(info.permissions && (info.permissions.push || info.permissions.admin));
-  return { ok: canPush, reason: canPush ? 'ok' : 'read_only', defaultBranch: info.default_branch || 'main' };
+  if (res.status === 404) {
+    return { ok: false, reason: 'not_found' };
+  }
+  // HTTP 422 or 409 means GitHub verified Contents: write permission and only rejected our dummy SHA!
+  if (res.status === 422 || res.status === 409 || res.ok) {
+    return { ok: true, reason: 'ok' };
+  }
+  return { ok: false, reason: `http_${res.status}` };
 }
 
-/**
- * 檢查目前設定的 repo 是否有寫入權限；
- * 若舊預設值 jasmine-submissions 無權限（404），自動切換測試 jasmine-study-dashboard（已綁定即時批改）。
- */
 export async function resolveWritableConfig(cfg) {
   const cleanToken = String(cfg.token || '').trim();
   const owner = String(cfg.owner || 'ben777tpe').trim();
+  const branch = String(cfg.branch || 'main').trim() || 'main';
   const primaryRepo = String(cfg.repo || 'jasmine-study-dashboard').trim();
 
-  const first = await checkRepoWriteAccess(owner, primaryRepo, cleanToken);
+  const first = await probeRealWritePermission(owner, primaryRepo, branch, cleanToken);
   if (first.reason === 'bad_token') {
-    throw new Error('GitHub 金鑰無效或已過期，請點右上角「設定」重新貼上 Token。');
+    throw new Error('這組 GitHub Token 無效或已過期，請重新產生一組貼上。');
   }
   if (first.ok) {
-    return { ...cfg, owner, repo: primaryRepo, branch: cfg.branch || first.defaultBranch || 'main', token: cleanToken };
+    return { owner, repo: primaryRepo, branch, token: cleanToken };
   }
 
-  // Try automatic fallback to the sibling repo
   const fallbackRepo =
     primaryRepo === 'jasmine-submissions' ? 'jasmine-study-dashboard' : 'jasmine-submissions';
-  const second = await checkRepoWriteAccess(owner, fallbackRepo, cleanToken);
+  const second = await probeRealWritePermission(owner, fallbackRepo, branch, cleanToken);
   if (second.ok) {
-    const updated = {
-      owner,
-      repo: fallbackRepo,
-      branch: second.defaultBranch || 'main',
-      token: cleanToken
-    };
+    const updated = { owner, repo: fallbackRepo, branch, token: cleanToken };
     saveGhConfig(updated);
     return updated;
   }
 
-  if (first.reason === 'read_only' || second.reason === 'read_only') {
-    throw new Error(
-      `這組 Token 只有唯讀權限，無法上傳檔案。請到 GitHub → Fine-grained tokens 編輯此金鑰，將 Repository permissions → Contents 改為「Read and write」。`
-    );
-  }
-
   throw new Error(
-    `這組 Token 沒有存取 ${primaryRepo} 的權限（GitHub 回傳 404）。請到 GitHub → Fine-grained tokens 確認有勾選「jasmine-study-dashboard」且 Contents 權限設為「Read and write」。`
+    '目前這組 Token 只有「唯讀」權限（GitHub 回傳 403，沒有寫入檔案權限）。請點「打開設定」裡的綠色按鈕一鍵產生有寫入權限的新金鑰，或把原金鑰的 Contents 改為 Read and write。'
   );
 }
 
@@ -144,12 +145,12 @@ async function githubPutFile(cfg, path, base64Content, message) {
     body: JSON.stringify({ message, content: base64Content, branch: cfg.branch || 'main' })
   });
   if (!res.ok) {
-    if (res.status === 404 || res.status === 403) {
+    const errText = await res.text();
+    if (res.status === 403 || res.status === 404) {
       throw new Error(
-        `金鑰缺少「Contents: Read and write」寫入權限（HTTP ${res.status}）。請到 GitHub Fine-grained tokens 開啟 Contents 讀寫權限。`
+        `金鑰沒有寫入權限（HTTP ${res.status}）。請在設定點「一鍵前往 GitHub 產生可用金鑰」重新貼上。`
       );
     }
-    const errText = await res.text();
     throw new Error(`GitHub API ${res.status}: ${errText.slice(0, 120)}`);
   }
   return res.json();
@@ -171,7 +172,7 @@ export function renderUploadModal(data, state) {
         <div class="notice-box ${ready ? 'ok' : 'warn'}">
           ${
             ready
-              ? `將傳送至 <strong class="mono">${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</strong> 批改並更新進度（若原庫無權限會自動切換可用庫）。`
+              ? `將傳送至 <strong class="mono">${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</strong> 批改並更新進度。`
               : `還沒填寫上傳金鑰。請先點 <button type="button" class="btn btn-subtle btn-sm" id="btnJumpSettings" style="margin-left:6px;">設定金鑰</button>`
           }
         </div>
@@ -180,8 +181,8 @@ export function renderUploadModal(data, state) {
           state.uploadErrorMsg
             ? `<div class="notice-box warn" style="background:var(--alert-soft);border-color:var(--alert-border);color:var(--alert);line-height:1.55;">
                 <strong>無法傳送：</strong>${escapeHtml(state.uploadErrorMsg)}
-                <div style="margin-top:8px;">
-                  <button type="button" class="btn btn-subtle btn-sm" id="btnJumpSettingsFromErr">打開設定檢查</button>
+                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnJumpSettingsFromErr">打開設定換金鑰</button>
                 </div>
               </div>`
             : ''
@@ -267,14 +268,27 @@ export function renderSettingsModal(state) {
           <button type="button" class="btn btn-subtle btn-sm" id="btnCloseSettings">關閉</button>
         </div>
 
-        <div class="notice-box ok" style="line-height:1.55;">
-          <strong>即時批改預設庫：</strong><code class="mono">jasmine-study-dashboard</code>（已設定好 AI 批改金鑰）。<br/>
-          請確認 GitHub Fine-Grained Token 有勾選該儲存庫，且 <strong>Repository permissions → Contents</strong> 設為 <strong>Read and write</strong>。
+        <div class="notice-box ok" style="line-height:1.6;">
+          <div style="font-weight:700;margin-bottom:6px;">最快設定方式（已幫你預勾好寫入權限，不用自己找選單）：</div>
+          <div>1. 點下方按鈕打開 GitHub，滑到最下面按綠色 <strong>Generate token</strong></div>
+          <div>2. 複製產生的 <code class="mono">ghp_...</code> 金鑰貼回下面「Personal Access Token」欄位按儲存即可！</div>
+          <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-primary btn-sm"
+              href="https://github.com/settings/tokens/new?description=Jasmine-Study-Upload&scopes=repo"
+              target="_blank" rel="noopener">
+              一鍵前往 GitHub 產生可用金鑰 ↗
+            </a>
+            <a class="btn btn-subtle btn-sm"
+              href="https://github.com/settings/personal-access-tokens"
+              target="_blank" rel="noopener">
+              或修改原 Fine-grained 金鑰 ↗
+            </a>
+          </div>
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-study-dashboard">選即時批改庫 jasmine-study-dashboard</button>
-          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-submissions">選私有收件庫 jasmine-submissions</button>
+          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-study-dashboard">即時批改庫 jasmine-study-dashboard</button>
+          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-submissions">私有收件庫 jasmine-submissions</button>
         </div>
 
         ${
@@ -299,12 +313,12 @@ export function renderSettingsModal(state) {
             <input class="input mono" id="cfgBranch" type="text" value="${escapeHtml(cfg.branch || 'main')}" required />
           </div>
           <div class="field">
-            <label for="cfgToken">Fine-Grained Personal Access Token</label>
-            <input class="input mono" id="cfgToken" type="password" placeholder="github_pat_... 或 ghp_..." value="${escapeHtml(cfg.token)}" required />
+            <label for="cfgToken">Personal Access Token（ghp_... 或 github_pat_...）</label>
+            <input class="input mono" id="cfgToken" type="password" placeholder="貼上 ghp_... 或 github_pat_..." value="${escapeHtml(cfg.token)}" required />
           </div>
 
           <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-subtle" id="btnTestToken">測試連線權限</button>
+            <button type="button" class="btn btn-subtle" id="btnTestToken">測試真實寫入權限</button>
             <div style="display:flex;gap:10px;">
               <button type="button" class="btn btn-subtle" id="btnCancelSettings">取消</button>
               <button type="submit" class="btn btn-primary">驗證並儲存</button>
@@ -409,7 +423,7 @@ export async function testOrSaveSettings(e, state, callbacks, shouldCloseOnSucce
   const branch = document.getElementById('cfgBranch').value.trim() || 'main';
   const token = document.getElementById('cfgToken').value.trim();
 
-  state.settingsCheckMsg = '正在檢查 GitHub 金鑰權限...';
+  state.settingsCheckMsg = '正在實測寫入權限...';
   state.settingsCheckOk = true;
   callbacks.render();
 
@@ -417,14 +431,14 @@ export async function testOrSaveSettings(e, state, callbacks, shouldCloseOnSucce
     const resolved = await resolveWritableConfig({ owner, repo, branch, token });
     saveGhConfig(resolved);
     const switchedNote =
-      resolved.repo !== repo ? `（原 ${repo} 無權限，已自動切換為 ${resolved.repo}）` : '';
+      resolved.repo !== repo ? `（已自動切換為有權限的 ${resolved.repo}）` : '';
     state.settingsCheckOk = true;
-    state.settingsCheckMsg = `✓ 連線成功！可寫入 ${resolved.owner}/${resolved.repo}${switchedNote}`;
+    state.settingsCheckMsg = `✓ 真實寫入權限測試通過！可上傳至 ${resolved.owner}/${resolved.repo}${switchedNote}`;
 
     if (shouldCloseOnSuccess) {
       state.settingsModalOpen = false;
       state.uploadErrorMsg = '';
-      showToast(`✓ 設定完成（將上傳至 ${resolved.repo}）`);
+      showToast(`✓ 金鑰驗證通過（上傳至 ${resolved.repo}）`);
     }
     callbacks.render();
   } catch (err) {

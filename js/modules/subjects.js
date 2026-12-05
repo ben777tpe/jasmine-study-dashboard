@@ -5,7 +5,7 @@ import {
   subjectStats,
   statusBadgeHtml,
   allSubmissionsMerged
-} from '../utils.js?v=7.6';
+} from '../utils.js?v=7.7';
 
 export function renderSubjectsModule(data, state) {
   const subjects = Array.isArray(data.subjects) ? data.subjects : [];
