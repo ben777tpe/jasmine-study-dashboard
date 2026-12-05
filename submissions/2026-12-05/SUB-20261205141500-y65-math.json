@@ -1,0 +1,18 @@
+{
+  "id": "SUB-20261205141500-y65-math",
+  "uploadedAt": "2026-12-05T14:15:00.735Z",
+  "date": "2026-12-05",
+  "subjectId": "math",
+  "subjectName": "數學",
+  "type": "homework",
+  "target": "T01B 4-1 數學 4-1 講義 p.152–154 ＋ 拍週五英文考卷",
+  "note": "",
+  "files": [
+    "submissions/2026-12-05/SUB-20261205141500-y65-math_1.jpg",
+    "submissions/2026-12-05/SUB-20261205141500-y65-math_2.jpg",
+    "submissions/2026-12-05/SUB-20261205141500-y65-math_3.jpg",
+    "submissions/2026-12-05/SUB-20261205141500-y65-math_4.jpg"
+  ],
+  "repo": "ben777tpe/jasmine-study-dashboard",
+  "status": "pending_review"
+}
