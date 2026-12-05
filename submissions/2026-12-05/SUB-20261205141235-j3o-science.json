@@ -1,0 +1,16 @@
+{
+  "id": "SUB-20261205141235-j3o-science",
+  "uploadedAt": "2026-12-05T14:12:35.407Z",
+  "date": "2026-12-05",
+  "subjectId": "science",
+  "subjectName": "理化",
+  "type": "homework",
+  "target": "T01 5-1 理化 5-1 自製溫標錯題重算 ＋ 自修試題",
+  "note": "",
+  "files": [
+    "submissions/2026-12-05/SUB-20261205141235-j3o-science_1.jpg",
+    "submissions/2026-12-05/SUB-20261205141235-j3o-science_2.jpg"
+  ],
+  "repo": "ben777tpe/jasmine-study-dashboard",
+  "status": "pending_review"
+}
