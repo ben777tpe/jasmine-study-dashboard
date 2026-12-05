@@ -178,6 +178,9 @@ function render() {
           </div>
         </div>
         <div class="header-actions">
+          <a class="btn btn-subtle" href="./print-today.html">
+            ${ICONS.printer} 列印今日單
+          </a>
           <button type="button" class="btn btn-primary" id="btnTopUpload">
             ${ICONS.camera} 傳照片驗收
           </button>

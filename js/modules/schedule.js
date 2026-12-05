@@ -197,8 +197,11 @@ export function renderScheduleModule(data, state) {
         <div class="panel-head">
           <div>
             <div class="panel-title">今天要寫的進度（${escapeHtml(todayStr.slice(5).replace('-', '/'))} 星期${escapeHtml(getWeekdayLabel(todayStr))}）</div>
-            <div class="panel-sub">寫完指定頁碼、對完答案訂正後，點右邊傳照片就算過關。</div>
+            <div class="panel-sub">寫完指定頁碼、對完答案訂正後，點右邊傳照片就算過關；也可以先印出紙本任務單放書桌上寫。</div>
           </div>
+          <a class="btn btn-subtle btn-sm" href="./print-today.html?date=${escapeHtml(todayStr)}">
+            ${ICONS.printer} 列印今日任務單
+          </a>
         </div>
         <div class="row-list">${todayRowsHtml}</div>
       </section>
