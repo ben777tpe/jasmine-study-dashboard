@@ -66,7 +66,7 @@ export function getGhConfig() {
   } catch (_) {}
   return {
     owner: 'ben777tpe',
-    repo: 'jasmine-submissions',
+    repo: 'jasmine-study-dashboard',
     branch: 'main',
     token: ''
   };

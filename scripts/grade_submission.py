@@ -42,7 +42,7 @@ def call_gemini_vision(prompt_text: str, file_paths: list[Path]) -> dict:
     }
     body_bytes = json.dumps(payload).encode("utf-8")
 
-    for model in ("gemini-2.5-pro", "gemini-2.5-flash"):
+    for model in ("gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={API_KEY}"
         req = urllib.request.Request(
             url, data=body_bytes, headers={"Content-Type": "application/json"}, method="POST"

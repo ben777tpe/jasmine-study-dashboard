@@ -7,17 +7,17 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   showToast
-} from './utils.js';
-import { renderScheduleModule } from './modules/schedule.js';
-import { renderStrategyModule } from './modules/strategy.js';
-import { renderWeaknessesModule } from './modules/weaknesses.js';
-import { renderSubjectsModule } from './modules/subjects.js';
+} from './utils.js?v=7.6';
+import { renderScheduleModule } from './modules/schedule.js?v=7.6';
+import { renderStrategyModule } from './modules/strategy.js?v=7.6';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=7.6';
+import { renderSubjectsModule } from './modules/subjects.js?v=7.6';
 import {
   renderUploadModal,
   renderSettingsModal,
   submitUploadForm,
-  submitSettingsForm
-} from './modules/upload.js';
+  testOrSaveSettings
+} from './modules/upload.js?v=7.6';
 
 const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
 
@@ -32,6 +32,9 @@ const state = {
   historyTab: 'logs',
   uploadModalOpen: false,
   settingsModalOpen: false,
+  uploadErrorMsg: '',
+  settingsCheckMsg: '',
+  settingsCheckOk: false,
   selectedFiles: [],
   uploadPreset: { subjectId: 'science', type: 'homework', target: '' },
   isUploading: false,
@@ -136,6 +139,7 @@ async function checkLiveGradingResult(manual = false) {
 function openUploadModal(subjectId = 'science', type = 'homework', target = '') {
   state.uploadPreset = { subjectId, type, target };
   state.selectedFiles = [];
+  state.uploadErrorMsg = '';
   state.uploadModalOpen = true;
   render();
 }
@@ -321,6 +325,11 @@ function bindEvents() {
       state.settingsModalOpen = true;
       render();
     });
+    document.getElementById('btnJumpSettingsFromErr')?.addEventListener('click', () => {
+      state.uploadModalOpen = false;
+      state.settingsModalOpen = true;
+      render();
+    });
     document.getElementById('upFiles')?.addEventListener('change', ev => {
       const files = Array.from(ev.target.files || []);
       state.selectedFiles = [...state.selectedFiles, ...files];
@@ -353,8 +362,11 @@ function bindEvents() {
         if (input) input.value = btn.dataset.repoPreset;
       });
     });
+    document.getElementById('btnTestToken')?.addEventListener('click', () =>
+      testOrSaveSettings(null, state, { render }, false)
+    );
     document.getElementById('settingsForm')?.addEventListener('submit', ev =>
-      submitSettingsForm(ev, state, { render })
+      testOrSaveSettings(ev, state, { render }, true)
     );
   }
 }

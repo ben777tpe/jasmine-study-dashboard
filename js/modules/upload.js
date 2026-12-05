@@ -5,7 +5,7 @@ import {
   saveGhConfig,
   addLocalUpload,
   showToast
-} from '../utils.js';
+} from '../utils.js?v=7.6';
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -36,7 +36,7 @@ async function compressImageIfNeeded(file) {
     const url = URL.createObjectURL(file);
     img.onload = () => {
       URL.revokeObjectURL(url);
-      const maxDim = 1800;
+      const maxDim = 1600;
       let { width, height } = img;
       if (width > maxDim || height > maxDim) {
         const scale = Math.min(maxDim / width, maxDim / height);
@@ -48,7 +48,7 @@ async function compressImageIfNeeded(file) {
       canvas.height = height;
       const ctx = canvas.getContext('2d');
       ctx.drawImage(img, 0, 0, width, height);
-      const dataUrl = canvas.toDataURL('image/jpeg', 0.84);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
       const cleanName = file.name.replace(/\.[^.]+$/, '') + '.jpg';
       resolve({ name: cleanName, mime: 'image/jpeg', base64: dataUrl.split(',')[1] });
     };
@@ -62,6 +62,71 @@ async function compressImageIfNeeded(file) {
     };
     img.src = url;
   });
+}
+
+async function checkRepoWriteAccess(owner, repo, token) {
+  const res = await fetch(
+    `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+        Accept: 'application/vnd.github+json'
+      },
+      cache: 'no-store'
+    }
+  );
+  if (res.status === 401) {
+    return { ok: false, reason: 'bad_token' };
+  }
+  if (!res.ok) {
+    return { ok: false, reason: 'not_found', status: res.status };
+  }
+  const info = await res.json();
+  const canPush = Boolean(info.permissions && (info.permissions.push || info.permissions.admin));
+  return { ok: canPush, reason: canPush ? 'ok' : 'read_only', defaultBranch: info.default_branch || 'main' };
+}
+
+/**
+ * 檢查目前設定的 repo 是否有寫入權限；
+ * 若舊預設值 jasmine-submissions 無權限（404），自動切換測試 jasmine-study-dashboard（已綁定即時批改）。
+ */
+export async function resolveWritableConfig(cfg) {
+  const cleanToken = String(cfg.token || '').trim();
+  const owner = String(cfg.owner || 'ben777tpe').trim();
+  const primaryRepo = String(cfg.repo || 'jasmine-study-dashboard').trim();
+
+  const first = await checkRepoWriteAccess(owner, primaryRepo, cleanToken);
+  if (first.reason === 'bad_token') {
+    throw new Error('GitHub 金鑰無效或已過期，請點右上角「設定」重新貼上 Token。');
+  }
+  if (first.ok) {
+    return { ...cfg, owner, repo: primaryRepo, branch: cfg.branch || first.defaultBranch || 'main', token: cleanToken };
+  }
+
+  // Try automatic fallback to the sibling repo
+  const fallbackRepo =
+    primaryRepo === 'jasmine-submissions' ? 'jasmine-study-dashboard' : 'jasmine-submissions';
+  const second = await checkRepoWriteAccess(owner, fallbackRepo, cleanToken);
+  if (second.ok) {
+    const updated = {
+      owner,
+      repo: fallbackRepo,
+      branch: second.defaultBranch || 'main',
+      token: cleanToken
+    };
+    saveGhConfig(updated);
+    return updated;
+  }
+
+  if (first.reason === 'read_only' || second.reason === 'read_only') {
+    throw new Error(
+      `這組 Token 只有唯讀權限，無法上傳檔案。請到 GitHub → Fine-grained tokens 編輯此金鑰，將 Repository permissions → Contents 改為「Read and write」。`
+    );
+  }
+
+  throw new Error(
+    `這組 Token 沒有存取 ${primaryRepo} 的權限（GitHub 回傳 404）。請到 GitHub → Fine-grained tokens 確認有勾選「jasmine-study-dashboard」且 Contents 權限設為「Read and write」。`
+  );
 }
 
 async function githubPutFile(cfg, path, base64Content, message) {
@@ -79,8 +144,13 @@ async function githubPutFile(cfg, path, base64Content, message) {
     body: JSON.stringify({ message, content: base64Content, branch: cfg.branch || 'main' })
   });
   if (!res.ok) {
+    if (res.status === 404 || res.status === 403) {
+      throw new Error(
+        `金鑰缺少「Contents: Read and write」寫入權限（HTTP ${res.status}）。請到 GitHub Fine-grained tokens 開啟 Contents 讀寫權限。`
+      );
+    }
     const errText = await res.text();
-    throw new Error(`GitHub API ${res.status}: ${errText.slice(0, 140)}`);
+    throw new Error(`GitHub API ${res.status}: ${errText.slice(0, 120)}`);
   }
   return res.json();
 }
@@ -101,10 +171,21 @@ export function renderUploadModal(data, state) {
         <div class="notice-box ${ready ? 'ok' : 'warn'}">
           ${
             ready
-              ? `將傳送至 <strong class="mono">${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</strong> 批改並更新進度。`
+              ? `將傳送至 <strong class="mono">${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</strong> 批改並更新進度（若原庫無權限會自動切換可用庫）。`
               : `還沒填寫上傳金鑰。請先點 <button type="button" class="btn btn-subtle btn-sm" id="btnJumpSettings" style="margin-left:6px;">設定金鑰</button>`
           }
         </div>
+
+        ${
+          state.uploadErrorMsg
+            ? `<div class="notice-box warn" style="background:var(--alert-soft);border-color:var(--alert-border);color:var(--alert);line-height:1.55;">
+                <strong>無法傳送：</strong>${escapeHtml(state.uploadErrorMsg)}
+                <div style="margin-top:8px;">
+                  <button type="button" class="btn btn-subtle btn-sm" id="btnJumpSettingsFromErr">打開設定檢查</button>
+                </div>
+              </div>`
+            : ''
+        }
 
         <form id="uploadForm">
           <div class="field">
@@ -148,7 +229,7 @@ export function renderUploadModal(data, state) {
                 .map(
                   (f, idx) => `
                   <span class="preview-chip">
-                    <span>${escapeHtml(f.name)}</span>
+                    <span>${escapeHtml(f.name)} #${idx + 1}</span>
                     <button type="button" data-remove-file="${idx}" style="border:none;background:none;cursor:pointer;font-weight:700;color:var(--alert);">✕</button>
                   </span>
                 `
@@ -182,18 +263,27 @@ export function renderSettingsModal(state) {
     <div class="modal-backdrop" id="settingsBackdrop">
       <div class="modal-card" role="dialog" aria-modal="true" aria-label="上傳設定">
         <div class="modal-head">
-          <div class="modal-title">GitHub 上傳設定（只需設一次）</div>
+          <div class="modal-title">GitHub 上傳設定</div>
           <button type="button" class="btn btn-subtle btn-sm" id="btnCloseSettings">關閉</button>
         </div>
 
-        <div class="notice-box ok">
-          學校考卷含姓名時建議填私有庫 <code class="mono">jasmine-submissions</code>；填 <code class="mono">jasmine-study-dashboard</code> 則會直接觸發 GitHub Actions 批改。金鑰只存在這台瀏覽器。
+        <div class="notice-box ok" style="line-height:1.55;">
+          <strong>即時批改預設庫：</strong><code class="mono">jasmine-study-dashboard</code>（已設定好 AI 批改金鑰）。<br/>
+          請確認 GitHub Fine-Grained Token 有勾選該儲存庫，且 <strong>Repository permissions → Contents</strong> 設為 <strong>Read and write</strong>。
         </div>
 
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-submissions">填入私有庫 jasmine-submissions</button>
-          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-study-dashboard">填入即時庫 jasmine-study-dashboard</button>
+          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-study-dashboard">選即時批改庫 jasmine-study-dashboard</button>
+          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-submissions">選私有收件庫 jasmine-submissions</button>
         </div>
+
+        ${
+          state.settingsCheckMsg
+            ? `<div class="notice-box ${state.settingsCheckOk ? 'ok' : 'warn'}" style="line-height:1.5;">
+                ${escapeHtml(state.settingsCheckMsg)}
+              </div>`
+            : ''
+        }
 
         <form id="settingsForm">
           <div class="field">
@@ -210,12 +300,15 @@ export function renderSettingsModal(state) {
           </div>
           <div class="field">
             <label for="cfgToken">Fine-Grained Personal Access Token</label>
-            <input class="input mono" id="cfgToken" type="password" placeholder="github_pat_..." value="${escapeHtml(cfg.token)}" required />
+            <input class="input mono" id="cfgToken" type="password" placeholder="github_pat_... 或 ghp_..." value="${escapeHtml(cfg.token)}" required />
           </div>
 
-          <div style="display:flex;justify-content:flex-end;gap:10px;">
-            <button type="button" class="btn btn-subtle" id="btnCancelSettings">取消</button>
-            <button type="submit" class="btn btn-primary">儲存</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-subtle" id="btnTestToken">測試連線權限</button>
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="btn btn-subtle" id="btnCancelSettings">取消</button>
+              <button type="submit" class="btn btn-primary">驗證並儲存</button>
+            </div>
           </div>
         </form>
       </div>
@@ -227,8 +320,8 @@ export async function submitUploadForm(e, data, state, callbacks) {
   e.preventDefault();
   if (state.isUploading) return;
 
-  const cfg = getGhConfig();
-  if (!cfg.token || !cfg.owner || !cfg.repo) {
+  const rawCfg = getGhConfig();
+  if (!rawCfg.token || !rawCfg.owner || !rawCfg.repo) {
     showToast('請先在設定裡填寫 GitHub Token');
     state.uploadModalOpen = false;
     state.settingsModalOpen = true;
@@ -247,13 +340,17 @@ export async function submitUploadForm(e, data, state, callbacks) {
   const subj = (data.subjects || []).find(s => s.id === subjectId);
 
   state.isUploading = true;
+  state.uploadErrorMsg = '';
   callbacks.render();
 
   try {
+    const cfg = await resolveWritableConfig(rawCfg);
+
     const now = new Date();
     const dateStr = formatDateLocal(now);
-    const stamp = now.toISOString().replace(/[-:T]/g, '').slice(0, 14);
-    const subId = `SUB-${stamp}-${subjectId}`;
+    const stamp = now.toISOString().replace(/[-:T.]/g, '').slice(0, 14);
+    const rand = Math.random().toString(36).slice(2, 5);
+    const subId = `SUB-${stamp}-${rand}-${subjectId}`;
     const uploadedPaths = [];
 
     for (let i = 0; i < state.selectedFiles.length; i++) {
@@ -288,6 +385,7 @@ export async function submitUploadForm(e, data, state, callbacks) {
     addLocalUpload(manifest);
     state.isUploading = false;
     state.uploadModalOpen = false;
+    state.uploadErrorMsg = '';
     state.selectedFiles = [];
 
     if (cfg.repo === 'jasmine-study-dashboard') {
@@ -295,22 +393,44 @@ export async function submitUploadForm(e, data, state, callbacks) {
     } else {
       callbacks.render();
     }
-    showToast(`已送出 ${uploadedPaths.length} 份檔案至 ${cfg.repo}`);
+    showToast(`✓ 已送出 ${uploadedPaths.length} 張照片至 ${cfg.repo} 開始批改`, 4200);
   } catch (err) {
     state.isUploading = false;
+    state.uploadErrorMsg = err.message;
     callbacks.render();
-    showToast(`傳送失敗：${err.message}`);
+    showToast(err.message, 5000);
   }
 }
 
-export function submitSettingsForm(e, state, callbacks) {
-  e.preventDefault();
+export async function testOrSaveSettings(e, state, callbacks, shouldCloseOnSuccess = true) {
+  if (e) e.preventDefault();
   const owner = document.getElementById('cfgOwner').value.trim();
   const repo = document.getElementById('cfgRepo').value.trim();
   const branch = document.getElementById('cfgBranch').value.trim() || 'main';
   const token = document.getElementById('cfgToken').value.trim();
-  saveGhConfig({ owner, repo, branch, token });
-  state.settingsModalOpen = false;
+
+  state.settingsCheckMsg = '正在檢查 GitHub 金鑰權限...';
+  state.settingsCheckOk = true;
   callbacks.render();
-  showToast('已儲存設定');
+
+  try {
+    const resolved = await resolveWritableConfig({ owner, repo, branch, token });
+    saveGhConfig(resolved);
+    const switchedNote =
+      resolved.repo !== repo ? `（原 ${repo} 無權限，已自動切換為 ${resolved.repo}）` : '';
+    state.settingsCheckOk = true;
+    state.settingsCheckMsg = `✓ 連線成功！可寫入 ${resolved.owner}/${resolved.repo}${switchedNote}`;
+
+    if (shouldCloseOnSuccess) {
+      state.settingsModalOpen = false;
+      state.uploadErrorMsg = '';
+      showToast(`✓ 設定完成（將上傳至 ${resolved.repo}）`);
+    }
+    callbacks.render();
+  } catch (err) {
+    saveGhConfig({ owner, repo, branch, token });
+    state.settingsCheckOk = false;
+    state.settingsCheckMsg = err.message;
+    callbacks.render();
+  }
 }
