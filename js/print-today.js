@@ -126,6 +126,18 @@ function pickRelevantReminders(dayTasks, weaknesses, hasDictation) {
   }));
 }
 
+function compactQuizPrep(prep) {
+  const txt = String(prep || '').replace(/^跨七課小段考規格！/, '').trim();
+  const firstClause = txt.split(/[；。]/)[0].trim();
+  return firstClause.length > 46 ? firstClause.slice(0, 45) + '…' : firstClause;
+}
+
+function compactPrepDays(daysStr) {
+  const parts = String(daysStr || '').split('、').filter(Boolean);
+  if (parts.length <= 3) return daysStr;
+  return `${parts[0]}～${parts[parts.length - 1]}`;
+}
+
 function render() {
   const todayStr = getTodayStr();
   const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
@@ -239,8 +251,8 @@ function render() {
                       <strong>${escapeHtml(q.subject)}</strong>：${escapeHtml(q.scope)}
                     </td>
                     <td>
-                      ${formatInlineMd(q.prep)}
-                      <span class="mono" style="color:var(--ink-muted);font-size:11px;">［課表：${escapeHtml(q.prepDays)}］</span>
+                      ${formatInlineMd(compactQuizPrep(q.prep))}
+                      <span class="mono" style="color:var(--ink-muted);font-size:11px;">［排程：${escapeHtml(compactPrepDays(q.prepDays))}］</span>
                     </td>
                     <td style="text-align:center;white-space:nowrap;">□ 就緒</td>
                   </tr>
