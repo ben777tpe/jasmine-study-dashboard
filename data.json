@@ -17,10 +17,10 @@
     "updatedAt": "2026-12-05 17:25"
   },
   "strategy": {
-    "updatedAt": "2026-12-05 17:25",
+    "updatedAt": "2026-12-05 22:16",
     "headline": "從二段 82.4 分推進到 90 分：用每場週考提前鎖住段考分數",
     "coreInsight": "你第 11 週週考平均拿過 97 分（全班第 2），英聽兩次都 100 分，數學跟作文也穩在前標以上，代表上課觀念你其實都聽得懂。二段掉到 82.4 分，主要是好幾科「單課週考 90 幾、段考合在一起剩 70 幾」，加上考卷錯題沒有在當週重寫到全對。對照學校《週考預定表》，期末考是 **1/18～1/20**，接下來第 15～20 週剛好把段考範圍拆成一場一場週考——我們只要每場週考提前 3 天按課表準備、考完當天把錯題重算清掉，段考就不用臨時熬夜抱佛腳，先把 **理化** 跟 **國文筆試** 補回來就能跨過前標往 90 分走。",
-    "latestNote": "已依學校《115-1 週考預定表》對齊課表！下週重點週考：**12/7(一) 作文週考 5**、**12/10(四) 數學 4-1**、**12/11(五) 理化 5-2**，以及再下週一 **12/14 國文大範圍（B3L1–L7＋成語 P.170–179＋世說 76–80）**。",
+    "latestNote": "2026-12-05 22:16 剛改完「數學・T01B 4-1 數學 4-1 講義 p.152–154 ＋ 拍週五英文考卷」：✓ 已上傳完成（OK）",
     "milestones": [
       {
         "label": "二段平均",
@@ -599,48 +599,6 @@
   ],
   "dailyTasks": [
     {
-      "id": "T00",
-      "date": "2026-12-05",
-      "weekday": "六",
-      "subjectId": "chinese",
-      "subject": "國文",
-      "unitCode": "L7",
-      "title": "國文 L7〈愛蓮說〉講義收尾 ＋ 10 個注釋默寫",
-      "pages": "把國講 L7 沒寫完的題目補齊；拿白紙（或印出的任務單默寫格）遮住課本手寫這 10 個字：蕃、染、妖、蔓、枝、益、植、褻、鮮、宜（照課本原字寫，不要自己換白話詞），順便拍週五發的國 L7 卷。",
-      "reason": "聯絡簿預告考 L7 注釋・墊底 12/14 國文週考",
-      "status": "verified",
-      "examDocUrl": "",
-      "feedback": "L7〈愛蓮說〉10 個標準注釋（蕃、染、妖、蔓、枝、益、植、褻、鮮、宜）手寫默寫全對，國講 L7 與國卷已完成！"
-    },
-    {
-      "id": "T01",
-      "date": "2026-12-05",
-      "weekday": "六",
-      "subjectId": "science",
-      "subject": "理化",
-      "unitCode": "5-1",
-      "title": "理化 5-1 自製溫標錯題重算 ＋ 自修試題",
-      "pages": "遮住【寰宇講義 p.215】紅筆訂正重算一遍，再寫【翰林自修 p.170–171】對答案訂正後拍照。",
-      "reason": "清掉 5-1 紅筆錯題，明天全力進攻 12/11 理化 5-2 週考",
-      "status": "pending",
-      "examDocUrl": "",
-      "feedback": ""
-    },
-    {
-      "id": "T01B",
-      "date": "2026-12-05",
-      "weekday": "六",
-      "subjectId": "math",
-      "subject": "數學",
-      "unitCode": "4-1",
-      "title": "數學 4-1 講義 p.152–154 ＋ 拍週五英文考卷",
-      "pages": "完成聯絡簿【數講 p.152–154】（注意兩邊不可同除含 x 因式）；一併拍週五考的【英文 U35 與未來式文法卷】傳上來抓錯題。",
-      "reason": "提前準備 12/10(四) 數學 4-1 週考",
-      "status": "pending",
-      "examDocUrl": "",
-      "feedback": ""
-    },
-    {
       "id": "T02",
       "date": "2026-12-06",
       "weekday": "日",
@@ -779,6 +737,48 @@
       "status": "pending",
       "examDocUrl": "",
       "feedback": ""
+    },
+    {
+      "id": "T00",
+      "date": "2026-12-05",
+      "weekday": "六",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "unitCode": "L7",
+      "title": "國文 L7〈愛蓮說〉講義收尾 ＋ 10 個注釋默寫",
+      "pages": "把國講 L7 沒寫完的題目補齊；拿白紙（或印出的任務單默寫格）遮住課本手寫這 10 個字：蕃、染、妖、蔓、枝、益、植、褻、鮮、宜（照課本原字寫，不要自己換白話詞），順便拍週五發的國 L7 卷。",
+      "reason": "聯絡簿預告考 L7 注釋・墊底 12/14 國文週考",
+      "status": "verified",
+      "examDocUrl": "",
+      "feedback": "L7〈愛蓮說〉10 個標準注釋（蕃、染、妖、蔓、枝、益、植、褻、鮮、宜）手寫默寫全對，國講 L7 與國卷已完成！"
+    },
+    {
+      "id": "T01",
+      "date": "2026-12-05",
+      "weekday": "六",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-1",
+      "title": "理化 5-1 自製溫標錯題重算 ＋ 自修試題",
+      "pages": "遮住【寰宇講義 p.215】紅筆訂正重算一遍，再寫【翰林自修 p.170–171】對答案訂正後拍照。",
+      "reason": "清掉 5-1 紅筆錯題，明天全力進攻 12/11 理化 5-2 週考",
+      "status": "verified",
+      "examDocUrl": "",
+      "feedback": "✓ 已上傳完成（OK）"
+    },
+    {
+      "id": "T01B",
+      "date": "2026-12-05",
+      "weekday": "六",
+      "subjectId": "math",
+      "subject": "數學",
+      "unitCode": "4-1",
+      "title": "數學 4-1 講義 p.152–154 ＋ 拍週五英文考卷",
+      "pages": "完成聯絡簿【數講 p.152–154】（注意兩邊不可同除含 x 因式）；一併拍週五考的【英文 U35 與未來式文法卷】傳上來抓錯題。",
+      "reason": "提前準備 12/10(四) 數學 4-1 週考",
+      "status": "verified",
+      "examDocUrl": "",
+      "feedback": "✓ 已上傳完成（OK）"
     }
   ],
   "weaknesses": [
@@ -966,6 +966,44 @@
     }
   ],
   "submissions": [
+    {
+      "id": "SUB-20261205141500-y65-math",
+      "uploadedAt": "2026-12-05T14:15:00.735Z",
+      "date": "2026-12-05",
+      "subjectId": "math",
+      "subjectName": "數學",
+      "type": "homework",
+      "target": "T01B 4-1 數學 4-1 講義 p.152–154 ＋ 拍週五英文考卷",
+      "note": "",
+      "files": [
+        "submissions/2026-12-05/SUB-20261205141500-y65-math_1.jpg",
+        "submissions/2026-12-05/SUB-20261205141500-y65-math_2.jpg",
+        "submissions/2026-12-05/SUB-20261205141500-y65-math_3.jpg",
+        "submissions/2026-12-05/SUB-20261205141500-y65-math_4.jpg"
+      ],
+      "repo": "ben777tpe/jasmine-study-dashboard",
+      "status": "verified",
+      "feedback": "✓ 已上傳完成（OK）",
+      "gradedAt": "2026-12-05T14:16:02.417328+00:00"
+    },
+    {
+      "id": "SUB-20261205141235-j3o-science",
+      "uploadedAt": "2026-12-05T14:12:35.407Z",
+      "date": "2026-12-05",
+      "subjectId": "science",
+      "subjectName": "理化",
+      "type": "homework",
+      "target": "T01 5-1 理化 5-1 自製溫標錯題重算 ＋ 自修試題",
+      "note": "",
+      "files": [
+        "submissions/2026-12-05/SUB-20261205141235-j3o-science_1.jpg",
+        "submissions/2026-12-05/SUB-20261205141235-j3o-science_2.jpg"
+      ],
+      "repo": "ben777tpe/jasmine-study-dashboard",
+      "status": "verified",
+      "feedback": "✓ 已上傳完成（OK）",
+      "gradedAt": "2026-12-05T14:16:01.967702+00:00"
+    },
     {
       "id": "SUB-20261205140906-qd8-chinese",
       "uploadedAt": "2026-12-05T14:09:06.170Z",
