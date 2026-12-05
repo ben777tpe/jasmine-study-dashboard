@@ -1,11 +1,12 @@
 import {
   ICONS,
   escapeHtml,
+  formatInlineMd,
   unitPct,
   subjectStats,
   statusBadgeHtml,
   allSubmissionsMerged
-} from '../utils.js?v=7.9';
+} from '../utils.js?v=8.0';
 
 export function renderSubjectsModule(data, state) {
   const subjects = Array.isArray(data.subjects) ? data.subjects : [];
@@ -116,7 +117,15 @@ export function renderSubjectsModule(data, state) {
                 </div>
                 <div class="row-title">${escapeHtml(item.target)}</div>
                 ${item.note ? `<div class="row-desc">備註：${escapeHtml(item.note)}</div>` : ''}
-                ${item.feedback ? `<div class="row-feedback ${item.status === 'retry' ? 'is-retry' : ''}">批改回饋：${escapeHtml(item.feedback)}</div>` : ''}
+                ${item.feedback ? `<div class="row-feedback ${item.status === 'retry' ? 'is-retry' : ''}">老師評語：${escapeHtml(item.feedback)}</div>` : ''}
+                ${
+                  item.conceptCorrection
+                    ? `<div class="teacher-correction-box">
+                        <div class="teacher-correction-head">✎ 老師觀念訂正 ＆ 接下來加強重點</div>
+                        <div class="teacher-correction-body">${formatInlineMd(item.conceptCorrection)}</div>
+                      </div>`
+                    : ''
+                }
               </div>
               <div class="row-actions">
                 ${statusBadgeHtml(item.status)}

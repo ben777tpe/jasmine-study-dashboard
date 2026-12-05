@@ -207,6 +207,7 @@ def parse_schedule_module(sec_text: str, existing_tasks: list[dict], warnings: l
                 "status": final_status,
                 "examDocUrl": r.get("練習卷連結", "").strip(),
                 "feedback": prev.get("feedback", ""),
+                "conceptCorrection": prev.get("conceptCorrection", ""),
             }
         )
     return tasks
@@ -266,6 +267,28 @@ def parse_strategy_module(sec_text: str, meta: dict[str, str], existing_strategy
         ],
         "allocations": allocations,
         "subjectGaps": subject_gaps,
+    }
+
+
+def parse_weekly_report_module(sec_text: str, existing_report: dict, warnings: list[str]) -> dict:
+    kv = parse_bullet_kv(sec_text)
+    findings: list[str] = []
+    in_findings = False
+    for line in sec_text.splitlines():
+        s = line.strip()
+        if s.startswith("### ") and "觀念修正" in s:
+            in_findings = True
+            continue
+        if s.startswith("### ") and "觀念修正" not in s:
+            in_findings = False
+        if in_findings and s.startswith("- ") and not re.match(r"^-\s*\*\*(週次標題|本週完成亮點|接下來一週加強重點)\*\*", s):
+            findings.append(clean_text(s[2:].strip(), warnings, "weekly_report.finding"))
+
+    return {
+        "weekLabel": clean_text(kv.get("週次標題", existing_report.get("weekLabel", "")), warnings, "weekly_report"),
+        "summary": clean_text(kv.get("本週完成亮點", existing_report.get("summary", "")), warnings, "weekly_report"),
+        "findings": findings if findings else existing_report.get("findings", []),
+        "nextFocus": clean_text(kv.get("接下來一週加強重點", existing_report.get("nextFocus", "")), warnings, "weekly_report"),
     }
 
 
@@ -492,7 +515,7 @@ def main() -> None:
     parser.add_argument(
         "--module",
         default="all",
-        choices=["all", "weekly_quizzes", "schedule", "strategy", "weaknesses", "subjects"],
+        choices=["all", "weekly_quizzes", "schedule", "strategy", "weaknesses", "weekly_report", "subjects"],
         help="只更新指定模組或全部模組（預設 all）",
     )
     parser.add_argument("--repo-dir", default=".", help="GitHub repo 根目錄")
@@ -547,6 +570,11 @@ def main() -> None:
             sections["schedule"], existing_data.get("dailyTasks", []), warnings
         )
 
+    if args.module in ("all", "weaknesses", "weekly_report") and "weekly_report" in sections:
+        new_data["weeklyReport"] = parse_weekly_report_module(
+            sections["weekly_report"], existing_data.get("weeklyReport", {}), warnings
+        )
+
     if args.module in ("all", "weaknesses") and "weaknesses" in sections:
         new_data["weaknesses"] = parse_weaknesses_module(
             sections["weaknesses"], existing_data.get("weaknesses", []), warnings
@@ -584,7 +612,15 @@ def main() -> None:
         json.dumps(new_data.get("strategy", {}), ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (modules_dir / "weaknesses.json").write_text(
-        json.dumps(new_data.get("weaknesses", []), ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(
+            {
+                "weeklyReport": new_data.get("weeklyReport", {}),
+                "weaknesses": new_data.get("weaknesses", []),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
     )
     (modules_dir / "subjects.json").write_text(
         json.dumps(

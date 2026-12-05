@@ -6,17 +6,28 @@ import {
   getTodayStr,
   getWeekdayLabel,
   getLocalUploads,
+  allSubmissionsMerged,
   getSubjectColor,
   statusBadgeHtml,
   computeRollingTasks,
   taskEffectiveStatus,
   buildSevenDayTrack
-} from '../utils.js?v=7.9';
+} from '../utils.js?v=8.0';
 
 function daysBetween(fromStr, toStr) {
   const a = parseDateLocal(fromStr);
   const b = parseDateLocal(toStr);
   return Math.round((b - a) / 86400000);
+}
+
+function renderCorrectionBlock(correctionText) {
+  if (!correctionText) return '';
+  return `
+    <div class="teacher-correction-box">
+      <div class="teacher-correction-head">✎ 老師觀念訂正 ＆ 接下來加強重點</div>
+      <div class="teacher-correction-body">${formatInlineMd(correctionText)}</div>
+    </div>
+  `;
 }
 
 export function renderScheduleModule(data, state) {
@@ -43,8 +54,67 @@ export function renderScheduleModule(data, state) {
   ).length;
 
   const selectedDate = state.selectedTrackDate || todayStr;
+  const pastDayTasks =
+    selectedDate < todayStr
+      ? rolling.filter(t => t.effectiveDate === selectedDate || t.date === selectedDate)
+      : [];
   const pastDayLogs =
     selectedDate < todayStr ? (data.dailyLogs || []).filter(l => l.date === selectedDate) : [];
+
+  const allMergedSubs = allSubmissionsMerged(data);
+  const todayTaskIds = allToday.map(t => t.id);
+  const extraTodayUploads = allMergedSubs.filter(u => {
+    if (u.date !== todayStr) return false;
+    if (u.isCustomExtra) return true;
+    const tgt = String(u.target || '');
+    return !todayTaskIds.some(tid => tid && tgt.includes(tid));
+  });
+
+  const extraTodayHtml = extraTodayUploads.length
+    ? `
+      <section class="panel" aria-label="今日其他上傳紀錄">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">今日額外上傳紀錄（考卷／習作／自主練習）</div>
+            <div class="panel-sub">課表以外主動寫完傳上來的檔案都會記錄在這裡，並自動備份至 Google Drive 與納入每週弱點報告。</div>
+          </div>
+        </div>
+        <div class="row-list">
+          ${extraTodayUploads
+            .map(u => {
+              const color = getSubjectColor(data, u.subjectId);
+              return `
+                <div class="action-row is-done" style="--row-accent:${color};">
+                  <div>
+                    <div class="row-meta">
+                      <span class="subj-tag">
+                        <span class="subj-dot" style="--dot-color:${color};"></span>
+                        ${escapeHtml(u.subjectName || u.subjectId)}
+                      </span>
+                      <span class="reason-text mono">共 ${(u.files || []).length} 份檔案 · 已納入紀錄</span>
+                    </div>
+                    <div class="row-title">${escapeHtml(u.target)}</div>
+                    ${u.note ? `<div class="row-desc">備註：${escapeHtml(u.note)}</div>` : ''}
+                    ${u.feedback ? `<div class="row-feedback">老師評語：${escapeHtml(u.feedback)}</div>` : ''}
+                    ${renderCorrectionBlock(u.conceptCorrection)}
+                  </div>
+                  <div class="row-actions">
+                    ${statusBadgeHtml('verified')}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+    `
+    : '';
+  const recentCorrections = (data.dailyTasks || []).filter(t => {
+    if (!t.conceptCorrection) return false;
+    const diff = daysBetween(t.date, todayStr);
+    const hasSpecificError = /(?:第\s*\d+\s*題|優良|隨堂|錯|誤|漏)/.test(t.conceptCorrection);
+    return diff >= 1 && diff <= 2 && hasSpecificError;
+  });
 
   const stripHtml = trackDays
     .map(
@@ -95,9 +165,10 @@ export function renderScheduleModule(data, state) {
               <div class="row-desc">${formatInlineMd(t.pages)}</div>
               ${
                 t.feedback
-                  ? `<div class="row-feedback ${effStatus === 'retry' ? 'is-retry' : ''}">批改紀錄：${escapeHtml(t.feedback)}</div>`
+                  ? `<div class="row-feedback ${effStatus === 'retry' ? 'is-retry' : ''}">老師評語：${escapeHtml(t.feedback)}</div>`
                   : ''
               }
+              ${renderCorrectionBlock(t.conceptCorrection)}
             </div>
             <div class="row-actions">
               ${statusBadgeHtml(effStatus)}
@@ -191,10 +262,35 @@ export function renderScheduleModule(data, state) {
       ? `
       <div class="panel">
         <div class="panel-head">
-          <div class="panel-title">${escapeHtml(selectedDate.slice(5).replace('-', '/'))} (${escapeHtml(getWeekdayLabel(selectedDate))}) 聯絡簿與完成紀錄</div>
+          <div class="panel-title">${escapeHtml(selectedDate.slice(5).replace('-', '/'))} (${escapeHtml(getWeekdayLabel(selectedDate))}) 作業批改與聯絡簿紀錄</div>
           <button type="button" class="btn btn-subtle btn-sm" data-select-day="${escapeHtml(todayStr)}">回到今天</button>
         </div>
         <div class="row-list">
+          ${pastDayTasks
+            .map(t => {
+              const effSt = taskEffectiveStatus(t, localUploads, remoteSubs);
+              const color = getSubjectColor(data, t.subjectId);
+              return `
+                <div class="action-row ${effSt === 'verified' ? 'is-done' : ''}" style="--row-accent:${color};">
+                  <div>
+                    <div class="row-meta">
+                      <span class="subj-tag">
+                        <span class="subj-dot" style="--dot-color:${color};"></span>
+                        ${escapeHtml(t.subject)}${t.unitCode ? ` · ${escapeHtml(t.unitCode)}` : ''}
+                      </span>
+                    </div>
+                    <div class="row-title">${escapeHtml(t.title)}</div>
+                    <div class="row-desc">${formatInlineMd(t.pages)}</div>
+                    ${t.feedback ? `<div class="row-feedback">老師評語：${escapeHtml(t.feedback)}</div>` : ''}
+                    ${renderCorrectionBlock(t.conceptCorrection)}
+                  </div>
+                  <div class="row-actions">
+                    ${statusBadgeHtml(effSt)}
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
           ${
             pastDayLogs.length
               ? pastDayLogs
@@ -205,7 +301,7 @@ export function renderScheduleModule(data, state) {
                     <div class="row-meta">
                       <span class="subj-tag">
                         <span class="subj-dot" style="--dot-color:${getSubjectColor(data, l.subjectId)};"></span>
-                        ${escapeHtml(l.subject)}
+                        ${escapeHtml(l.subject)} · 聯絡簿
                       </span>
                       ${l.quiz ? `<span class="reason-urgent">預告小考：${escapeHtml(l.quiz)}</span>` : ''}
                     </div>
@@ -218,12 +314,55 @@ export function renderScheduleModule(data, state) {
               `
                   )
                   .join('')
-              : '<div class="panel-body" style="color:var(--ink-muted);">這天沒有額外聯絡簿紀錄。</div>'
+              : pastDayTasks.length
+                ? ''
+                : '<div class="panel-body" style="color:var(--ink-muted);">這天沒有紀錄。</div>'
           }
         </div>
       </div>
     `
       : '';
+
+  const recentCorrectionsHtml = recentCorrections.length
+    ? `
+      <section class="panel" style="border-color:var(--alert-border);" aria-label="前次作業老師觀念訂正">
+        <div class="panel-head" style="background:#FFF9F8;border-bottom-color:var(--alert-border);">
+          <div>
+            <div class="panel-title" style="color:var(--alert);">✎ 前次作業老師批改講評 ＆ 加強提醒</div>
+            <div class="panel-sub">寫今天的新進度之前，先翻開講義把下面錯的觀念用紅筆改過來（點上方日期也可看其他科完整講評）。</div>
+          </div>
+        </div>
+        <div class="row-list">
+          ${recentCorrections
+            .map(t => {
+              const color = getSubjectColor(data, t.subjectId);
+              return `
+                <div class="action-row" style="--row-accent:${color};">
+                  <div>
+                    <div class="row-meta">
+                      <span class="subj-tag">
+                        <span class="subj-dot" style="--dot-color:${color};"></span>
+                        ${escapeHtml(t.subject)} · ${escapeHtml(t.date.slice(5).replace('-', '/'))} 作業
+                      </span>
+                      <span class="reason-text">${escapeHtml(t.title)}</span>
+                    </div>
+                    ${t.feedback ? `<div class="row-feedback" style="margin-top:4px;">老師評語：${escapeHtml(t.feedback)}</div>` : ''}
+                    ${renderCorrectionBlock(t.conceptCorrection)}
+                  </div>
+                  <div class="row-actions">
+                    <button type="button" class="btn btn-subtle btn-sm"
+                      data-upload-preset="${escapeHtml(t.subjectId)}|correction|${escapeHtml(t.id)} 紅筆觀念訂正補拍">
+                      ${ICONS.camera} 拍訂正
+                    </button>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+    `
+    : '';
 
   const futureRowsHtml = futureTasks
     .map(t => {
@@ -278,6 +417,8 @@ export function renderScheduleModule(data, state) {
 
       ${pastDayDetailHtml}
 
+      ${recentCorrectionsHtml}
+
       <section class="panel" aria-label="今日課表">
         <div class="panel-head">
           <div>
@@ -290,6 +431,8 @@ export function renderScheduleModule(data, state) {
         </div>
         <div class="row-list">${todayRowsHtml}</div>
       </section>
+
+      ${extraTodayHtml}
 
       ${quizzesSectionHtml}
 

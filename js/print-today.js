@@ -5,7 +5,7 @@ import {
   getTodayStr,
   getWeekdayLabel,
   computeRollingTasks
-} from './utils.js?v=7.9';
+} from './utils.js?v=8.0';
 
 let data = null;
 let selectedDate = null;
@@ -27,12 +27,13 @@ async function loadData() {
       fetch(`./data/subjects.json?t=${bust}`, { cache: 'no-store' })
     ]);
     if (metaRes.ok && schedRes.ok && weakRes.ok && subjRes.ok) {
-      const [meta, sched, weaknesses, subjBundle] = await Promise.all([
+      const [meta, sched, weakData, subjBundle] = await Promise.all([
         metaRes.json(),
         schedRes.json(),
         weakRes.json(),
         subjRes.json()
       ]);
+      const weaknesses = Array.isArray(weakData) ? weakData : weakData.weaknesses || [];
       return {
         meta,
         weeklyQuizzes: sched.weeklyQuizzes || [],
@@ -165,6 +166,12 @@ function render() {
 
   const dictInfo = extractDictationItems(dayTasks, data.units || []);
   const reminders = pickRelevantReminders(dayTasks, data.weaknesses || [], Boolean(dictInfo));
+  const prevCorrections = (data.dailyTasks || []).filter(t => {
+    if (!t.conceptCorrection) return false;
+    const diff = daysBetween(t.date, selectedDate);
+    const hasSpecificError = /(?:第\s*\d+\s*題|優良|隨堂|錯|誤|漏)/.test(t.conceptCorrection);
+    return diff >= 1 && diff <= 2 && hasSpecificError;
+  });
 
   const dateOptionsHtml = availableDates
     .map(d => {
@@ -261,6 +268,28 @@ function render() {
               .join('')}
           </tbody>
         </table>
+      </section>
+    `
+    : '';
+
+  const prevCorrectionHtml = prevCorrections.length
+    ? `
+      <section>
+        <div class="sec-head">
+          <div class="sec-title">✎ 前次作業老師觀念訂正（寫新進度前先翻開講義用紅筆改好）</div>
+          <div class="sec-hint">□ 已翻開原頁碼訂正完畢</div>
+        </div>
+        <div class="reminder-box" style="border-left-width:4px;">
+          ${prevCorrections
+            .map(
+              c => `
+              <div class="reminder-item" style="white-space:pre-line;">
+                <strong>【${escapeHtml(c.subject)} · ${escapeHtml(c.date.slice(5).replace('-', '/'))}】</strong>${formatInlineMd(c.conceptCorrection)}
+              </div>
+            `
+            )
+            .join('')}
+        </div>
       </section>
     `
     : '';
@@ -375,6 +404,8 @@ function render() {
           <div>□ 已對答案紅筆訂正　□ 已拍照上傳驗收</div>
         </div>
       </header>
+
+      ${prevCorrectionHtml}
 
       <section>
         <div class="sec-head">

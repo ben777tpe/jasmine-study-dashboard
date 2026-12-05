@@ -7,17 +7,18 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   showToast
-} from './utils.js?v=7.9';
-import { renderScheduleModule } from './modules/schedule.js?v=7.9';
-import { renderStrategyModule } from './modules/strategy.js?v=7.9';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=7.9';
-import { renderSubjectsModule } from './modules/subjects.js?v=7.9';
+} from './utils.js?v=8.0';
+import { renderScheduleModule } from './modules/schedule.js?v=8.0';
+import { renderStrategyModule } from './modules/strategy.js?v=8.0';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=8.0';
+import { renderSubjectsModule } from './modules/subjects.js?v=8.0';
 import {
   renderUploadModal,
   renderSettingsModal,
+  buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=7.9';
+} from './modules/upload.js?v=8.0';
 
 const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
@@ -94,8 +95,8 @@ async function fetchLiveTodaySubmissions(existingSubs = []) {
     for (const item of fetched) {
       if (item && item.id) {
         const prev = byId.get(item.id);
-        // Prefer graded feedback if already present
-        if (prev && prev.feedback && !item.feedback) {
+        // Prefer graded feedback / conceptCorrection if already present
+        if (prev && (prev.feedback || prev.conceptCorrection) && !item.conceptCorrection) {
           byId.set(item.id, prev);
         } else {
           byId.set(item.id, item);
@@ -124,20 +125,24 @@ async function loadAllModules(includeLiveApi = true) {
     ]);
 
     if (metaRes.ok && schedRes.ok && stratRes.ok && weakRes.ok && subjRes.ok) {
-      const [meta, sched, strategy, weaknesses, subjBundle] = await Promise.all([
+      const [meta, sched, strategy, weakData, subjBundle] = await Promise.all([
         metaRes.json(),
         schedRes.json(),
         stratRes.json(),
         weakRes.json(),
         subjRes.json()
       ]);
+      const weakPayload = Array.isArray(weakData)
+        ? { weeklyReport: null, weaknesses: weakData }
+        : { weeklyReport: weakData.weeklyReport || null, weaknesses: weakData.weaknesses || [] };
       bundle = {
         meta,
         weeklyQuizzes: sched.weeklyQuizzes || [],
         dailyTasks: sched.dailyTasks || [],
         dailyLogs: sched.dailyLogs || [],
         strategy,
-        weaknesses,
+        weeklyReport: weakPayload.weeklyReport,
+        weaknesses: weakPayload.weaknesses,
         subjects: subjBundle.subjects || [],
         units: subjBundle.units || [],
         practiceExams: subjBundle.practiceExams || [],
@@ -160,8 +165,8 @@ async function loadAllModules(includeLiveApi = true) {
 
 function computeSignature(d) {
   if (!d) return '';
-  const taskSig = (d.dailyTasks || []).map(t => `${t.id}:${t.status}:${t.feedback || ''}`).join('|');
-  const subSig = (d.submissions || []).map(s => `${s.id}:${s.status}:${s.feedback || ''}`).join('|');
+  const taskSig = (d.dailyTasks || []).map(t => `${t.id}:${t.status}:${t.feedback || ''}:${t.conceptCorrection || ''}`).join('|');
+  const subSig = (d.submissions || []).map(s => `${s.id}:${s.status}:${s.feedback || ''}:${s.conceptCorrection || ''}`).join('|');
   return `${taskSig}##${subSig}`;
 }
 
@@ -204,7 +209,22 @@ function startLiveGradingWatch(subId) {
 }
 
 function openUploadModal(subjectId = 'science', type = 'homework', target = '') {
-  state.uploadPreset = { subjectId, type, target };
+  const { todayItems, upcomingItems, examItems } = buildUploadDropdownCatalog(data);
+  const allCatalog = [...todayItems, ...upcomingItems, ...examItems];
+
+  let quickKey = '__custom__';
+  if (target) {
+    const idPrefix = target.split(/\s+/)[0];
+    const found = allCatalog.find(
+      it => it.key === `task:${idPrefix}` || it.key === `exam:${idPrefix}` || it.target === target
+    );
+    if (found) quickKey = found.key;
+  } else {
+    const firstPendingToday = todayItems.find(it => !it.label.startsWith('✓ '));
+    quickKey = firstPendingToday ? firstPendingToday.key : '__custom__';
+  }
+
+  state.uploadPreset = { quickKey, subjectId, type, target, note: '' };
   state.selectedFiles = [];
   state.uploadErrorMsg = '';
   state.uploadModalOpen = true;
@@ -258,7 +278,7 @@ function render() {
             ${ICONS.printer} 列印今日單
           </a>
           <button type="button" class="btn btn-primary" id="btnTopUpload">
-            ${ICONS.camera} 傳照片驗收
+            ${ICONS.camera} 傳作業／考卷
           </button>
           <button type="button" class="btn btn-subtle" id="btnTopSettings" title="上傳設定">
             ${ICONS.settings} 設定
@@ -390,7 +410,29 @@ function bindEvents() {
       state.settingsModalOpen = true;
       render();
     });
+    document.getElementById('upQuickSelect')?.addEventListener('change', ev => {
+      const newKey = ev.target.value;
+      const curNote = document.getElementById('upNote')?.value || '';
+      state.uploadPreset = {
+        ...state.uploadPreset,
+        quickKey: newKey,
+        target: newKey === '__custom__' ? '' : state.uploadPreset.target,
+        note: curNote
+      };
+      render();
+    });
     document.getElementById('upFiles')?.addEventListener('change', ev => {
+      const curSubj = document.getElementById('upSubject')?.value || state.uploadPreset.subjectId;
+      const curType = document.getElementById('upType')?.value || state.uploadPreset.type;
+      const curTarget = document.getElementById('upTarget')?.value || '';
+      const curNote = document.getElementById('upNote')?.value || '';
+      state.uploadPreset = {
+        ...state.uploadPreset,
+        subjectId: curSubj,
+        type: curType,
+        target: curTarget,
+        note: curNote
+      };
       const files = Array.from(ev.target.files || []);
       state.selectedFiles = [...state.selectedFiles, ...files];
       render();

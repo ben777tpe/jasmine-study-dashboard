@@ -1,11 +1,22 @@
 import {
   escapeHtml,
   formatDateLocal,
+  getTodayStr,
   getGhConfig,
   saveGhConfig,
+  getLocalUploads,
   addLocalUpload,
+  computeRollingTasks,
+  taskEffectiveStatus,
   showToast
-} from '../utils.js?v=7.9';
+} from '../utils.js?v=8.0';
+
+const TYPE_LABELS = {
+  homework: '課表講義／習作',
+  exam: '學校考卷／練習卷',
+  correction: '弱點錯題訂正',
+  notes: '課堂筆記／其他練習'
+};
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -64,11 +75,6 @@ async function compressImageIfNeeded(file) {
   });
 }
 
-/**
- * 真實檢測 Token 是否具備「寫入檔案 (Contents: write)」權限：
- * 注意：公開庫的 GET /repos/{owner}/{repo} 會回傳帳號本身的 push:true，無法反映 Fine-Grained Token 是否漏勾 Contents: write！
- * 因此改用不產生任何 commit 的乾跑檢測（傳入假 sha 觸發 422/409 代表已通過寫入權限閘門；若回 403/404 代表 Token 無寫入權限）。
- */
 async function probeRealWritePermission(owner, repo, branch, token) {
   const probeUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/submissions/.perm_probe`;
   const res = await fetch(probeUrl, {
@@ -86,19 +92,10 @@ async function probeRealWritePermission(owner, repo, branch, token) {
     })
   });
 
-  if (res.status === 401) {
-    return { ok: false, reason: 'bad_token' };
-  }
-  if (res.status === 403) {
-    return { ok: false, reason: 'read_only' };
-  }
-  if (res.status === 404) {
-    return { ok: false, reason: 'not_found' };
-  }
-  // HTTP 422 or 409 means GitHub verified Contents: write permission and only rejected our dummy SHA!
-  if (res.status === 422 || res.status === 409 || res.ok) {
-    return { ok: true, reason: 'ok' };
-  }
+  if (res.status === 401) return { ok: false, reason: 'bad_token' };
+  if (res.status === 403) return { ok: false, reason: 'read_only' };
+  if (res.status === 404) return { ok: false, reason: 'not_found' };
+  if (res.status === 422 || res.status === 409 || res.ok) return { ok: true, reason: 'ok' };
   return { ok: false, reason: `http_${res.status}` };
 }
 
@@ -126,7 +123,7 @@ export async function resolveWritableConfig(cfg) {
   }
 
   throw new Error(
-    '目前這組 Token 只有「唯讀」權限（GitHub 回傳 403，沒有寫入檔案權限）。請點「打開設定」裡的綠色按鈕一鍵產生有寫入權限的新金鑰，或把原金鑰的 Contents 改為 Read and write。'
+    '目前這組 Token 只有「唯讀」權限（GitHub 回傳 403）。請點「打開設定」裡的綠色按鈕一鍵產生有寫入權限的新金鑰。'
   );
 }
 
@@ -156,23 +153,74 @@ async function githubPutFile(cfg, path, base64Content, message) {
   return res.json();
 }
 
+export function buildUploadDropdownCatalog(data) {
+  const todayStr = getTodayStr();
+  const localUploads = getLocalUploads();
+  const remoteSubs = data.submissions || [];
+  const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
+
+  const todayItems = rolling
+    .filter(t => t.effectiveDate === todayStr)
+    .sort((a, b) => String(a.id).localeCompare(String(b.id)))
+    .map(t => {
+      const done = taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified';
+      return {
+        key: `task:${t.id}`,
+        group: 'today',
+        subjectId: t.subjectId,
+        type: 'homework',
+        target: `${t.id} ${t.unitCode || ''} ${t.title}`.replace(/\s+/g, ' ').trim(),
+        label: `${done ? '✓ ' : ''}${t.subject}｜${t.title}`
+      };
+    });
+
+  const upcomingItems = rolling
+    .filter(t => t.effectiveDate > todayStr)
+    .slice(0, 5)
+    .map(t => ({
+      key: `task:${t.id}`,
+      group: 'upcoming',
+      subjectId: t.subjectId,
+      type: 'homework',
+      target: `${t.id} ${t.unitCode || ''} ${t.title}`.replace(/\s+/g, ' ').trim(),
+      label: `${t.effectiveDate.slice(5).replace('-', '/')} ${t.subject}｜${t.title}`
+    }));
+
+  const examItems = (data.practiceExams || []).map(ex => ({
+    key: `exam:${ex.id}`,
+    group: 'exam',
+    subjectId: ex.subjectId,
+    type: 'exam',
+    target: `${ex.id} ${ex.title}`,
+    label: `練習卷 ${ex.id}｜${ex.title}`
+  }));
+
+  return { todayItems, upcomingItems, examItems };
+}
+
 export function renderUploadModal(data, state) {
   if (!state.uploadModalOpen) return '';
   const cfg = getGhConfig();
   const ready = Boolean(cfg.token && cfg.owner && cfg.repo);
+  const { todayItems, upcomingItems, examItems } = buildUploadDropdownCatalog(data);
+  const allCatalog = [...todayItems, ...upcomingItems, ...examItems];
+
+  const selectedKey = state.uploadPreset.quickKey || '__custom__';
+  const isCustom = selectedKey === '__custom__';
+  const matchedItem = allCatalog.find(x => x.key === selectedKey);
 
   return `
     <div class="modal-backdrop" id="uploadBackdrop">
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="傳照片驗收">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="傳作業考卷或習作">
         <div class="modal-head">
-          <div class="modal-title">傳作業／考卷照片</div>
+          <div class="modal-title">傳作業／考卷／習作照片</div>
           <button type="button" class="btn btn-subtle btn-sm" id="btnCloseUpload">關閉</button>
         </div>
 
         <div class="notice-box ${ready ? 'ok' : 'warn'}">
           ${
             ready
-              ? `將傳送至 <strong class="mono">${escapeHtml(cfg.owner)}/${escapeHtml(cfg.repo)}</strong> 批改並更新進度。`
+              ? `上傳後自動標為 <strong>✓ OK</strong>、備份至 Google Drive，並由地端 AGY 逐題分析納入每週弱點報告。`
               : `還沒填寫上傳金鑰。請先點 <button type="button" class="btn btn-subtle btn-sm" id="btnJumpSettings" style="margin-left:6px;">設定金鑰</button>`
           }
         </div>
@@ -181,7 +229,7 @@ export function renderUploadModal(data, state) {
           state.uploadErrorMsg
             ? `<div class="notice-box warn" style="background:var(--alert-soft);border-color:var(--alert-border);color:var(--alert);line-height:1.55;">
                 <strong>無法傳送：</strong>${escapeHtml(state.uploadErrorMsg)}
-                <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                <div style="margin-top:8px;">
                   <button type="button" class="btn btn-primary btn-sm" id="btnJumpSettingsFromErr">打開設定換金鑰</button>
                 </div>
               </div>`
@@ -190,36 +238,95 @@ export function renderUploadModal(data, state) {
 
         <form id="uploadForm">
           <div class="field">
-            <label for="upSubject">科目</label>
-            <select class="select" id="upSubject">
-              ${(data.subjects || [])
-                .map(
-                  s =>
-                    `<option value="${escapeHtml(s.id)}" ${s.id === state.uploadPreset.subjectId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`
-                )
-                .join('')}
+            <label for="upQuickSelect">這次要傳什麼？（直接下拉選擇，或選「其他」傳任何考卷／習作）</label>
+            <select class="select" id="upQuickSelect">
+              ${
+                todayItems.length
+                  ? `<optgroup label="📍 今日課表項目">
+                      ${todayItems
+                        .map(
+                          it =>
+                            `<option value="${escapeHtml(it.key)}" ${it.key === selectedKey ? 'selected' : ''}>${escapeHtml(it.label)}</option>`
+                        )
+                        .join('')}
+                    </optgroup>`
+                  : ''
+              }
+              <optgroup label="➕ 其他考卷／習作／自己多寫的練習">
+                <option value="__custom__" ${isCustom ? 'selected' : ''}>➕ 其他（學校小考卷、習作、額外講義或訂正）</option>
+              </optgroup>
+              ${
+                examItems.length
+                  ? `<optgroup label="🖨️ 弱點練習卷">
+                      ${examItems
+                        .map(
+                          it =>
+                            `<option value="${escapeHtml(it.key)}" ${it.key === selectedKey ? 'selected' : ''}>${escapeHtml(it.label)}</option>`
+                        )
+                        .join('')}
+                    </optgroup>`
+                  : ''
+              }
+              ${
+                upcomingItems.length
+                  ? `<optgroup label="📅 提前交接下來課表">
+                      ${upcomingItems
+                        .map(
+                          it =>
+                            `<option value="${escapeHtml(it.key)}" ${it.key === selectedKey ? 'selected' : ''}>${escapeHtml(it.label)}</option>`
+                        )
+                        .join('')}
+                    </optgroup>`
+                  : ''
+              }
             </select>
           </div>
 
-          <div class="field">
-            <label for="upType">類型</label>
-            <select class="select" id="upType">
-              <option value="homework" ${state.uploadPreset.type === 'homework' ? 'selected' : ''}>今日課表講義頁數</option>
-              <option value="exam" ${state.uploadPreset.type === 'exam' ? 'selected' : ''}>學校考卷／練習卷</option>
-              <option value="correction" ${state.uploadPreset.type === 'correction' ? 'selected' : ''}>弱點錯題重算</option>
-              <option value="notes" ${state.uploadPreset.type === 'notes' ? 'selected' : ''}>講義範圍／課堂筆記</option>
-            </select>
-          </div>
+          ${
+            isCustom
+              ? `
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                <div class="field">
+                  <label for="upSubject">科目</label>
+                  <select class="select" id="upSubject">
+                    ${(data.subjects || [])
+                      .map(
+                        s =>
+                          `<option value="${escapeHtml(s.id)}" ${s.id === state.uploadPreset.subjectId ? 'selected' : ''}>${escapeHtml(s.name)}</option>`
+                      )
+                      .join('')}
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="upType">類別</label>
+                  <select class="select" id="upType">
+                    <option value="exam" ${state.uploadPreset.type === 'exam' ? 'selected' : ''}>學校考卷／週考卷</option>
+                    <option value="homework" ${state.uploadPreset.type === 'homework' ? 'selected' : ''}>習作／講義練習</option>
+                    <option value="correction" ${state.uploadPreset.type === 'correction' ? 'selected' : ''}>錯題重算訂正</option>
+                    <option value="notes" ${state.uploadPreset.type === 'notes' ? 'selected' : ''}>課堂筆記／其他</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="upTarget">範圍或名稱（可選填，不填也會自動依日期科目記錄）</label>
+                <input class="input" id="upTarget" type="text"
+                  placeholder="例如：理化習作 5-2、英文小考卷、成語練習"
+                  value="${escapeHtml(state.uploadPreset.target)}" />
+              </div>
+            `
+              : matchedItem
+                ? `
+                <input type="hidden" id="upSubject" value="${escapeHtml(matchedItem.subjectId)}" />
+                <input type="hidden" id="upType" value="${escapeHtml(matchedItem.type)}" />
+                <input type="hidden" id="upTarget" value="${escapeHtml(matchedItem.target)}" />
+              `
+                : ''
+          }
 
           <div class="field">
-            <label for="upTarget">頁碼或考卷名稱</label>
-            <input class="input" id="upTarget" type="text"
-              placeholder="例如：寰宇 p.215 溫標重算 或 國文 L7 注釋默寫"
-              value="${escapeHtml(state.uploadPreset.target)}" required />
-          </div>
-
-          <div class="field">
-            <label for="upFiles">選擇照片或 PDF（可多張）</label>
+            <label for="upFiles">選擇照片或 PDF（可一次選多張）</label>
             <label class="dropzone" for="upFiles">
               <div style="font-weight:700;margin-bottom:3px;">點這裡直接拍照或選照片</div>
               <div style="font-size:14px;color:var(--ink-muted);">支援手機拍照、JPG、PNG、HEIC、PDF</div>
@@ -240,8 +347,8 @@ export function renderUploadModal(data, state) {
           </div>
 
           <div class="field">
-            <label for="upNote">哪一題卡住？（選填）</label>
-            <textarea class="textarea" id="upNote" rows="2" placeholder="例如：第 4 題不確定怎麼列式"></textarea>
+            <label for="upNote">想特別問老師哪一題或備註？（選填）</label>
+            <textarea class="textarea" id="upNote" rows="2" placeholder="例如：第 4 題不確定怎麼列式">${escapeHtml(state.uploadPreset.note || '')}</textarea>
           </div>
 
           <div style="display:flex;justify-content:flex-end;gap:10px;">
@@ -269,26 +376,16 @@ export function renderSettingsModal(state) {
         </div>
 
         <div class="notice-box ok" style="line-height:1.6;">
-          <div style="font-weight:700;margin-bottom:6px;">最快設定方式（已幫你預勾好寫入權限，不用自己找選單）：</div>
+          <div style="font-weight:700;margin-bottom:6px;">最快設定方式（已預勾寫入權限）：</div>
           <div>1. 點下方按鈕打開 GitHub，滑到最下面按綠色 <strong>Generate token</strong></div>
-          <div>2. 複製產生的 <code class="mono">ghp_...</code> 金鑰貼回下面「Personal Access Token」欄位按儲存即可！</div>
+          <div>2. 複製產生的 <code class="mono">ghp_...</code> 金鑰貼回下方欄位按儲存即可。</div>
           <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
             <a class="btn btn-primary btn-sm"
               href="https://github.com/settings/tokens/new?description=Jasmine-Study-Upload&scopes=repo"
               target="_blank" rel="noopener">
               一鍵前往 GitHub 產生可用金鑰 ↗
             </a>
-            <a class="btn btn-subtle btn-sm"
-              href="https://github.com/settings/personal-access-tokens"
-              target="_blank" rel="noopener">
-              或修改原 Fine-grained 金鑰 ↗
-            </a>
           </div>
-        </div>
-
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
-          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-study-dashboard">即時批改庫 jasmine-study-dashboard</button>
-          <button type="button" class="btn btn-subtle btn-sm" data-repo-preset="jasmine-submissions">私有收件庫 jasmine-submissions</button>
         </div>
 
         ${
@@ -313,7 +410,7 @@ export function renderSettingsModal(state) {
             <input class="input mono" id="cfgBranch" type="text" value="${escapeHtml(cfg.branch || 'main')}" required />
           </div>
           <div class="field">
-            <label for="cfgToken">Personal Access Token（ghp_... 或 github_pat_...）</label>
+            <label for="cfgToken">Personal Access Token</label>
             <input class="input mono" id="cfgToken" type="password" placeholder="貼上 ghp_... 或 github_pat_..." value="${escapeHtml(cfg.token)}" required />
           </div>
 
@@ -347,11 +444,18 @@ export async function submitUploadForm(e, data, state, callbacks) {
     return;
   }
 
-  const subjectId = document.getElementById('upSubject').value;
-  const type = document.getElementById('upType').value;
-  const target = document.getElementById('upTarget').value.trim();
-  const note = document.getElementById('upNote').value.trim();
+  const quickKey = document.getElementById('upQuickSelect')?.value || '__custom__';
+  const subjectId = document.getElementById('upSubject')?.value || 'science';
+  const type = document.getElementById('upType')?.value || 'exam';
+  const rawTarget = (document.getElementById('upTarget')?.value || '').trim();
+  const note = (document.getElementById('upNote')?.value || '').trim();
   const subj = (data.subjects || []).find(s => s.id === subjectId);
+  const subjName = subj ? subj.name : subjectId;
+
+  const now = new Date();
+  const dateStr = formatDateLocal(now);
+  const autoLabel = `${dateStr.slice(5).replace('-', '/')} ${subjName}・${TYPE_LABELS[type] || '自主練習'}`;
+  const target = rawTarget || autoLabel;
 
   state.isUploading = true;
   state.uploadErrorMsg = '';
@@ -360,8 +464,6 @@ export async function submitUploadForm(e, data, state, callbacks) {
   try {
     const cfg = await resolveWritableConfig(rawCfg);
 
-    const now = new Date();
-    const dateStr = formatDateLocal(now);
     const stamp = now.toISOString().replace(/[-:T.]/g, '').slice(0, 14);
     const rand = Math.random().toString(36).slice(2, 5);
     const subId = `SUB-${stamp}-${rand}-${subjectId}`;
@@ -371,7 +473,7 @@ export async function submitUploadForm(e, data, state, callbacks) {
       const processed = await compressImageIfNeeded(state.selectedFiles[i]);
       const ext = processed.name.includes('.') ? processed.name.split('.').pop().toLowerCase() : 'jpg';
       const filePath = `submissions/${dateStr}/${subId}_${i + 1}.${ext}`;
-      await githubPutFile(cfg, filePath, processed.base64, `upload(${subjectId}): ${target || type} #${i + 1}`);
+      await githubPutFile(cfg, filePath, processed.base64, `upload(${subjectId}): ${target} #${i + 1}`);
       uploadedPaths.push(filePath);
     }
 
@@ -380,20 +482,22 @@ export async function submitUploadForm(e, data, state, callbacks) {
       uploadedAt: now.toISOString(),
       date: dateStr,
       subjectId,
-      subjectName: subj ? subj.name : subjectId,
+      subjectName: subjName,
       type,
-      target: target || '未填寫頁碼',
+      isCustomExtra: quickKey === '__custom__',
+      target,
       note,
       files: uploadedPaths,
       repo: `${cfg.owner}/${cfg.repo}`,
-      status: 'verified'
+      status: 'verified',
+      teacherReviewed: false
     };
 
     await githubPutFile(
       cfg,
       `submissions/${dateStr}/${subId}.json`,
-      utf8ToBase64(JSON.stringify({ ...manifest, status: 'pending_review' }, null, 2)),
-      `trigger-ai-grade(${subjectId}): ${subId}`
+      utf8ToBase64(JSON.stringify(manifest, null, 2)),
+      `submission(${subjectId}): ${subId}`
     );
 
     addLocalUpload(manifest);
@@ -402,12 +506,8 @@ export async function submitUploadForm(e, data, state, callbacks) {
     state.uploadErrorMsg = '';
     state.selectedFiles = [];
 
-    if (cfg.repo === 'jasmine-study-dashboard') {
-      callbacks.startWatch(subId);
-    } else {
-      callbacks.render();
-    }
-    showToast(`✓ OK！已上傳完成（${uploadedPaths.length} 張照片）`, 3800);
+    callbacks.startWatch(subId);
+    showToast(`✓ OK！已記錄「${target}」，地端 AGY 將自動歸檔並分析`, 4200);
   } catch (err) {
     state.isUploading = false;
     state.uploadErrorMsg = err.message;
@@ -430,15 +530,13 @@ export async function testOrSaveSettings(e, state, callbacks, shouldCloseOnSucce
   try {
     const resolved = await resolveWritableConfig({ owner, repo, branch, token });
     saveGhConfig(resolved);
-    const switchedNote =
-      resolved.repo !== repo ? `（已自動切換為有權限的 ${resolved.repo}）` : '';
     state.settingsCheckOk = true;
-    state.settingsCheckMsg = `✓ 真實寫入權限測試通過！可上傳至 ${resolved.owner}/${resolved.repo}${switchedNote}`;
+    state.settingsCheckMsg = `✓ 真實寫入權限測試通過！可上傳至 ${resolved.owner}/${resolved.repo}`;
 
     if (shouldCloseOnSuccess) {
       state.settingsModalOpen = false;
       state.uploadErrorMsg = '';
-      showToast(`✓ 金鑰驗證通過（上傳至 ${resolved.repo}）`);
+      showToast(`✓ 金鑰驗證通過`);
     }
     callbacks.render();
   } catch (err) {

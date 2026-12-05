@@ -146,7 +146,15 @@ def write_split_modules(data: dict):
         json.dumps(data.get("strategy", {}), ensure_ascii=False, indent=2), encoding="utf-8"
     )
     (MODULES_DIR / "weaknesses.json").write_text(
-        json.dumps(data.get("weaknesses", []), ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(
+            {
+                "weeklyReport": data.get("weeklyReport", {}),
+                "weaknesses": data.get("weaknesses", []),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
     )
     (MODULES_DIR / "subjects.json").write_text(
         json.dumps(
@@ -199,7 +207,8 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
 請輸出以下 JSON：
 {{
   "overallStatus": "verified" 或 "retry",
-  "feedback": "80字內直接清楚的批改結論（講哪幾題對、哪題錯在哪、要不要重算）",
+  "feedback": "50字內簡短批改總結（例如哪幾頁完成、整體表現）",
+  "conceptCorrection": "若有錯題、觀念混淆或漏寫，請像老師改考卷一樣逐點列出『題號：錯在哪 ➔ 正確觀念怎麼想』；若全對無須修正請填空字串",
   "updatedOneLineFocus": "28字內本週這科最該顧好的一件事",
   "matchedTaskId": "對應課表 id 如 T01，無則空字串",
   "matchedUnitId": "對應單元 id 如 sci-5-1，無則空字串",
@@ -226,6 +235,7 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
     # 學生上傳完成即預設標為 verified (OK)，除非 AI 明確判斷需要 retry
     overall_status = "retry" if ai_res.get("overallStatus") == "retry" else "verified"
     feedback = str(ai_res.get("feedback") or "✓ 已上傳完成（OK）").strip()
+    concept_correction = str(ai_res.get("conceptCorrection") or "").strip()
 
     if subj_obj is not None and ai_res.get("updatedOneLineFocus"):
         subj_obj["oneLineFocus"] = str(ai_res["updatedOneLineFocus"]).strip()
@@ -239,6 +249,8 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
         if (matched_tid and t["id"] == matched_tid) or (t["id"] in target):
             t["status"] = overall_status
             t["feedback"] = feedback
+            if concept_correction:
+                t["conceptCorrection"] = concept_correction
             if overall_status == "verified":
                 u_code = str(t.get("unitCode") or "").lower()
                 for lg in data.get("dailyLogs", []):
@@ -288,6 +300,10 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
 
     manifest["status"] = overall_status
     manifest["feedback"] = feedback
+    if concept_correction:
+        manifest["conceptCorrection"] = concept_correction
+    if ai_res:
+        manifest["teacherReviewed"] = True
     manifest["gradedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
 

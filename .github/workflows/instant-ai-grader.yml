@@ -1,9 +1,6 @@
 name: Instant AI Exam & Homework Grader
 
 on:
-  push:
-    paths:
-      - 'submissions/**/*.json'
   workflow_dispatch:
 
 permissions:
