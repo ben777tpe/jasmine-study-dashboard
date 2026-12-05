@@ -283,10 +283,10 @@
       "traps": "10 個必背原字注釋：蕃（多）、染（沾染汙穢）、妖（妖媚）、蔓（蔓延）、枝（旁生枝節）、益（更加）、植（立）、褻（親近而不莊重）、鮮（少）、宜（應當）",
       "stages": {
         "concept": true,
-        "practice": false,
-        "explain": false
+        "practice": true,
+        "explain": true
       },
-      "evidence": "聯絡簿預告考 L7 注釋、且為 12/14 週考重點；待傳國講 L7 全與注釋默寫單"
+      "evidence": "12/05 已上傳任務單驗收：L7 講義與 10 個標準注釋手寫默寫全對（OK）"
     },
     {
       "id": "chi-l8-10",
@@ -440,5 +440,23 @@
       "feedback": ""
     }
   ],
-  "submissions": []
+  "submissions": [
+    {
+      "id": "SUB-20261205140906-qd8-chinese",
+      "uploadedAt": "2026-12-05T14:09:06.170Z",
+      "date": "2026-12-05",
+      "subjectId": "chinese",
+      "subjectName": "國文",
+      "type": "homework",
+      "target": "T00 L7 國文 L7〈愛蓮說〉講義收尾 ＋ 10 個注釋默寫",
+      "note": "",
+      "files": [
+        "submissions/2026-12-05/SUB-20261205140906-qd8-chinese_1.jpg"
+      ],
+      "repo": "ben777tpe/jasmine-study-dashboard",
+      "status": "verified",
+      "feedback": "L7〈愛蓮說〉10 個標準注釋（蕃、染、妖、蔓、枝、益、植、褻、鮮、宜）手寫默寫全對，國講 L7 與國卷已完成！",
+      "gradedAt": "2026-12-05T14:15:49.544497+00:00"
+    }
+  ]
 }

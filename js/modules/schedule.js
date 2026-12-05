@@ -11,7 +11,7 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   buildSevenDayTrack
-} from '../utils.js?v=7.7';
+} from '../utils.js?v=7.8';
 
 function daysBetween(fromStr, toStr) {
   const a = parseDateLocal(fromStr);
@@ -25,20 +25,22 @@ export function renderScheduleModule(data, state) {
   const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
   const trackDays = buildSevenDayTrack(data, rolling, localUploads);
 
-  const todayTasks = rolling.filter(t => t.effectiveDate === todayStr && t.status !== 'verified');
-  const verifiedToday = rolling.filter(t => t.effectiveDate === todayStr && t.status === 'verified');
-  const allToday = [...todayTasks, ...verifiedToday];
-  const futureTasks = rolling.filter(t => t.effectiveDate > todayStr && t.status !== 'verified');
+  const remoteSubs = data.submissions || [];
+  const allToday = rolling
+    .filter(t => t.effectiveDate === todayStr)
+    .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+  const futureTasks = rolling.filter(
+    t => t.effectiveDate > todayStr && taskEffectiveStatus(t, localUploads, remoteSubs) !== 'verified'
+  );
 
   const allQuizzes = (data.weeklyQuizzes || []).filter(q => q.date >= todayStr);
   const nearQuizzes = state.showAllQuizzes
     ? allQuizzes
     : allQuizzes.filter(q => daysBetween(todayStr, q.date) <= 13);
 
-  const doneTodayCount = allToday.filter(t => {
-    const st = taskEffectiveStatus(t, localUploads);
-    return st === 'verified' || st === 'uploaded';
-  }).length;
+  const doneTodayCount = allToday.filter(
+    t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified'
+  ).length;
 
   const selectedDate = state.selectedTrackDate || todayStr;
   const pastDayLogs =
@@ -68,12 +70,13 @@ export function renderScheduleModule(data, state) {
   const todayRowsHtml = allToday.length
     ? allToday
         .map(t => {
-          const effStatus = taskEffectiveStatus(t, localUploads);
+          const effStatus = taskEffectiveStatus(t, localUploads, remoteSubs);
+          const isOk = effStatus === 'verified';
           const color = getSubjectColor(data, t.subjectId);
           const reasonText = t.scheduleNote || t.reason || '';
 
           return `
-          <div class="action-row ${effStatus === 'verified' ? 'is-done' : ''}" style="--row-accent:${color};">
+          <div class="action-row ${isOk ? 'is-done' : ''}" style="--row-accent:${color};">
             <div>
               <div class="row-meta">
                 <span class="subj-tag">
@@ -81,7 +84,7 @@ export function renderScheduleModule(data, state) {
                   ${escapeHtml(t.subject)}${t.unitCode ? ` · ${escapeHtml(t.unitCode)}` : ''}
                 </span>
                 ${
-                  t.quizUrgent
+                  t.quizUrgent && !isOk
                     ? `<span class="reason-urgent">${escapeHtml(reasonText)}</span>`
                     : reasonText
                       ? `<span class="reason-text">${escapeHtml(reasonText)}</span>`
@@ -103,9 +106,9 @@ export function renderScheduleModule(data, state) {
                   ? `<a class="btn btn-subtle btn-sm" href="${escapeHtml(t.examDocUrl)}" target="_blank" rel="noopener">${ICONS.printer} 列印考卷</a>`
                   : ''
               }
-              <button type="button" class="btn btn-primary btn-sm"
+              <button type="button" class="btn ${isOk ? 'btn-subtle' : 'btn-primary'} btn-sm"
                 data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.unitCode || '')} ${escapeHtml(t.title)}">
-                ${ICONS.camera} 傳照片驗收
+                ${ICONS.camera} ${isOk ? '補傳照片' : '傳照片驗收'}
               </button>
             </div>
           </div>

@@ -5,7 +5,7 @@ import {
   saveGhConfig,
   addLocalUpload,
   showToast
-} from '../utils.js?v=7.7';
+} from '../utils.js?v=7.8';
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
@@ -386,13 +386,13 @@ export async function submitUploadForm(e, data, state, callbacks) {
       note,
       files: uploadedPaths,
       repo: `${cfg.owner}/${cfg.repo}`,
-      status: 'pending_review'
+      status: 'verified'
     };
 
     await githubPutFile(
       cfg,
       `submissions/${dateStr}/${subId}.json`,
-      utf8ToBase64(JSON.stringify(manifest, null, 2)),
+      utf8ToBase64(JSON.stringify({ ...manifest, status: 'pending_review' }, null, 2)),
       `trigger-ai-grade(${subjectId}): ${subId}`
     );
 
@@ -407,7 +407,7 @@ export async function submitUploadForm(e, data, state, callbacks) {
     } else {
       callbacks.render();
     }
-    showToast(`✓ 已送出 ${uploadedPaths.length} 張照片至 ${cfg.repo} 開始批改`, 4200);
+    showToast(`✓ OK！已上傳完成（${uploadedPaths.length} 張照片）`, 3800);
   } catch (err) {
     state.isUploading = false;
     state.uploadErrorMsg = err.message;

@@ -7,17 +7,17 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   showToast
-} from './utils.js?v=7.7';
-import { renderScheduleModule } from './modules/schedule.js?v=7.7';
-import { renderStrategyModule } from './modules/strategy.js?v=7.7';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=7.7';
-import { renderSubjectsModule } from './modules/subjects.js?v=7.7';
+} from './utils.js?v=7.8';
+import { renderScheduleModule } from './modules/schedule.js?v=7.8';
+import { renderStrategyModule } from './modules/strategy.js?v=7.8';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=7.8';
+import { renderSubjectsModule } from './modules/subjects.js?v=7.8';
 import {
   renderUploadModal,
   renderSettingsModal,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=7.7';
+} from './modules/upload.js?v=7.8';
 
 const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
 
@@ -149,12 +149,12 @@ function render() {
 
   const todayStr = getTodayStr();
   const localUploads = getLocalUploads();
+  const remoteSubs = data.submissions || [];
   const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
   const todayList = rolling.filter(t => t.effectiveDate === todayStr);
-  const doneToday = todayList.filter(t => {
-    const st = taskEffectiveStatus(t, localUploads);
-    return st === 'verified' || st === 'uploaded';
-  }).length;
+  const doneToday = todayList.filter(
+    t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified'
+  ).length;
 
   const activeWeakCount = (data.weaknesses || []).filter(w => w.status !== 'resolved').length;
   const diffDays = Math.max(0, Math.ceil((new Date(data.meta.examDate) - new Date()) / 86400000));

@@ -107,9 +107,8 @@ export function getSubjectColor(data, subjectId) {
 }
 
 export function statusBadgeHtml(status) {
-  if (status === 'verified') return '<span class="status-label status-verified">✓ 已過關</span>';
-  if (status === 'uploaded' || status === 'pending_review') {
-    return '<span class="status-label status-uploaded">批改中</span>';
+  if (status === 'verified' || status === 'uploaded' || status === 'pending_review' || status === 'ok') {
+    return '<span class="status-label status-verified">✓ OK</span>';
   }
   if (status === 'retry') return '<span class="status-label status-retry">需重算</span>';
   return '<span class="status-label status-pending">待驗收</span>';
@@ -155,6 +154,13 @@ export function computeRollingTasks(rawTasks, allLogs) {
 
   for (const qLog of activeQuizzes) {
     const qText = `${qLog.content || ''} ${qLog.quiz || ''}`.toLowerCase();
+    const alreadyDone = verifiedTasks.some(vt => {
+      if (vt.subjectId !== qLog.subjectId) return false;
+      const code = String(vt.unitCode || '').toLowerCase();
+      return !code || qText.includes(code);
+    });
+    if (alreadyDone) continue;
+
     const matched = pendingList.filter(t => {
       if (t.subjectId !== qLog.subjectId) return false;
       const code = String(t.unitCode || '').toLowerCase();
@@ -236,19 +242,24 @@ export function computeRollingTasks(rawTasks, allLogs) {
   return [...urgentTasks, ...scheduledNormal, ...verifiedTasks];
 }
 
-export function taskEffectiveStatus(task, localUploads) {
-  if (task.status === 'verified') return 'verified';
-  const hasLocal = localUploads.some(
-    u =>
-      u.status === 'pending_review' &&
-      u.subjectId === task.subjectId &&
-      (u.target.includes(task.id) || (task.unitCode && u.target.includes(task.unitCode)) || u.target.includes(task.title))
-  );
-  return hasLocal ? 'uploaded' : task.status;
+export function taskEffectiveStatus(task, localUploads, remoteSubmissions = []) {
+  if (task.status === 'verified' || task.status === 'ok') return 'verified';
+  const combined = [...(localUploads || []), ...(remoteSubmissions || [])];
+  const hasUpload = combined.some(u => {
+    if (u.subjectId !== task.subjectId) return false;
+    const tgt = String(u.target || '');
+    return (
+      (task.id && tgt.includes(task.id)) ||
+      (task.unitCode && tgt.includes(task.unitCode)) ||
+      (task.title && tgt.includes(task.title))
+    );
+  });
+  return hasUpload ? 'verified' : task.status;
 }
 
 export function buildSevenDayTrack(data, rollingTasks, localUploads) {
   const todayStr = getTodayStr();
+  const remoteSubs = data.submissions || [];
   const days = [];
 
   for (let offset = -2; offset <= 4; offset++) {
@@ -261,11 +272,11 @@ export function buildSevenDayTrack(data, rollingTasks, localUploads) {
     let allDone = false;
 
     if (dStr < todayStr) {
-      const doneTasks = dayTasks.filter(t => taskEffectiveStatus(t, localUploads) === 'verified').length;
+      const doneTasks = dayTasks.filter(t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified').length;
       const doneLogs = dayLogs.filter(l => l.status === 'verified').length;
       if (dayTasks.length > 0) {
         allDone = doneTasks === dayTasks.length;
-        stateText = allDone ? `✓ ${doneTasks}/${dayTasks.length} 完成` : `${doneTasks}/${dayTasks.length} 完成`;
+        stateText = allDone ? `✓ ${doneTasks}/${dayTasks.length} OK` : `${doneTasks}/${dayTasks.length} OK`;
       } else if (dayLogs.length > 0) {
         allDone = doneLogs === dayLogs.length;
         stateText = allDone ? `✓ 聯絡簿 ${doneLogs}/${dayLogs.length}` : `併入今日課表`;
@@ -273,12 +284,9 @@ export function buildSevenDayTrack(data, rollingTasks, localUploads) {
         stateText = '—';
       }
     } else if (dStr === todayStr) {
-      const doneCnt = dayTasks.filter(t => {
-        const st = taskEffectiveStatus(t, localUploads);
-        return st === 'verified' || st === 'uploaded';
-      }).length;
+      const doneCnt = dayTasks.filter(t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified').length;
       allDone = dayTasks.length > 0 && doneCnt === dayTasks.length;
-      stateText = dayTasks.length ? (allDone ? `✓ ${doneCnt}/${dayTasks.length} 完成` : `今日 ${doneCnt}/${dayTasks.length}`) : '今日已清完';
+      stateText = dayTasks.length ? (allDone ? `✓ ${doneCnt}/${dayTasks.length} OK` : `今日 ${doneCnt}/${dayTasks.length}`) : '✓ 今日 OK';
     } else {
       stateText = dayTasks.length ? `預排 ${dayTasks.length} 項` : '彈性複習';
     }

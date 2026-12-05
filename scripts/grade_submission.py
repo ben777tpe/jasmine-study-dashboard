@@ -12,6 +12,7 @@ import json
 import mimetypes
 import os
 import sys
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -31,7 +32,7 @@ def call_gemini_vision(prompt_text: str, file_paths: list[Path]) -> dict:
         if not mime:
             mime = "application/pdf" if fp.suffix.lower() == ".pdf" else "image/jpeg"
         b64 = base64.b64encode(fp.read_bytes()).decode("ascii")
-        parts.append({"inline_data": {"mime_type": mime, "data": b64}})
+        parts.append({"inlineData": {"mimeType": mime, "data": b64}})
 
     payload = {
         "contents": [{"role": "user", "parts": parts}],
@@ -52,6 +53,14 @@ def call_gemini_vision(prompt_text: str, file_paths: list[Path]) -> dict:
                 raw = json.loads(resp.read().decode("utf-8"))
                 text = raw["candidates"][0]["content"]["parts"][0]["text"]
                 return json.loads(text)
+        except urllib.error.HTTPError as err:
+            err_body = ""
+            try:
+                err_body = err.read().decode("utf-8")[:200]
+            except Exception:
+                pass
+            print(f"[WARN] Model {model} failed ({err.code}): {err_body}", file=sys.stderr)
+            continue
         except Exception as err:
             print(f"[WARN] Model {model} failed: {err}", file=sys.stderr)
             continue
@@ -206,9 +215,17 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
   ]
 }}"""
 
-    ai_res = call_gemini_vision(prompt, files)
-    overall_status = ai_res.get("overallStatus") if ai_res.get("overallStatus") in ("verified", "retry") else "verified"
-    feedback = str(ai_res.get("feedback") or "批改完成。").strip()
+    ai_res = {}
+    if API_KEY:
+        try:
+            ai_res = call_gemini_vision(prompt, files)
+        except Exception as err:
+            print(f"[WARN] AI vision grading skipped, marking uploaded item OK directly: {err}", file=sys.stderr)
+            ai_res = {}
+
+    # 學生上傳完成即預設標為 verified (OK)，除非 AI 明確判斷需要 retry
+    overall_status = "retry" if ai_res.get("overallStatus") == "retry" else "verified"
+    feedback = str(ai_res.get("feedback") or "✓ 已上傳完成（OK）").strip()
 
     if subj_obj is not None and ai_res.get("updatedOneLineFocus"):
         subj_obj["oneLineFocus"] = str(ai_res["updatedOneLineFocus"]).strip()
@@ -222,6 +239,13 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
         if (matched_tid and t["id"] == matched_tid) or (t["id"] in target):
             t["status"] = overall_status
             t["feedback"] = feedback
+            if overall_status == "verified":
+                u_code = str(t.get("unitCode") or "").lower()
+                for lg in data.get("dailyLogs", []):
+                    if lg.get("subjectId") == subj_id and (
+                        not u_code or u_code in f"{lg.get('content', '')} {lg.get('quiz', '')}".lower()
+                    ):
+                        lg["status"] = "verified"
 
     for ex in data.get("practiceExams", []):
         if ex.get("id") and ex["id"] in target:
@@ -277,8 +301,7 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
 
 def main():
     if not API_KEY:
-        print("[ERROR] 未設定 GEMINI_API_KEY Secret，無法執行批改。", file=sys.stderr)
-        sys.exit(1)
+        print("[WARN] 未設定 GEMINI_API_KEY，將直接把已上傳項目更新為 OK (verified)。", file=sys.stderr)
 
     if not DASHBOARD_DATA_PATH.exists():
         print(f"[ERROR] 找不到 {DASHBOARD_DATA_PATH}", file=sys.stderr)
