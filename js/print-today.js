@@ -46,7 +46,7 @@ function splitActionSteps(pagesText) {
   const raw = String(pagesText || '').trim();
   if (!raw) return [];
   const parts = raw
-    .split(/(?:；|。(?=\S)|\s*＋\s*(?=完成|遮住|寫|拍|一併|並|再))/)
+    .split(/(?:；|。(?=\S)|，(?=再寫|順便|並)|(?:\s*＋\s*)(?=完成|遮住|寫|拍|一併|並|再))/)
     .map(s => s.trim().replace(/^[，、。；]+|[。；]+$/g, ''))
     .filter(Boolean);
   return parts.length ? parts : [raw];
@@ -106,7 +106,7 @@ function pickRelevantReminders(dayTasks, weaknesses, hasDictation) {
     const byId = taskIds.some(tid => String(w.linkedSchedule || '').includes(tid));
     const bySubj = subjectIds.has(w.subjectId);
     if (byId || bySubj) {
-      matched.push({ ...w, priorityScore: byId ? 2 : 1 });
+      matched.push({ ...w, priorityScore: (byId ? 2 : 0) + (bySubj ? 1 : 0) });
     }
   }
   matched.sort((a, b) => b.priorityScore - a.priorityScore);
@@ -250,7 +250,7 @@ function render() {
                 )
                 .join('')}
             </div>
-            <div class="scratch-area" style="min-height:54px;">
+            <div class="scratch-area" style="min-height:36px;">
               算式／卡住題號筆記：
             </div>
           </div>
@@ -288,16 +288,15 @@ function render() {
   document.getElementById('printApp').innerHTML = `
     <div class="screen-bar no-print">
       <div class="bar-group">
-        <a class="bar-btn" href="./index.html#schedule">← 回到讀書桌</a>
-        <label for="selPrintDate" style="font-size:14px;font-weight:700;">選擇列印日期：</label>
-        <select id="selPrintDate" class="bar-select">${dateOptionsHtml}</select>
+        <a class="bar-btn" href="./index.html#schedule">← 回讀書桌</a>
+        <select id="selPrintDate" class="bar-select" aria-label="選擇列印日期">${dateOptionsHtml}</select>
         <label class="bar-check">
           <input type="checkbox" id="chkPractice" ${includePracticeBox ? 'checked' : ''} />
-          <span>附上默寫／算式欄</span>
+          <span>附默寫／算式欄</span>
         </label>
       </div>
       <div class="bar-group">
-        <button type="button" class="bar-btn primary" id="btnPrintNow">🖨️ 列印這張 A4 任務單</button>
+        <button type="button" class="bar-btn primary" id="btnPrintNow">🖨️ 列印 A4</button>
       </div>
     </div>
 
@@ -306,12 +305,12 @@ function render() {
         <div>
           <h1 class="sheet-title">${escapeHtml(data.meta.studentName || 'Jasmine')} 今日讀書任務單</h1>
           <div class="sheet-subtitle mono">
-            日期：${escapeHtml(selectedDate)}（星期${escapeHtml(wk)}） ｜ 距離第三次段考 ${diffDays} 天
+            日期：${escapeHtml(selectedDate)}（星期${escapeHtml(wk)}） · 離三段 ${diffDays} 天
           </div>
         </div>
         <div class="time-box mono">
-          <div>開始時間：_____ : _____　完成時間：_____ : _____</div>
-          <div>全部完成後：□ 已對答案紅筆訂正　□ 已拍照上傳驗收</div>
+          <div>開始 ____:____ ｜ 完成 ____:____</div>
+          <div>□ 已對答案紅筆訂正　□ 已拍照上傳驗收</div>
         </div>
       </header>
 
