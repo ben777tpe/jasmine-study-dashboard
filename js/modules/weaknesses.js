@@ -1,4 +1,4 @@
-import { ICONS, escapeHtml, getSubjectColor, statusBadgeHtml } from '../utils.js';
+import { ICONS, escapeHtml, formatInlineMd, getSubjectColor, statusBadgeHtml } from '../utils.js';
 
 export function renderWeaknessesModule(data, state) {
   const filter = state.weaknessFilter || 'all';
@@ -98,7 +98,7 @@ export function renderWeaknessesModule(data, state) {
           </div>
 
           <div>
-            <div class="weak-fix-text">${escapeHtml(w.tip)}</div>
+            <div class="weak-fix-text">${formatInlineMd(w.tip)}</div>
             ${
               w.linkedSchedule
                 ? `<button type="button" class="weak-schedule-link" data-go-module="schedule">排入課表：${escapeHtml(w.linkedSchedule)} →</button>`

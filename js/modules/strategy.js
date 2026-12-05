@@ -1,4 +1,4 @@
-import { escapeHtml, getSubjectColor } from '../utils.js';
+import { escapeHtml, formatInlineMd, getSubjectColor } from '../utils.js';
 
 export function renderStrategyModule(data) {
   const st = data.strategy || {};
@@ -85,8 +85,8 @@ export function renderStrategyModule(data) {
         </div>
         <div class="panel-body">
           <div class="milestone-grid">${milestoneHtml}</div>
-          <p class="strategy-prose">${escapeHtml(st.coreInsight || '')}</p>
-          ${st.latestNote ? `<div class="strategy-note-bar">${escapeHtml(st.latestNote)}</div>` : ''}
+          <p class="strategy-prose">${formatInlineMd(st.coreInsight || '')}</p>
+          ${st.latestNote ? `<div class="strategy-note-bar">${formatInlineMd(st.latestNote)}</div>` : ''}
         </div>
       </section>
 

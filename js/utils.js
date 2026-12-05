@@ -17,6 +17,12 @@ export function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+export function formatInlineMd(str) {
+  return escapeHtml(str)
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/`([^`]+)`/g, '<code class="inline-code mono">$1</code>');
+}
+
 export function formatDateLocal(d) {
   const y = d.getFullYear();
   const m = String(d.getMonth() + 1).padStart(2, '0');

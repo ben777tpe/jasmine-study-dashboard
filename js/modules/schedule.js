@@ -1,6 +1,7 @@
 import {
   ICONS,
   escapeHtml,
+  formatInlineMd,
   getTodayStr,
   getWeekdayLabel,
   getLocalUploads,
@@ -71,7 +72,7 @@ export function renderScheduleModule(data, state) {
                 }
               </div>
               <div class="row-title">${escapeHtml(t.title)}</div>
-              <div class="row-desc">${escapeHtml(t.pages)}</div>
+              <div class="row-desc">${formatInlineMd(t.pages)}</div>
               ${
                 t.feedback
                   ? `<div class="row-feedback ${effStatus === 'retry' ? 'is-retry' : ''}">批改紀錄：${escapeHtml(t.feedback)}</div>`
@@ -156,7 +157,7 @@ export function renderScheduleModule(data, state) {
           </td>
           <td>
             <div style="font-weight:700;color:var(--ink);margin-bottom:2px;">${escapeHtml(t.title)}</div>
-            <div style="font-size:14.5px;color:var(--ink-body);">${escapeHtml(t.pages)}</div>
+            <div style="font-size:14.5px;color:var(--ink-body);">${formatInlineMd(t.pages)}</div>
           </td>
           <td style="font-size:14px;color:var(--ink-muted);max-width:210px;">
             ${escapeHtml(t.reason || t.scheduleNote || '')}
