@@ -10,30 +10,48 @@
     "topTargetAvg": 87.17
   },
   "subjects": [
-    { "id": "science", "name": "理化", "textbook": "翰林版 Ch5–Ch6", "weight": 4, "prevScore": 77, "frontBenchmark": 87, "topBenchmark": 92, "targetScore": 87, "priority": "P0", "priorityLabel": "頭號突破", "status": "active", "note": "先穩 Ch5 溫度與熱計算，再攻 Ch6 原子與化學式" },
-    { "id": "chinese", "name": "國文", "textbook": "筆試優先（作文已超前標）", "weight": 5, "prevScore": 81, "frontBenchmark": 85, "topBenchmark": 86, "targetScore": 86, "priority": "P0", "priorityLabel": "重點修復", "status": "pending", "note": "作文 77 逼近頂標；全力補齊字音字形、注釋與閱讀細節" },
-    { "id": "english", "name": "英語", "textbook": "筆試文法與單字", "weight": 5, "prevScore": 88, "frontBenchmark": 90, "topBenchmark": 92, "targetScore": 92, "priority": "P1", "priorityLabel": "衝刺頂標", "status": "pending", "note": "英聽 100 滿分！穩住未來式文法與單字拼寫即可直上頂標" },
-    { "id": "math", "name": "數學", "textbook": "維持優勢手感", "weight": 6, "prevScore": 84, "frontBenchmark": 82, "topBenchmark": 86, "targetScore": 86, "priority": "CORE", "priorityLabel": "核心強項", "status": "pending", "note": "已超越前標、高於班均 +12.29 分，維持每日練習防粗心" },
-    { "id": "history", "name": "歷史", "textbook": "時間軸與因果整理", "weight": 1, "prevScore": 82, "frontBenchmark": 94, "topBenchmark": 96, "targetScore": 90, "priority": "P1", "priorityLabel": "考前衝刺", "status": "pending", "note": "考前兩週用年代脈絡表集中收割分數" },
+    { "id": "science", "name": "理化", "textbook": "自修 p.167–248 / 進階 p.207–304", "weight": 4, "prevScore": 77, "frontBenchmark": 87, "topBenchmark": 92, "targetScore": 87, "priority": "P0", "priorityLabel": "頭號突破", "status": "active", "note": "先補齊 Ch5 5-2～5-4 練習題，再推進 Ch6" },
+    { "id": "chinese", "name": "國文", "textbook": "筆試優先（作文已超前標）", "weight": 5, "prevScore": 81, "frontBenchmark": 85, "topBenchmark": 86, "targetScore": 86, "priority": "P0", "priorityLabel": "重點修復", "status": "pending", "note": "作文 77 逼近頂標；補齊字音字形、注釋與閱讀" },
+    { "id": "english", "name": "英語", "textbook": "筆試文法與單字", "weight": 5, "prevScore": 88, "frontBenchmark": 90, "topBenchmark": 92, "targetScore": 92, "priority": "P1", "priorityLabel": "衝刺頂標", "status": "pending", "note": "英聽 100 滿分；穩住文法與單字拼寫" },
+    { "id": "math", "name": "數學", "textbook": "維持優勢手感", "weight": 6, "prevScore": 84, "frontBenchmark": 82, "topBenchmark": 86, "targetScore": 86, "priority": "CORE", "priorityLabel": "核心強項", "status": "pending", "note": "已超越前標，維持每日練習防粗心" },
+    { "id": "history", "name": "歷史", "textbook": "時間軸與因果整理", "weight": 1, "prevScore": 82, "frontBenchmark": 94, "topBenchmark": 96, "targetScore": 90, "priority": "P1", "priorityLabel": "考前衝刺", "status": "pending", "note": "考前兩週集中整理年代脈絡" },
     { "id": "civics", "name": "公民", "textbook": "觀念比較表", "weight": 1, "prevScore": 84, "frontBenchmark": 94, "topBenchmark": 96, "targetScore": 92, "priority": "P1", "priorityLabel": "考前衝刺", "status": "pending", "note": "釐清專有名詞與實例對應" },
-    { "id": "geography", "name": "地理", "textbook": "圖表判讀強化", "weight": 1, "prevScore": 72, "frontBenchmark": 76, "topBenchmark": 82, "targetScore": 80, "priority": "P2", "priorityLabel": "穩健拉升", "status": "pending", "note": "搭配地圖與區域特徵對照記憶" }
+    { "id": "geography", "name": "地理", "textbook": "圖表判讀強化", "weight": 1, "prevScore": 72, "frontBenchmark": 76, "topBenchmark": 82, "targetScore": 80, "priority": "P2", "priorityLabel": "穩健拉升", "status": "pending", "note": "搭配地圖與區域特徵對照" }
+  ],
+  "dailyPlan": [
+    { "id": "P01", "date": "2026-12-05", "weekday": "六", "subject": "理化", "unit": "5-1 溫度與溫度計", "task": "重算進階講義 p.215 溫標紅筆訂正題 ＋ 寫自修講義 p.170–171", "focus": "確認自製溫標比例換算不再出錯", "done": false },
+    { "id": "P02", "date": "2026-12-06", "weekday": "日", "subject": "理化", "unit": "5-2 熱量", "task": "寫自修講義 p.177–179 ＋ 進階講義 p.221–222（演練 28）", "focus": "熟練 H=m×s×ΔT 基礎計算", "done": false },
+    { "id": "P03", "date": "2026-12-07", "weekday": "一", "subject": "理化", "unit": "5-2 比熱基礎", "task": "寫自修講義 p.184–185（比熱基礎題）", "focus": "分辨比熱大小與溫度升降快慢", "done": false },
+    { "id": "P04", "date": "2026-12-08", "weekday": "二", "subject": "理化", "unit": "5-2 比熱進階", "task": "寫自修講義 p.186–187 ＋ 進階講義 p.232–234（演練 29 前半）", "focus": "T-t 加熱斜率圖判讀", "done": false },
+    { "id": "P05", "date": "2026-12-09", "weekday": "三", "subject": "理化", "unit": "5-2 熱平衡綜合", "task": "寫進階講義 p.235–237（熱平衡與圖表綜合題）", "focus": "H放 = H吸 + H散失 計算", "done": false },
+    { "id": "P06", "date": "2026-12-10", "weekday": "四", "subject": "理化", "unit": "5-3 熱對物質影響", "task": "寫自修講義 p.191–193（三態變化與 4°C 水）", "focus": "熔點沸點水平線段與 0~4°C 水密度曲線", "done": false },
+    { "id": "P07", "date": "2026-12-11", "weekday": "五", "subject": "理化", "unit": "5-3 進階題", "task": "寫進階講義 p.245–249（演練 30）", "focus": "雙金屬片彎曲方向與歷屆會考題", "done": false },
+    { "id": "P08", "date": "2026-12-12", "weekday": "六", "subject": "理化", "unit": "5-4 熱的傳播", "task": "寫自修講義 p.198–201 ＋ 進階講義 p.252–255（演練 31）", "focus": "傳導、對流、輻射與保溫瓶構造", "done": false },
+    { "id": "P09", "date": "2026-12-13", "weekday": "日", "subject": "理化", "unit": "Ch5 總驗收", "task": "寫自修講義 p.202–204（Ch5 自我評量）＋ 進階講義 p.256–257", "focus": "驗收 Ch5 全章掌握度", "done": false },
+    { "id": "P10", "date": "2026-12-15", "weekday": "二", "subject": "理化", "unit": "6-1 元素與化合物", "task": "寫自修講義 p.208–209 ＋ 進階講義 p.263–265（演練 32）", "focus": "純物質／混合物分辨與中文命名規則", "done": false },
+    { "id": "P11", "date": "2026-12-17", "weekday": "四", "subject": "理化", "unit": "6-2 常見元素", "task": "寫自修講義 p.215–218 ＋ 進階講義 p.272–275（演練 33）", "focus": "金屬／非金屬特性與元素符號大小寫", "done": false },
+    { "id": "P12", "date": "2026-12-20", "weekday": "日", "subject": "理化", "unit": "6-3 原子結構", "task": "寫自修講義 p.223–226 ＋ 進階講義 p.283–285（演練 34）", "focus": "質子、中子、電子與離子表格計算", "done": false },
+    { "id": "P13", "date": "2026-12-23", "weekday": "三", "subject": "理化", "unit": "6-4 週期表", "task": "寫自修講義 p.230–232 ＋ 進階講義 p.291–294（演練 35）", "focus": "同族元素性質（鹼金屬／鹼土／鹵素／鈍氣）", "done": false },
+    { "id": "P14", "date": "2026-12-26", "weekday": "六", "subject": "理化", "unit": "6-5 分子與化學式", "task": "寫自修講義 p.237–239 ＋ 進階講義 p.301–304（演練 36）", "focus": "常見分子、原子團與化學式讀寫", "done": false },
+    { "id": "P15", "date": "2026-12-27", "weekday": "日", "subject": "理化", "unit": "Ch6 總驗收", "task": "寫自修講義 p.240–241（Ch6 自我評量）＋ 跨科驗收 p.248", "focus": "驗收 Ch6 全章與跨科主題", "done": false }
   ],
   "units": [
-    { "id": "sci-5-1", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-1", "title": "溫度與溫度計", "schoolStatus": "已授課", "schedule": "12/05 (六)", "concepts": "溫度定量定義、液體（水銀／酒精）熱脹冷縮原理、攝氏溫標（0°C～100°C）、膨脹靈敏度：氣體＞液體＞固體。", "traps": "1. 裝滿水的錐形瓶受熱時，因玻璃先膨脹，細管水柱會「先降後升」（冷卻時先升後降）。\n2. 自製溫標換算要抓「（讀數－冰點）÷（沸點－冰點）」比例相等。", "stages": { "concept": true, "practice": false, "explain": false } },
-    { "id": "sci-5-2", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-2", "title": "熱量與比熱", "schoolStatus": "已小考", "schedule": "12/06 (日)", "concepts": "熱量單位（卡 cal）、核心公式 H = m × s × ΔT、水的比熱最大（1 cal/g·°C，難升難降）、海陸風成因、T-t 加熱圖斜率判讀、熱平衡（H放 = H吸 + H散失）。", "traps": "1. 同一穩定熱源加熱相同時間 → 吸收熱量必相同。\n2. 質量相同時，T-t 圖直線越陡（斜率越大）代表比熱越「小」。\n3. 熱平衡計算切勿漏掉「散失到空氣中的熱量」。", "stages": { "concept": true, "practice": false, "explain": false } },
-    { "id": "sci-5-3", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-3", "title": "熱對物質的影響", "schoolStatus": "本週進度", "schedule": "12/07–12/08", "concepts": "三態變化與吸放熱（熔化／汽化／昇華吸熱；凝固／凝結／凝華放熱）、蒸發 vs 沸騰、熱脹冷縮應用（鐵軌伸縮縫、複棒開關）、水的異常膨脹（4°C 密度最大）、硫酸銅（白→藍）與氯化亞鈷（藍→粉紅）檢驗水。", "traps": "1. 熔點與沸點時持續吸熱但「溫度維持不變」（圖形呈水平線段，兩態共存）。\n2. 0°C～4°C 水是「熱縮冷脹」，所以冬天湖面先結冰、湖底維持 4°C。\n3. 受熱膨脹時：質量不變、體積變大、密度變小。", "stages": { "concept": false, "practice": false, "explain": false } },
-    { "id": "sci-5-4", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-4", "title": "熱的傳播方式", "schoolStatus": "準備預習", "schedule": "12/09–12/10", "concepts": "傳導（固體主導，金屬＞液＞氣）、對流（流體熱升冷降，冷氣裝高處、暖氣裝低處）、輻射（不需介質，光速傳遞，黑粗易吸放、白亮易反射）、保溫瓶防三種傳熱構造。", "traps": "1. 保溫瓶「真空夾層」只能防止傳導與對流，無法防止輻射（防輻射靠鍍銀內壁反射）。\n2. 黑色粗糙表面不只吸收輻射快，「放出輻射（散熱）」也比較快。", "stages": { "concept": false, "practice": false, "explain": false } },
-    { "id": "sci-6-1", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-1", "title": "元素與化合物", "schoolStatus": "待授課", "schedule": "12/12–12/13", "concepts": "純物質分為「元素」與「化合物」；元素無法用普通化學方法再分解；化合物由兩種以上元素以固定比例結合，性質與原元素完全不同；元素中文命名部首規則（金／石／氵／气）。", "traps": "1. 食鹽水、空氣是「混合物」；水、食鹽（NaCl）才是「化合物」。\n2. 臭氧（O3）與氧氣（O2）都只含氧一種元素，屬於「元素」而非化合物。", "stages": { "concept": false, "practice": false, "explain": false } },
-    { "id": "sci-6-2", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-2", "title": "生活中常見的元素", "schoolStatus": "待授課", "schedule": "12/14–12/15", "concepts": "金屬（延展性佳、導電導熱，常溫唯一液態：汞 Hg）vs 非金屬（易碎、多不導電，常溫唯一液態：溴 Br，例外可導電：石墨 C）；常見元素符號與日常用途。", "traps": "1. 元素符號大小寫規定嚴格：第一字母大寫、第二字母小寫（Co 是鈷元素，CO 是一氧化碳化合物）。\n2. 石墨屬於非金屬（碳），但可以導電！", "stages": { "concept": false, "practice": false, "explain": false } },
-    { "id": "sci-6-3", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-3", "title": "物質結構與原子", "schoolStatus": "待授課", "schedule": "12/16–12/18", "concepts": "道耳頓原子說、原子構造：原子核（質子 p+、中子 n0）＋核外電子 e-；核心等式：原子序＝質子數＝電中性電子數；質量數＝質子數＋中子數；同位素概念。", "traps": "1. 原子質量幾乎集中在「原子核」，原子體積大小由「電子活動範圍」決定。\n2. 形成離子時只會增減「電子」，質子數（原子序）絕對不會改變。", "stages": { "concept": false, "practice": false, "explain": false } },
-    { "id": "sci-6-4", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-4", "title": "週期表", "schoolStatus": "待授課", "schedule": "12/19–12/21", "concepts": "現代週期表依「原子序（質子數）」遞增排列，共 7 週期（橫列）、18 族（縱行）；同族化學性質相似：第 1 族鹼金屬、第 2 族鹼土金屬、第 17 族鹵素、第 18 族鈍氣。", "traps": "1. 氫（H）雖排在第 1 族最上方，但它是「非金屬」，不屬於鹼金屬。\n2. 鹼金屬（鋰、鈉、鉀）活性極大，須儲存在礦物油中，遇水產生氫氣且呈鹼性。", "stages": { "concept": false, "practice": false, "explain": false } },
-    { "id": "sci-6-5", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-5", "title": "分子與化學式", "schoolStatus": "待授課", "schedule": "12/22–12/25", "concepts": "分子為表現物質化學性質的最小粒子；單原子分子（鈍氣 He, Ne, Ar）與雙原子分子（H2, O2, N2, Cl2）；化學式書寫規則與讀法（由右向左讀）。", "traps": "1. 係數與下標意義不同：2H2O 代表 2 個水分子，共含 4 個氫原子、2 個氧原子。\n2. 金屬（Fe, Cu）與離子化合物（NaCl）的化學式只表示組成比例，並非獨立分子。", "stages": { "concept": false, "practice": false, "explain": false } }
+    { "id": "sci-5-1", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-1", "title": "溫度與溫度計", "schoolStatus": "進階已寫", "schedule": "自修 p.167–171 ｜ 進階 p.207–216", "concepts": "溫度定量定義、液體熱脹冷縮、攝氏溫標（0°C～100°C）、膨脹靈敏度：氣體＞液體＞固體。", "traps": "1. 裝滿水的錐形瓶受熱時，因玻璃先膨脹，細管水柱「先降後升」。\n2. 自製溫標換算：抓（讀數－冰點）÷（沸點－冰點）比例相等（進階 p.215 重點）。", "stages": { "concept": true, "practice": true, "explain": false } },
+    { "id": "sci-5-2", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-2", "title": "熱量與比熱", "schoolStatus": "待寫題目", "schedule": "自修 p.172–187 ｜ 進階 p.217–237", "concepts": "熱量公式 H = m × s × ΔT、水比熱 1 最大（難升難降）、海陸風、T-t 加熱圖斜率、熱平衡 H放 = H吸 + H散失。", "traps": "1. 同熱源加熱同時間 → 吸熱相同。\n2. 質量相同時，T-t 圖線越陡代表比熱越「小」。\n3. 熱平衡勿漏算「散失熱量」。", "stages": { "concept": true, "practice": false, "explain": false } },
+    { "id": "sci-5-3", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-3", "title": "熱對物質的影響", "schoolStatus": "本週進度", "schedule": "自修 p.188–193 ｜ 進階 p.238–249", "concepts": "三態吸放熱、蒸發 vs 沸騰、雙金屬片、4°C 水密度最大、硫酸銅（白→藍）與氯化亞鈷（藍→粉紅）檢驗水。", "traps": "1. 熔點與沸點吸熱時「溫度不變」（水平線段，兩態共存）。\n2. 0°C～4°C 水為「熱縮冷脹」，湖面先結冰、湖底維持 4°C。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-5-4", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-4", "title": "熱的傳播方式", "schoolStatus": "筆記完成", "schedule": "自修 p.194–201 ｜ 進階 p.250–255", "concepts": "傳導（金屬＞液＞氣）、對流（熱升冷降）、輻射（不需介質光速傳遞）、保溫瓶防三種傳熱構造。", "traps": "1. 真空夾層防「傳導＋對流」，防輻射靠「鍍銀內壁」。\n2. 黑色粗糙表面不只吸熱快，散熱也快。", "stages": { "concept": true, "practice": false, "explain": false } },
+    { "id": "sci-6-1", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-1", "title": "元素與化合物", "schoolStatus": "待授課", "schedule": "自修 p.205–209 ｜ 進階 p.259–265", "concepts": "純物質分元素與化合物；化合物由兩種以上元素以固定比例結合；元素中文命名規則（金／石／氵／气）。", "traps": "1. 食鹽水、空氣是「混合物」；水、食鹽才是「化合物」。\n2. 臭氧（O3）與氧氣（O2）皆為「元素」。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-2", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-2", "title": "生活中常見的元素", "schoolStatus": "待授課", "schedule": "自修 p.210–218 ｜ 進階 p.266–275", "concepts": "金屬（液態汞 Hg）vs 非金屬（液態溴 Br，例外石墨 C 導電）；常見元素符號與用途。", "traps": "1. 元素符號第一字母大寫、第二字母小寫（Co 鈷 ≠ CO 一氧化碳）。\n2. 石墨是非金屬但可導電。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-3", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-3", "title": "物質結構與原子", "schoolStatus": "待授課", "schedule": "自修 p.219–226 ｜ 進階 p.276–285", "concepts": "原子核（質子 p+、中子 n0）＋電子 e-；原子序＝質子數＝電中性電子數；質量數＝質子數＋中子數。", "traps": "1. 原子質量集中在原子核，體積由電子活動範圍決定。\n2. 形成離子只增減電子，質子數絕不變。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-4", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-4", "title": "週期表", "schoolStatus": "待授課", "schedule": "自修 p.227–232 ｜ 進階 p.286–294", "concepts": "依原子序排列，7 週期 18 族；同族化性相似：鹼金屬、鹼土金屬、鹵素、鈍氣。", "traps": "1. 氫（H）在第 1 族但是「非金屬」，非鹼金屬。\n2. 鹼金屬儲放於礦物油中，遇水產生氫氣呈鹼性。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-5", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-5", "title": "分子與化學式", "schoolStatus": "待授課", "schedule": "自修 p.233–239 ｜ 進階 p.295–304", "concepts": "單原子分子（鈍氣）、雙原子分子（H2/O2/N2/Cl2）、原子團與化學式讀寫規則。", "traps": "1. 2H2O 代表 2 個水分子，共含 4 氫 2 氧。\n2. 金屬（Fe）與離子化合物（NaCl）非獨立分子。", "stages": { "concept": false, "practice": false, "explain": false } }
   ],
   "weaknesses": [
-    { "id": "W01", "subject": "理化", "unit": "5-2 熱量與比熱", "category": "圖表與公式陷阱", "tip": "T-t 加熱圖質量相同時，直線越陡代表比熱越「小」；熱平衡別漏算散失熱量。", "addedDate": "2026-12-05", "resolved": false },
-    { "id": "W02", "subject": "理化", "unit": "5-3 熱對物質的影響", "category": "觀念反直覺", "tip": "熔化與沸騰吸熱時「溫度不變」（水平線段）；0~4°C 水是熱縮冷脹，4°C 密度最大。", "addedDate": "2026-12-05", "resolved": false },
-    { "id": "W03", "subject": "理化", "unit": "5-4 熱的傳播方式", "category": "實驗原理陷阱", "tip": "保溫瓶真空夾層防「傳導＋對流」，防輻射靠「鍍銀內壁」；黑色表面吸熱快、散熱也快。", "addedDate": "2026-12-05", "resolved": false },
-    { "id": "W04", "subject": "理化", "unit": "6-3 物質結構與原子", "category": "微觀計算陷阱", "tip": "原子形成離子只會增減「電子」，質子數（原子序）絕對不變；質量數＝質子數＋中子數。", "addedDate": "2026-12-05", "resolved": false }
+    { "id": "W01", "subject": "理化", "unit": "5-1 溫度與溫度計（進階 p.215）", "category": "實作錯題", "tip": "自製溫標換算先畫兩條平行溫度計線，列比例（讀數－冰點）÷（沸點－冰點）相等，不要硬背公式。", "addedDate": "2026-12-05", "resolved": false },
+    { "id": "W02", "subject": "理化", "unit": "5-2 熱量與比熱", "category": "圖表與公式陷阱", "tip": "T-t 加熱圖質量相同時，直線越陡代表比熱越「小」；熱平衡別漏算散失熱量。", "addedDate": "2026-12-05", "resolved": false },
+    { "id": "W03", "subject": "理化", "unit": "5-3 熱對物質的影響", "category": "觀念反直覺", "tip": "熔化與沸騰吸熱時「溫度不變」（水平線段）；0~4°C 水是熱縮冷脹，4°C 密度最大。", "addedDate": "2026-12-05", "resolved": false },
+    { "id": "W04", "subject": "理化", "unit": "5-4 熱的傳播方式", "category": "實驗原理陷阱", "tip": "保溫瓶真空夾層防「傳導＋對流」，防輻射靠「鍍銀內壁」；黑色表面吸熱快、散熱也快。", "addedDate": "2026-12-05", "resolved": false },
+    { "id": "W05", "subject": "理化", "unit": "6-3 物質結構與原子", "category": "微觀計算陷阱", "tip": "原子形成離子只會增減「電子」，質子數（原子序）絕對不變；質量數＝質子數＋中子數。", "addedDate": "2026-12-05", "resolved": false }
   ],
   "dailyLogs": [
     { "id": "L14", "date": "2026-12-04", "weekday": "五", "subject": "理化", "content": "理化講義 5-3", "quiz": "", "done": false },
@@ -55,8 +73,8 @@
     {
       "id": "C01",
       "date": "2026-12-05",
-      "jasmineNote": "啟動第三次段考計畫，先看懂理化 Ch5–Ch6 全部 9 個小節要考什麼，覺得範圍清楚多了！",
-      "parentNote": "數學 84、英聽 100、作文 77 都很棒！這次我們不急，把理化一天一格慢慢打勾，爸爸媽媽都在旁邊當你的隊友。"
+      "jasmineNote": "已完成進階講義 5-1（p.207–216）與 5-4 筆記（p.250–251），準備從 5-1 溫標錯題與 5-2 熱量開始。",
+      "parentNote": "兩本講義的頁碼進度都排好了，寫完拍給爸爸核對錯題。"
     }
   ]
 }

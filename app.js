@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'jasmine_study_dashboard_v1';
+const STORAGE_KEY = 'jasmine_study_dashboard_v2';
 let state = null;
 let sciFilter = 'all';
 let logFilter = 'all';
@@ -9,7 +9,7 @@ function mountShell() {
     <header class="topbar">
       <div>
         <div class="brand-eyebrow">JASMINE</div>
-        <h1 class="brand-title">三段學習進度與考點追蹤</h1>
+        <h1 class="brand-title">三段學習進度與每日頁數任務</h1>
       </div>
       <div class="topbar-actions">
         <span class="loop-badge mono" id="countdownBadge">距三段 -- 天</span>
@@ -20,41 +20,41 @@ function mountShell() {
     </header>
 
     <div class="loop-banner">
-      <div class="loop-banner-text" id="bannerText">📌 載入今日待辦中...</div>
+      <div class="loop-banner-text" id="bannerText">📌 載入今日任務中...</div>
     </div>
 
     <section class="kpi-grid">
       <div class="kpi-card">
         <div>
+          <div class="kpi-label">每日頁數任務</div>
+          <div class="kpi-value mono" style="color:var(--emerald)" id="kpiPlanPct">0%</div>
+          <div class="kpi-sub" id="kpiPlanSub">0 / 15 天完成</div>
+        </div>
+        <svg class="ring-wrap" viewBox="0 0 64 64">
+          <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
+          <circle class="ring-fg" id="ringPlan" cx="32" cy="32" r="26" stroke="var(--emerald)" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+        </svg>
+      </div>
+      <div class="kpi-card">
+        <div>
           <div class="kpi-label">理化 Ch5–Ch6</div>
-          <div class="kpi-value mono" style="color:var(--emerald)" id="kpiSciPct">0%</div>
+          <div class="kpi-value mono" style="color:var(--cobalt)" id="kpiSciPct">0%</div>
           <div class="kpi-sub" id="kpiSciSub">0 / 9 單元完成</div>
         </div>
         <svg class="ring-wrap" viewBox="0 0 64 64">
           <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-          <circle class="ring-fg" id="ringSci" cx="32" cy="32" r="26" stroke="var(--emerald)" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
+          <circle class="ring-fg" id="ringSci" cx="32" cy="32" r="26" stroke="var(--cobalt)" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
         </svg>
       </div>
       <div class="kpi-card">
         <div>
           <div class="kpi-label">常錯考點解決率</div>
           <div class="kpi-value mono" style="color:var(--coral)" id="kpiWeakPct">0%</div>
-          <div class="kpi-sub" id="kpiWeakSub">已掌握 0 / 4 項</div>
+          <div class="kpi-sub" id="kpiWeakSub">已掌握 0 / 5 項</div>
         </div>
         <svg class="ring-wrap" viewBox="0 0 64 64">
           <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
           <circle class="ring-fg" id="ringWeak" cx="32" cy="32" r="26" stroke="var(--coral)" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
-        </svg>
-      </div>
-      <div class="kpi-card">
-        <div>
-          <div class="kpi-label">近期作業完成率</div>
-          <div class="kpi-value mono" style="color:var(--cobalt)" id="kpiLogPct">0%</div>
-          <div class="kpi-sub" id="kpiLogSub">0 / 14 項完成</div>
-        </div>
-        <svg class="ring-wrap" viewBox="0 0 64 64">
-          <circle class="ring-bg" cx="32" cy="32" r="26"></circle>
-          <circle class="ring-fg" id="ringLog" cx="32" cy="32" r="26" stroke="var(--cobalt)" stroke-dasharray="163.36" stroke-dashoffset="163.36"></circle>
         </svg>
       </div>
       <div class="kpi-card">
@@ -71,16 +71,26 @@ function mountShell() {
     </section>
 
     <nav class="nav-tabs" role="tablist">
-      <button class="tab-btn active" data-tab="science">🔬 理化 Ch5–Ch6 <span class="tab-count mono" id="tabSciCount">0/9</span></button>
-      <button class="tab-btn" data-tab="weakness">⚠️ 常錯考點 <span class="tab-count mono" id="tabWeakCount">0/4</span></button>
+      <button class="tab-btn active" data-tab="plan">📅 每日頁數任務 <span class="tab-count mono" id="tabPlanCount">0/15</span></button>
+      <button class="tab-btn" data-tab="science">🔬 理化 Ch5–Ch6 <span class="tab-count mono" id="tabSciCount">0/9</span></button>
+      <button class="tab-btn" data-tab="weakness">⚠️ 常錯考點 <span class="tab-count mono" id="tabWeakCount">0/5</span></button>
       <button class="tab-btn" data-tab="logs">📓 課堂與小考 <span class="tab-count mono" id="tabLogCount">0/14</span></button>
-      <button class="tab-btn" data-tab="overview">📊 各科目標與紀錄</button>
+      <button class="tab-btn" data-tab="overview">📊 各科目標</button>
     </nav>
 
-    <section class="panel active" id="panel-science">
+    <section class="panel active" id="panel-plan">
       <div class="section-card">
         <div class="section-header">
-          <h2 class="section-title">理化（翰林版）Ch5 溫度與熱 ＋ Ch6 物質的基本結構</h2>
+          <h2 class="section-title">每日指定教材與頁數（自修講義 ＋ 進階講義）</h2>
+        </div>
+        <div class="log-list" id="planList"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-science">
+      <div class="section-card">
+        <div class="section-header">
+          <h2 class="section-title">理化 Ch5 溫度與熱 ＋ Ch6 物質的基本結構</h2>
         </div>
         <div class="filter-row" id="sciFilters">
           <button class="chip active" data-filter="all">全部 9 單元</button>
@@ -204,6 +214,10 @@ function bindStaticEvents() {
     btn.addEventListener('click', () => setLogFilter(btn.dataset.filter, btn));
   });
 
+  document.getElementById('planList').addEventListener('change', e => {
+    const cb = e.target.closest('.plan-check');
+    if (cb) togglePlan(cb.dataset.plan);
+  });
   document.getElementById('unitList').addEventListener('click', e => {
     const btn = e.target.closest('.stage-btn');
     if (btn) toggleStage(btn.dataset.unit, btn.dataset.stage);
@@ -242,6 +256,14 @@ function setRing(id, pct) {
 }
 
 function renderAll() {
+  const planTotal = state.dailyPlan.length;
+  const planDone = state.dailyPlan.filter(p => p.done).length;
+  const planPct = planTotal ? Math.round((planDone / planTotal) * 100) : 0;
+  document.getElementById('kpiPlanPct').textContent = planPct + '%';
+  document.getElementById('kpiPlanSub').textContent = `${planDone} / ${planTotal} 天完成`;
+  document.getElementById('tabPlanCount').textContent = `${planDone}/${planTotal}`;
+  setRing('ringPlan', planPct);
+
   const sciUnits = state.units.filter(u => u.subjectId === 'science');
   const sciAvg = sciUnits.length ? Math.round(sciUnits.reduce((s, u) => s + unitPct(u), 0) / sciUnits.length) : 0;
   const sciDone = sciUnits.filter(u => unitPct(u) === 100).length;
@@ -260,13 +282,9 @@ function renderAll() {
 
   const logTotal = state.dailyLogs.length;
   const logDone = state.dailyLogs.filter(l => l.done).length;
-  const logPct = logTotal ? Math.round((logDone / logTotal) * 100) : 0;
-  document.getElementById('kpiLogPct').textContent = logPct + '%';
-  document.getElementById('kpiLogSub').textContent = `${logDone} / ${logTotal} 項完成`;
   document.getElementById('tabLogCount').textContent = `${logDone}/${logTotal}`;
-  setRing('ringLog', logPct);
 
-  const projected = (state.meta.baselineAvg + (sciAvg / 100) * 1.74 + (weakPct / 100) * 0.45).toFixed(2);
+  const projected = (state.meta.baselineAvg + (Math.max(sciAvg, planPct) / 100) * 1.74 + (weakPct / 100) * 0.45).toFixed(2);
   document.getElementById('kpiTargetVal').textContent = projected;
   const targetProgress = Math.min(100, Math.round(((projected - 80) / (state.meta.topTargetAvg - 80)) * 100));
   setRing('ringTarget', targetProgress);
@@ -274,21 +292,35 @@ function renderAll() {
   const diffDays = Math.max(0, Math.ceil((new Date(state.meta.examDate) - new Date()) / 86400000));
   document.getElementById('countdownBadge').textContent = `距三段 ${diffDays} 天`;
 
-  // Actionable focus bar: next unfinished unit + pending homework/quiz
-  const nextUnit = sciUnits.find(u => unitPct(u) < 100);
-  const pendingLogs = state.dailyLogs.filter(l => !l.done);
-  const pendingQuizzes = pendingLogs.filter(l => l.quiz).map(l => `${l.subject}（${l.quiz}）`);
+  const nextTask = state.dailyPlan.find(p => !p.done);
+  const pendingQuizzes = state.dailyLogs.filter(l => !l.done && l.quiz).map(l => `${l.subject}（${l.quiz}）`);
   const parts = [];
-  if (nextUnit) parts.push(`下一個理化進度：${nextUnit.code} ${nextUnit.title}（目前 ${unitPct(nextUnit)}%）`);
-  if (pendingQuizzes.length) parts.push(`近期小考：${pendingQuizzes.join('、')}`);
-  else if (pendingLogs.length) parts.push(`待完成作業：${pendingLogs.length} 項`);
-  document.getElementById('bannerText').textContent = parts.length ? `📌 ${parts.join(' ｜ ')}` : '✅ 目前進度已全數完成';
+  if (nextTask) parts.push(`下一步（${nextTask.date.slice(5)}）：${nextTask.task}`);
+  if (pendingQuizzes.length) parts.push(`小考：${pendingQuizzes.join('、')}`);
+  document.getElementById('bannerText').textContent = parts.length ? `📌 ${parts.join(' ｜ ')}` : '✅ 目前排程已全部完成';
 
+  renderPlan();
   renderSubjects(sciAvg);
   renderUnits();
   renderWeaknesses();
   renderLogs();
   renderCheckins();
+}
+
+function renderPlan() {
+  const list = document.getElementById('planList');
+  list.innerHTML = state.dailyPlan.map(p => `<div class="log-item ${p.done ? 'done' : ''}">
+    <div class="log-left">
+      <input type="checkbox" class="log-check plan-check" data-plan="${p.id}" ${p.done ? 'checked' : ''} />
+      <div>
+        <div style="font-weight:800;${p.done ? 'text-decoration:line-through;color:var(--ink-light);' : ''}">
+          <span class="badge badge-p0" style="margin-right:8px;">${p.date.slice(5)} (${p.weekday})</span>${p.unit}
+        </div>
+        <div style="margin-top:5px;font-weight:700;color:var(--ink);">${p.task}</div>
+        <div style="margin-top:3px;color:var(--ink-muted);font-size:14px !important;">重點：${p.focus}</div>
+      </div>
+    </div>
+  </div>`).join('');
 }
 
 function renderSubjects(sciAvg) {
@@ -333,10 +365,10 @@ function renderUnits() {
           <span class="unit-code mono">${u.code}</span>
           <span class="unit-title">${u.title}</span>
           <span class="badge badge-p2">${u.schoolStatus}</span>
-          <span style="color:var(--ink-light);font-size:14px;">${u.schedule}</span>
         </div>
         <div class="unit-pct mono">${pct}%</div>
       </div>
+      <div style="font-size:14.5px;font-weight:700;color:var(--cobalt);margin-bottom:8px;">📖 ${u.schedule}</div>
       <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
       <div class="stage-row">
         <button class="stage-btn ${u.stages.concept ? 'checked' : ''}" data-unit="${u.id}" data-stage="concept"><span>① 觀念讀懂</span><span class="mono">30% ${u.stages.concept ? '✓' : ''}</span></button>
@@ -390,6 +422,13 @@ function renderCheckins() {
     ${c.jasmineNote ? `<div style="margin-bottom:6px;"><strong>Jasmine：</strong>${c.jasmineNote}</div>` : ''}
     ${c.parentNote ? `<div style="color:var(--emerald-dark);"><strong>爸爸 / 媽媽：</strong>${c.parentNote}</div>` : ''}
   </div>`).join('');
+}
+
+function togglePlan(id) {
+  const p = state.dailyPlan.find(x => x.id === id);
+  if (!p) return;
+  p.done = !p.done;
+  saveState(p.done ? `已完成 ${p.date.slice(5)}：${p.unit}` : `已取消勾選`);
 }
 
 function toggleStage(unitId, stageKey) {
