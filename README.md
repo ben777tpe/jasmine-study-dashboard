@@ -1,2 +1,8 @@
-# jasmine-study-dashboard
-Jasmine's Learning Studio — Interactive Study Progress Dashboard
+# Jasmine's Learning Studio｜互動式學習進度儀表板
+
+專為 **Jasmine** 與家人打造的去識別化、資料驅動互動學習進度儀表板。
+
+## 特色
+- **三階驗收進步 %**：每個單元採 `① 觀念讀懂 (30%)` → `② 經典題實作 (40%)` → `③ 錯題講出原因 (30%)`，即時連動圓環與總進度條。
+- **三方同頻正向循環**：支援切換「Jasmine 模式」與「爸媽應援模式」，搭配弱點排雷戰情室、去識別化每日課堂進度與親子正向回饋牆。
+- **資料與介面分離**：所有學科章節、弱點與每日進度皆集中於 `data.json`，日後擴充國文、英文、數學、社會只需更新 `data.json` 即可。

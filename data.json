@@ -1,0 +1,62 @@
+{
+  "meta": {
+    "studentName": "Jasmine",
+    "termTitle": "八年級上學期・第三次段考",
+    "examDate": "2027-01-13",
+    "lastUpdated": "2026-12-05",
+    "baselineAvg": 82.39,
+    "frontTargetAvg": 84.78,
+    "stage1TargetAvg": 85.22,
+    "topTargetAvg": 87.17
+  },
+  "subjects": [
+    { "id": "science", "name": "理化", "textbook": "翰林版 Ch5–Ch6", "weight": 4, "prevScore": 77, "frontBenchmark": 87, "topBenchmark": 92, "targetScore": 87, "priority": "P0", "priorityLabel": "頭號突破", "status": "active", "note": "先穩 Ch5 溫度與熱計算，再攻 Ch6 原子與化學式" },
+    { "id": "chinese", "name": "國文", "textbook": "筆試優先（作文已超前標）", "weight": 5, "prevScore": 81, "frontBenchmark": 85, "topBenchmark": 86, "targetScore": 86, "priority": "P0", "priorityLabel": "重點修復", "status": "pending", "note": "作文 77 逼近頂標；全力補齊字音字形、注釋與閱讀細節" },
+    { "id": "english", "name": "英語", "textbook": "筆試文法與單字", "weight": 5, "prevScore": 88, "frontBenchmark": 90, "topBenchmark": 92, "targetScore": 92, "priority": "P1", "priorityLabel": "衝刺頂標", "status": "pending", "note": "英聽 100 滿分！穩住未來式文法與單字拼寫即可直上頂標" },
+    { "id": "math", "name": "數學", "textbook": "維持優勢手感", "weight": 6, "prevScore": 84, "frontBenchmark": 82, "topBenchmark": 86, "targetScore": 86, "priority": "CORE", "priorityLabel": "核心強項", "status": "pending", "note": "已超越前標、高於班均 +12.29 分，維持每日練習防粗心" },
+    { "id": "history", "name": "歷史", "textbook": "時間軸與因果整理", "weight": 1, "prevScore": 82, "frontBenchmark": 94, "topBenchmark": 96, "targetScore": 90, "priority": "P1", "priorityLabel": "考前衝刺", "status": "pending", "note": "考前兩週用年代脈絡表集中收割分數" },
+    { "id": "civics", "name": "公民", "textbook": "觀念比較表", "weight": 1, "prevScore": 84, "frontBenchmark": 94, "topBenchmark": 96, "targetScore": 92, "priority": "P1", "priorityLabel": "考前衝刺", "status": "pending", "note": "釐清專有名詞與實例對應" },
+    { "id": "geography", "name": "地理", "textbook": "圖表判讀強化", "weight": 1, "prevScore": 72, "frontBenchmark": 76, "topBenchmark": 82, "targetScore": 80, "priority": "P2", "priorityLabel": "穩健拉升", "status": "pending", "note": "搭配地圖與區域特徵對照記憶" }
+  ],
+  "units": [
+    { "id": "sci-5-1", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-1", "title": "溫度與溫度計", "schoolStatus": "已授課", "schedule": "12/05 (六)", "concepts": "溫度定量定義、液體（水銀／酒精）熱脹冷縮原理、攝氏溫標（0°C～100°C）、膨脹靈敏度：氣體＞液體＞固體。", "traps": "1. 裝滿水的錐形瓶受熱時，因玻璃先膨脹，細管水柱會「先降後升」（冷卻時先升後降）。\n2. 自製溫標換算要抓「（讀數－冰點）÷（沸點－冰點）」比例相等。", "stages": { "concept": true, "practice": false, "explain": false } },
+    { "id": "sci-5-2", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-2", "title": "熱量與比熱", "schoolStatus": "已小考", "schedule": "12/06 (日)", "concepts": "熱量單位（卡 cal）、核心公式 H = m × s × ΔT、水的比熱最大（1 cal/g·°C，難升難降）、海陸風成因、T-t 加熱圖斜率判讀、熱平衡（H放 = H吸 + H散失）。", "traps": "1. 同一穩定熱源加熱相同時間 → 吸收熱量必相同。\n2. 質量相同時，T-t 圖直線越陡（斜率越大）代表比熱越「小」。\n3. 熱平衡計算切勿漏掉「散失到空氣中的熱量」。", "stages": { "concept": true, "practice": false, "explain": false } },
+    { "id": "sci-5-3", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-3", "title": "熱對物質的影響", "schoolStatus": "本週進度", "schedule": "12/07–12/08", "concepts": "三態變化與吸放熱（熔化／汽化／昇華吸熱；凝固／凝結／凝華放熱）、蒸發 vs 沸騰、熱脹冷縮應用（鐵軌伸縮縫、複棒開關）、水的異常膨脹（4°C 密度最大）、硫酸銅（白→藍）與氯化亞鈷（藍→粉紅）檢驗水。", "traps": "1. 熔點與沸點時持續吸熱但「溫度維持不變」（圖形呈水平線段，兩態共存）。\n2. 0°C～4°C 水是「熱縮冷脹」，所以冬天湖面先結冰、湖底維持 4°C。\n3. 受熱膨脹時：質量不變、體積變大、密度變小。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-5-4", "subjectId": "science", "chapter": "第 5 章：溫度與熱", "code": "5-4", "title": "熱的傳播方式", "schoolStatus": "準備預習", "schedule": "12/09–12/10", "concepts": "傳導（固體主導，金屬＞液＞氣）、對流（流體熱升冷降，冷氣裝高處、暖氣裝低處）、輻射（不需介質，光速傳遞，黑粗易吸放、白亮易反射）、保溫瓶防三種傳熱構造。", "traps": "1. 保溫瓶「真空夾層」只能防止傳導與對流，無法防止輻射（防輻射靠鍍銀內壁反射）。\n2. 黑色粗糙表面不只吸收輻射快，「放出輻射（散熱）」也比較快。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-1", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-1", "title": "元素與化合物", "schoolStatus": "待授課", "schedule": "12/12–12/13", "concepts": "純物質分為「元素」與「化合物」；元素無法用普通化學方法再分解；化合物由兩種以上元素以固定比例結合，性質與原元素完全不同；元素中文命名部首規則（金／石／氵／气）。", "traps": "1. 食鹽水、空氣是「混合物」；水、食鹽（NaCl）才是「化合物」。\n2. 臭氧（O3）與氧氣（O2）都只含氧一種元素，屬於「元素」而非化合物。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-2", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-2", "title": "生活中常見的元素", "schoolStatus": "待授課", "schedule": "12/14–12/15", "concepts": "金屬（延展性佳、導電導熱，常溫唯一液態：汞 Hg）vs 非金屬（易碎、多不導電，常溫唯一液態：溴 Br，例外可導電：石墨 C）；常見元素符號與日常用途。", "traps": "1. 元素符號大小寫規定嚴格：第一字母大寫、第二字母小寫（Co 是鈷元素，CO 是一氧化碳化合物）。\n2. 石墨屬於非金屬（碳），但可以導電！", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-3", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-3", "title": "物質結構與原子", "schoolStatus": "待授課", "schedule": "12/16–12/18", "concepts": "道耳頓原子說、原子構造：原子核（質子 p+、中子 n0）＋核外電子 e-；核心等式：原子序＝質子數＝電中性電子數；質量數＝質子數＋中子數；同位素概念。", "traps": "1. 原子質量幾乎集中在「原子核」，原子體積大小由「電子活動範圍」決定。\n2. 形成離子時只會增減「電子」，質子數（原子序）絕對不會改變。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-4", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-4", "title": "週期表", "schoolStatus": "待授課", "schedule": "12/19–12/21", "concepts": "現代週期表依「原子序（質子數）」遞增排列，共 7 週期（橫列）、18 族（縱行）；同族化學性質相似：第 1 族鹼金屬、第 2 族鹼土金屬、第 17 族鹵素、第 18 族鈍氣。", "traps": "1. 氫（H）雖排在第 1 族最上方，但它是「非金屬」，不屬於鹼金屬。\n2. 鹼金屬（鋰、鈉、鉀）活性極大，須儲存在礦物油中，遇水產生氫氣且呈鹼性。", "stages": { "concept": false, "practice": false, "explain": false } },
+    { "id": "sci-6-5", "subjectId": "science", "chapter": "第 6 章：物質的基本結構", "code": "6-5", "title": "分子與化學式", "schoolStatus": "待授課", "schedule": "12/22–12/25", "concepts": "分子為表現物質化學性質的最小粒子；單原子分子（鈍氣 He, Ne, Ar）與雙原子分子（H2, O2, N2, Cl2）；化學式書寫規則與讀法（由右向左讀）。", "traps": "1. 係數與下標意義不同：2H2O 代表 2 個水分子，共含 4 個氫原子、2 個氧原子。\n2. 金屬（Fe, Cu）與離子化合物（NaCl）的化學式只表示組成比例，並非獨立分子。", "stages": { "concept": false, "practice": false, "explain": false } }
+  ],
+  "weaknesses": [
+    { "id": "W01", "subject": "理化", "unit": "5-2 熱量與比熱", "category": "圖表與公式陷阱", "tip": "T-t 加熱圖質量相同時，直線越陡代表比熱越「小」；熱平衡別漏算散失熱量。", "addedDate": "2026-12-05", "resolved": false },
+    { "id": "W02", "subject": "理化", "unit": "5-3 熱對物質的影響", "category": "觀念反直覺", "tip": "熔化與沸騰吸熱時「溫度不變」（水平線段）；0~4°C 水是熱縮冷脹，4°C 密度最大。", "addedDate": "2026-12-05", "resolved": false },
+    { "id": "W03", "subject": "理化", "unit": "5-4 熱的傳播方式", "category": "實驗原理陷阱", "tip": "保溫瓶真空夾層防「傳導＋對流」，防輻射靠「鍍銀內壁」；黑色表面吸熱快、散熱也快。", "addedDate": "2026-12-05", "resolved": false },
+    { "id": "W04", "subject": "理化", "unit": "6-3 物質結構與原子", "category": "微觀計算陷阱", "tip": "原子形成離子只會增減「電子」，質子數（原子序）絕對不變；質量數＝質子數＋中子數。", "addedDate": "2026-12-05", "resolved": false }
+  ],
+  "dailyLogs": [
+    { "id": "L14", "date": "2026-12-04", "weekday": "五", "subject": "理化", "content": "理化講義 5-3", "quiz": "", "done": false },
+    { "id": "L13", "date": "2026-12-04", "weekday": "五", "subject": "國文", "content": "國文講義 L7 全", "quiz": "考國文 L7 注釋", "done": false },
+    { "id": "L12", "date": "2026-12-04", "weekday": "五", "subject": "數學", "content": "數學講義 p.152–p.154", "quiz": "", "done": false },
+    { "id": "L11", "date": "2026-12-03", "weekday": "四", "subject": "理化", "content": "理化講義 5-2", "quiz": "考理化講義 P.111、P.116", "done": true },
+    { "id": "L10", "date": "2026-12-03", "weekday": "四", "subject": "英文", "content": "英文講義 P.162–163", "quiz": "考單字書 Unit 35 全及未來式文法卷", "done": true },
+    { "id": "L09", "date": "2026-12-03", "weekday": "四", "subject": "國文", "content": "國文習作＋講義 L7", "quiz": "考國文 L7 卷", "done": true },
+    { "id": "L08", "date": "2026-12-03", "weekday": "四", "subject": "數學", "content": "數學講義 p.149–p.151", "quiz": "", "done": true },
+    { "id": "L07", "date": "2026-12-02", "weekday": "三", "subject": "英文", "content": "英文講義 P.158–161", "quiz": "", "done": true },
+    { "id": "L06", "date": "2026-12-02", "weekday": "三", "subject": "數學", "content": "數學講義 p.146–p.148", "quiz": "", "done": true },
+    { "id": "L05", "date": "2026-12-01", "weekday": "二", "subject": "英文", "content": "英文講義 P.154–157", "quiz": "預告週五考單字書 Unit 35 全", "done": true },
+    { "id": "L04", "date": "2026-12-01", "weekday": "二", "subject": "國文", "content": "訂正國文段考卷全", "quiz": "", "done": true },
+    { "id": "L03", "date": "2026-12-01", "weekday": "二", "subject": "數學", "content": "數學講義 p.144–p.145", "quiz": "", "done": true },
+    { "id": "L02", "date": "2026-11-30", "weekday": "一", "subject": "國文", "content": "訂正月考卷", "quiz": "", "done": true },
+    { "id": "L01", "date": "2026-11-27", "weekday": "五", "subject": "數學", "content": "訂正段考、講義 p.140–p.142", "quiz": "", "done": true }
+  ],
+  "checkins": [
+    {
+      "id": "C01",
+      "date": "2026-12-05",
+      "jasmineNote": "啟動第三次段考計畫，先看懂理化 Ch5–Ch6 全部 9 個小節要考什麼，覺得範圍清楚多了！",
+      "parentNote": "數學 84、英聽 100、作文 77 都很棒！這次我們不急，把理化一天一格慢慢打勾，爸爸媽媽都在旁邊當你的隊友。"
+    }
+  ]
+}
