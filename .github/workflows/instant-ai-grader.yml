@@ -1,0 +1,45 @@
+name: Instant AI Exam & Homework Grader
+
+on:
+  push:
+    paths:
+      - 'submissions/**/*.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  grade-and-replan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run Gemini Vision Grader & Dynamic Rescheduler
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          DASHBOARD_DATA_PATH: data.json
+          SUBMISSIONS_DIR: submissions
+        run: |
+          python3 scripts/grade_submission.py
+
+      - name: Commit & Push Updated Weaknesses and Plan
+        run: |
+          git config user.name "Jasmine AI Study Coach"
+          git config user.email "actions@github.com"
+          git add data.json submissions/
+          if git diff --staged --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "ai-coach: instant grade, update weakness tips & rebalance schedule [skip ci]"
+            git pull --rebase origin main
+            git push origin main
+          fi
