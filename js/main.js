@@ -7,21 +7,23 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   showToast
-} from './utils.js?v=7.8';
-import { renderScheduleModule } from './modules/schedule.js?v=7.8';
-import { renderStrategyModule } from './modules/strategy.js?v=7.8';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=7.8';
-import { renderSubjectsModule } from './modules/subjects.js?v=7.8';
+} from './utils.js?v=7.9';
+import { renderScheduleModule } from './modules/schedule.js?v=7.9';
+import { renderStrategyModule } from './modules/strategy.js?v=7.9';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=7.9';
+import { renderSubjectsModule } from './modules/subjects.js?v=7.9';
 import {
   renderUploadModal,
   renderSettingsModal,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=7.8';
+} from './modules/upload.js?v=7.9';
 
 const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
+const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
 
 let data = null;
+let lastSyncSignature = '';
 
 const state = {
   activeModule: 'schedule',
@@ -38,8 +40,7 @@ const state = {
   selectedFiles: [],
   uploadPreset: { subjectId: 'science', type: 'homework', target: '' },
   isUploading: false,
-  watchingSubId: null,
-  watchPollCount: 0
+  watchingSubId: null
 };
 
 function syncModuleFromHash() {
@@ -57,8 +58,62 @@ function setModule(modName) {
   render();
 }
 
-async function loadAllModules() {
+/**
+ * 直接向 GitHub API 讀取今日最新上傳清單（繞過 GitHub Pages 45～60 秒靜態部署延遲），
+ * 讓手機一拍完上傳，電腦版網頁幾秒內就自動同步變成「✓ OK」！
+ */
+async function fetchLiveTodaySubmissions(existingSubs = []) {
+  const todayStr = getTodayStr();
+  try {
+    const res = await fetch(`${PUBLIC_REPO_API}/contents/submissions/${todayStr}?t=${Date.now()}`, {
+      headers: { Accept: 'application/vnd.github+json' },
+      cache: 'no-store'
+    });
+    if (!res.ok) return existingSubs;
+    const files = await res.json();
+    if (!Array.isArray(files)) return existingSubs;
+
+    const jsonFiles = files.filter(f => f.name && f.name.endsWith('.json') && f.download_url);
+    if (!jsonFiles.length) return existingSubs;
+
+    const fetched = await Promise.all(
+      jsonFiles.map(async jf => {
+        try {
+          const r = await fetch(`${jf.download_url}?t=${Date.now()}`, { cache: 'no-store' });
+          return r.ok ? await r.json() : null;
+        } catch (_) {
+          return null;
+        }
+      })
+    );
+
+    const byId = new Map();
+    for (const item of existingSubs) {
+      if (item && item.id) byId.set(item.id, item);
+    }
+    for (const item of fetched) {
+      if (item && item.id) {
+        const prev = byId.get(item.id);
+        // Prefer graded feedback if already present
+        if (prev && prev.feedback && !item.feedback) {
+          byId.set(item.id, prev);
+        } else {
+          byId.set(item.id, item);
+        }
+      }
+    }
+    return [...byId.values()].sort((a, b) =>
+      String(b.uploadedAt || '').localeCompare(String(a.uploadedAt || ''))
+    );
+  } catch (_) {
+    return existingSubs;
+  }
+}
+
+async function loadAllModules(includeLiveApi = true) {
   const bust = Date.now();
+  let bundle = null;
+
   try {
     const [metaRes, schedRes, stratRes, weakRes, subjRes] = await Promise.all([
       fetch(`./data/meta.json?t=${bust}`, { cache: 'no-store' }),
@@ -76,7 +131,7 @@ async function loadAllModules() {
         weakRes.json(),
         subjRes.json()
       ]);
-      return {
+      bundle = {
         meta,
         weeklyQuizzes: sched.weeklyQuizzes || [],
         dailyTasks: sched.dailyTasks || [],
@@ -91,49 +146,61 @@ async function loadAllModules() {
     }
   } catch (_) {}
 
-  const fallback = await fetch(`./data.json?t=${bust}`, { cache: 'no-store' });
-  if (!fallback.ok) throw new Error(`HTTP ${fallback.status}`);
-  return fallback.json();
+  if (!bundle) {
+    const fallback = await fetch(`./data.json?t=${bust}`, { cache: 'no-store' });
+    if (!fallback.ok) throw new Error(`HTTP ${fallback.status}`);
+    bundle = await fallback.json();
+  }
+
+  if (includeLiveApi) {
+    bundle.submissions = await fetchLiveTodaySubmissions(bundle.submissions || []);
+  }
+  return bundle;
+}
+
+function computeSignature(d) {
+  if (!d) return '';
+  const taskSig = (d.dailyTasks || []).map(t => `${t.id}:${t.status}:${t.feedback || ''}`).join('|');
+  const subSig = (d.submissions || []).map(s => `${s.id}:${s.status}:${s.feedback || ''}`).join('|');
+  return `${taskSig}##${subSig}`;
+}
+
+async function syncCloudNow(manual = false) {
+  // Don't disrupt open modals while user is typing/selecting files
+  if (!manual && (state.uploadModalOpen || state.settingsModalOpen || state.isUploading)) return;
+  try {
+    const fresh = await loadAllModules(true);
+    const newSig = computeSignature(fresh);
+    const changed = newSig !== lastSyncSignature;
+    data = fresh;
+    lastSyncSignature = newSig;
+
+    // Clean up local uploads that are already persisted in remote submissions
+    const remoteIds = new Set((fresh.submissions || []).map(s => s.id));
+    if (remoteIds.size) {
+      const remainingLocal = getLocalUploads().filter(u => !remoteIds.has(u.id));
+      localStorage.setItem(LOCAL_UPLOADS_KEY, JSON.stringify(remainingLocal));
+    }
+
+    if (changed || manual) {
+      state.watchingSubId = null;
+      render();
+      if (manual) showToast('✓ 已同步最新進度');
+    }
+  } catch (_) {}
 }
 
 function startLiveGradingWatch(subId) {
   state.watchingSubId = subId;
-  state.watchPollCount = 0;
   render();
-  clearInterval(window.__gradingPollTimer);
-  window.__gradingPollTimer = setInterval(() => checkLiveGradingResult(false), 6000);
-}
-
-async function checkLiveGradingResult(manual = false) {
-  if (!state.watchingSubId && !manual) return;
-  state.watchPollCount += 1;
-  try {
-    const fresh = await loadAllModules();
-    const matched = (fresh.submissions || []).find(
-      s => (!state.watchingSubId || s.id === state.watchingSubId) && s.status !== 'pending_review'
-    );
-    if (matched) {
-      data = fresh;
-      const updatedLocal = getLocalUploads().filter(u => u.id !== matched.id);
-      localStorage.setItem(LOCAL_UPLOADS_KEY, JSON.stringify(updatedLocal));
-      clearInterval(window.__gradingPollTimer);
-      state.watchingSubId = null;
-      render();
-      showToast('批改完成，進度與弱點已更新', 4500);
-      return;
-    }
-    if (manual) {
-      data = fresh;
-      render();
-      showToast('已同步最新雲端資料');
-    }
-  } catch (_) {}
-
-  if (state.watchPollCount >= 20) {
-    clearInterval(window.__gradingPollTimer);
-    state.watchingSubId = null;
-    render();
-  }
+  // Poll a few times over the next minute to pick up AI feedback once GitHub Actions finishes
+  let count = 0;
+  clearInterval(window.__liveSyncTimerFast);
+  window.__liveSyncTimerFast = setInterval(async () => {
+    count += 1;
+    await syncCloudNow(false);
+    if (count >= 10) clearInterval(window.__liveSyncTimerFast);
+  }, 8000);
 }
 
 function openUploadModal(subjectId = 'science', type = 'homework', target = '') {
@@ -184,6 +251,9 @@ function render() {
           </div>
         </div>
         <div class="header-actions">
+          <button type="button" class="btn btn-subtle" id="btnTopSync" title="立即同步手機上傳進度">
+            ${ICONS.refresh} 同步
+          </button>
           <a class="btn btn-subtle" href="./print-today.html">
             ${ICONS.printer} 列印今日單
           </a>
@@ -217,17 +287,6 @@ function render() {
         </button>
       </nav>
 
-      ${
-        state.watchingSubId
-          ? `
-        <div class="live-notice">
-          <span>正在批改剛傳上來的照片，改完會自動更新課表與弱點...</span>
-          <button type="button" class="btn btn-subtle btn-sm" id="btnPollNow">${ICONS.refresh} 檢查結果</button>
-        </div>
-      `
-          : ''
-      }
-
       <main>${moduleViewHtml}</main>
     </div>
 
@@ -239,6 +298,8 @@ function render() {
 }
 
 function bindEvents() {
+  document.getElementById('btnTopSync')?.addEventListener('click', () => syncCloudNow(true));
+
   document.getElementById('btnTopUpload')?.addEventListener('click', () => {
     const defaultSubj = state.activeModule === 'subjects' ? state.selectedSubjectId : 'science';
     openUploadModal(defaultSubj, 'homework', '');
@@ -249,8 +310,7 @@ function bindEvents() {
     render();
   });
 
-  document.getElementById('btnPollNow')?.addEventListener('click', () => checkLiveGradingResult(true));
-  document.getElementById('btnRefreshCloud')?.addEventListener('click', () => checkLiveGradingResult(true));
+  document.getElementById('btnRefreshCloud')?.addEventListener('click', () => syncCloudNow(true));
 
   document.querySelectorAll('[data-go-module]').forEach(btn => {
     btn.addEventListener('click', () => setModule(btn.dataset.goModule));
@@ -376,6 +436,12 @@ window.addEventListener('hashchange', () => {
   if (data) render();
 });
 
+// 切換回分頁或視窗聚焦時自動秒級同步手機上傳結果
+window.addEventListener('focus', () => syncCloudNow(false));
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') syncCloudNow(false);
+});
+
 window.addEventListener('keydown', ev => {
   if (ev.key === 'Escape') {
     if (state.uploadModalOpen) {
@@ -391,8 +457,13 @@ window.addEventListener('keydown', ev => {
 async function init() {
   syncModuleFromHash();
   try {
-    data = await loadAllModules();
+    data = await loadAllModules(true);
+    lastSyncSignature = computeSignature(data);
     render();
+    // 視窗開啟期間每 15 秒自動檢查雲端新上傳
+    setInterval(() => {
+      if (document.visibilityState === 'visible') syncCloudNow(false);
+    }, 15000);
   } catch (err) {
     document.getElementById('app').innerHTML = `
       <div class="page-shell">

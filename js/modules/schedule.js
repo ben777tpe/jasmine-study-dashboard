@@ -11,7 +11,7 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   buildSevenDayTrack
-} from '../utils.js?v=7.8';
+} from '../utils.js?v=7.9';
 
 function daysBetween(fromStr, toStr) {
   const a = parseDateLocal(fromStr);

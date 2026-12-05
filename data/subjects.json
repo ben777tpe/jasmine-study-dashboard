@@ -181,10 +181,10 @@
       "traps": "裝滿水錐形瓶放熱水液面會「先降後升」；問溫差變化幾 °F 只乘 9/5 不加 32；自製溫標注意冰點負號",
       "stages": {
         "concept": true,
-        "practice": false,
+        "practice": true,
         "explain": false
       },
-      "evidence": "寰宇 p.215 有紅筆訂正；待遮字重算 p.215 ＋ 完成自修 p.170–171"
+      "evidence": "12/05 已交自修 p.170–171（溫標換算與素養題正確；留意 p.171 優良經典題 1 選 C 溫度、第 2 題選 A 體積）"
     },
     {
       "id": "sci-5-2",
@@ -344,17 +344,17 @@
       "subjectId": "math",
       "chapter": "第四章：一元二次方程式",
       "code": "4-1",
-      "title": "因式分解法解一元二次方程式（數講 p.140–154）",
+      "title": "因式分解法解一元二次方程式（數講 p.140–155）",
       "schoolStatus": "12/10 週考",
       "schedule": "12/05–12/09",
       "concepts": "提公因式法、十字交乘法解一元二次方程式、已知一根求另一根與係數",
       "traps": "等號兩邊絕對不能直接同除含 x 因式（會漏掉一個根）；二次項含參數時係數 ≠ 0",
       "stages": {
         "concept": true,
-        "practice": false,
-        "explain": false
+        "practice": true,
+        "explain": true
       },
-      "evidence": "12/10(四) 週考範圍！待傳數講 p.152–154 與考前錯題重算"
+      "evidence": "12/05 已上傳 4-1 學力大考驗 p.152–155 第 1～28 題全對滿分（OK）！"
     },
     {
       "id": "math-4-2-5-1",

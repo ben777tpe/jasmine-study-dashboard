@@ -5,7 +5,7 @@ import {
   saveGhConfig,
   addLocalUpload,
   showToast
-} from '../utils.js?v=7.8';
+} from '../utils.js?v=7.9';
 
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
