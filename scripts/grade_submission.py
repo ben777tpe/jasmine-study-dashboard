@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-GitHub Actions 即時 AI 批改與首頁動態戰略更新引擎 (grade_submission.py - v6)
+GitHub Actions 即時批改與進度更新腳本 (grade_submission.py)
+嚴格遵守「去識別化」與「去 AI 味（真人國二學科老師口吻）」規範，並同步寫入 data.json 與 data/*.json。
 """
 
 import base64
@@ -16,6 +17,7 @@ from pathlib import Path
 
 API_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
 DASHBOARD_DATA_PATH = Path(os.environ.get("DASHBOARD_DATA_PATH", "data.json"))
+MODULES_DIR = Path(os.environ.get("DASHBOARD_MODULES_DIR", "data"))
 SUBMISSIONS_DIR = Path(os.environ.get("SUBMISSIONS_DIR", "submissions"))
 WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"]
 
@@ -54,7 +56,7 @@ def call_gemini_vision(prompt_text: str, file_paths: list[Path]) -> dict:
             print(f"[WARN] Model {model} failed: {err}", file=sys.stderr)
             continue
 
-    raise RuntimeError("所有 Gemini 模型呼叫皆失敗，請檢查 GEMINI_API_KEY 與配額。")
+    raise RuntimeError("Gemini 模型呼叫失敗，請檢查 GEMINI_API_KEY 與配額。")
 
 
 def rebalance_schedule(data: dict, today: datetime.date):
@@ -116,6 +118,34 @@ def rebalance_schedule(data: dict, today: datetime.date):
     data["dailyTasks"] = urgent_list + normal_list + verified
 
 
+def write_split_modules(data: dict):
+    MODULES_DIR.mkdir(parents=True, exist_ok=True)
+    (MODULES_DIR / "meta.json").write_text(json.dumps(data.get("meta", {}), ensure_ascii=False, indent=2), encoding="utf-8")
+    (MODULES_DIR / "schedule.json").write_text(
+        json.dumps({"dailyTasks": data.get("dailyTasks", []), "dailyLogs": data.get("dailyLogs", [])}, ensure_ascii=False, indent=2),
+        encoding="utf-8",
+    )
+    (MODULES_DIR / "strategy.json").write_text(
+        json.dumps(data.get("strategy", {}), ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (MODULES_DIR / "weaknesses.json").write_text(
+        json.dumps(data.get("weaknesses", []), ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (MODULES_DIR / "subjects.json").write_text(
+        json.dumps(
+            {
+                "subjects": data.get("subjects", []),
+                "units": data.get("units", []),
+                "practiceExams": data.get("practiceExams", []),
+                "submissions": data.get("submissions", []),
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
+    )
+
+
 def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label: str) -> bool:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     if manifest.get("status") != "pending_review":
@@ -133,60 +163,51 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
     subj_weaks = [w for w in data.get("weaknesses", []) if w.get("subjectId") == subj_id]
     subj_tasks = [t for t in data.get("dailyTasks", []) if t.get("subjectId") == subj_id and t.get("status") != "verified"]
 
-    prompt = f"""你是國中資深學科戰略教練。學生剛上傳了一份「{manifest.get('subjectName')}」作答或考卷照片。
+    prompt = f"""你是台灣國中家教老師，正在批改學生 Jasmine 剛傳上來的「{manifest.get('subjectName')}」作業或考卷照片。
 上傳資訊：
 - 類型：{sub_type}
-- 對應單元／頁碼：{target}
+- 對應項目：{target}
 - 學生備註：{note or '無'}
 
-目前該科狀態：
-{json.dumps(subj_obj or {}, ensure_ascii=False)}
-目前該科單元：
-{json.dumps(subj_units, ensure_ascii=False)}
-目前該科待清零弱點：
-{json.dumps(subj_weaks, ensure_ascii=False)}
-目前該科未完成任務：
-{json.dumps(subj_tasks, ensure_ascii=False)}
+目前該科狀態：{json.dumps(subj_obj or {}, ensure_ascii=False)}
+目前該科單元：{json.dumps(subj_units, ensure_ascii=False)}
+目前該科弱點：{json.dumps(subj_weaks, ensure_ascii=False)}
+目前該科待完成課表：{json.dumps(subj_tasks, ensure_ascii=False)}
 
-請仔細檢視圖片作答與紅筆痕跡，嚴格遵守「去識別化（不可出現真實校名、班級、座號、學號、學生中文真名或老師姓名，一律稱呼 Jasmine）」輸出以下 JSON：
+【寫作規範（嚴格去 AI 味 ＋ 去識別化）】：
+1. 一律稱呼學生 Jasmine，禁止出現真實中文姓名、校名、班級、座號、學號或老師姓名。
+2. 禁止使用 AI 罐頭詞或誇飾詞（嚴禁：全方位、賦能、閉環、抓手、結構性漏水、奪分槓桿、螺旋排雷、護城河、值得注意的是、總而言之）。
+3. 禁止使用驚嘆號熱血口號或心理諮商式安慰。直接講具體題號、哪一步算錯、哪個字寫錯、下次怎麼改，句子長短自然交錯。
+
+請輸出以下 JSON：
 {{
   "overallStatus": "verified" 或 "retry",
-  "feedback": "100字內具體批改結論",
-  "updatedOneLineFocus": "32字內一句話核心焦點（供極簡首頁卡片顯示）",
-  "updatedCurrentWeakness": "80~130字更新該科目前核心弱點診斷",
-  "updatedHowToScoreHigh": ["步驟1", "步驟2", "步驟3"],
-  "matchedTaskId": "對應任務 id 如 T01，否則空字串",
-  "matchedUnitId": "對應單元 id 如 sci-5-1，否則空字串",
+  "feedback": "80字內直接清楚的批改結論（講哪幾題對、哪題錯在哪、要不要重算）",
+  "updatedOneLineFocus": "28字內本週這科最該顧好的一件事",
+  "matchedTaskId": "對應課表 id 如 T01，無則空字串",
+  "matchedUnitId": "對應單元 id 如 sci-5-1，無則空字串",
   "unlockStages": {{"concept": true/false, "practice": true/false, "explain": true/false}},
-  "resolvedWeaknessIds": ["已完全重算正確之弱點 id 如 W01"],
+  "resolvedWeaknessIds": ["這次已確定重算全對的弱點 id 如 W01"],
   "newWeaknesses": [
     {{
-      "unit": "單元與具體考點名稱",
-      "category": "觀念混淆 / 公式換算失誤 / 讀題陷阱 / 計算粗心",
-      "severity": "high" 或 "medium",
-      "tip": "具體補強做法",
-      "evidence": "本次作答觀察（去識別化）"
+      "unit": "具體錯的考點名稱",
+      "evidence": "從哪一題發現的（去識別化）",
+      "tip": "下次遇到這題具體怎麼做才會對",
+      "linkedSchedule": "建議排入複習時機"
     }}
   ]
 }}"""
 
     ai_res = call_gemini_vision(prompt, files)
     overall_status = ai_res.get("overallStatus") if ai_res.get("overallStatus") in ("verified", "retry") else "verified"
-    feedback = str(ai_res.get("feedback") or "已完成 AI 批改與弱點更新。").strip()
+    feedback = str(ai_res.get("feedback") or "批改完成。").strip()
 
-    if subj_obj is not None:
-        if ai_res.get("updatedOneLineFocus"):
-            subj_obj["oneLineFocus"] = str(ai_res["updatedOneLineFocus"]).strip()
-        if ai_res.get("updatedCurrentWeakness"):
-            subj_obj["currentWeakness"] = str(ai_res["updatedCurrentWeakness"]).strip()
-        if isinstance(ai_res.get("updatedHowToScoreHigh"), list) and ai_res["updatedHowToScoreHigh"]:
-            subj_obj["howToScoreHigh"] = [str(x).strip() for x in ai_res["updatedHowToScoreHigh"] if str(x).strip()]
+    if subj_obj is not None and ai_res.get("updatedOneLineFocus"):
+        subj_obj["oneLineFocus"] = str(ai_res["updatedOneLineFocus"]).strip()
 
     if "strategy" in data and isinstance(data["strategy"], dict):
         data["strategy"]["updatedAt"] = now_label
-        data["strategy"]["latestIntelSummary"] = (
-            f"【最新上傳即時批改（{now_label}）】已完成「{manifest.get('subjectName')}・{target}」AI 批改：{feedback}"
-        )
+        data["strategy"]["latestNote"] = f"{now_label} 剛改完「{manifest.get('subjectName')}・{target}」：{feedback}"
 
     matched_tid = str(ai_res.get("matchedTaskId") or "").strip()
     for t in data.get("dailyTasks", []):
@@ -206,13 +227,13 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
             for k in ("concept", "practice", "explain"):
                 if unlock.get(k) is True:
                     u["stages"][k] = True
-            u["evidence"] = f"{today_str} AI 批改：{feedback[:60]}"
+            u["evidence"] = f"{today_str} 批改紀錄：{feedback[:60]}"
 
     resolved_ids = set(ai_res.get("resolvedWeaknessIds") or [])
     for w in data.get("weaknesses", []):
         if w["id"] in resolved_ids:
             w["status"] = "resolved"
-            w["evidence"] = f"{today_str} 訂正重算通過驗收清零"
+            w["evidence"] = f"{today_str} 重算全對，已過關"
 
     existing_cnt = len(data.get("weaknesses", []))
     subj_name = manifest.get("subjectName", subj_id)
@@ -225,12 +246,11 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
                 "subjectId": subj_id,
                 "subject": subj_name,
                 "unit": nw.get("unit") or target,
-                "category": nw.get("category") or "AI 批改診斷",
-                "severity": nw.get("severity") or "high",
+                "evidence": nw.get("evidence") or f"{today_str} 作業／考卷批改",
                 "tip": nw.get("tip") or "",
+                "linkedSchedule": nw.get("linkedSchedule") or "近期課表複習",
                 "addedDate": today_str,
                 "status": "active",
-                "evidence": nw.get("evidence") or f"{today_str} 上傳批改發現",
             },
         )
 
@@ -249,7 +269,7 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
 
 def main():
     if not API_KEY:
-        print("[ERROR] 未設定 GEMINI_API_KEY Secret，無法執行即時 AI 批改。", file=sys.stderr)
+        print("[ERROR] 未設定 GEMINI_API_KEY Secret，無法執行批改。", file=sys.stderr)
         sys.exit(1)
 
     if not DASHBOARD_DATA_PATH.exists():
@@ -268,12 +288,13 @@ def main():
     changed = False
     for mp in manifests:
         if process_manifest(mp, data, today_str, now_label):
-            print(f"[OK] 已完成即時批改：{mp}")
+            print(f"[OK] 已批改：{mp}")
             changed = True
 
     rebalance_schedule(data, today)
     DASHBOARD_DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"[DONE] changed={changed}, schedule rebalanced for {today_str}.")
+    write_split_modules(data)
+    print(f"[DONE] changed={changed}, schedule updated for {today_str}.")
 
 
 if __name__ == "__main__":

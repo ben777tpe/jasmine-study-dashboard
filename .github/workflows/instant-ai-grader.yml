@@ -35,7 +35,7 @@ jobs:
         run: |
           git config user.name "Jasmine AI Study Coach"
           git config user.email "actions@github.com"
-          git add data.json submissions/
+          git add data.json data/ submissions/
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else

@@ -1,0 +1,235 @@
+import {
+  ICONS,
+  escapeHtml,
+  getTodayStr,
+  getWeekdayLabel,
+  getLocalUploads,
+  getSubjectColor,
+  statusBadgeHtml,
+  computeRollingTasks,
+  taskEffectiveStatus,
+  buildSevenDayTrack
+} from '../utils.js';
+
+export function renderScheduleModule(data, state) {
+  const todayStr = getTodayStr();
+  const localUploads = getLocalUploads();
+  const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
+  const trackDays = buildSevenDayTrack(data, rolling, localUploads);
+
+  const todayTasks = rolling.filter(t => t.effectiveDate === todayStr && t.status !== 'verified');
+  const verifiedToday = rolling.filter(t => t.effectiveDate === todayStr && t.status === 'verified');
+  const allToday = [...todayTasks, ...verifiedToday];
+  const futureTasks = rolling.filter(t => t.effectiveDate > todayStr && t.status !== 'verified');
+
+  const doneTodayCount = allToday.filter(t => {
+    const st = taskEffectiveStatus(t, localUploads);
+    return st === 'verified' || st === 'uploaded';
+  }).length;
+
+  const selectedDate = state.selectedTrackDate || todayStr;
+  const pastDayLogs =
+    selectedDate < todayStr ? (data.dailyLogs || []).filter(l => l.date === selectedDate) : [];
+
+  const stripHtml = trackDays
+    .map(
+      d => `
+      <button type="button"
+        class="day-cell ${d.isToday ? 'is-today' : ''} ${d.allDone ? 'all-done' : ''} ${selectedDate === d.date ? 'is-selected' : ''}"
+        data-select-day="${escapeHtml(d.date)}">
+        <div class="day-top">
+          <span class="mono">${escapeHtml(d.shortDate)} (${escapeHtml(d.weekday)})</span>
+          ${d.isToday ? '<span>今天</span>' : ''}
+        </div>
+        <div class="day-state mono">${escapeHtml(d.stateText)}</div>
+      </button>
+    `
+    )
+    .join('');
+
+  const todayRowsHtml = allToday.length
+    ? allToday
+        .map(t => {
+          const effStatus = taskEffectiveStatus(t, localUploads);
+          const color = getSubjectColor(data, t.subjectId);
+          const reasonText = t.scheduleNote || t.reason || '';
+
+          return `
+          <div class="action-row ${effStatus === 'verified' ? 'is-done' : ''}" style="--row-accent:${color};">
+            <div>
+              <div class="row-meta">
+                <span class="subj-tag">
+                  <span class="subj-dot" style="--dot-color:${color};"></span>
+                  ${escapeHtml(t.subject)}${t.unitCode ? ` · ${escapeHtml(t.unitCode)}` : ''}
+                </span>
+                ${
+                  t.quizUrgent
+                    ? `<span class="reason-urgent">${escapeHtml(reasonText)}</span>`
+                    : reasonText
+                      ? `<span class="reason-text">${escapeHtml(reasonText)}</span>`
+                      : ''
+                }
+              </div>
+              <div class="row-title">${escapeHtml(t.title)}</div>
+              <div class="row-desc">${escapeHtml(t.pages)}</div>
+              ${
+                t.feedback
+                  ? `<div class="row-feedback ${effStatus === 'retry' ? 'is-retry' : ''}">批改紀錄：${escapeHtml(t.feedback)}</div>`
+                  : ''
+              }
+            </div>
+            <div class="row-actions">
+              ${statusBadgeHtml(effStatus)}
+              ${
+                t.examDocUrl
+                  ? `<a class="btn btn-subtle btn-sm" href="${escapeHtml(t.examDocUrl)}" target="_blank" rel="noopener">${ICONS.printer} 列印考卷</a>`
+                  : ''
+              }
+              <button type="button" class="btn btn-primary btn-sm"
+                data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.unitCode || '')} ${escapeHtml(t.title)}">
+                ${ICONS.camera} 傳照片驗收
+              </button>
+            </div>
+          </div>
+        `;
+        })
+        .join('')
+    : `
+      <div class="panel-body" style="color:var(--primary-hover);font-weight:600;">
+        今天的課表項目都做完了。可以往下看明天預排的進度，或切到「弱點與改法」挑一題複習。
+      </div>
+    `;
+
+  const pastDayDetailHtml =
+    selectedDate < todayStr
+      ? `
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">${escapeHtml(selectedDate.slice(5).replace('-', '/'))} (${escapeHtml(getWeekdayLabel(selectedDate))}) 聯絡簿與完成紀錄</div>
+          <button type="button" class="btn btn-subtle btn-sm" data-select-day="${escapeHtml(todayStr)}">回到今天</button>
+        </div>
+        <div class="row-list">
+          ${
+            pastDayLogs.length
+              ? pastDayLogs
+                  .map(
+                    l => `
+                <div class="action-row" style="--row-accent:${getSubjectColor(data, l.subjectId)};">
+                  <div>
+                    <div class="row-meta">
+                      <span class="subj-tag">
+                        <span class="subj-dot" style="--dot-color:${getSubjectColor(data, l.subjectId)};"></span>
+                        ${escapeHtml(l.subject)}
+                      </span>
+                      ${l.quiz ? `<span class="reason-urgent">預告小考：${escapeHtml(l.quiz)}</span>` : ''}
+                    </div>
+                    <div class="row-title">${escapeHtml(l.content)}</div>
+                  </div>
+                  <div class="row-actions">
+                    ${statusBadgeHtml(l.status === 'verified' ? 'verified' : 'pending')}
+                  </div>
+                </div>
+              `
+                  )
+                  .join('')
+              : '<div class="panel-body" style="color:var(--ink-muted);">這天沒有額外聯絡簿紀錄。</div>'
+          }
+        </div>
+      </div>
+    `
+      : '';
+
+  const futureRowsHtml = futureTasks
+    .map(t => {
+      const color = getSubjectColor(data, t.subjectId);
+      const isHighlighted = selectedDate === t.effectiveDate;
+      return `
+        <tr class="${isHighlighted ? 'highlight-day' : ''}" data-day-row="${escapeHtml(t.effectiveDate)}">
+          <td class="mono" style="white-space:nowrap;font-weight:600;">
+            ${escapeHtml(t.effectiveDate.slice(5).replace('-', '/'))} (${escapeHtml(t.effectiveWeekday)})
+          </td>
+          <td style="white-space:nowrap;">
+            <span class="subj-tag">
+              <span class="subj-dot" style="--dot-color:${color};"></span>
+              ${escapeHtml(t.subject)}
+            </span>
+          </td>
+          <td>
+            <div style="font-weight:700;color:var(--ink);margin-bottom:2px;">${escapeHtml(t.title)}</div>
+            <div style="font-size:14.5px;color:var(--ink-body);">${escapeHtml(t.pages)}</div>
+          </td>
+          <td style="font-size:14px;color:var(--ink-muted);max-width:210px;">
+            ${escapeHtml(t.reason || t.scheduleNote || '')}
+          </td>
+          <td style="text-align:right;white-space:nowrap;">
+            ${
+              t.examDocUrl
+                ? `<a class="btn btn-subtle btn-sm" href="${escapeHtml(t.examDocUrl)}" target="_blank" rel="noopener">${ICONS.printer} 列印</a>`
+                : `<button type="button" class="btn btn-subtle btn-sm" data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.title)}">提前交</button>`
+            }
+          </td>
+        </tr>
+      `;
+    })
+    .join('');
+
+  return `
+    <div class="module-stack">
+      <section class="panel" aria-label="每日課表執行軌跡">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">每日課表執行軌跡</div>
+            <div class="panel-sub">點任一天可查看當天紀錄或預排項目；當天沒驗收的任務會自動順延，不會漏掉。</div>
+          </div>
+          <div class="mono" style="font-size:14.5px;font-weight:700;color:var(--primary);">
+            今日完成 ${doneTodayCount} / ${allToday.length}
+          </div>
+        </div>
+        <div class="panel-body">
+          <div class="week-strip">${stripHtml}</div>
+        </div>
+      </section>
+
+      ${pastDayDetailHtml}
+
+      <section class="panel" aria-label="今日課表">
+        <div class="panel-head">
+          <div>
+            <div class="panel-title">今天要寫的進度（${escapeHtml(todayStr.slice(5).replace('-', '/'))} 星期${escapeHtml(getWeekdayLabel(todayStr))}）</div>
+            <div class="panel-sub">寫完指定頁碼、對完答案訂正後，點右邊傳照片就算過關。</div>
+          </div>
+        </div>
+        <div class="row-list">${todayRowsHtml}</div>
+      </section>
+
+      ${
+        futureTasks.length
+          ? `
+        <section class="panel" id="upcomingSchedulePanel" aria-label="接下來一週課表">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">接下來預排課表（共 ${futureTasks.length} 項）</div>
+              <div class="panel-sub">平日排 2 項、週末排 3 項，照這個節奏走就能在段考前把理化 Ch5～Ch6 與國文全冊複習完。</div>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="schedule-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>科目</th>
+                  <th>任務與講義頁碼</th>
+                  <th>為什麼排這項</th>
+                  <th style="text-align:right;">操作</th>
+                </tr>
+              </thead>
+              <tbody>${futureRowsHtml}</tbody>
+            </table>
+          </div>
+        </section>
+      `
+          : ''
+      }
+    </div>
+  `;
+}

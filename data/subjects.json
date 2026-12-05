@@ -1,0 +1,427 @@
+{
+  "subjects": [
+    {
+      "id": "science",
+      "name": "理化",
+      "accent": "#1D634C",
+      "accentTint": "#EAF4F0",
+      "textbook": "Ch5 溫度與熱 ＋ Ch6 物質的基本結構（翰林自修＋寰宇雙講義）",
+      "oneLineFocus": "重算寰宇 p.215 溫標錯題，週日寫第 01 回溫標與比熱練習卷",
+      "weight": 4,
+      "weeklyAvg": 90.0,
+      "prevScore": 77,
+      "targetScore": 92,
+      "weightedGainTarget": "+60 分",
+      "currentWeakness": "單節觀念熟，但遇到溫標比例、比熱圖表與跨節混合計算題容易漏步驟",
+      "actionPlan": "按雙講義頁碼推進，週末計時寫混合練習卷，算式必寫單位與熱散失",
+      "webInsights": [
+        {
+          "title": "群英教育：國二理化必考章節與失分原因",
+          "url": "https://chun-ying.com/junior-high-school-physics-chemistry/"
+        },
+        {
+          "title": "鍾傑自然：國二理化三段總複習（熱學～元素週期表）",
+          "url": "https://www.youtube.com/watch?v=IWkGCNJApts"
+        }
+      ]
+    },
+    {
+      "id": "chinese",
+      "name": "國文",
+      "accent": "#B8432E",
+      "accentTint": "#FCEEEB",
+      "textbook": "L1～L10 全冊統考（新課 L7～L10 ＋ 舊課 L1～L6 與語一語二）",
+      "oneLineFocus": "先把 L7〈愛蓮說〉10 個注釋手寫默熟，下週分批補舊課錯字與句型",
+      "weight": 5,
+      "weeklyAvg": 89.0,
+      "prevScore": 81,
+      "targetScore": 88,
+      "weightedGainTarget": "+35 分",
+      "currentWeakness": "選擇題與作文很穩，分數都扣在手寫注釋自己換白話詞、判斷句與表態句搞混、舊課錯字",
+      "actionPlan": "65% 時間把 L7～L10 注釋逐字默熟，35% 時間分三次清掉 L1～L6 紅筆錯字與句型",
+      "webInsights": [
+        {
+          "title": "品識學苑：國文段考 6 大複習重點與文言文拆解法",
+          "url": "https://www.pinshiacademy.com/blog/chinese-midterm-unit-exam"
+        },
+        {
+          "title": "大抓周學院：長文段落標籤法與古文主語轉折技巧",
+          "url": "https://school.taiwanbar.cc/posts/cap-chinese-exam"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "英語",
+      "accent": "#1E5B88",
+      "accentTint": "#EBF3F9",
+      "textbook": "英講 p.154–163、單字 U35、未來式副詞子句與四個花費動詞",
+      "oneLineFocus": "先把週五考的未來式文法卷拍上來抓錯題，練熟 when/if 時態",
+      "weight": 5,
+      "weeklyAvg": 97.0,
+      "prevScore": 88,
+      "targetScore": 94,
+      "weightedGainTarget": "+30 分",
+      "currentWeakness": "聽力兩次 100，但筆試跨時態混合題與花費動詞介系詞漏字，且曾有英卷訂正未過",
+      "actionPlan": "寫題先圈時間副詞與主詞，學校每發一張英卷當天拍照把錯題重寫一遍",
+      "webInsights": [
+        {
+          "title": "題練：八上英文三段總複習（未來式與四大花費動詞）",
+          "url": "https://test-learn.com/exam-review/nani/8a/final"
+        },
+        {
+          "title": "名師精講：國二英文三段 spend/cost/pay/take 必考分辨",
+          "url": "https://www.youtube.com/watch?v=kZMcM2NVRCw"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "name": "數學",
+      "accent": "#2C4C9E",
+      "accentTint": "#EEF2FB",
+      "textbook": "數講 p.140–154（因式分解、一元二次方程式與統計）",
+      "oneLineFocus": "寫完數講 p.152–154，注意不要兩邊同除含 x 因式漏根",
+      "weight": 6,
+      "weeklyAvg": 81.7,
+      "prevScore": 84,
+      "targetScore": 89,
+      "weightedGainTarget": "+30 分",
+      "currentWeakness": "高出班平均 12 分的主力強項，但遇到難單元曾單次掉到 65 分，偶爾同除含 x 因式漏根",
+      "actionPlan": "維持每天 3 頁講義手感；只要小考低於 85 分就立刻針對該單元補練 10 題",
+      "webInsights": [
+        {
+          "title": "段考高鑑別度：因式分解＋一元二次方程式 10 大陷阱",
+          "url": "https://www.youtube.com/watch?v=DfGK3VJ0qDg"
+        },
+        {
+          "title": "御藍教育：國二第三次段考數學考古題與詳解",
+          "url": "https://www.royalblue-education.com/school-exams/sjjh-114a-g8-3"
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "name": "歷史",
+      "accent": "#8C4A27",
+      "accentTint": "#FAF1EB",
+      "textbook": "歷史精華集 U5（西力衝擊、晚清戰爭條約與改革）",
+      "oneLineFocus": "先跟學校 U5 進度，考前兩週用晚清戰爭與改革因果軸總整理",
+      "weight": 1,
+      "weeklyAvg": 94.0,
+      "prevScore": 82,
+      "targetScore": 92,
+      "weightedGainTarget": "+10 分",
+      "currentWeakness": "單課週考 94～97，但段考四場戰爭與三次改革混在一起時前後順序容易記反",
+      "actionPlan": "用一條「戰爭 ➔ 條約 ➔ 改革」因果軸串起來，考前兩週寫對照卷",
+      "webInsights": [
+        {
+          "title": "大抓周學院：108 課綱歷史時空座標軸與史料判讀法",
+          "url": "https://school.taiwanbar.cc/posts/history-notes"
+        },
+        {
+          "title": "國二上歷史三段重點：清末戰爭、自強運動與維新立憲",
+          "url": "https://www.youtube.com/watch?v=8fXAo7iZCpU"
+        }
+      ]
+    },
+    {
+      "id": "civics",
+      "name": "公民",
+      "accent": "#5B3E96",
+      "accentTint": "#F3EFFB",
+      "textbook": "地方自治、政治參與、選舉四大原則、政黨與利益團體",
+      "oneLineFocus": "平時跟上學校填空，考前用政黨 vs 利益團體對照表防被選項騙",
+      "weight": 1,
+      "weeklyAvg": 100.0,
+      "prevScore": 84,
+      "targetScore": 95,
+      "weightedGainTarget": "+11 分",
+      "currentWeakness": "週考拿 100 滿分代表觀念懂，考完沒看比較表導致段考情境題被相似名詞騙",
+      "actionPlan": "考前 10 天用「政黨 vs 利益團體、中央 vs 地方」對照表刷 20 題情境題",
+      "webInsights": [
+        {
+          "title": "公民國二上三段重點：地方政府、選舉原則與政黨利益團體",
+          "url": "https://www.youtube.com/watch?v=AmFLL368ZPM"
+        }
+      ]
+    },
+    {
+      "id": "geography",
+      "name": "地理",
+      "accent": "#186A6B",
+      "accentTint": "#E9F5F5",
+      "textbook": "季風亞洲、東北亞與東南亞氣候水文及產業判讀",
+      "oneLineFocus": "拍下目前地理講義範圍後，先練最冷月均溫＋雨季迎風坡看圖法",
+      "weight": 1,
+      "weeklyAvg": 72.0,
+      "prevScore": 72,
+      "targetScore": 82,
+      "weightedGainTarget": "+10 分",
+      "currentWeakness": "連兩次停在 72 分，看到氣候圖與季風地形圖時沒有固定的看圖順序",
+      "actionPlan": "固定兩步看圖：先看最冷月均溫定溫度帶，再看雨季與迎風坡方向",
+      "webInsights": [
+        {
+          "title": "大抓周學院：國中地理氣候水文判讀與產業空間筆記",
+          "url": "https://school.taiwanbar.cc/posts/geography-notes"
+        }
+      ]
+    }
+  ],
+  "units": [
+    {
+      "id": "sci-5-1",
+      "subjectId": "science",
+      "chapter": "Ch5 溫度與熱",
+      "code": "5-1",
+      "title": "溫度與溫度計（自修 p.167–171｜寰宇 p.207–216）",
+      "schoolStatus": "已教完",
+      "schedule": "12/05",
+      "concepts": "液體熱脹冷縮、攝氏與華氏換算、自製溫標線段比例",
+      "traps": "裝滿水錐形瓶放熱水液面會「先降後升」；問溫差變化幾 °F 只乘 9/5 不加 32；自製溫標注意冰點負號",
+      "stages": {
+        "concept": true,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "寰宇 p.215 有紅筆訂正；待遮字重算 p.215 ＋ 完成自修 p.170–171"
+    },
+    {
+      "id": "sci-5-2",
+      "subjectId": "science",
+      "chapter": "Ch5 溫度與熱",
+      "code": "5-2",
+      "title": "熱量與比熱（自修 p.172–187｜寰宇 p.217–237）",
+      "schoolStatus": "已小考",
+      "schedule": "12/06–12/09",
+      "concepts": "H = m × s × ΔT、海陸風成因、T-t 圖斜率、熱平衡算式",
+      "traps": "同熱源同時間吸熱 H 必 1:1；同質量時 T-t 線越陡比熱越小；記得把 kg 換成 g",
+      "stages": {
+        "concept": true,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "已考理講 p.111、116；待傳自修 p.177–187、寰宇演練 28/29 與練習卷 EX-01"
+    },
+    {
+      "id": "sci-5-3",
+      "subjectId": "science",
+      "chapter": "Ch5 溫度與熱",
+      "code": "5-3",
+      "title": "熱對物質的影響（自修 p.188–193｜寰宇 p.238–249）",
+      "schoolStatus": "12/04 剛教",
+      "schedule": "12/10–12/11",
+      "concepts": "三態變化吸放熱、蒸發 vs 沸騰、4°C 水密度最大、硫酸銅與氯化亞鈷檢水",
+      "traps": "熔化與沸騰吸熱時溫度不變（水平線）；0～4°C 水熱縮冷脹；看得到的白煙是小水滴不是水蒸氣",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "待傳自修 p.191–193 與寰宇演練 30（p.245–249）"
+    },
+    {
+      "id": "sci-5-4",
+      "subjectId": "science",
+      "chapter": "Ch5 溫度與熱",
+      "code": "5-4",
+      "title": "熱的傳播方式（自修 p.194–204｜寰宇 p.250–258）",
+      "schoolStatus": "已有筆記",
+      "schedule": "12/12–12/13",
+      "concepts": "傳導、對流、輻射與保溫瓶構造",
+      "traps": "保溫瓶真空夾層防傳導與對流，鍍銀內壁防輻射；黑色粗糙面吸熱快、散熱也快",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "寰宇 p.250–251 已有課堂筆記；待傳自修 p.198–204 與寰宇演練 31"
+    },
+    {
+      "id": "sci-6-1",
+      "subjectId": "science",
+      "chapter": "Ch6 物質的基本結構",
+      "code": "6-1～6-2",
+      "title": "元素、化合物與金屬非金屬（自修 p.205–218｜寰宇 p.259–275）",
+      "schoolStatus": "待授課",
+      "schedule": "12/15–12/18",
+      "concepts": "純物質 vs 混合物、常溫液態元素（汞 Hg、溴 Br）、石墨導電例外",
+      "traps": "臭氧 O3 與氧氣 O2 都是元素；Co（鈷）跟 CO（一氧化碳）大小寫不同",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "學校教到後寫自修 p.208–209、215–218 與寰宇演練 32、33"
+    },
+    {
+      "id": "sci-6-3",
+      "subjectId": "science",
+      "chapter": "Ch6 物質的基本結構",
+      "code": "6-3～6-5",
+      "title": "原子結構、週期表與化學式（自修 p.219–241｜寰宇 p.276–304）",
+      "schoolStatus": "待授課",
+      "schedule": "12/20–12/27",
+      "concepts": "原子序＝質子數、質量數＝質子＋中子、同族化學性質相似",
+      "traps": "原子變成離子只會增減電子，質子數絕不變；氫在第 1 族但屬於非金屬",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "學校教到後寫自修 p.223–241 與寰宇演練 34～36"
+    },
+    {
+      "id": "chi-l7",
+      "subjectId": "chinese",
+      "chapter": "新課範圍（65%）",
+      "code": "L7",
+      "title": "第七課〈愛蓮說〉周敦頤（搭配 L4 五柳對照）",
+      "schoolStatus": "12/04 小考預告",
+      "schedule": "12/05–12/07",
+      "concepts": "菊（隱逸正襯）、牡丹（富貴反襯）、蓮（君子主旨）；判斷句與「之」字三種用法",
+      "traps": "10 個必背原字注釋：蕃（多）、染（沾染汙穢）、妖（妖媚）、蔓（蔓延）、枝（旁生枝節）、益（更加）、植（立）、褻（親近而不莊重）、鮮（少）、宜（應當）",
+      "stages": {
+        "concept": true,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "聯絡簿預告考 L7 注釋；待傳國講 L7 全與注釋手寫默寫單"
+    },
+    {
+      "id": "chi-l8-10",
+      "subjectId": "chinese",
+      "chapter": "新課範圍（65%）",
+      "code": "L8～L10",
+      "title": "L8〈鳥〉・L9〈我在圖書館的一天〉・L10〈拆牆〉＋自學選文",
+      "schoolStatus": "依學校進度",
+      "schedule": "12/11–12/24",
+      "concepts": "梁實秋聽視覺摹寫；鍾文音移步換景；袁勁梅東西文化差異與心牆",
+      "traps": "羽翮（ㄍㄜˊ）、鳥喙（ㄏㄨㄟˋ）、穠纖（ㄒㄧㄢ）合度；自學選文考卷發回當天必重寫錯題",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "配合學校進度完成講義、注釋手寫默寫與考卷上傳"
+    },
+    {
+      "id": "chi-l1-6",
+      "subjectId": "chinese",
+      "chapter": "舊課複習（35%）",
+      "code": "L1～L6",
+      "title": "L1～L6 歷次 12 張考卷紅筆錯題（注釋＋句型＋25 常錯字）",
+      "schoolStatus": "已完成紅筆盤點",
+      "schedule": "12/07、12/10、12/13",
+      "concepts": "語一詞類（助詞「之」、量詞 vs 數詞）＋語二四大句型（判斷句 vs 表態句）",
+      "traps": "曾錯注釋：致＝送達、任＝承受、遺＝贈送、煞是＝極/甚/非常、登時＝立刻；曾錯字音：曲線ㄑㄩ、奔喪ㄙㄤ、短褐ㄏㄜˋ、陶然、訣竅、念茲在茲、酣觴、束縛、盤旋",
+      "stages": {
+        "concept": true,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "分成三次排入 12/07、12/10、12/13 課表抽考驗收"
+    },
+    {
+      "id": "eng-u35",
+      "subjectId": "english",
+      "chapter": "三段字彙與文法",
+      "code": "U35＋文法",
+      "title": "單字 Unit 35 ＋ 未來式副詞子句 ＋ spend/cost/pay/take",
+      "schoolStatus": "12/03 已考",
+      "schedule": "本週收卷",
+      "concepts": "will / be going to 未來式、時間與條件副詞子句、四個花費動詞搭配",
+      "traps": "when / before / after / if 表未來時，子句裡只能用「現在簡單式（三單加 -s）」，不能寫 will",
+      "stages": {
+        "concept": true,
+        "practice": true,
+        "explain": false
+      },
+      "evidence": "待拍未來式文法卷與學校英卷錯題訂正"
+    },
+    {
+      "id": "math-p140",
+      "subjectId": "math",
+      "chapter": "三段講義進度",
+      "code": "P140-154",
+      "title": "數學講義 p.140–154（因式分解與一元二次方程式）",
+      "schoolStatus": "12/04 進度",
+      "schedule": "持續推進",
+      "concepts": "十字交乘、提公因式、配方法、公式解與應用問題驗算",
+      "traps": "不能直接兩邊同除含 x 因式（會漏掉一個根）；二次項有參數時係數 ≠ 0；應用題算出負數或不合題意的根要刪掉",
+      "stages": {
+        "concept": true,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "待傳數講 p.152–154 作答照片"
+    },
+    {
+      "id": "his-u5",
+      "subjectId": "history",
+      "chapter": "三段範圍",
+      "code": "U5",
+      "title": "歷史精華集 U5（晚清四場戰爭與三次改革）",
+      "schoolStatus": "進度追蹤",
+      "schedule": "考前兩週對照卷",
+      "concepts": "鴉片／英法／甲午／八國聯軍條約影響，自強運動➔戊戌變法➔庚子新政與立憲",
+      "traps": "總理衙門（自強）、公車上書（甲午戰後）、廢科舉（庚子新政）不要張冠李戴",
+      "stages": {
+        "concept": true,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "待傳 U5 講義或小考卷"
+    },
+    {
+      "id": "civ-t3",
+      "subjectId": "civics",
+      "chapter": "三段範圍",
+      "code": "三段",
+      "title": "地方自治、選舉四大原則與政黨 vs 利益團體",
+      "schoolStatus": "進度追蹤",
+      "schedule": "考前 10 天對照卷",
+      "concepts": "中央與地方權限、普通／平等／直接／無記名原則、政黨與利益團體比較",
+      "traps": "政黨會「提名候選人參選執政」；利益團體只遊說施壓政策、不提名參選",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "收到學校小考卷後展開"
+    },
+    {
+      "id": "geo-t3",
+      "subjectId": "geography",
+      "chapter": "三段範圍",
+      "code": "三段",
+      "title": "亞洲氣候圖判讀與季風迎風坡降水",
+      "schoolStatus": "進度追蹤",
+      "schedule": "優先練看圖題",
+      "concepts": "最冷月均溫（18°C / 0°C）定溫度帶、雨季分布定氣候、季風與地形雨",
+      "traps": "冬季季風若先吹過海洋（如日本海側、台灣東北角），迎風坡冬天反而多雨雪",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "拍下三段地理講義目錄後開立第 1 份看圖練習卷"
+    }
+  ],
+  "practiceExams": [
+    {
+      "id": "EX-01",
+      "createdAt": "2026-12-05",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "理化第 01 回：5-1～5-2 溫標換算、比熱 T-t 圖與熱散失練習卷",
+      "questionCount": 25,
+      "durationMin": 30,
+      "reason": "針對寰宇 p.215 自製溫標紅筆錯題，加上 5-2 比熱圖表混合計算設計（單選 16 題＋題組 9 題，附詳解）。",
+      "docUrl": "https://docs.google.com/document/d/1ylNZQA0J4wUJoBQ8HwBEi97OMDNXrot0zu7jyT-iDso/edit",
+      "status": "pending",
+      "feedback": ""
+    }
+  ],
+  "submissions": []
+}
