@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-GitHub Actions 即時 AI 批改與首頁動態戰略更新引擎 (grade_submission.py - v5)
-觸發時機：當學生／家長在網頁點選「上傳考卷 / 作答」推送 submissions/**/*.json 後立即啟動。
+GitHub Actions 即時 AI 批改與首頁動態戰略更新引擎 (grade_submission.py - v6)
 """
 
 import base64
@@ -103,7 +102,7 @@ def rebalance_schedule(data: dict, today: datetime.date):
         while True:
             t_str = target.strftime("%Y-%m-%d")
             is_wknd = target.weekday() >= 5
-            cap = 2 if is_wknd else 1
+            cap = 3 if is_wknd else 2
             if day_counts.get(t_str, 0) < cap:
                 break
             target += datetime.timedelta(days=1)
@@ -134,54 +133,50 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
     subj_weaks = [w for w in data.get("weaknesses", []) if w.get("subjectId") == subj_id]
     subj_tasks = [t for t in data.get("dailyTasks", []) if t.get("subjectId") == subj_id and t.get("status") != "verified"]
 
-    prompt = f"""你是國中資深學科戰略教練（目標協助 Jasmine 衝刺班排前 3、校排前 50）。學生剛上傳了一份「{manifest.get('subjectName')}」作答或考卷照片。
+    prompt = f"""你是國中資深學科戰略教練。學生剛上傳了一份「{manifest.get('subjectName')}」作答或考卷照片。
 上傳資訊：
 - 類型：{sub_type}
 - 對應單元／頁碼：{target}
 - 學生備註：{note or '無'}
 
-目前該科首頁弱點與高分打法：
+目前該科狀態：
 {json.dumps(subj_obj or {}, ensure_ascii=False)}
-
-目前該科追蹤中的單元：
+目前該科單元：
 {json.dumps(subj_units, ensure_ascii=False)}
-
-目前該科待清零的弱點：
+目前該科待清零弱點：
 {json.dumps(subj_weaks, ensure_ascii=False)}
-
-目前該科未完成的排程任務：
+目前該科未完成任務：
 {json.dumps(subj_tasks, ensure_ascii=False)}
 
-請仔細檢視圖片中的每一題作答、手寫算式與紅筆批改痕跡，嚴格遵守「去識別化（不可出現真實校名、班級、座號、學號、學生中文真名或老師姓名，一律稱呼 Jasmine 或直接對話）」輸出以下 JSON 結構：
+請仔細檢視圖片作答與紅筆痕跡，嚴格遵守「去識別化（不可出現真實校名、班級、座號、學號、學生中文真名或老師姓名，一律稱呼 Jasmine）」輸出以下 JSON：
 {{
   "overallStatus": "verified" 或 "retry",
-  "feedback": "100字內具體批改結論：點出哪幾題寫得好、哪幾題錯在什麼陷阱，以及下一步怎麼改",
-  "updatedCurrentWeakness": "整合本次作答後，更新該科首頁『目前弱點是什麼』（80~130字，具體點出最新盲點與數據證據）",
-  "updatedHowToScoreHigh": [
-    "更新該科首頁『怎麼做才能拿高分』步驟 1（具體口訣、公式檢核或解題SOP）",
-    "步驟 2",
-    "步驟 3"
-  ],
-  "matchedTaskId": "若對應上述排程任務填其 id（如 T01），否則空字串",
-  "matchedUnitId": "若對應上述單元填其 id（如 sci-5-1），否則空字串",
+  "feedback": "100字內具體批改結論",
+  "updatedOneLineFocus": "32字內一句話核心焦點（供極簡首頁卡片顯示）",
+  "updatedCurrentWeakness": "80~130字更新該科目前核心弱點診斷",
+  "updatedHowToScoreHigh": ["步驟1", "步驟2", "步驟3"],
+  "matchedTaskId": "對應任務 id 如 T01，否則空字串",
+  "matchedUnitId": "對應單元 id 如 sci-5-1，否則空字串",
   "unlockStages": {{"concept": true/false, "practice": true/false, "explain": true/false}},
-  "resolvedWeaknessIds": ["若本次上傳證明某既有弱點已完全重算正確，填入其 id 如 W01"],
+  "resolvedWeaknessIds": ["已完全重算正確之弱點 id 如 W01"],
   "newWeaknesses": [
     {{
       "unit": "單元與具體考點名稱",
       "category": "觀念混淆 / 公式換算失誤 / 讀題陷阱 / 計算粗心",
       "severity": "high" 或 "medium",
-      "tip": "具體怎麼加強（寫清楚判斷口訣、公式列法或該練哪類變形題）",
-      "evidence": "本次上傳作答的具體錯題觀察（去識別化）"
+      "tip": "具體補強做法",
+      "evidence": "本次作答觀察（去識別化）"
     }}
   ]
 }}"""
 
     ai_res = call_gemini_vision(prompt, files)
     overall_status = ai_res.get("overallStatus") if ai_res.get("overallStatus") in ("verified", "retry") else "verified"
-    feedback = str(ai_res.get("feedback") or "已完成 AI 批改與首頁弱點更新。").strip()
+    feedback = str(ai_res.get("feedback") or "已完成 AI 批改與弱點更新。").strip()
 
     if subj_obj is not None:
+        if ai_res.get("updatedOneLineFocus"):
+            subj_obj["oneLineFocus"] = str(ai_res["updatedOneLineFocus"]).strip()
         if ai_res.get("updatedCurrentWeakness"):
             subj_obj["currentWeakness"] = str(ai_res["updatedCurrentWeakness"]).strip()
         if isinstance(ai_res.get("updatedHowToScoreHigh"), list) and ai_res["updatedHowToScoreHigh"]:
