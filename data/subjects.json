@@ -334,10 +334,10 @@
       "traps": "Will 否定簡答是 No, they won't.（不是 aren't）；英文沒有 There will have；spend 後接 V-ing、cost 過去式三態同形不加 ed",
       "stages": {
         "concept": true,
-        "practice": false,
+        "practice": true,
         "explain": false
       },
-      "evidence": "p.154–162 已寫（待紅筆改 6 處筆誤），p.163 漏頁與 p.166–190 分排於 12/06～12/13 完成迎戰 12/16 週考"
+      "evidence": "12/06 已完成 p.155–166 全部 6 處紅筆訂正，並補齊 p.163 與 p.166–169（僅 p.163 #8 Dave 改過去式 paid、p.166 Mom 大寫）；12/07 續推 p.170–173 四大花費動詞"
     },
     {
       "id": "eng-l6",
@@ -560,6 +560,55 @@
     }
   ],
   "submissions": [
+    {
+      "id": "SUB-20261206092441-hgd-chinese",
+      "uploadedAt": "2026-12-06T09:24:41.677Z",
+      "date": "2026-12-06",
+      "subjectId": "chinese",
+      "subjectName": "國文",
+      "type": "homework",
+      "isCustomExtra": false,
+      "target": "T02B 成語＋作文 成語 P.170–174（前 5 頁）＋ 週一作文週考暖身",
+      "note": "今天沒帶成語典回家",
+      "files": [
+        "submissions/2026-12-06/SUB-20261206092441-hgd-chinese_1.jpg",
+        "submissions/2026-12-06/SUB-20261206092441-hgd-chinese_2.jpg",
+        "submissions/2026-12-06/SUB-20261206092441-hgd-chinese_3.jpg"
+      ],
+      "repo": "ben777tpe/jasmine-submissions",
+      "status": "verified",
+      "teacherReviewed": true,
+      "feedback": "明天作文週考暖身做得很到位！自己整理了四段結構、寫完 6 種情緒的佳句寶典，也在題目單上擬好三句很有畫面感的開頭與結尾句（像「塗上黏稠的蜂蜜」「不是休止符，而是下一段樂章的醞釀」都很亮眼）。成語典沒帶沒關係，已幫你把 P.170–174 順延到明天 12/07(一) 補讀。",
+      "conceptCorrection": "1. 佳句寶典第 3 條「生氣」寫「心頭像放了一塊燒火的烙鐵似的」➔ 寫成「燒紅的烙鐵」或「炙熱的烙鐵」畫面會更自然精準。\n2. 題目單左上角有做形近字筆記很棒：記得分清「乾燥（火部：天氣）」、「肉燥（火部）」與「焦躁（足部：情緒不安）」，明天作文寫到心情焦躁時別寫錯部首。\n3. 明天放學記得把成語典帶回家，補讀 P.170–174。",
+      "gradedAt": "2026-12-06T09:30:00+00:00"
+    },
+    {
+      "id": "SUB-20261206092217-i0x-english",
+      "uploadedAt": "2026-12-06T09:22:17.967Z",
+      "date": "2026-12-06",
+      "subjectId": "english",
+      "subjectName": "英語",
+      "type": "homework",
+      "isCustomExtra": false,
+      "target": "T02C B3U5 英講 L5 已寫頁 6 處訂正 ＋ 補寫漏頁 p.163 與 p.166–169",
+      "note": "",
+      "files": [
+        "submissions/2026-12-06/SUB-20261206092217-i0x-english_1.jpg",
+        "submissions/2026-12-06/SUB-20261206092217-i0x-english_2.jpg",
+        "submissions/2026-12-06/SUB-20261206092217-i0x-english_3.jpg",
+        "submissions/2026-12-06/SUB-20261206092217-i0x-english_4.jpg",
+        "submissions/2026-12-06/SUB-20261206092217-i0x-english_5.jpg",
+        "submissions/2026-12-06/SUB-20261206092217-i0x-english_6.jpg",
+        "submissions/2026-12-06/SUB-20261206092217-i0x-english_7.jpg",
+        "submissions/2026-12-06/SUB-20261206092217-i0x-english_8.jpg"
+      ],
+      "repo": "ben777tpe/jasmine-submissions",
+      "status": "verified",
+      "teacherReviewed": true,
+      "feedback": "表現很紮實！原本 6 處紅筆訂正（p.155, 157, 159, 160, 161, 166）100% 全部修正完成，p.163 字彙 8 題與 p.168–169 未來式 9 題全對（p.168 還自己抓出 next Sunday 前不加 on 劃掉，非常細心）。全卷只剩 p.163 片語第 8 題時態與 p.166 一個大寫細節，順手改一下即可。",
+      "conceptCorrection": "1. p.163 片語第 8 題（`Dave ___ for the car repairs ___ ___`）：中文「支付『了』修理汽車的費用」是過去式，且主詞 Dave 為第三人稱單數不可填原形 pay ➔ 應填 `paid`（`Dave paid for the car repairs in cash.`）。\n2. p.166 依提示作答第 3 題（`What will mom do this weekend?`）：沒有加所有格 my 時，稱呼 `Mom` 字首要大寫；第 2 題 `They will start the meeting at ten this morning.` 文法通，若改用 `It will start at ten this morning.` 會更直接回應主詞 the meeting。",
+      "gradedAt": "2026-12-06T09:30:00+00:00"
+    },
     {
       "id": "SUB-20261206084557-pxb-science",
       "uploadedAt": "2026-12-06T08:45:57.754Z",
