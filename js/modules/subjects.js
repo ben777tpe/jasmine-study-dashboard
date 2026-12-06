@@ -1,12 +1,13 @@
 import {
   ICONS,
   escapeHtml,
-  formatInlineMd,
+  getSubjectColor,
   unitPct,
   subjectStats,
   statusBadgeHtml,
   allSubmissionsMerged
-} from '../utils.js?v=8.0';
+} from '../utils.js?v=8.1';
+import { renderDualReviewHtml } from './schedule.js?v=8.1';
 
 export function renderSubjectsModule(data, state) {
   const subjects = Array.isArray(data.subjects) ? data.subjects : [];
@@ -107,32 +108,30 @@ export function renderSubjectsModule(data, state) {
         : '<div class="panel-body" style="color:var(--ink-muted);">這科最近還沒有聯絡簿作業紀錄。</div>'
       : allUploads.length
         ? allUploads
-            .map(
-              item => `
-            <div class="action-row" style="--row-accent:${currentSubj.accent};">
-              <div>
-                <div class="row-meta">
-                  <span class="subj-tag">${escapeHtml(item.subjectName || item.subjectId)}</span>
-                  <span class="reason-text mono">${escapeHtml((item.uploadedAt || item.date || '').replace('T', ' ').slice(0, 16))}</span>
+            .map(item => {
+              const itemColor = getSubjectColor(data, item.subjectId);
+              return `
+            <div class="review-item" style="--row-accent:${itemColor};">
+              <div class="review-item-head">
+                <div>
+                  <div class="row-meta" style="margin-bottom:4px;">
+                    <span class="subj-tag">
+                      <span class="subj-dot" style="--dot-color:${itemColor};"></span>
+                      ${escapeHtml(item.subjectName || item.subjectId)}
+                    </span>
+                    <span class="reason-text mono">${escapeHtml((item.uploadedAt || item.date || '').replace('T', ' ').slice(0, 16))}</span>
+                  </div>
+                  <div class="row-title" style="margin-bottom:0;">${escapeHtml(item.target)}</div>
+                  ${item.note ? `<div class="row-desc" style="margin-top:4px;">備註：${escapeHtml(item.note)}</div>` : ''}
                 </div>
-                <div class="row-title">${escapeHtml(item.target)}</div>
-                ${item.note ? `<div class="row-desc">備註：${escapeHtml(item.note)}</div>` : ''}
-                ${item.feedback ? `<div class="row-feedback ${item.status === 'retry' ? 'is-retry' : ''}">老師評語：${escapeHtml(item.feedback)}</div>` : ''}
-                ${
-                  item.conceptCorrection
-                    ? `<div class="teacher-correction-box">
-                        <div class="teacher-correction-head">✎ 老師觀念訂正 ＆ 接下來加強重點</div>
-                        <div class="teacher-correction-body">${formatInlineMd(item.conceptCorrection)}</div>
-                      </div>`
-                    : ''
-                }
+                <div class="row-actions">
+                  ${statusBadgeHtml(item.status)}
+                </div>
               </div>
-              <div class="row-actions">
-                ${statusBadgeHtml(item.status)}
-              </div>
+              ${renderDualReviewHtml(item.feedback, item.conceptCorrection)}
             </div>
-          `
-            )
+          `;
+            })
             .join('')
         : '<div class="panel-body" style="color:var(--ink-muted);">目前還沒有傳過作業或考卷照片。</div>';
 

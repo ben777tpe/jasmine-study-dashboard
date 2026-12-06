@@ -9,7 +9,7 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   showToast
-} from '../utils.js?v=8.0';
+} from '../utils.js?v=8.1';
 
 const TYPE_LABELS = {
   homework: '課表講義／習作',

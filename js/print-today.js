@@ -5,7 +5,7 @@ import {
   getTodayStr,
   getWeekdayLabel,
   computeRollingTasks
-} from './utils.js?v=8.0';
+} from './utils.js?v=8.1';
 
 let data = null;
 let selectedDate = null;

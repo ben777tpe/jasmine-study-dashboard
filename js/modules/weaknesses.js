@@ -1,4 +1,4 @@
-import { ICONS, escapeHtml, formatInlineMd, getSubjectColor, statusBadgeHtml } from '../utils.js?v=8.0';
+import { ICONS, escapeHtml, formatInlineMd, getSubjectColor, statusBadgeHtml } from '../utils.js?v=8.1';
 
 export function renderWeaknessesModule(data, state) {
   const filter = state.weaknessFilter || 'all';
@@ -26,39 +26,52 @@ export function renderWeaknessesModule(data, state) {
   const weeklyReportHtml =
     report && (report.summary || (report.findings && report.findings.length))
       ? `
-      <section class="panel" aria-label="每週弱點分析報告">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">每週弱點分析與進步報告</div>
-            <div class="panel-sub">${escapeHtml(report.weekLabel || '自動彙整本週所有上傳考卷、習作與講義批改結果')}</div>
+      <section class="drawer-bar" aria-label="每週弱點分析報告">
+        <button type="button" class="drawer-trigger" id="btnToggleWeeklyReport" aria-expanded="${Boolean(state.weeklyReportOpen)}">
+          <div class="drawer-trigger-left">
+            <span class="drawer-badge has-note">每週分析報告</span>
+            <span class="drawer-title-text">本週上傳作業弱點彙整與加強方向</span>
+            <span class="drawer-sub-text">${escapeHtml(report.weekLabel || '')}</span>
           </div>
-        </div>
-        <div class="panel-body" style="display:flex;flex-direction:column;gap:14px;">
-          ${
-            report.summary
-              ? `<div style="padding:12px 15px;background:var(--primary-soft);border:1px solid var(--primary-border);border-radius:8px;font-size:15.5px;color:var(--ink);">
-                  <strong style="color:var(--primary-hover);">本週完成亮點：</strong>${formatInlineMd(report.summary)}
-                </div>`
-              : ''
-          }
-          ${
-            Array.isArray(report.findings) && report.findings.length
-              ? `<div class="teacher-correction-box" style="margin-top:0;max-width:none;">
-                  <div class="teacher-correction-head">✎ 本週上傳作業抓出的觀念修正</div>
-                  <div style="display:flex;flex-direction:column;gap:6px;">
-                    ${report.findings.map(f => `<div class="teacher-correction-body">• ${formatInlineMd(f)}</div>`).join('')}
+          <span class="drawer-chevron">${state.weeklyReportOpen ? '收合報告 ▴' : '展開報告 ▾'}</span>
+        </button>
+
+        ${
+          state.weeklyReportOpen
+            ? `<div class="drawer-content" style="padding:18px 22px;">
+                <div class="review-dual-grid">
+                  <div style="display:flex;flex-direction:column;gap:12px;">
+                    ${
+                      report.summary
+                        ? `<div class="review-box praise" style="flex:1;">
+                            <div class="review-box-label">本週完成亮點</div>
+                            <div class="review-box-body">${formatInlineMd(report.summary)}</div>
+                          </div>`
+                        : ''
+                    }
+                    ${
+                      report.nextFocus
+                        ? `<div class="review-box next" style="flex:1;">
+                            <div class="review-box-label">接下來一週加強重點</div>
+                            <div class="review-box-body">${formatInlineMd(report.nextFocus)}</div>
+                          </div>`
+                        : ''
+                    }
                   </div>
-                </div>`
-              : ''
-          }
-          ${
-            report.nextFocus
-              ? `<div style="padding:11px 15px;background:var(--surface-subtle);border-left:3.5px solid var(--primary);border-radius:0 8px 8px 0;font-size:15px;color:var(--ink-body);">
-                  <strong style="color:var(--ink);">接下來一週加強重點：</strong>${formatInlineMd(report.nextFocus)}
-                </div>`
-              : ''
-          }
-        </div>
+                  ${
+                    Array.isArray(report.findings) && report.findings.length
+                      ? `<div class="review-box fix">
+                          <div class="review-box-label">從上傳作業抓出的觀念修正</div>
+                          <div style="display:flex;flex-direction:column;gap:8px;">
+                            ${report.findings.map(f => `<div class="review-box-body">• ${formatInlineMd(f)}</div>`).join('')}
+                          </div>
+                        </div>`
+                      : ''
+                  }
+                </div>
+              </div>`
+            : ''
+        }
       </section>
     `
       : '';

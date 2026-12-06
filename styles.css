@@ -440,44 +440,187 @@ body.modal-open {
 }
 
 .row-feedback {
-  margin-top: 8px;
-  padding: 8px 12px;
-  background: var(--primary-soft);
-  border-radius: 6px;
+  margin-top: 10px;
+  padding: 11px 14px;
+  background: #F4F7F5;
+  border: 1px solid #DCE5DF;
+  border-radius: 8px;
   font-size: 14.5px;
-  color: var(--primary-hover);
-  max-width: 68ch;
+  color: var(--ink-body);
+  width: 100%;
 }
 
 .row-feedback.is-retry {
-  background: var(--alert-soft);
-  color: var(--alert);
+  background: #FBF6F1;
+  border-color: #E7D5C0;
+  color: #8A4B14;
 }
 
-.teacher-correction-box {
-  margin-top: 9px;
-  padding: 11px 14px;
-  background: #FFF9F8;
-  border: 1px solid var(--alert-border);
-  border-left: 3.5px solid var(--alert);
-  border-radius: 7px;
-  max-width: 68ch;
+/* Collapsible Drawer Trigger Bar */
+.drawer-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
 }
 
-.teacher-correction-head {
-  font-size: 13.5px;
-  font-weight: 800;
-  color: var(--alert);
-  margin-bottom: 5px;
+.drawer-trigger {
+  width: 100%;
+  appearance: none;
+  border: none;
+  background: var(--surface);
+  padding: 15px 22px;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  transition: background 0.14s ease;
 }
 
-.teacher-correction-body {
-  font-size: 15px;
+.drawer-trigger:hover {
+  background: var(--surface-subtle);
+}
+
+.drawer-trigger-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.drawer-badge {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+  color: var(--ink-body);
+  border: 1px solid var(--border);
+}
+
+.drawer-badge.has-note {
+  background: #FBF5EC;
+  border-color: #E8D5B7;
+  color: #8C5311;
+}
+
+.drawer-title-text {
+  font-size: 16px;
+  font-weight: 700;
   color: var(--ink);
-  line-height: 1.65;
+}
+
+.drawer-sub-text {
+  font-size: 14.5px;
+  color: var(--ink-muted);
+}
+
+.drawer-chevron {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 5px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  white-space: nowrap;
+}
+
+.drawer-content {
+  border-top: 1px solid var(--divider);
+}
+
+/* Full-width Review Item + Side-by-Side Aligned Boxes */
+.review-item {
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--divider);
+  position: relative;
+}
+
+.review-item:last-child {
+  border-bottom: none;
+}
+
+.review-item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3.5px;
+  background: var(--row-accent, var(--border-strong));
+}
+
+.review-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+
+.review-dual-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  gap: 12px;
+  width: 100%;
+  align-items: stretch;
+}
+
+.review-dual-grid.single-col {
+  grid-template-columns: 1fr;
+}
+
+.review-box {
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.review-box.praise {
+  background: #F5F8F6;
+  border-color: #DAE4DF;
+}
+
+.review-box.fix {
+  background: #FCF8F3;
+  border-color: #E7D6BE;
+}
+
+.review-box.next {
+  background: #F8F7F4;
+  border-color: #E2DFD7;
+}
+
+.review-box-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+}
+
+.review-box.praise .review-box-label {
+  color: #265945;
+}
+
+.review-box.fix .review-box-label {
+  color: #945310;
+}
+
+.review-box-body {
+  font-size: 15px;
+  color: var(--ink-body);
+  line-height: 1.62;
   white-space: pre-line;
 }
 
@@ -1056,6 +1199,9 @@ body.modal-open {
   .unit-notes-grid {
     grid-template-columns: 1fr;
   }
+  .review-dual-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1081,6 +1227,8 @@ body.modal-open {
   }
   .panel-head,
   .panel-body,
+  .drawer-trigger,
+  .review-item,
   .unit-row,
   .weak-pair-row {
     padding-left: 18px;
