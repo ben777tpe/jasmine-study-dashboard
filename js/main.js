@@ -5,36 +5,33 @@ import {
   getTodayStr,
   getLocalUploads,
   computeRollingTasks,
-  taskEffectiveStatus,
+  computeExamReadiness,
+  daysBetween,
   showToast
-} from './utils.js?v=8.3';
-import { renderScheduleModule } from './modules/schedule.js?v=8.3';
-import { renderStrategyModule } from './modules/strategy.js?v=8.3';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=8.3';
-import { renderSubjectsModule } from './modules/subjects.js?v=8.3';
+} from './utils.js?v=9.0';
+import { renderExamOverviewModule } from './modules/exam-overview.js?v=9.0';
+import { renderQuizPrepModule } from './modules/quiz-prep.js?v=9.0';
 import {
   renderUploadModal,
   renderSettingsModal,
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=8.3';
+} from './modules/upload.js?v=9.0';
 
-const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
+const VALID_MODULES = ['exam', 'quiz'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
 
 let data = null;
 let lastSyncSignature = '';
 
 const state = {
-  activeModule: 'schedule',
-  selectedTrackDate: null,
-  prevReviewOpen: false,
+  activeModule: 'exam',
+  selectedSubjectId: 'science',
+  examDetailTab: 'units',
+  selectedQuizId: null,
   weeklyReportOpen: false,
   showAllQuizzes: false,
-  weaknessFilter: 'all',
-  selectedSubjectId: 'science',
-  historyTab: 'logs',
   uploadModalOpen: false,
   settingsModalOpen: false,
   uploadErrorMsg: '',
@@ -50,6 +47,10 @@ function syncModuleFromHash() {
   const hash = window.location.hash.replace('#', '').trim();
   if (VALID_MODULES.includes(hash)) {
     state.activeModule = hash;
+  } else if (hash === 'schedule' || hash === 'weaknesses') {
+    state.activeModule = 'quiz';
+  } else if (hash === 'strategy' || hash === 'subjects') {
+    state.activeModule = 'exam';
   }
 }
 
@@ -238,27 +239,19 @@ function render() {
 
   const todayStr = getTodayStr();
   const localUploads = getLocalUploads();
-  const remoteSubs = data.submissions || [];
   const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
-  const todayList = rolling.filter(t => t.effectiveDate === todayStr);
-  const doneToday = todayList.filter(
-    t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified'
+  const examStats = computeExamReadiness(data, rolling, localUploads);
+  const nearQuizzesCount = (data.weeklyQuizzes || []).filter(
+    q => q.date >= todayStr && daysBetween(todayStr, q.date) <= 13
   ).length;
 
-  const activeWeakCount = (data.weaknesses || []).filter(w => w.status !== 'resolved').length;
   const diffDays = Math.max(0, Math.ceil((new Date(data.meta.examDate) - new Date()) / 86400000));
   const updatedShort = String(data.meta.updatedAt || data.meta.lastUpdated || '').slice(5, 16).replace('-', '/');
 
-  let moduleViewHtml = '';
-  if (state.activeModule === 'schedule') {
-    moduleViewHtml = renderScheduleModule(data, state);
-  } else if (state.activeModule === 'strategy') {
-    moduleViewHtml = renderStrategyModule(data);
-  } else if (state.activeModule === 'weaknesses') {
-    moduleViewHtml = renderWeaknessesModule(data, state);
-  } else {
-    moduleViewHtml = renderSubjectsModule(data, state);
-  }
+  const moduleViewHtml =
+    state.activeModule === 'quiz'
+      ? renderQuizPrepModule(data, state)
+      : renderExamOverviewModule(data, state);
 
   document.getElementById('app').innerHTML = `
     <div class="page-shell">
@@ -288,24 +281,16 @@ function render() {
         </div>
       </header>
 
-      <nav class="module-nav" role="tablist" aria-label="學習頁四大模組">
-        <button type="button" role="tab" aria-selected="${state.activeModule === 'schedule'}"
-          class="module-tab ${state.activeModule === 'schedule' ? 'active' : ''}" data-go-module="schedule">
-          <span>今日課表</span>
-          <span class="tab-count mono">${doneToday}/${todayList.length}</span>
+      <nav class="module-nav module-nav-2" role="tablist" aria-label="學習兩大層次">
+        <button type="button" role="tab" aria-selected="${state.activeModule === 'exam'}"
+          class="module-tab ${state.activeModule === 'exam' ? 'active' : ''}" data-go-module="exam">
+          <span>段考總進度</span>
+          <span class="tab-count mono">${examStats.overallPct}%</span>
         </button>
-        <button type="button" role="tab" aria-selected="${state.activeModule === 'strategy'}"
-          class="module-tab ${state.activeModule === 'strategy' ? 'active' : ''}" data-go-module="strategy">
-          <span>提分策略</span>
-        </button>
-        <button type="button" role="tab" aria-selected="${state.activeModule === 'weaknesses'}"
-          class="module-tab ${state.activeModule === 'weaknesses' ? 'active' : ''}" data-go-module="weaknesses">
-          <span>弱點與改法</span>
-          <span class="tab-count mono">${activeWeakCount}</span>
-        </button>
-        <button type="button" role="tab" aria-selected="${state.activeModule === 'subjects'}"
-          class="module-tab ${state.activeModule === 'subjects' ? 'active' : ''}" data-go-module="subjects">
-          <span>七科進度</span>
+        <button type="button" role="tab" aria-selected="${state.activeModule === 'quiz'}"
+          class="module-tab ${state.activeModule === 'quiz' ? 'active' : ''}" data-go-module="quiz">
+          <span>週考備戰</span>
+          <span class="tab-count mono">近兩週 ${nearQuizzesCount} 場</span>
         </button>
       </nav>
 
@@ -323,7 +308,7 @@ function bindEvents() {
   document.getElementById('btnTopSync')?.addEventListener('click', () => syncCloudNow(true));
 
   document.getElementById('btnTopUpload')?.addEventListener('click', () => {
-    const defaultSubj = state.activeModule === 'subjects' ? state.selectedSubjectId : 'science';
+    const defaultSubj = state.selectedSubjectId || 'science';
     openUploadModal(defaultSubj, 'homework', '');
   });
 
@@ -331,8 +316,6 @@ function bindEvents() {
     state.settingsModalOpen = true;
     render();
   });
-
-  document.getElementById('btnRefreshCloud')?.addEventListener('click', () => syncCloudNow(true));
 
   document.querySelectorAll('[data-go-module]').forEach(btn => {
     btn.addEventListener('click', () => setModule(btn.dataset.goModule));
@@ -343,41 +326,9 @@ function bindEvents() {
     render();
   });
 
-  document.getElementById('btnTogglePrevReview')?.addEventListener('click', () => {
-    state.prevReviewOpen = !state.prevReviewOpen;
-    render();
-  });
-
   document.getElementById('btnToggleWeeklyReport')?.addEventListener('click', () => {
     state.weeklyReportOpen = !state.weeklyReportOpen;
     render();
-  });
-
-  document.querySelectorAll('[data-select-day]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const targetDate = btn.dataset.selectDay;
-      state.selectedTrackDate = targetDate;
-      render();
-      if (targetDate > getTodayStr()) {
-        const row = document.querySelector(`[data-day-row="${targetDate}"]`);
-        row?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-    });
-  });
-
-  document.querySelectorAll('[data-jump-weakness]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const sid = btn.dataset.jumpWeakness;
-      state.weaknessFilter = ['history', 'civics', 'geography'].includes(sid) ? 'social' : sid;
-      setModule('weaknesses');
-    });
-  });
-
-  document.querySelectorAll('[data-weak-filter]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.weaknessFilter = btn.dataset.weakFilter;
-      render();
-    });
   });
 
   document.querySelectorAll('[data-select-subject]').forEach(btn => {
@@ -387,10 +338,24 @@ function bindEvents() {
     });
   });
 
-  document.querySelectorAll('[data-history-tab]').forEach(btn => {
+  document.querySelectorAll('[data-exam-detail-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
-      state.historyTab = btn.dataset.historyTab;
+      state.examDetailTab = btn.dataset.examDetailTab;
       render();
+    });
+  });
+
+  document.querySelectorAll('[data-select-quiz]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.selectedQuizId = btn.dataset.selectQuiz;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-open-quiz]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.selectedQuizId = btn.dataset.openQuiz;
+      setModule('quiz');
     });
   });
 

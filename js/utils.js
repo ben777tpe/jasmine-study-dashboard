@@ -323,3 +323,262 @@ export function showToast(msg, duration = 3200) {
   clearTimeout(window.__toastTimer);
   window.__toastTimer = setTimeout(() => t.classList.remove('show'), duration);
 }
+
+export function daysBetween(fromStr, toStr) {
+  const a = parseDateLocal(fromStr);
+  const b = parseDateLocal(toStr);
+  return Math.round((b - a) / 86400000);
+}
+
+export function hasErrorToFix(correctionText) {
+  const txt = String(correctionText || '').trim();
+  if (!txt || /^接下來加強重點[：:]/.test(txt)) return false;
+  return /(?:^\s*1\.|誤選|選成|還空著|待訂正|寫錯)/.test(txt);
+}
+
+export function renderDualReviewHtml(feedback, conceptCorrection) {
+  if (!feedback && !conceptCorrection) return '';
+  const needsFix = hasErrorToFix(conceptCorrection);
+  const rightClass = needsFix ? 'fix' : 'next';
+  const rightLabel = needsFix ? '觀念訂正 ＆ 加強重點' : '接下來加強重點';
+  const bothExist = Boolean(feedback && conceptCorrection);
+  const cleanedFeedback = String(feedback || '').replace(/^老師評語[：:]\s*/, '');
+  const cleanedCorrection = needsFix
+    ? String(conceptCorrection || '')
+    : String(conceptCorrection || '').replace(/^接下來加強重點[：:]\s*/, '');
+
+  return `
+    <div class="review-dual-grid ${bothExist ? '' : 'single-col'}" style="margin-top:12px;">
+      ${
+        cleanedFeedback
+          ? `<div class="review-box praise">
+              <div class="review-box-label">老師評語</div>
+              <div class="review-box-body">${formatInlineMd(cleanedFeedback)}</div>
+            </div>`
+          : ''
+      }
+      ${
+        cleanedCorrection
+          ? `<div class="review-box ${rightClass}">
+              <div class="review-box-label">${rightLabel}</div>
+              <div class="review-box-body">${formatInlineMd(cleanedCorrection)}</div>
+            </div>`
+          : ''
+      }
+    </div>
+  `;
+}
+
+function shortDateToken(dateStr) {
+  return String(dateStr || '').slice(5).replace('-', '/');
+}
+
+function shortDateNoZero(dateStr) {
+  const parts = String(dateStr || '').split('-');
+  if (parts.length < 3) return '';
+  return `${Number(parts[1])}/${Number(parts[2])}`;
+}
+
+export function buildQuizContext(data, quiz, rollingTasks, localUploads) {
+  const todayStr = getTodayStr();
+  const remoteSubs = data.submissions || [];
+  const qDateShort = shortDateToken(quiz.date);
+  const qDateNoZero = shortDateNoZero(quiz.date);
+  const prepDayList = String(quiz.prepDays || '').match(/\d{2}\/\d{2}/g) || [];
+  const scopeText = String(quiz.scope || '');
+  const isCompositionOnly = quiz.subjectId === 'chinese' && /作文/.test(scopeText);
+  const isFinalExam = quiz.subject === '期末考' || /第三次段考/.test(scopeText);
+
+  // 1. Units matching this weekly quiz
+  const matchedUnits = isFinalExam
+    ? data.units || []
+    : isCompositionOnly
+      ? []
+      : (data.units || []).filter(u => {
+          if (u.subjectId !== quiz.subjectId) return false;
+          const st = String(u.schoolStatus || '');
+          const code = String(u.code || '');
+          if (st.includes(qDateShort) || (qDateNoZero && st.includes(qDateNoZero))) return true;
+          const codeTokens = code.match(/[A-Z]?\d+-\d+|L\d+|U\d+/gi) || [];
+          return codeTokens.some(tok => scopeText.toUpperCase().includes(tok.toUpperCase()));
+        });
+
+  // 2. Tasks linked to this weekly quiz (both done & pending)
+  const matchedTasks = isFinalExam
+    ? rollingTasks
+    : (rollingTasks || []).filter(t => {
+        if (t.date > quiz.date && t.effectiveDate > quiz.date) return false;
+        const tDateShort = shortDateToken(t.date);
+        const tBlob = `${t.title || ''} ${t.pages || ''} ${t.reason || ''} ${t.unitCode || ''}`;
+        const mentionsQuizDate =
+          tBlob.includes(qDateShort) || (qDateNoZero && tBlob.includes(qDateNoZero));
+
+        if (isCompositionOnly) {
+          return t.subjectId === 'chinese' && (/作文/.test(tBlob) || mentionsQuizDate);
+        }
+
+        if (mentionsQuizDate && (t.subjectId === quiz.subjectId || tBlob.includes(quiz.subject))) {
+          return true;
+        }
+        if (t.subjectId === quiz.subjectId && prepDayList.includes(tDateShort)) {
+          return true;
+        }
+        if (prepDayList.includes(tDateShort) && tBlob.includes(quiz.subject)) {
+          return true;
+        }
+        return false;
+      });
+
+  const sortedTasks = [...matchedTasks].sort((a, b) =>
+    String(a.effectiveDate || a.date).localeCompare(String(b.effectiveDate || b.date))
+  );
+
+  const doneTasks = [];
+  const missingTasks = [];
+  for (const t of sortedTasks) {
+    const eff = taskEffectiveStatus(t, localUploads, remoteSubs);
+    if (eff === 'verified') doneTasks.push(t);
+    else missingTasks.push(t);
+  }
+
+  // 3. Practice exams linked to this quiz
+  const matchedExams = (data.practiceExams || []).filter(ex => {
+    if (isFinalExam) return true;
+    if (ex.subjectId !== quiz.subjectId) return false;
+    const blob = `${ex.title || ''} ${ex.reason || ''}`;
+    return blob.includes(qDateShort) || (qDateNoZero && blob.includes(qDateNoZero));
+  });
+
+  // 4. Previously submitted exercises with unfixed mistakes/omissions (same subject)
+  const allSubs = allSubmissionsMerged(data);
+  const pastIssues = isCompositionOnly
+    ? []
+    : (data.dailyTasks || []).filter(t => {
+        if (!isFinalExam && t.subjectId !== quiz.subjectId) return false;
+        return t.status === 'verified' && hasErrorToFix(t.conceptCorrection);
+      });
+
+  // Also include graded extra uploads that have unfixed conceptCorrection
+  const extraSubIssues = isCompositionOnly
+    ? []
+    : allSubs.filter(s => {
+        if (!isFinalExam && s.subjectId !== quiz.subjectId) return false;
+        if (!hasErrorToFix(s.conceptCorrection)) return false;
+        return !pastIssues.some(pt => String(s.target || '').includes(pt.id));
+      });
+
+  // 5. Weaknesses relevant to this quiz
+  const matchedWeaknesses = isCompositionOnly
+    ? []
+    : (data.weaknesses || []).filter(w => {
+        if (w.status === 'resolved') return false;
+        if (isFinalExam) return true;
+        if (w.subjectId !== quiz.subjectId) return false;
+        const wBlob = `${w.unit || ''} ${w.evidence || ''} ${w.linkedSchedule || ''}`;
+        if (wBlob.includes(qDateShort) || (qDateNoZero && wBlob.includes(qDateNoZero))) return true;
+        const scopeCodes = scopeText.match(/\d+-\d+|L\d+|U\d+/gi) || [];
+        if (scopeCodes.length && scopeCodes.some(c => wBlob.toUpperCase().includes(c.toUpperCase()))) {
+          return true;
+        }
+        return scopeCodes.length === 0;
+      });
+
+  // 6. Readiness calculation (transparent student progress %)
+  const unitAvg = matchedUnits.length
+    ? matchedUnits.reduce((s, u) => s + unitPct(u), 0) / matchedUnits.length
+    : null;
+  const taskRatio = sortedTasks.length ? (doneTasks.length / sortedTasks.length) * 100 : null;
+
+  let readinessPct = 0;
+  if (unitAvg !== null && taskRatio !== null) {
+    readinessPct = Math.round(unitAvg * 0.55 + taskRatio * 0.45);
+  } else if (unitAvg !== null) {
+    readinessPct = Math.round(unitAvg);
+  } else if (taskRatio !== null) {
+    readinessPct = Math.round(taskRatio);
+  }
+
+  const totalPastIssues = pastIssues.length + extraSubIssues.length;
+  const hasTodayTask = missingTasks.some(t => t.effectiveDate === todayStr);
+  const daysLeft = daysBetween(todayStr, quiz.date);
+
+  return {
+    quiz,
+    daysLeft,
+    isFinalExam,
+    isCompositionOnly,
+    units: matchedUnits,
+    tasks: sortedTasks,
+    doneTasks,
+    missingTasks,
+    exams: matchedExams,
+    pastIssues,
+    extraSubIssues,
+    totalPastIssues,
+    weaknesses: matchedWeaknesses,
+    readinessPct,
+    hasTodayTask
+  };
+}
+
+export function computeExamReadiness(data, rollingTasks, localUploads) {
+  const units = Array.isArray(data.units) ? data.units : [];
+  const subjects = Array.isArray(data.subjects) ? data.subjects : [];
+  const remoteSubs = data.submissions || [];
+  const todayStr = getTodayStr();
+
+  const overallPct = units.length
+    ? Math.round(units.reduce((sum, u) => sum + unitPct(u), 0) / units.length)
+    : 0;
+  const doneUnits = units.filter(u => unitPct(u) === 100).length;
+  const inProgressUnits = units.filter(u => {
+    const p = unitPct(u);
+    return p > 0 && p < 100;
+  }).length;
+  const notStartedUnits = units.length - doneUnits - inProgressUnits;
+
+  const doneTasks = (rollingTasks || []).filter(
+    t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified'
+  );
+  const allSubs = allSubmissionsMerged(data);
+
+  const baselineAvg = Number(data.meta?.baselineAvg || 82.39);
+  const topBenchmarkAvg = Number(data.meta?.topBenchmarkAvg || 87.17);
+  const top3TargetAvg = Number(data.meta?.top3TargetAvg || 90.0);
+
+  const upcomingQuizzes = (data.weeklyQuizzes || []).filter(q => q.date >= todayStr);
+
+  const subjectCards = subjects.map(s => {
+    const st = subjectStats(data, s.id);
+    const nextQuiz = upcomingQuizzes.find(q => q.subjectId === s.id && q.subject !== '期末考') || null;
+    const scoreGap = Number(s.targetScore || 0) - Number(s.prevScore || 0);
+    const weeklyVsExam = Number((Number(s.weeklyAvg || 0) - Number(s.prevScore || 0)).toFixed(1));
+    const recentSub = allSubs.find(sub => sub.subjectId === s.id) || null;
+    return {
+      ...s,
+      ...st,
+      nextQuiz,
+      scoreGap,
+      weeklyVsExam,
+      recentSub
+    };
+  });
+
+  return {
+    overallPct,
+    totalUnits: units.length,
+    doneUnits,
+    inProgressUnits,
+    notStartedUnits,
+    remainingUnits: units.length - doneUnits,
+    doneTasksCount: doneTasks.length,
+    totalTasksCount: (rollingTasks || []).length,
+    gradedSubsCount: allSubs.length,
+    baselineAvg,
+    topBenchmarkAvg,
+    top3TargetAvg,
+    gapToTop3: Number((top3TargetAvg - baselineAvg).toFixed(2)),
+    gapToTopBenchmark: Number((topBenchmarkAvg - baselineAvg).toFixed(2)),
+    subjectCards
+  };
+}
