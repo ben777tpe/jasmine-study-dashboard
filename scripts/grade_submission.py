@@ -174,7 +174,11 @@ def write_split_modules(data: dict):
 
 def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label: str) -> bool:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-    if manifest.get("status") != "pending_review":
+    is_unreviewed = (
+        manifest.get("status") == "pending_review"
+        or (manifest.get("status") == "verified" and manifest.get("teacherReviewed") is False)
+    )
+    if not is_unreviewed:
         return False
 
     sub_id = manifest["id"]
