@@ -363,6 +363,14 @@ def parse_weaknesses_module(sec_text: str, existing_weaks: list[dict], warnings:
             else prev.get("progressNote", "")
         )
 
+        raw_diag = r.get("圖解", "").strip()
+        if raw_diag in ("-", "無", "none", "NONE"):
+            diagram_path = ""
+        elif raw_diag:
+            diagram_path = raw_diag if "/" in raw_diag else f"assets/diagrams/{raw_diag}"
+        else:
+            diagram_path = prev.get("diagram", "")
+
         item = {
             "id": wid,
             "category": category,
@@ -377,6 +385,8 @@ def parse_weaknesses_module(sec_text: str, existing_weaks: list[dict], warnings:
         }
         if progress_note:
             item["progressNote"] = progress_note
+        if diagram_path:
+            item["diagram"] = diagram_path
         weaks.append(item)
 
     # Keep any newly AI-discovered weaknesses from photo uploads that aren't in MD yet
@@ -773,9 +783,9 @@ def main() -> None:
         sys.exit(1)
 
     if args.push:
-        subprocess.run(["git", "add", "data.json", "data/", "submissions/"], cwd=repo_dir, check=True)
+        subprocess.run(["git", "add", "data.json", "data/", "submissions/", "assets/"], cwd=repo_dir, check=True)
         status = subprocess.run(
-            ["git", "status", "--porcelain", "data.json", "data/", "submissions/"],
+            ["git", "status", "--porcelain", "data.json", "data/", "submissions/", "assets/"],
             cwd=repo_dir,
             capture_output=True,
             text=True,

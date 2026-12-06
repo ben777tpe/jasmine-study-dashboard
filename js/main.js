@@ -12,7 +12,7 @@ import {
 } from './utils.js?v=11.1';
 import { renderScheduleModule } from './modules/schedule.js?v=11.2';
 import { renderQuizPrepModule } from './modules/quiz-prep.js?v=11.1';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.1';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.3';
 import { renderSubjectsModule } from './modules/subjects.js?v=11.1';
 import {
   renderUploadModal,

@@ -86,17 +86,17 @@
       border-radius: 4px;
       padding: 1px 6px;
     }
-    .tip { font-size: 13px; color: #222B34; margin-bottom: 7px; }
-    .note-box {
-      border-top: 1px dashed #9AA3AC;
-      padding-top: 6px;
-      margin-top: 6px;
+    .tip { font-size: 13.5px; color: #222B34; line-height: 1.6; }
+    .diagram-box {
+      margin-top: 9px;
+      border-top: 1px dashed #CBD2D9;
+      padding-top: 8px;
     }
-    .note-label { font-size: 11.5px; font-weight: 700; color: #4A5560; margin-bottom: 4px; }
-    .write-lines {
-      height: 46px;
-      background-image: linear-gradient(to bottom, transparent 22px, #D5DBE0 23px);
-      background-size: 100% 23px;
+    .diagram-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
     }
     .inline-code {
       font-family: 'JetBrains Mono', monospace;
@@ -145,8 +145,8 @@
       document.getElementById('sheet').innerHTML = `
         <div class="head">
           <div>
-            <h1>Jasmine 弱點觀念整理 ＆ 補強單（${escapeHtml(titleSuffix)}）</h1>
-            <div class="meta">整理日期：${new Date().toISOString().slice(0, 10)} ｜ 寫完自己的筆記或例題後收集成錯題本，改完再上傳一次</div>
+            <h1>Jasmine 弱點觀念圖解卡（${escapeHtml(titleSuffix)}）</h1>
+            <div class="meta">列印日期：${new Date().toISOString().slice(0, 10)} ｜ 考前複習與訂正對照用</div>
           </div>
           <div class="meta mono">共 ${list.length} 項</div>
         </div>
@@ -157,10 +157,11 @@
               <span class="tag">${w.category === 'habit' ? '解題習慣' : '核心觀念'}</span>
             </div>
             <div class="tip"><strong>怎麼改就會對：</strong>${formatInlineMd(w.tip)}</div>
-            <div class="note-box">
-              <div class="note-label">我的整理筆記 ／ 自己寫一題易錯例題：</div>
-              <div class="write-lines"></div>
-            </div>
+            ${w.diagram ? `
+              <div class="diagram-box">
+                <img class="diagram-img" src="./${escapeHtml(w.diagram)}?v=11.3" alt="${escapeHtml(w.unit)} 觀念圖解" />
+              </div>
+            ` : ''}
           </div>
         `).join('')}
       `;
