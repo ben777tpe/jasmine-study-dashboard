@@ -7,7 +7,7 @@ import {
   computeExamReadiness,
   unitPct,
   renderDualReviewHtml
-} from '../utils.js?v=11.0';
+} from '../utils.js?v=11.1';
 
 function scoreToPct(score) {
   return Math.max(4, Math.min(100, ((Number(score) - 60) / 40) * 100));
@@ -37,8 +37,10 @@ export function renderSubjectsModule(data, state) {
           <div class="meter-hero-val mono">${exam.baselineAvg.toFixed(1)}</div>
         </div>
         <div class="meter-hero-cell is-mid">
-          <div class="meter-hero-label" style="color:var(--primary);">目前三段推估平均${exam.gainAvgSoFar > 0 ? `（+${exam.gainAvgSoFar.toFixed(1)} 分）` : ''}</div>
-          <div class="meter-hero-val mono">${exam.predictedAvg.toFixed(1)}</div>
+          <div class="meter-hero-label" style="color:${exam.gainAvgSoFar < 0 ? 'var(--alert)' : 'var(--primary)'};">
+            目前三段推估平均${exam.gainAvgSoFar !== 0 ? `（${exam.gainAvgSoFar > 0 ? '+' : ''}${exam.gainAvgSoFar.toFixed(1)} 分）` : ''}
+          </div>
+          <div class="meter-hero-val mono" style="${exam.gainAvgSoFar < 0 ? 'color:var(--alert);' : ''}">${exam.predictedAvg.toFixed(1)}</div>
         </div>
         <div class="meter-hero-cell">
           <div class="meter-hero-label">目標：班排前 5（加權約 90｜各科踩穩頂標）</div>
@@ -66,34 +68,47 @@ export function renderSubjectsModule(data, state) {
       const baseP = scoreToPct(s.prevScore);
       const estP = scoreToPct(s.estimatedScore);
       const tgtP = scoreToPct(s.targetScore);
+      const barColor = s.isNegative ? 'var(--alert)' : s.accent;
       return `
         <button type="button"
-          class="subj-meter-row ${isSelected ? 'is-active' : ''}"
-          style="--row-accent:${s.accent};"
+          class="subj-meter-row ${s.isNegative ? 'is-warning' : ''} ${isSelected ? 'is-active' : ''}"
+          style="--row-accent:${barColor};"
           data-select-subject="${escapeHtml(s.id)}">
           <div class="subj-meter-top">
             <div class="subj-tag" style="font-size:17.5px;">
-              <span class="subj-dot" style="--dot-color:${s.accent};"></span>
+              <span class="subj-dot" style="--dot-color:${barColor};"></span>
               <span>${escapeHtml(s.name)}</span>
               <span class="code-badge mono">×${s.weight}</span>
-              ${s.gainSoFar > 0 ? `<span class="gain-pill mono">+${s.gainSoFar.toFixed(1)} 分</span>` : ''}
+              ${
+                s.isNegative
+                  ? `<span class="loss-pill mono">${s.gainSoFar.toFixed(1)} 分・需優先補救</span>`
+                  : s.gainSoFar > 0
+                    ? `<span class="gain-pill mono">+${s.gainSoFar.toFixed(1)} 分</span>`
+                    : ''
+              }
             </div>
             <div class="mono" style="font-size:15.5px;font-weight:700;color:var(--ink);">
               <span style="color:var(--ink-muted);">二段 ${s.prevScore} ➔</span>
-              <span style="color:${s.accent};"> 推估 ${s.estimatedScore.toFixed(1)}</span>
+              <span style="color:${barColor};"> 推估 ${s.estimatedScore.toFixed(1)}</span>
               <span style="color:var(--ink-muted);"> / 目標 ${s.targetScore}（差 ${s.remainingGap.toFixed(1)}）</span>
             </div>
           </div>
 
           <div class="meter-scale-track" style="height:11px;margin-top:11px;">
-            <div class="meter-scale-base" style="width:${baseP}%;background:${s.accent};"></div>
-            <div class="meter-scale-fill" style="width:${estP}%;background:${s.accent};"></div>
+            <div class="meter-scale-base" style="width:${baseP}%;background:${barColor};"></div>
+            <div class="meter-scale-fill" style="width:${estP}%;background:${barColor};"></div>
             <div class="meter-target-flag" style="left:${tgtP}%;" title="目標 ${s.targetScore}"></div>
           </div>
 
+          ${
+            s.penaltyReasons && s.penaltyReasons.length
+              ? `<div class="penalty-reason-line">扣分原因：${escapeHtml(s.penaltyReasons.join('；'))}</div>`
+              : ''
+          }
+
           <div class="subj-meter-foot">
             <span>${escapeHtml(s.oneLineFocus)}</span>
-            <span class="mono" style="font-weight:700;color:${s.accent};">進度 ${s.pct}%</span>
+            <span class="mono" style="font-weight:700;color:${barColor};">進度 ${s.pct}%</span>
           </div>
         </button>
       `;

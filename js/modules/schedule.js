@@ -14,7 +14,7 @@ import {
   daysBetween,
   hasErrorToFix,
   renderDualReviewHtml
-} from '../utils.js?v=11.0';
+} from '../utils.js?v=11.1';
 
 export function renderScheduleModule(data, state) {
   const todayStr = getTodayStr();

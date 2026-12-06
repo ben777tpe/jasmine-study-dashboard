@@ -578,12 +578,61 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
     const exam2 = Number(s.prevScore || 80);
     const target = Number(s.targetScore || 90);
     const gap = Math.max(0, target - exam2);
-    const subjSubs = allSubs.filter(sub => sub.subjectId === s.id).length;
-    const activeMomentum = Math.min(1, subjSubs * 0.35 + (s.doneUnits > 0 ? 0.3 : 0));
+    const subjSubs = allSubs.filter(sub => sub.subjectId === s.id);
+    const subjTasks = (rollingTasks || []).filter(t => t.subjectId === s.id);
+
+    // 1. Positive momentum: unit completion + verified uploads
+    const activeMomentum = Math.min(1, subjSubs.length * 0.35 + (s.doneUnits > 0 ? 0.3 : 0));
     const progressFactor = Math.min(1, (s.pct / 100) * 0.6 + activeMomentum * 0.4);
-    const estimatedScore = Number((exam2 + gap * progressFactor).toFixed(1));
+    const rawGain = gap * progressFactor;
+
+    // 2. Negative penalties (overdue tasks, upcoming quiz within 10 days with no uploads, recent quiz drop, unfixed graded errors)
+    let penalty = 0;
+    const penaltyReasons = [];
+
+    const overdueTasks = subjTasks.filter(
+      t => t.date < todayStr && taskEffectiveStatus(t, localUploads, remoteSubs) !== 'verified'
+    );
+    if (overdueTasks.length > 0) {
+      const p = Math.min(3.5, overdueTasks.length * 1.5);
+      penalty += p;
+      penaltyReasons.push(`有 ${overdueTasks.length} 項逾期未上傳 (-${p.toFixed(1)})`);
+    }
+
+    if (s.nextQuiz) {
+      const qDays = daysBetween(todayStr, s.nextQuiz.date);
+      if (qDays >= 0 && qDays <= 10 && subjSubs.length === 0) {
+        const p = qDays <= 5 ? 3.0 : 2.0;
+        penalty += p;
+        penaltyReasons.push(`${s.nextQuiz.date.slice(5).replace('-', '/')} 週考剩 ${qDays} 天，尚無上傳作答 (-${p.toFixed(1)})`);
+      }
+    }
+
+    if (typeof s.recentQuizScore === 'number' && s.recentQuizScore < exam2) {
+      const isHardPaper =
+        typeof s.recentQuizClassAvg === 'number' && s.recentQuizScore >= s.recentQuizClassAvg + 5;
+      if (!isHardPaper) {
+        const dropPts = Math.min(4.0, Number(((exam2 - s.recentQuizScore) * 0.35).toFixed(1)));
+        if (dropPts > 0) {
+          penalty += dropPts;
+          penaltyReasons.push(`近期週考 ${s.recentQuizScore} 分低於二段 (-${dropPts.toFixed(1)})`);
+        }
+      }
+    }
+
+    const unfixedSubs = subjSubs.filter(sub => hasErrorToFix(sub.conceptCorrection));
+    if (unfixedSubs.length > 0) {
+      const p = Math.min(2.0, unfixedSubs.length * 1.0);
+      penalty += p;
+      penaltyReasons.push(`前次作答留有待補觀念 (-${p.toFixed(1)})`);
+    }
+
+    // If no uploads & no overdue yet, avoid inflating positive gain from static initial concept flags when penalty applies
+    const effectiveGain = subjSubs.length === 0 && penalty > 0 ? 0 : rawGain;
+    const estimatedScore = Number(Math.max(40, Math.min(100, exam2 + effectiveGain - penalty)).toFixed(1));
     const gainSoFar = Number((estimatedScore - exam2).toFixed(1));
     const remainingGap = Number(Math.max(0, target - estimatedScore).toFixed(1));
+    const isNegative = gainSoFar < 0;
 
     totalWeight += w;
     weightedEstSum += estimatedScore * w;
@@ -594,8 +643,18 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
       ...s,
       estimatedScore,
       gainSoFar,
+      penalty: Number(penalty.toFixed(1)),
+      penaltyReasons,
+      isNegative,
       remainingGap
     };
+  });
+
+  // Float negative / declining subjects to the top so they get immediate attention
+  subjectMeters.sort((a, b) => {
+    if (a.isNegative !== b.isNegative) return a.isNegative ? -1 : 1;
+    if (a.isNegative && b.isNegative) return a.gainSoFar - b.gainSoFar;
+    return 0;
   });
 
   const predictedAvg = totalWeight ? Number((weightedEstSum / totalWeight).toFixed(1)) : baselineAvg;

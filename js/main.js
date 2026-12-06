@@ -9,18 +9,18 @@ import {
   computeExamReadiness,
   daysBetween,
   showToast
-} from './utils.js?v=11.0';
-import { renderScheduleModule } from './modules/schedule.js?v=11.0';
-import { renderQuizPrepModule } from './modules/quiz-prep.js?v=11.0';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.0';
-import { renderSubjectsModule } from './modules/subjects.js?v=11.0';
+} from './utils.js?v=11.1';
+import { renderScheduleModule } from './modules/schedule.js?v=11.1';
+import { renderQuizPrepModule } from './modules/quiz-prep.js?v=11.1';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.1';
+import { renderSubjectsModule } from './modules/subjects.js?v=11.1';
 import {
   renderUploadModal,
   renderSettingsModal,
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=11.0';
+} from './modules/upload.js?v=11.1';
 
 const VALID_MODULES = ['schedule', 'quiz', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
@@ -255,6 +255,13 @@ function renderChangelogModal() {
         </div>
         <div class="changelog-list">
           <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v11.1</span> 2026/12/06 — 七科水位加入雙向扣分機制、警戒底色與自動置頂提醒</div>
+            <ul>
+              <li><strong>真實扣分規則</strong>：週考逼近（10 天內）尚無上傳作答、任務逾期未交、前次作答留有待補觀念，或最新週考成績下滑時，會即時扣減該科推估水位並標示扣分原因。</li>
+              <li><strong>負向自動置頂＋底色提醒</strong>：淨變化轉負的科目自動套用暖紅警戒底色並拉到七科最前排，一目了然最急需補救的科目。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v11.0</span> 2026/12/06 — 精簡為四頁大字版、視覺化七科水位與每日自動 PDF</div>
             <ul>
               <li><strong>標題更直白</strong>：改為「Jasmine 八上期末考計畫」，目標對齊「班排前 5（加權約 90 分｜各科踩穩頂標）」。</li>
@@ -348,7 +355,7 @@ function render() {
             <span>目標：班排前 5（加權約 90 分）</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v11.0 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v11.1 改版說明</button>
           </div>
         </div>
         <div class="header-actions">

@@ -8,7 +8,7 @@ import {
   computeRollingTasks,
   buildQuizContext,
   unitPct
-} from '../utils.js?v=11.0';
+} from '../utils.js?v=11.1';
 
 function readinessTone(pct) {
   if (pct >= 75) return 'good';

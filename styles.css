@@ -176,6 +176,36 @@ html {
   opacity: 1;
 }
 
+.subj-meter-row.is-warning {
+  background: #FDF3F1;
+}
+
+.subj-meter-row.is-warning:hover {
+  background: #FCEAE6;
+}
+
+.subj-meter-row.is-warning::before {
+  background: var(--alert);
+  opacity: 1;
+}
+
+.loss-pill {
+  font-size: 13px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #FCE6E2;
+  border: 1px solid #EBB9B0;
+  color: var(--alert);
+}
+
+.penalty-reason-line {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--alert);
+}
+
 .subj-meter-top {
   display: flex;
   flex-wrap: wrap;
