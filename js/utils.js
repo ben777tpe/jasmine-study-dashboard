@@ -566,6 +566,41 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
     };
   });
 
+  // Transparent predicted Exam 3 score per subject:
+  // Baseline = Exam 2 score. Progress moves toward target via unit mastery (55%) + verified submissions/resolved work (45%).
+  let totalWeight = 0;
+  let weightedEstSum = 0;
+  let weightedBaseSum = 0;
+  let weightedTargetSum = 0;
+
+  const subjectMeters = subjectCards.map(s => {
+    const w = Number(s.weight || 1);
+    const exam2 = Number(s.prevScore || 80);
+    const target = Number(s.targetScore || 90);
+    const gap = Math.max(0, target - exam2);
+    const subjSubs = allSubs.filter(sub => sub.subjectId === s.id).length;
+    const activeMomentum = Math.min(1, subjSubs * 0.35 + (s.doneUnits > 0 ? 0.3 : 0));
+    const progressFactor = Math.min(1, (s.pct / 100) * 0.6 + activeMomentum * 0.4);
+    const estimatedScore = Number((exam2 + gap * progressFactor).toFixed(1));
+    const gainSoFar = Number((estimatedScore - exam2).toFixed(1));
+    const remainingGap = Number(Math.max(0, target - estimatedScore).toFixed(1));
+
+    totalWeight += w;
+    weightedEstSum += estimatedScore * w;
+    weightedBaseSum += exam2 * w;
+    weightedTargetSum += target * w;
+
+    return {
+      ...s,
+      estimatedScore,
+      gainSoFar,
+      remainingGap
+    };
+  });
+
+  const predictedAvg = totalWeight ? Number((weightedEstSum / totalWeight).toFixed(1)) : baselineAvg;
+  const targetWeightedAvg = totalWeight ? Number((weightedTargetSum / totalWeight).toFixed(1)) : top3TargetAvg;
+
   return {
     overallPct,
     totalUnits: units.length,
@@ -579,8 +614,11 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
     baselineAvg,
     topBenchmarkAvg,
     top3TargetAvg,
-    gapToTop3: Number((top3TargetAvg - baselineAvg).toFixed(2)),
-    gapToTopBenchmark: Number((topBenchmarkAvg - baselineAvg).toFixed(2)),
-    subjectCards
+    predictedAvg,
+    targetWeightedAvg,
+    gainAvgSoFar: Number((predictedAvg - baselineAvg).toFixed(1)),
+    gapToTop3: Number(Math.max(0, top3TargetAvg - predictedAvg).toFixed(1)),
+    gapToTopBenchmark: Number(Math.max(0, topBenchmarkAvg - predictedAvg).toFixed(1)),
+    subjectCards: subjectMeters
   };
 }

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasmine 弱點觀念整理 ＆ 補強練習單（A4 列印版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    @page { size: A4 portrait; margin: 10mm 12mm; }
+    body {
+      font-family: 'Noto Sans TC', -apple-system, sans-serif;
+      background: #E8E6E1;
+      color: #141A20;
+      line-height: 1.55;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .toolbar {
+      max-width: 210mm;
+      margin: 16px auto 12px;
+      background: #FFF;
+      border: 1px solid #D5D1C8;
+      border-radius: 10px;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid #C4BFB4;
+      background: #FFF;
+      color: #141A20;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 7px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.primary { background: #1D634C; border-color: #1D634C; color: #FFF; }
+    .sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 0 auto 32px;
+      background: #FFF;
+      padding: 10mm 12mm;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #222B34;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+    .head h1 { font-size: 20px; font-weight: 800; }
+    .head .meta { font-size: 12.5px; color: #4A5560; }
+    .card {
+      border: 1.2px solid #222B34;
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-bottom: 11px;
+      page-break-inside: avoid;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 5px;
+    }
+    .card-title { font-size: 14.5px; font-weight: 800; }
+    .tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid #4A5560;
+      border-radius: 4px;
+      padding: 1px 6px;
+    }
+    .tip { font-size: 13px; color: #222B34; margin-bottom: 7px; }
+    .note-box {
+      border-top: 1px dashed #9AA3AC;
+      padding-top: 6px;
+      margin-top: 6px;
+    }
+    .note-label { font-size: 11.5px; font-weight: 700; color: #4A5560; margin-bottom: 4px; }
+    .write-lines {
+      height: 46px;
+      background-image: linear-gradient(to bottom, transparent 22px, #D5DBE0 23px);
+      background-size: 100% 23px;
+    }
+    .inline-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      background: #F3F5F7;
+      padding: 0 4px;
+      border-radius: 3px;
+    }
+    @media print {
+      body { background: #FFF; }
+      .toolbar { display: none !important; }
+      .sheet { width: 100%; margin: 0; padding: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div style="display:flex;gap:8px;align-items:center;">
+      <a class="btn" href="./index.html#weaknesses">← 回到弱點與補強</a>
+      <strong id="toolbarTitle">弱點觀念整理 ＆ 補強單</strong>
+    </div>
+    <button type="button" class="btn primary" onclick="window.print()">列印／另存 PDF</button>
+  </div>
+  <div class="sheet" id="sheet">載入中...</div>
+
+  <script type="module">
+    import { escapeHtml, formatInlineMd } from './js/utils.js?v=11.0';
+    const params = new URLSearchParams(window.location.search);
+    const subjFilter = params.get('subject') || 'all';
+    const idFilter = params.get('id') || '';
+
+    async function init() {
+      const res = await fetch(`./data/weaknesses.json?t=${Date.now()}`, { cache: 'no-store' });
+      const payload = await res.json();
+      const all = payload.weaknesses || [];
+      const list = all.filter(w => {
+        if (idFilter && w.id !== idFilter) return false;
+        if (subjFilter === 'all') return true;
+        if (subjFilter === 'social') return ['history', 'civics', 'geography'].includes(w.subjectId);
+        return w.subjectId === subjFilter;
+      });
+
+      const titleSuffix = idFilter ? idFilter : subjFilter === 'all' ? '全科彙整' : (list[0]?.subject || subjFilter);
+      document.getElementById('toolbarTitle').textContent = `Jasmine 弱點觀念整理單（${titleSuffix}）`;
+
+      document.getElementById('sheet').innerHTML = `
+        <div class="head">
+          <div>
+            <h1>Jasmine 弱點觀念整理 ＆ 補強單（${escapeHtml(titleSuffix)}）</h1>
+            <div class="meta">整理日期：${new Date().toISOString().slice(0, 10)} ｜ 寫完自己的筆記或例題後收集成錯題本，改完再上傳一次</div>
+          </div>
+          <div class="meta mono">共 ${list.length} 項</div>
+        </div>
+        ${list.map(w => `
+          <div class="card">
+            <div class="card-top">
+              <div class="card-title">${escapeHtml(w.subject)}｜${escapeHtml(w.unit)}</div>
+              <span class="tag">${w.category === 'habit' ? '解題習慣' : '核心觀念'}</span>
+            </div>
+            <div class="tip"><strong>怎麼改就會對：</strong>${formatInlineMd(w.tip)}</div>
+            <div class="note-box">
+              <div class="note-label">我的整理筆記 ／ 自己寫一題易錯例題：</div>
+              <div class="write-lines"></div>
+            </div>
+          </div>
+        `).join('')}
+      `;
+    }
+    init();
+  </script>
+</body>
+</html>

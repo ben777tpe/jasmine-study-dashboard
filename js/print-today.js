@@ -5,7 +5,7 @@ import {
   getTodayStr,
   getWeekdayLabel,
   computeRollingTasks
-} from './utils.js?v=10.0';
+} from './utils.js?v=11.0';
 
 let data = null;
 let selectedDate = null;
@@ -363,14 +363,25 @@ function render() {
       practiceSectionHtml = `
         <section>
           <div class="sec-head">
-            <div class="sec-title">重算算式 ＆ 錯題訂正欄</div>
-            <div class="sec-hint">計算題請寫出完整等式與單位，方便拍照檢查哪一步卡住</div>
+            <div class="sec-title">不會 ／ 卡住題號記錄區</div>
+            <div class="sec-hint">寫完改完後連同作業一起拍一張上傳，系統會針對你寫的題號給解析</div>
           </div>
-          <div class="practice-box">
-            <div class="scratch-area" style="min-height:110px;">
-              題號與算式紀錄：
-            </div>
-          </div>
+          <table class="task-table">
+            <thead>
+              <tr>
+                <th style="width:14%;">科目</th>
+                <th style="width:18%;">頁碼／卷名</th>
+                <th style="width:18%;">不會的題號</th>
+                <th style="width:50%;">卡在哪裡（哪一步看不懂或常搞混）</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="height:30px;"><td></td><td></td><td></td><td></td></tr>
+              <tr style="height:30px;"><td></td><td></td><td></td><td></td></tr>
+              <tr style="height:30px;"><td></td><td></td><td></td><td></td></tr>
+              <tr style="height:30px;"><td></td><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
         </section>
       `;
     }
@@ -394,14 +405,14 @@ function render() {
     <main class="a4-sheet">
       <header class="sheet-header">
         <div>
-          <h1 class="sheet-title">${escapeHtml(data.meta.studentName || 'Jasmine')} 今日讀書任務單</h1>
+          <h1 class="sheet-title">${escapeHtml(data.meta.studentName || 'Jasmine')} 每日任務單</h1>
           <div class="sheet-subtitle mono">
-            日期：${escapeHtml(selectedDate)}（星期${escapeHtml(wk)}） · 離期末考 ${diffDays} 天（1/18～1/20）
+            日期：${escapeHtml(selectedDate)}（星期${escapeHtml(wk)}） · 離期末考 ${diffDays} 天 · 目標：班排前 5（約 90 分）
           </div>
         </div>
         <div class="time-box mono">
           <div>開始 ____:____ ｜ 完成 ____:____</div>
-          <div>□ 已對答案紅筆訂正　□ 已拍照上傳驗收</div>
+          <div>□ 已對答案紅筆訂正　□ 改完後拍照上傳一次</div>
         </div>
       </header>
 

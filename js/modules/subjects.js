@@ -1,48 +1,107 @@
 import {
   ICONS,
   escapeHtml,
-  getSubjectColor,
-  unitPct,
-  subjectStats,
-  statusBadgeHtml,
+  getLocalUploads,
   allSubmissionsMerged,
-  renderDualReviewHtml,
-  getTodayStr
-} from '../utils.js?v=10.0';
+  computeRollingTasks,
+  computeExamReadiness,
+  unitPct,
+  renderDualReviewHtml
+} from '../utils.js?v=11.0';
+
+function scoreToPct(score) {
+  return Math.max(4, Math.min(100, ((Number(score) - 60) / 40) * 100));
+}
 
 export function renderSubjectsModule(data, state) {
-  const subjects = Array.isArray(data.subjects) ? data.subjects : [];
-  const selectedId = state.selectedSubjectId || (subjects[0] && subjects[0].id) || 'science';
-  const currentSubj = subjects.find(s => s.id === selectedId) || subjects[0];
-  const stats = subjectStats(data, currentSubj.id);
-  const historyTab = state.historyTab || 'logs';
+  const localUploads = getLocalUploads();
+  const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
+  const exam = computeExamReadiness(data, rolling, localUploads);
   const allUploads = allSubmissionsMerged(data);
-  const todayStr = getTodayStr();
-  const nextSubjQuiz = (data.weeklyQuizzes || []).find(
-    q => q.date >= todayStr && q.subjectId === currentSubj.id && q.subject !== '期末考'
-  );
 
-  const tabsHtml = subjects
+  const selectedId =
+    state.selectedSubjectId || (exam.subjectCards[0] && exam.subjectCards[0].id) || 'science';
+  const currentSubj =
+    exam.subjectCards.find(s => s.id === selectedId) || exam.subjectCards[0];
+  const historyTab = state.historyTab || 'units';
+
+  const overallBarPct = scoreToPct(exam.predictedAvg);
+  const overallBasePct = scoreToPct(exam.baselineAvg);
+  const overallTargetPct = scoreToPct(exam.top3TargetAvg);
+
+  const heroMeterHtml = `
+    <section class="meter-hero-card" aria-label="三段整體分數水位">
+      <div class="meter-hero-cols">
+        <div class="meter-hero-cell">
+          <div class="meter-hero-label">二段基準平均</div>
+          <div class="meter-hero-val mono">${exam.baselineAvg.toFixed(1)}</div>
+        </div>
+        <div class="meter-hero-cell is-mid">
+          <div class="meter-hero-label" style="color:var(--primary);">目前三段推估平均${exam.gainAvgSoFar > 0 ? `（+${exam.gainAvgSoFar.toFixed(1)} 分）` : ''}</div>
+          <div class="meter-hero-val mono">${exam.predictedAvg.toFixed(1)}</div>
+        </div>
+        <div class="meter-hero-cell">
+          <div class="meter-hero-label">目標：班排前 5（加權約 90｜各科踩穩頂標）</div>
+          <div class="meter-hero-val mono">${exam.top3TargetAvg.toFixed(1)} <span style="font-size:17px;font-weight:700;color:var(--ink-muted);">（還差 +${exam.gapToTop3.toFixed(1)}）</span></div>
+        </div>
+      </div>
+
+      <div class="meter-scale-track">
+        <div class="meter-scale-base" style="width:${overallBasePct}%;background:var(--primary);"></div>
+        <div class="meter-scale-fill" style="width:${overallBarPct}%;"></div>
+        <div class="meter-target-flag" style="left:${overallTargetPct}%;" title="目標 ${exam.top3TargetAvg}"></div>
+      </div>
+      <div class="meter-scale-labels mono">
+        <span>二段 ${exam.baselineAvg.toFixed(1)}</span>
+        <span style="color:var(--primary);">推估 ${exam.predictedAvg.toFixed(1)}</span>
+        <span>頂標 ${exam.topBenchmarkAvg.toFixed(1)}</span>
+        <span>前 5 目標 ${exam.top3TargetAvg.toFixed(1)}</span>
+      </div>
+    </section>
+  `;
+
+  const meterRowsHtml = exam.subjectCards
     .map(s => {
-      const st = subjectStats(data, s.id);
-      const isActive = s.id === currentSubj.id;
+      const isSelected = s.id === currentSubj.id;
+      const baseP = scoreToPct(s.prevScore);
+      const estP = scoreToPct(s.estimatedScore);
+      const tgtP = scoreToPct(s.targetScore);
       return `
         <button type="button"
-          class="subj-tab-btn ${isActive ? 'active' : ''}"
-          style="--subj-color:${s.accent};"
+          class="subj-meter-row ${isSelected ? 'is-active' : ''}"
+          style="--row-accent:${s.accent};"
           data-select-subject="${escapeHtml(s.id)}">
-          <div class="subj-tab-name">
-            <span>${escapeHtml(s.name)}</span>
-            <span class="mono" style="font-size:13px;color:${s.accent};">${st.pct}%</span>
+          <div class="subj-meter-top">
+            <div class="subj-tag" style="font-size:17.5px;">
+              <span class="subj-dot" style="--dot-color:${s.accent};"></span>
+              <span>${escapeHtml(s.name)}</span>
+              <span class="code-badge mono">×${s.weight}</span>
+              ${s.gainSoFar > 0 ? `<span class="gain-pill mono">+${s.gainSoFar.toFixed(1)} 分</span>` : ''}
+            </div>
+            <div class="mono" style="font-size:15.5px;font-weight:700;color:var(--ink);">
+              <span style="color:var(--ink-muted);">二段 ${s.prevScore} ➔</span>
+              <span style="color:${s.accent};"> 推估 ${s.estimatedScore.toFixed(1)}</span>
+              <span style="color:var(--ink-muted);"> / 目標 ${s.targetScore}（差 ${s.remainingGap.toFixed(1)}）</span>
+            </div>
           </div>
-          <div class="subj-tab-sub mono">${s.prevScore} ➔ ${s.targetScore}</div>
+
+          <div class="meter-scale-track" style="height:11px;margin-top:11px;">
+            <div class="meter-scale-base" style="width:${baseP}%;background:${s.accent};"></div>
+            <div class="meter-scale-fill" style="width:${estP}%;background:${s.accent};"></div>
+            <div class="meter-target-flag" style="left:${tgtP}%;" title="目標 ${s.targetScore}"></div>
+          </div>
+
+          <div class="subj-meter-foot">
+            <span>${escapeHtml(s.oneLineFocus)}</span>
+            <span class="mono" style="font-weight:700;color:${s.accent};">進度 ${s.pct}%</span>
+          </div>
         </button>
       `;
     })
     .join('');
 
-  const unitsHtml = stats.units.length
-    ? stats.units
+  const unitsHtml = currentSubj.units.length
+    ? currentSubj.units
         .map(u => {
           const pct = unitPct(u);
           return `
@@ -51,44 +110,59 @@ export function renderSubjectsModule(data, state) {
                 <div class="unit-heading">
                   <span class="code-badge mono">${escapeHtml(u.code)}</span>
                   <span class="unit-name">${escapeHtml(u.title)}</span>
-                  <span class="reason-text">（${escapeHtml(u.schoolStatus)} · 排程 ${escapeHtml(u.schedule)}）</span>
                 </div>
                 <div class="row-actions">
                   <div class="stage-inline">
-                    <span class="stage-tag ${u.stages.concept ? 'done' : ''}">${u.stages.concept ? '✓ ' : ''}觀念 30%</span>
-                    <span class="stage-tag ${u.stages.practice ? 'done' : ''}">${u.stages.practice ? '✓ ' : ''}實作 40%</span>
-                    <span class="stage-tag ${u.stages.explain ? 'done' : ''}">${u.stages.explain ? '✓ ' : ''}錯題 30%</span>
+                    <span class="stage-tag ${u.stages?.concept ? 'done' : ''}">${u.stages?.concept ? '✓ ' : ''}觀念</span>
+                    <span class="stage-tag ${u.stages?.practice ? 'done' : ''}">${u.stages?.practice ? '✓ ' : ''}實作</span>
+                    <span class="stage-tag ${u.stages?.explain ? 'done' : ''}">${u.stages?.explain ? '✓ ' : ''}錯題</span>
                   </div>
-                  <span class="mono" style="font-weight:800;min-width:42px;text-align:right;color:${currentSubj.accent};">${pct}%</span>
-                  <button type="button" class="btn btn-subtle btn-sm"
-                    data-upload-preset="${escapeHtml(currentSubj.id)}|homework|${escapeHtml(u.id)} ${escapeHtml(u.code)} ${escapeHtml(u.title)}">
-                    ${ICONS.camera} 傳作答
-                  </button>
+                  <span class="mono" style="font-weight:800;min-width:44px;text-align:right;color:${currentSubj.accent};">${pct}%</span>
                 </div>
               </div>
-
               <div class="unit-notes-grid">
-                <div class="unit-note-box">
-                  <div class="note-box-label">這節重點</div>
+                <div class="unit-note-box" style="font-size:15.5px;">
+                  <div class="note-box-label">重點</div>
                   <div>${escapeHtml(u.concepts)}</div>
                 </div>
-                <div class="unit-note-box trap">
-                  <div class="note-box-label">常考陷阱</div>
+                <div class="unit-note-box trap" style="font-size:15.5px;">
+                  <div class="note-box-label">陷阱</div>
                   <div>${escapeHtml(u.traps)}</div>
                 </div>
               </div>
-
-              <div class="unit-evidence-bar">目前紀錄：${escapeHtml(u.evidence)}</div>
+              <div class="unit-evidence-bar" style="font-size:14.5px;">${escapeHtml(u.evidence)}</div>
             </div>
           `;
         })
         .join('')
     : '<div class="panel-body" style="color:var(--ink-muted);">目前尚未建立此科單元明細。</div>';
 
-  const historyBodyHtml =
-    historyTab === 'logs'
-      ? stats.logs.length
-        ? stats.logs
+  const subjUploads = allUploads.filter(item => item.subjectId === currentSubj.id);
+  const historyHtml = `
+    ${
+      subjUploads.length
+        ? subjUploads
+            .map(
+              item => `
+            <div class="review-item" style="--row-accent:${currentSubj.accent};">
+              <div class="review-item-head">
+                <div>
+                  <div class="row-meta" style="margin-bottom:4px;">
+                    <span class="reason-text mono">${escapeHtml((item.uploadedAt || item.date || '').replace('T', ' ').slice(0, 16))}</span>
+                  </div>
+                  <div class="row-title" style="margin-bottom:0;">${escapeHtml(item.target)}</div>
+                </div>
+              </div>
+              ${renderDualReviewHtml(item.feedback, item.conceptCorrection)}
+            </div>
+          `
+            )
+            .join('')
+        : '<div class="panel-body" style="color:var(--ink-muted);font-size:16px;">這科還沒有已上傳的批改紀錄。</div>'
+    }
+    ${
+      currentSubj.logs.length
+        ? currentSubj.logs
             .map(
               l => `
             <div class="action-row" style="--row-accent:${currentSubj.accent};">
@@ -97,97 +171,58 @@ export function renderSubjectsModule(data, state) {
                   <span class="mono" style="font-weight:700;">${escapeHtml(l.date.slice(5).replace('-', '/'))} (${escapeHtml(l.weekday)})</span>
                   ${l.quiz ? `<span class="reason-urgent">測驗：${escapeHtml(l.quiz)}</span>` : ''}
                 </div>
-                <div class="row-title">${escapeHtml(l.content)}</div>
-              </div>
-              <div class="row-actions">
-                ${l.status === 'verified' ? statusBadgeHtml('verified') : ''}
-                <button type="button" class="btn btn-subtle btn-sm"
-                  data-upload-preset="${escapeHtml(currentSubj.id)}|exam|${escapeHtml(l.date)} ${escapeHtml(l.quiz || l.content)}">
-                  ${ICONS.camera} 傳考卷
-                </button>
+                <div class="row-title" style="margin-bottom:0;font-size:16.5px;">${escapeHtml(l.content)}</div>
               </div>
             </div>
           `
             )
             .join('')
-        : '<div class="panel-body" style="color:var(--ink-muted);">這科最近還沒有聯絡簿作業紀錄。</div>'
-      : allUploads.length
-        ? allUploads
-            .map(item => {
-              const itemColor = getSubjectColor(data, item.subjectId);
-              return `
-            <div class="review-item" style="--row-accent:${itemColor};">
-              <div class="review-item-head">
-                <div>
-                  <div class="row-meta" style="margin-bottom:4px;">
-                    <span class="subj-tag">
-                      <span class="subj-dot" style="--dot-color:${itemColor};"></span>
-                      ${escapeHtml(item.subjectName || item.subjectId)}
-                    </span>
-                    <span class="reason-text mono">${escapeHtml((item.uploadedAt || item.date || '').replace('T', ' ').slice(0, 16))}</span>
-                  </div>
-                  <div class="row-title" style="margin-bottom:0;">${escapeHtml(item.target)}</div>
-                  ${item.note ? `<div class="row-desc" style="margin-top:4px;">備註：${escapeHtml(item.note)}</div>` : ''}
-                </div>
-                ${item.status === 'retry' ? `<div class="row-actions">${statusBadgeHtml('retry')}</div>` : ''}
-              </div>
-              ${renderDualReviewHtml(item.feedback, item.conceptCorrection)}
-            </div>
-          `;
-            })
-            .join('')
-        : '<div class="panel-body" style="color:var(--ink-muted);">目前還沒有傳過作業或考卷照片。</div>';
+        : ''
+    }
+  `;
 
   return `
     <div class="module-stack">
-      <div class="subject-tabs" role="tablist" aria-label="切換科目">${tabsHtml}</div>
+      ${heroMeterHtml}
 
-      <div class="desktop-split-subjects">
-        <section class="panel" aria-label="${escapeHtml(currentSubj.name)}單元進度">
-          <div class="panel-head" style="border-top:3px solid ${currentSubj.accent};">
-            <div>
-              <div class="panel-title">
-                ${escapeHtml(currentSubj.name)}（權數 ×${currentSubj.weight}）
-                <span class="mono" style="font-size:15px;font-weight:700;color:var(--ink-muted);margin-left:8px;">
-                  平時週考 ${currentSubj.weeklyAvg} · 二段 ${currentSubj.prevScore} ➔ 目標 ${currentSubj.targetScore}
-                </span>
-              </div>
-              <div class="panel-sub" style="margin-top:3px;">
-                範圍：${escapeHtml(currentSubj.textbook)} ｜ 本週重心：${escapeHtml(currentSubj.oneLineFocus)}
-              </div>
+      <div class="desktop-split-exam">
+        <section class="panel" aria-label="七科分數水位列表">
+          <div class="panel-head">
+            <div class="panel-title">七科預測水位</div>
+          </div>
+          <div>${meterRowsHtml}</div>
+        </section>
+
+        <section class="panel" aria-label="${escapeHtml(currentSubj.name)}單元明細">
+          <div class="panel-head" style="border-top:4px solid ${currentSubj.accent};">
+            <div class="panel-title">
+              ${escapeHtml(currentSubj.name)}
+              <span class="mono" style="font-size:15.5px;color:${currentSubj.accent};margin-left:8px;">
+                推估 ${currentSubj.estimatedScore.toFixed(1)} / 目標 ${currentSubj.targetScore}
+              </span>
             </div>
             <div class="row-actions">
               ${
-                nextSubjQuiz
-                  ? `<button type="button" class="btn btn-subtle btn-sm" data-open-quiz="${escapeHtml(nextSubjQuiz.id)}">
-                      看下次週考 →
-                    </button>`
+                currentSubj.nextQuiz
+                  ? `<button type="button" class="btn btn-subtle btn-sm" data-open-quiz="${escapeHtml(currentSubj.nextQuiz.id)}">看下次週考 →</button>`
                   : ''
               }
-              <button type="button" class="btn btn-subtle btn-sm" data-jump-weakness="${escapeHtml(currentSubj.id)}">
-                本科弱點 (${stats.activeWeak.length})
-              </button>
-              <button type="button" class="btn btn-primary btn-sm"
-                data-upload-preset="${escapeHtml(currentSubj.id)}|exam|">
-                ${ICONS.camera} 傳${escapeHtml(currentSubj.name)}作答
-              </button>
+              <a class="btn btn-subtle btn-sm" href="./print-weakness.html?subject=${escapeHtml(currentSubj.id)}" target="_blank" rel="noopener">
+                ${ICONS.printer} 列印本科弱點
+              </a>
             </div>
           </div>
-          <div>${unitsHtml}</div>
-        </section>
 
-        <section class="panel" aria-label="聯絡簿與批改紀錄">
-          <div class="panel-head">
-            <div class="filter-bar">
-              <button type="button" class="filter-pill ${historyTab === 'logs' ? 'active' : ''}" data-history-tab="logs">
-                ${escapeHtml(currentSubj.name)}聯絡簿 (${stats.logs.length})
-              </button>
-              <button type="button" class="filter-pill ${historyTab === 'uploads' ? 'active' : ''}" data-history-tab="uploads">
-                全部批改紀錄 (${allUploads.length})
-              </button>
-            </div>
+          <div class="subtab-bar">
+            <button type="button" class="filter-pill ${historyTab === 'units' ? 'active' : ''}" data-history-tab="units">
+              單元進度 (${currentSubj.doneUnits}/${currentSubj.units.length})
+            </button>
+            <button type="button" class="filter-pill ${historyTab === 'uploads' ? 'active' : ''}" data-history-tab="uploads">
+              已交批改與聯絡簿 (${subjUploads.length})
+            </button>
           </div>
-          <div class="row-list">${historyBodyHtml}</div>
+
+          <div>${historyTab === 'units' ? unitsHtml : historyHtml}</div>
         </section>
       </div>
     </div>

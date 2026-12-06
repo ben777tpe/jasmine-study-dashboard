@@ -6,21 +6,23 @@ import {
   getLocalUploads,
   computeRollingTasks,
   taskEffectiveStatus,
+  computeExamReadiness,
+  daysBetween,
   showToast
-} from './utils.js?v=10.0';
-import { renderScheduleModule } from './modules/schedule.js?v=10.0';
-import { renderStrategyModule } from './modules/strategy.js?v=10.0';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=10.0';
-import { renderSubjectsModule } from './modules/subjects.js?v=10.0';
+} from './utils.js?v=11.0';
+import { renderScheduleModule } from './modules/schedule.js?v=11.0';
+import { renderQuizPrepModule } from './modules/quiz-prep.js?v=11.0';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.0';
+import { renderSubjectsModule } from './modules/subjects.js?v=11.0';
 import {
   renderUploadModal,
   renderSettingsModal,
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=10.0';
+} from './modules/upload.js?v=11.0';
 
-const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
+const VALID_MODULES = ['schedule', 'quiz', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
 
 let data = null;
@@ -31,12 +33,11 @@ const state = {
   selectedTrackDate: null,
   selectedQuizId: null,
   prevReviewOpen: false,
-  weeklyReportOpen: false,
   showAllQuizzes: false,
   weaknessFilter: 'all',
   weaknessCategory: 'all',
   selectedSubjectId: 'science',
-  historyTab: 'logs',
+  historyTab: 'units',
   uploadModalOpen: false,
   settingsModalOpen: false,
   changelogModalOpen: false,
@@ -53,6 +54,8 @@ function syncModuleFromHash() {
   const hash = window.location.hash.replace('#', '').trim();
   if (VALID_MODULES.includes(hash)) {
     state.activeModule = hash;
+  } else if (hash === 'strategy') {
+    state.activeModule = 'subjects';
   }
 }
 
@@ -252,6 +255,17 @@ function renderChangelogModal() {
         </div>
         <div class="changelog-list">
           <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v11.0</span> 2026/12/06 — 精簡為四頁大字版、視覺化七科水位與每日自動 PDF</div>
+            <ul>
+              <li><strong>標題更直白</strong>：改為「Jasmine 八上期末考計畫」，目標對齊「班排前 5（加權約 90 分｜各科踩穩頂標）」。</li>
+              <li><strong>砍掉靜態「提分策略」、獨立「週考備戰」</strong>：讓「每日課表」與「週考備戰」各自擁有完整寬螢幕與統一大字，全面取消多餘小標。</li>
+              <li><strong>每日課表日曆化</strong>：點選上方任一日期直接切換當日進度，移除底部重複的 13 項預排表格；練習卷直接掛在當天任務卡。</li>
+              <li><strong>弱點與補強（單次上傳＋可列印整理）</strong>：放大「本週上傳作業弱點彙整」字級，新增可列印弱點觀念整理單（<code>print-weakness.html</code>），建立「改完再上傳一次」原則。</li>
+              <li><strong>七科水位視覺化</strong>：新增總體與各科「二段 ➔ 目前推估 ➔ 目標」視覺化分數刻度條。</li>
+              <li><strong>每日單頁 PDF 升級</strong>：放大「不會／卡住題號記錄格」，並支援本機每日自動產生單頁 A4 PDF 存至聯絡簿資料夾。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v10.2</span> 2026/12/06 — 整合英文、數學與社會三科實拍講義盤點與診斷</div>
             <ul>
               <li><strong>社會（歷・地・公）</strong>：盤點三科講義共 390 題空白頁，拆為 6 個進度單元（含無週考盲區三科 U6）；升級 <code>12/22 歷史</code>、<code>12/29 地理</code>、<code>1/5 公民</code> 週考頁碼與抓題（註：僅缺公民 U6 <code>p.106–109</code> 兩張待補拍）。</li>
@@ -304,6 +318,10 @@ function render() {
     t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified'
   ).length;
   const activeWeakCount = (data.weaknesses || []).filter(w => w.status !== 'resolved').length;
+  const examStats = computeExamReadiness(data, rolling, localUploads);
+  const nearQuizzesCount = (data.weeklyQuizzes || []).filter(
+    q => q.date >= todayStr && daysBetween(todayStr, q.date) <= 13
+  ).length;
 
   const diffDays = Math.max(0, Math.ceil((new Date(data.meta.examDate) - new Date()) / 86400000));
   const updatedShort = String(data.meta.updatedAt || data.meta.lastUpdated || '').slice(5, 16).replace('-', '/');
@@ -311,8 +329,8 @@ function render() {
   let moduleViewHtml = '';
   if (state.activeModule === 'schedule') {
     moduleViewHtml = renderScheduleModule(data, state);
-  } else if (state.activeModule === 'strategy') {
-    moduleViewHtml = renderStrategyModule(data);
+  } else if (state.activeModule === 'quiz') {
+    moduleViewHtml = renderQuizPrepModule(data, state);
   } else if (state.activeModule === 'weaknesses') {
     moduleViewHtml = renderWeaknessesModule(data, state);
   } else {
@@ -323,14 +341,14 @@ function render() {
     <div class="page-shell">
       <header class="site-header">
         <div>
-          <h1 class="brand-title">${escapeHtml(data.meta.studentName || 'Jasmine')} 的三段讀書桌</h1>
+          <h1 class="brand-title">${escapeHtml(data.meta.studentName || 'Jasmine')} 八上期末考計畫</h1>
           <div class="brand-meta">
-            <span>${escapeHtml(data.meta.termTitle || '八上第三次段考')}</span>
+            <span class="countdown-text mono">距離期末考 ${diffDays} 天</span>
             <span class="meta-dot">·</span>
-            <span class="countdown-text mono">距離段考 ${diffDays} 天</span>
+            <span>目標：班排前 5（加權約 90 分）</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v10.2 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v11.0 改版說明</button>
           </div>
         </div>
         <div class="header-actions">
@@ -341,7 +359,7 @@ function render() {
             ${ICONS.printer} 列印今日單
           </a>
           <button type="button" class="btn btn-primary" id="btnTopUpload">
-            ${ICONS.camera} 傳作業／考卷
+            ${ICONS.camera} 上傳批改完作答
           </button>
           <button type="button" class="btn btn-subtle" id="btnTopSettings" title="上傳設定">
             ${ICONS.settings} 設定
@@ -349,24 +367,26 @@ function render() {
         </div>
       </header>
 
-      <nav class="module-nav" role="tablist" aria-label="學習頁四大模組">
+      <nav class="module-nav" role="tablist" aria-label="學習頁四大分頁">
         <button type="button" role="tab" aria-selected="${state.activeModule === 'schedule'}"
           class="module-tab ${state.activeModule === 'schedule' ? 'active' : ''}" data-go-module="schedule">
-          <span>今日課表</span>
+          <span>每日課表</span>
           <span class="tab-count mono">${doneToday}/${todayList.length}</span>
         </button>
-        <button type="button" role="tab" aria-selected="${state.activeModule === 'strategy'}"
-          class="module-tab ${state.activeModule === 'strategy' ? 'active' : ''}" data-go-module="strategy">
-          <span>提分策略</span>
+        <button type="button" role="tab" aria-selected="${state.activeModule === 'quiz'}"
+          class="module-tab ${state.activeModule === 'quiz' ? 'active' : ''}" data-go-module="quiz">
+          <span>週考備戰</span>
+          <span class="tab-count mono">${nearQuizzesCount} 場</span>
         </button>
         <button type="button" role="tab" aria-selected="${state.activeModule === 'weaknesses'}"
           class="module-tab ${state.activeModule === 'weaknesses' ? 'active' : ''}" data-go-module="weaknesses">
-          <span>弱點與改法</span>
+          <span>弱點與補強</span>
           <span class="tab-count mono">${activeWeakCount}</span>
         </button>
         <button type="button" role="tab" aria-selected="${state.activeModule === 'subjects'}"
           class="module-tab ${state.activeModule === 'subjects' ? 'active' : ''}" data-go-module="subjects">
-          <span>七科進度</span>
+          <span>七科水位</span>
+          <span class="tab-count mono">${examStats.predictedAvg.toFixed(1)}</span>
         </button>
       </nav>
 
@@ -487,7 +507,7 @@ function bindEvents() {
   document.querySelectorAll('[data-open-quiz]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.selectedQuizId = btn.dataset.openQuiz;
-      setModule('schedule');
+      setModule('quiz');
     });
   });
 
