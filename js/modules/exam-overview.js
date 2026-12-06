@@ -10,7 +10,7 @@ import {
   renderDualReviewHtml,
   getTodayStr,
   daysBetween
-} from '../utils.js?v=9.0';
+} from '../utils.js?v=9.1';
 
 export function renderExamOverviewModule(data, state) {
   const localUploads = getLocalUploads();

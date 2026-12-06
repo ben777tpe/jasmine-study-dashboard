@@ -248,11 +248,13 @@ export function taskEffectiveStatus(task, localUploads, remoteSubmissions = []) 
   const hasUpload = combined.some(u => {
     if (u.subjectId !== task.subjectId) return false;
     const tgt = String(u.target || '');
-    return (
-      (task.id && tgt.includes(task.id)) ||
-      (task.unitCode && tgt.includes(task.unitCode)) ||
-      (task.title && tgt.includes(task.title))
-    );
+    if (task.id && tgt.includes(task.id)) return true;
+    if (task.title && tgt.includes(task.title)) return true;
+    const uDate = String(u.date || u.uploadedAt || '').slice(0, 10);
+    if (task.unitCode && uDate && task.date && uDate >= task.date && tgt.includes(task.unitCode)) {
+      return true;
+    }
+    return false;
   });
   return hasUpload ? 'verified' : task.status;
 }

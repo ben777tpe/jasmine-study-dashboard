@@ -8,16 +8,16 @@ import {
   computeExamReadiness,
   daysBetween,
   showToast
-} from './utils.js?v=9.0';
-import { renderExamOverviewModule } from './modules/exam-overview.js?v=9.0';
-import { renderQuizPrepModule } from './modules/quiz-prep.js?v=9.0';
+} from './utils.js?v=9.1';
+import { renderExamOverviewModule } from './modules/exam-overview.js?v=9.1';
+import { renderQuizPrepModule } from './modules/quiz-prep.js?v=9.1';
 import {
   renderUploadModal,
   renderSettingsModal,
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=9.0';
+} from './modules/upload.js?v=9.1';
 
 const VALID_MODULES = ['exam', 'quiz'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';

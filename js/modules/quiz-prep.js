@@ -9,7 +9,7 @@ import {
   buildQuizContext,
   unitPct,
   renderDualReviewHtml
-} from '../utils.js?v=9.0';
+} from '../utils.js?v=9.1';
 
 function readinessTone(pct) {
   if (pct >= 75) return 'good';
