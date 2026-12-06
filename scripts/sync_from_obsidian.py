@@ -673,7 +673,42 @@ def main() -> None:
     new_data["dailyLogs"] = scan_readonly_contact_books(
         vault_root, existing_data.get("dailyLogs", []), warnings
     )
-    new_data.setdefault("submissions", existing_data.get("submissions", []))
+    # Merge submission manifests on disk into new_data["submissions"]
+    merged_subs: dict[str, dict] = {}
+    for s in existing_data.get("submissions", []):
+        if isinstance(s, dict) and s.get("id"):
+            merged_subs[s["id"]] = s
+    subs_dir = repo_dir / "submissions"
+    if subs_dir.exists():
+        for mp_str in sorted(glob.glob(str(subs_dir / "**" / "*.json"), recursive=True)):
+            try:
+                m = json.loads(Path(mp_str).read_text(encoding="utf-8"))
+                if isinstance(m, dict) and m.get("id"):
+                    merged_subs[m["id"]] = m
+            except Exception:
+                continue
+    new_data["submissions"] = sorted(
+        merged_subs.values(),
+        key=lambda x: str(x.get("uploadedAt") or x.get("date") or ""),
+        reverse=True,
+    )[:80]
+
+    # Sync latest graded submission feedback/conceptCorrection onto matched dailyTasks
+    for s in reversed(new_data["submissions"]):
+        if not s.get("teacherReviewed"):
+            continue
+        tgt = str(s.get("target") or "")
+        s_fb = str(s.get("feedback") or "").strip()
+        s_cc = str(s.get("conceptCorrection") or "").strip()
+        for t in new_data.get("dailyTasks", []):
+            tid = str(t.get("id") or "")
+            if tid and re.search(rf"\b{re.escape(tid)}\b", tgt):
+                if s_fb:
+                    t["feedback"] = s_fb
+                if s_cc:
+                    t["conceptCorrection"] = s_cc
+                if s.get("status") in ("verified", "retry"):
+                    t["status"] = s["status"]
 
     # Write split module JSON files + unified data.json
     (modules_dir / "meta.json").write_text(json.dumps(new_data["meta"], ensure_ascii=False, indent=2), encoding="utf-8")
@@ -737,9 +772,9 @@ def main() -> None:
         sys.exit(1)
 
     if args.push:
-        subprocess.run(["git", "add", "data.json", "data/"], cwd=repo_dir, check=True)
+        subprocess.run(["git", "add", "data.json", "data/", "submissions/"], cwd=repo_dir, check=True)
         status = subprocess.run(
-            ["git", "status", "--porcelain", "data.json", "data/"],
+            ["git", "status", "--porcelain", "data.json", "data/", "submissions/"],
             cwd=repo_dir,
             capture_output=True,
             text=True,
