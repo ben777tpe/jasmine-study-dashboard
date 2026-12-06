@@ -1,4 +1,4 @@
-import { escapeHtml, formatInlineMd, getSubjectColor } from '../utils.js?v=8.2';
+import { escapeHtml, formatInlineMd, getSubjectColor } from '../utils.js?v=8.3';
 
 export function renderStrategyModule(data) {
   const st = data.strategy || {};
@@ -79,26 +79,28 @@ export function renderStrategyModule(data) {
 
   return `
     <div class="module-stack">
-      <section class="panel" aria-label="三段提分總方向">
-        <div class="panel-head">
-          <div class="panel-title">${escapeHtml(st.headline || '三段提分策略')}</div>
-        </div>
-        <div class="panel-body">
-          <div class="milestone-grid">${milestoneHtml}</div>
-          <p class="strategy-prose">${formatInlineMd(st.coreInsight || '')}</p>
-          ${st.latestNote ? `<div class="strategy-note-bar">${formatInlineMd(st.latestNote)}</div>` : ''}
-        </div>
-      </section>
-
-      <section class="panel" aria-label="讀書時間分配">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">這階段讀書時間怎麼分</div>
-            <div class="panel-sub">按「科目權數 × 可追回分數」決定先後順序，不平均撒網。</div>
+      <div class="desktop-split-strategy">
+        <section class="panel" aria-label="三段提分總方向">
+          <div class="panel-head">
+            <div class="panel-title">${escapeHtml(st.headline || '三段提分策略')}</div>
           </div>
-        </div>
-        <div>${allocRowsHtml}</div>
-      </section>
+          <div class="panel-body">
+            <div class="milestone-grid">${milestoneHtml}</div>
+            <p class="strategy-prose">${formatInlineMd(st.coreInsight || '')}</p>
+            ${st.latestNote ? `<div class="strategy-note-bar">${formatInlineMd(st.latestNote)}</div>` : ''}
+          </div>
+        </section>
+
+        <section class="panel" aria-label="讀書時間分配">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">這階段讀書時間怎麼分</div>
+              <div class="panel-sub">按「科目權數 × 可追回分數」決定先後順序，不平均撒網。</div>
+            </div>
+          </div>
+          <div>${allocRowsHtml}</div>
+        </section>
+      </div>
 
       <section class="panel" aria-label="七科分數落差與做法">
         <div class="panel-head">

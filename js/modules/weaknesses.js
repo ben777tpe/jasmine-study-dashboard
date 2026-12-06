@@ -1,4 +1,4 @@
-import { ICONS, escapeHtml, formatInlineMd, getSubjectColor, statusBadgeHtml } from '../utils.js?v=8.2';
+import { ICONS, escapeHtml, formatInlineMd, getSubjectColor, statusBadgeHtml } from '../utils.js?v=8.3';
 
 export function renderWeaknessesModule(data, state) {
   const filter = state.weaknessFilter || 'all';
@@ -96,10 +96,11 @@ export function renderWeaknessesModule(data, state) {
             <div class="panel-sub">針對錯過的題目換數字加上跨節混合題，印出來計時寫最接近段考手感。</div>
           </div>
         </div>
-        <div class="row-list">
+        <div class="${matchingExams.length > 1 ? 'exam-grid-2col' : 'row-list'}">
           ${matchingExams
             .map(ex => {
               const color = getSubjectColor(data, ex.subjectId);
+              const isDone = ex.status === 'verified';
               return `
                 <div class="action-row" style="--row-accent:${color};">
                   <div>
@@ -115,13 +116,13 @@ export function renderWeaknessesModule(data, state) {
                     ${ex.feedback ? `<div class="row-feedback">老師評語：${escapeHtml(ex.feedback)}</div>` : ''}
                   </div>
                   <div class="row-actions">
-                    ${statusBadgeHtml(ex.status)}
+                    ${isDone ? statusBadgeHtml('verified') : ''}
                     <a class="btn btn-subtle btn-sm" href="${escapeHtml(ex.docUrl)}" target="_blank" rel="noopener">
                       ${ICONS.printer} 開啟列印
                     </a>
-                    <button type="button" class="btn btn-primary btn-sm"
+                    <button type="button" class="btn ${isDone ? 'btn-subtle' : 'btn-primary'} btn-sm"
                       data-upload-preset="${escapeHtml(ex.subjectId)}|exam|${escapeHtml(ex.id)} ${escapeHtml(ex.title)}">
-                      ${ICONS.camera} 寫完批改
+                      ${ICONS.camera} ${isDone ? '重拍' : '寫完批改'}
                     </button>
                   </div>
                 </div>

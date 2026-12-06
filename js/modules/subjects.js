@@ -6,8 +6,8 @@ import {
   subjectStats,
   statusBadgeHtml,
   allSubmissionsMerged
-} from '../utils.js?v=8.2';
-import { renderDualReviewHtml } from './schedule.js?v=8.2';
+} from '../utils.js?v=8.3';
+import { renderDualReviewHtml } from './schedule.js?v=8.3';
 
 export function renderSubjectsModule(data, state) {
   const subjects = Array.isArray(data.subjects) ? data.subjects : [];
@@ -95,7 +95,7 @@ export function renderSubjectsModule(data, state) {
                 <div class="row-title">${escapeHtml(l.content)}</div>
               </div>
               <div class="row-actions">
-                ${statusBadgeHtml(l.status === 'verified' ? 'verified' : 'pending')}
+                ${l.status === 'verified' ? statusBadgeHtml('verified') : ''}
                 <button type="button" class="btn btn-subtle btn-sm"
                   data-upload-preset="${escapeHtml(currentSubj.id)}|exam|${escapeHtml(l.date)} ${escapeHtml(l.quiz || l.content)}">
                   ${ICONS.camera} 傳考卷
@@ -124,9 +124,7 @@ export function renderSubjectsModule(data, state) {
                   <div class="row-title" style="margin-bottom:0;">${escapeHtml(item.target)}</div>
                   ${item.note ? `<div class="row-desc" style="margin-top:4px;">備註：${escapeHtml(item.note)}</div>` : ''}
                 </div>
-                <div class="row-actions">
-                  ${statusBadgeHtml(item.status)}
-                </div>
+                ${item.status === 'retry' ? `<div class="row-actions">${statusBadgeHtml('retry')}</div>` : ''}
               </div>
               ${renderDualReviewHtml(item.feedback, item.conceptCorrection)}
             </div>
@@ -139,48 +137,47 @@ export function renderSubjectsModule(data, state) {
     <div class="module-stack">
       <div class="subject-tabs" role="tablist" aria-label="切換科目">${tabsHtml}</div>
 
-      <section class="panel" aria-label="${escapeHtml(currentSubj.name)}單元進度">
-        <div class="panel-head" style="border-top:3px solid ${currentSubj.accent};">
-          <div>
-            <div class="panel-title">
-              ${escapeHtml(currentSubj.name)}（權數 ×${currentSubj.weight}）
-              <span class="mono" style="font-size:15px;font-weight:700;color:var(--ink-muted);margin-left:8px;">
-                平時週考 ${currentSubj.weeklyAvg} · 二段 ${currentSubj.prevScore} ➔ 目標 ${currentSubj.targetScore}
-              </span>
+      <div class="desktop-split-subjects">
+        <section class="panel" aria-label="${escapeHtml(currentSubj.name)}單元進度">
+          <div class="panel-head" style="border-top:3px solid ${currentSubj.accent};">
+            <div>
+              <div class="panel-title">
+                ${escapeHtml(currentSubj.name)}（權數 ×${currentSubj.weight}）
+                <span class="mono" style="font-size:15px;font-weight:700;color:var(--ink-muted);margin-left:8px;">
+                  平時週考 ${currentSubj.weeklyAvg} · 二段 ${currentSubj.prevScore} ➔ 目標 ${currentSubj.targetScore}
+                </span>
+              </div>
+              <div class="panel-sub" style="margin-top:3px;">
+                範圍：${escapeHtml(currentSubj.textbook)} ｜ 本週重心：${escapeHtml(currentSubj.oneLineFocus)}
+              </div>
             </div>
-            <div class="panel-sub" style="margin-top:3px;">
-              範圍：${escapeHtml(currentSubj.textbook)} ｜ 本週重心：${escapeHtml(currentSubj.oneLineFocus)}
+            <div class="row-actions">
+              <button type="button" class="btn btn-subtle btn-sm" data-jump-weakness="${escapeHtml(currentSubj.id)}">
+                本科弱點 (${stats.activeWeak.length})
+              </button>
+              <button type="button" class="btn btn-primary btn-sm"
+                data-upload-preset="${escapeHtml(currentSubj.id)}|exam|">
+                ${ICONS.camera} 傳${escapeHtml(currentSubj.name)}作答
+              </button>
             </div>
           </div>
-          <div class="row-actions">
-            <button type="button" class="btn btn-subtle btn-sm" data-jump-weakness="${escapeHtml(currentSubj.id)}">
-              本科弱點 (${stats.activeWeak.length})
-            </button>
-            <button type="button" class="btn btn-primary btn-sm"
-              data-upload-preset="${escapeHtml(currentSubj.id)}|exam|">
-              ${ICONS.camera} 傳${escapeHtml(currentSubj.name)}作答
-            </button>
-          </div>
-        </div>
-        <div>${unitsHtml}</div>
-      </section>
+          <div>${unitsHtml}</div>
+        </section>
 
-      <section class="panel" aria-label="聯絡簿與批改紀錄">
-        <div class="panel-head">
-          <div class="filter-bar">
-            <button type="button" class="filter-pill ${historyTab === 'logs' ? 'active' : ''}" data-history-tab="logs">
-              ${escapeHtml(currentSubj.name)}聯絡簿 (${stats.logs.length})
-            </button>
-            <button type="button" class="filter-pill ${historyTab === 'uploads' ? 'active' : ''}" data-history-tab="uploads">
-              全部批改紀錄 (${allUploads.length})
-            </button>
+        <section class="panel" aria-label="聯絡簿與批改紀錄">
+          <div class="panel-head">
+            <div class="filter-bar">
+              <button type="button" class="filter-pill ${historyTab === 'logs' ? 'active' : ''}" data-history-tab="logs">
+                ${escapeHtml(currentSubj.name)}聯絡簿 (${stats.logs.length})
+              </button>
+              <button type="button" class="filter-pill ${historyTab === 'uploads' ? 'active' : ''}" data-history-tab="uploads">
+                全部批改紀錄 (${allUploads.length})
+              </button>
+            </div>
           </div>
-          <button type="button" class="btn btn-subtle btn-sm" id="btnRefreshCloud">
-            ${ICONS.refresh} 同步批改結果
-          </button>
-        </div>
-        <div class="row-list">${historyBodyHtml}</div>
-      </section>
+          <div class="row-list">${historyBodyHtml}</div>
+        </section>
+      </div>
     </div>
   `;
 }

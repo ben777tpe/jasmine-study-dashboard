@@ -7,18 +7,18 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   showToast
-} from './utils.js?v=8.2';
-import { renderScheduleModule } from './modules/schedule.js?v=8.2';
-import { renderStrategyModule } from './modules/strategy.js?v=8.2';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=8.2';
-import { renderSubjectsModule } from './modules/subjects.js?v=8.2';
+} from './utils.js?v=8.3';
+import { renderScheduleModule } from './modules/schedule.js?v=8.3';
+import { renderStrategyModule } from './modules/strategy.js?v=8.3';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=8.3';
+import { renderSubjectsModule } from './modules/subjects.js?v=8.3';
 import {
   renderUploadModal,
   renderSettingsModal,
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=8.2';
+} from './modules/upload.js?v=8.3';
 
 const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';

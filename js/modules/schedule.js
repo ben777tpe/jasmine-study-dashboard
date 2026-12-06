@@ -12,7 +12,7 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   buildSevenDayTrack
-} from '../utils.js?v=8.2';
+} from '../utils.js?v=8.3';
 
 function daysBetween(fromStr, toStr) {
   const a = parseDateLocal(fromStr);
@@ -153,7 +153,7 @@ export function renderScheduleModule(data, state) {
                     const needsFix = hasErrorToFix(t.conceptCorrection);
                     return `
                       <div class="review-item" style="--row-accent:${color};">
-                        <div class="review-item-head">
+                        <div class="review-item-head" style="align-items:center;">
                           <div class="row-meta" style="margin-bottom:0;">
                             <span class="subj-tag">
                               <span class="subj-dot" style="--dot-color:${color};"></span>
@@ -161,17 +161,16 @@ export function renderScheduleModule(data, state) {
                             </span>
                             <span class="reason-text">${escapeHtml(t.title)}</span>
                           </div>
-                          <div class="row-actions">
-                            ${statusBadgeHtml('verified')}
-                            ${
-                              needsFix
-                                ? `<button type="button" class="btn btn-subtle btn-sm"
+                          ${
+                            needsFix
+                              ? `<div class="row-actions">
+                                  <button type="button" class="btn btn-subtle btn-sm"
                                     data-upload-preset="${escapeHtml(t.subjectId)}|correction|${escapeHtml(t.id)} 紅筆觀念訂正補拍">
                                     ${ICONS.camera} 拍訂正
-                                  </button>`
-                                : ''
-                            }
-                          </div>
+                                  </button>
+                                </div>`
+                              : ''
+                          }
                         </div>
                         ${renderDualReviewHtml(t.feedback, t.conceptCorrection)}
                       </div>
@@ -196,8 +195,8 @@ export function renderScheduleModule(data, state) {
 
           return `
           <div class="review-item ${isOk ? 'is-done' : ''}" style="--row-accent:${color};">
-            <div class="action-row" style="padding:0;border:none;">
-              <div>
+            <div class="review-item-head" style="align-items:center;">
+              <div style="min-width:0;flex:1;">
                 <div class="row-meta">
                   <span class="subj-tag">
                     <span class="subj-dot" style="--dot-color:${color};"></span>
@@ -215,7 +214,7 @@ export function renderScheduleModule(data, state) {
                 <div class="row-desc">${formatInlineMd(t.pages)}</div>
               </div>
               <div class="row-actions">
-                ${statusBadgeHtml(effStatus)}
+                ${isOk ? statusBadgeHtml('verified') : ''}
                 ${
                   t.examDocUrl
                     ? `<a class="btn btn-subtle btn-sm" href="${escapeHtml(t.examDocUrl)}" target="_blank" rel="noopener">${ICONS.printer} 列印考卷</a>`
@@ -260,13 +259,10 @@ export function renderScheduleModule(data, state) {
                           <span class="subj-dot" style="--dot-color:${color};"></span>
                           ${escapeHtml(u.subjectName || u.subjectId)}
                         </span>
-                        <span class="reason-text mono">共 ${(u.files || []).length} 份檔案 · 已納入紀錄</span>
+                        <span class="reason-text mono">共 ${(u.files || []).length} 份檔案</span>
                       </div>
                       <div class="row-title" style="margin-bottom:0;">${escapeHtml(u.target)}</div>
                       ${u.note ? `<div class="row-desc" style="margin-top:4px;">備註：${escapeHtml(u.note)}</div>` : ''}
-                    </div>
-                    <div class="row-actions">
-                      ${statusBadgeHtml('verified')}
                     </div>
                   </div>
                   ${renderDualReviewHtml(u.feedback, u.conceptCorrection)}
@@ -305,9 +301,11 @@ export function renderScheduleModule(data, state) {
                       <div class="row-title" style="margin-bottom:2px;">${escapeHtml(t.title)}</div>
                       <div class="row-desc">${formatInlineMd(t.pages)}</div>
                     </div>
-                    <div class="row-actions">
-                      ${statusBadgeHtml(effSt)}
-                    </div>
+                    ${
+                      effSt !== 'verified'
+                        ? `<div class="row-actions"><span class="status-label status-pending">已順延至今日課表</span></div>`
+                        : ''
+                    }
                   </div>
                   ${renderDualReviewHtml(t.feedback, t.conceptCorrection)}
                 </div>
@@ -330,9 +328,7 @@ export function renderScheduleModule(data, state) {
                     </div>
                     <div class="row-title">${escapeHtml(l.content)}</div>
                   </div>
-                  <div class="row-actions">
-                    ${statusBadgeHtml(l.status === 'verified' ? 'verified' : 'pending')}
-                  </div>
+                  ${l.status === 'verified' ? `<div class="row-actions">${statusBadgeHtml('verified')}</div>` : ''}
                 </div>
               `
                   )
@@ -352,60 +348,42 @@ export function renderScheduleModule(data, state) {
         <div class="panel-head">
           <div>
             <div class="panel-title">學校週考範圍 ＆ 考前準備</div>
-            <div class="panel-sub">固定考程：週一國文・週二社會・週三英語・週四數學・週五理化。每場已提前拆入每日課表準備。</div>
+            <div class="panel-sub">週一國文・週二社會・週三英語・週四數學・週五理化；已提前拆進課表。</div>
           </div>
           ${
             allQuizzes.length > nearQuizzes.length || state.showAllQuizzes
               ? `<button type="button" class="btn btn-subtle btn-sm" id="btnToggleAllQuizzes">
-                  ${state.showAllQuizzes ? '只看近兩週週考' : `查看至期末考全部 (${allQuizzes.length} 場)`}
+                  ${state.showAllQuizzes ? '近兩週' : `全部 (${allQuizzes.length} 場)`}
                 </button>`
               : ''
           }
         </div>
-        <div style="overflow-x:auto;">
-          <table class="schedule-table">
-            <thead>
-              <tr>
-                <th>考試日期</th>
-                <th>科目與範圍</th>
-                <th>怎麼準備（具體重點）</th>
-                <th>排入課表日</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${nearQuizzes
-                .map(q => {
-                  const dLeft = daysBetween(todayStr, q.date);
-                  const leftLabel = dLeft === 0 ? '今天考' : dLeft === 1 ? '明天考' : `${dLeft} 天後`;
-                  const isSoon = dLeft <= 6;
-                  const color = getSubjectColor(data, q.subjectId);
-                  return `
-                    <tr>
-                      <td class="mono" style="white-space:nowrap;">
-                        <div style="font-weight:700;">${escapeHtml(q.date.slice(5).replace('-', '/'))} (${escapeHtml(q.weekday)})</div>
-                        <div style="margin-top:3px;">
-                          <span class="${isSoon ? 'reason-urgent' : 'reason-text'}">${escapeHtml(leftLabel)} · 第${escapeHtml(q.week)}週</span>
-                        </div>
-                      </td>
-                      <td style="min-width:170px;">
-                        <span class="subj-tag">
-                          <span class="subj-dot" style="--dot-color:${color};"></span>
-                          ${escapeHtml(q.subject)}
-                        </span>
-                        <div style="font-weight:700;color:var(--ink);margin-top:3px;">${escapeHtml(q.scope)}</div>
-                      </td>
-                      <td style="font-size:15px;color:var(--ink-body);line-height:1.58;">
-                        ${formatInlineMd(q.prep)}
-                      </td>
-                      <td class="mono" style="font-size:13.5px;color:var(--primary-hover);font-weight:600;white-space:nowrap;">
-                        ${escapeHtml(q.prepDays)}
-                      </td>
-                    </tr>
-                  `;
-                })
-                .join('')}
-            </tbody>
-          </table>
+        <div>
+          ${nearQuizzes
+            .map(q => {
+              const dLeft = daysBetween(todayStr, q.date);
+              const leftLabel = dLeft === 0 ? '今天考' : dLeft === 1 ? '明天考' : `${dLeft} 天後`;
+              const isSoon = dLeft <= 6;
+              const color = getSubjectColor(data, q.subjectId);
+              return `
+                <div class="quiz-item" style="--row-accent:${color};">
+                  <div class="quiz-item-top">
+                    <div class="quiz-item-meta">
+                      <span class="mono" style="font-weight:700;color:var(--ink);">${escapeHtml(q.date.slice(5).replace('-', '/'))} (${escapeHtml(q.weekday)})</span>
+                      <span class="${isSoon ? 'reason-urgent' : 'reason-text'} mono">${escapeHtml(leftLabel)} · 第${escapeHtml(q.week)}週</span>
+                      <span class="subj-tag">
+                        <span class="subj-dot" style="--dot-color:${color};"></span>
+                        ${escapeHtml(q.subject)}
+                      </span>
+                    </div>
+                    <span class="quiz-prep-days mono">排入 ${escapeHtml(q.prepDays)}</span>
+                  </div>
+                  <div class="quiz-scope-title">${escapeHtml(q.scope)}</div>
+                  <div class="quiz-prep-body">${formatInlineMd(q.prep)}</div>
+                </div>
+              `;
+            })
+            .join('')}
         </div>
       </section>
     `
@@ -451,10 +429,7 @@ export function renderScheduleModule(data, state) {
         <div class="panel-head">
           <div>
             <div class="panel-title">每日課表執行軌跡</div>
-            <div class="panel-sub">點任一天可查看當天紀錄或預排項目；當天沒驗收的任務會自動順延，不會漏掉。</div>
-          </div>
-          <div class="mono" style="font-size:14.5px;font-weight:700;color:var(--primary);">
-            今日完成 ${doneTodayCount} / ${allToday.length}
+            <div class="panel-sub">點任一天可查看當天紀錄或預排項目；當天沒完成的任務會自動順延，不會漏掉。</div>
           </div>
         </div>
         <div class="panel-body">
@@ -466,51 +441,52 @@ export function renderScheduleModule(data, state) {
 
       ${pastDayDetailHtml}
 
-      <section class="panel" aria-label="今日課表">
-        <div class="panel-head">
-          <div>
-            <div class="panel-title">今天要寫的進度（${escapeHtml(todayStr.slice(5).replace('-', '/'))} 星期${escapeHtml(getWeekdayLabel(todayStr))}）</div>
-            <div class="panel-sub">寫完指定頁碼、對完答案訂正後，點右邊傳照片就算過關；也可以先印出紙本任務單放書桌上寫。</div>
-          </div>
-          <a class="btn btn-subtle btn-sm" href="./print-today.html?date=${escapeHtml(todayStr)}">
-            ${ICONS.printer} 列印今日任務單
-          </a>
-        </div>
-        <div>${todayRowsHtml}</div>
-      </section>
-
-      ${extraTodayHtml}
-
-      ${quizzesSectionHtml}
-
-      ${
-        futureTasks.length
-          ? `
-        <section class="panel" id="upcomingSchedulePanel" aria-label="接下來預排課表">
-          <div class="panel-head">
-            <div>
-              <div class="panel-title">接下來預排課表（共 ${futureTasks.length} 項）</div>
-              <div class="panel-sub">已對齊每週週考時間，提前 2～5 天把範圍拆進每天的頁碼。</div>
+      <div class="${quizzesSectionHtml ? 'desktop-split-schedule' : 'module-stack'}">
+        <div class="desktop-col-stack">
+          <section class="panel" aria-label="今日課表">
+            <div class="panel-head">
+              <div>
+                <div class="panel-title">今天要寫的進度（${escapeHtml(todayStr.slice(5).replace('-', '/'))} 星期${escapeHtml(getWeekdayLabel(todayStr))}）</div>
+                <div class="panel-sub">寫完指定頁碼、對完答案訂正後，點右邊傳照片就算完成。</div>
+              </div>
             </div>
-          </div>
-          <div style="overflow-x:auto;">
-            <table class="schedule-table">
-              <thead>
-                <tr>
-                  <th>日期</th>
-                  <th>科目</th>
-                  <th>任務與講義頁碼</th>
-                  <th>對應週考／目標</th>
-                  <th style="text-align:right;">操作</th>
-                </tr>
-              </thead>
-              <tbody>${futureRowsHtml}</tbody>
-            </table>
-          </div>
-        </section>
-      `
-          : ''
-      }
+            <div>${todayRowsHtml}</div>
+          </section>
+
+          ${extraTodayHtml}
+
+          ${
+            futureTasks.length
+              ? `
+            <section class="panel" id="upcomingSchedulePanel" aria-label="接下來預排課表">
+              <div class="panel-head">
+                <div>
+                  <div class="panel-title">接下來預排課表（共 ${futureTasks.length} 項）</div>
+                  <div class="panel-sub">已對齊每週週考時間，提前 2～5 天把範圍拆進每天的頁碼。</div>
+                </div>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="schedule-table">
+                  <thead>
+                    <tr>
+                      <th>日期</th>
+                      <th>科目</th>
+                      <th>任務與講義頁碼</th>
+                      <th>對應週考／目標</th>
+                      <th style="text-align:right;">操作</th>
+                    </tr>
+                  </thead>
+                  <tbody>${futureRowsHtml}</tbody>
+                </table>
+              </div>
+            </section>
+          `
+              : ''
+          }
+        </div>
+
+        ${quizzesSectionHtml ? `<div class="desktop-col-stack">${quizzesSectionHtml}</div>` : ''}
+      </div>
     </div>
   `;
 }
