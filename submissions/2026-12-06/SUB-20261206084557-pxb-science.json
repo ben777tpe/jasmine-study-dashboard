@@ -1,0 +1,23 @@
+{
+  "id": "SUB-20261206084557-pxb-science",
+  "uploadedAt": "2026-12-06T08:45:57.754Z",
+  "date": "2026-12-06",
+  "subjectId": "science",
+  "subjectName": "理化",
+  "type": "homework",
+  "isCustomExtra": false,
+  "target": "T02 5-2 理化 5-2 熱量基礎 ＋ 計時寫第 01 回練習卷",
+  "note": "",
+  "files": [
+    "submissions/2026-12-06/SUB-20261206084557-pxb-science_1.jpg",
+    "submissions/2026-12-06/SUB-20261206084557-pxb-science_2.jpg",
+    "submissions/2026-12-06/SUB-20261206084557-pxb-science_3.jpg",
+    "submissions/2026-12-06/SUB-20261206084557-pxb-science_4.jpg",
+    "submissions/2026-12-06/SUB-20261206084557-pxb-science_5.jpg",
+    "submissions/2026-12-06/SUB-20261206084557-pxb-science_6.jpg",
+    "submissions/2026-12-06/SUB-20261206084557-pxb-science_7.jpg"
+  ],
+  "repo": "ben777tpe/jasmine-study-dashboard",
+  "status": "verified",
+  "teacherReviewed": false
+}
