@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270">
+  <defs>
+    <style>
+      .bg { fill: #FAFAF8; stroke: #D5D1C8; stroke-width: 1.5; }
+      .card { fill: #FFFFFF; stroke: #222B34; stroke-width: 1.4; }
+      .title { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 15px; font-weight: 800; fill: #141A20; }
+      .hd { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 13.5px; font-weight: 800; fill: #141A20; }
+      .txt { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 600; fill: #222B34; }
+      .mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; fill: #141A20; }
+      .teal { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; fill: #186A6B; }
+      .blue { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; fill: #1E5B88; }
+      .warn { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; fill: #B8432E; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="1" y="1" width="758" height="268" rx="10" />
+  <text class="title" x="20" y="28">地理 B3U5｜冬季日本海迎風坡豪雪剖面 ＋ 氣候圖最冷月判讀三步</text>
+
+  <!-- Left: Winter Monsoon Cross Section -->
+  <rect class="card" x="18" y="42" width="440" height="214" rx="8" />
+  <text class="hd" x="32" y="64">① 冬季西北季風 ➔ 經日本海吸飽水氣 ➔ 西側降大雪</text>
+
+  <!-- Land / Sea / Mountain Profile -->
+  <!-- Siberia / Korea -->
+  <path d="M 32 195 L 115 195 L 125 215 L 32 215 Z" fill="#EFECE6" stroke="#222B34" stroke-width="1.4" />
+  <text class="txt" x="74" y="210" text-anchor="middle">大陸／朝鮮</text>
+
+  <!-- Sea of Japan -->
+  <rect x="125" y="198" width="110" height="17" fill="#EBF3F9" stroke="#1E5B88" stroke-width="1.2" />
+  <text class="blue" x="180" y="211" text-anchor="middle">日本海（暖流供水氣）</text>
+
+  <!-- Japan Mountain -->
+  <path d="M 235 215 L 252 195 L 320 118 L 385 195 L 400 215 Z" fill="#E8E4DC" stroke="#222B34" stroke-width="1.6" />
+  <text class="txt" x="320" y="182" text-anchor="middle">日本中央山脈</text>
+  <text class="teal" x="268" y="210" text-anchor="middle">西側（迎風）</text>
+  <text class="txt" x="380" y="210" text-anchor="middle">東側（背風）</text>
+
+  <!-- Wind arrows -->
+  <path d="M 48 110 C 110 110, 155 155, 220 155 C 245 155, 265 135, 290 105" fill="none" stroke="#1E5B88" stroke-width="2.6" />
+  <polygon points="286,100 298,101 292,112" fill="#1E5B88" />
+  <text class="blue" x="50" y="98">冬季西北季風（乾冷）</text>
+
+  <!-- Evaporation wavy arrows -->
+  <text class="blue" x="160" y="186" font-size="12">↑ 水氣蒸發 ↑</text>
+
+  <!-- Snow cloud on West side -->
+  <rect x="218" y="80" width="112" height="32" rx="14" fill="#EBF3F9" stroke="#1E5B88" stroke-width="1.5" />
+  <text class="blue" x="274" y="100" text-anchor="middle">❄ 迎風坡豪雪</text>
+  <text class="warn" x="262" y="134" text-anchor="middle" font-size="11.5">合掌造60°陡屋頂</text>
+
+  <!-- Dry air on East side -->
+  <path d="M 342 112 C 375 118, 395 142, 424 162" fill="none" stroke="#B8432E" stroke-width="2" stroke-dasharray="5,3" />
+  <polygon points="421,156 431,166 418,166" fill="#B8432E" />
+  <text class="warn" x="392" y="138" text-anchor="middle">晴朗乾燥</text>
+  <text class="txt" x="405" y="154" text-anchor="middle" font-size="11.5">（太平洋側）</text>
+
+  <!-- Bottom note -->
+  <rect x="30" y="224" width="416" height="24" rx="5" fill="#E9F5F5" />
+  <text class="teal" x="40" y="240">朝鮮半島：太白山脈偏東 ➔ 河川西流、精華區在西南黃海沿岸</text>
+
+  <!-- Right: Climate Graph 3-Step Rule -->
+  <rect class="card" x="472" y="42" width="270" height="214" rx="8" />
+  <text class="hd" x="486" y="64">② 氣候圖看圖固定順序</text>
+
+  <rect x="486" y="76" width="242" height="92" rx="6" fill="#F4F2EC" stroke="#D5D1C8" />
+  <text class="teal" x="496" y="96">Step 1：先看「最冷月均溫」定氣候帶</text>
+  <text class="mono" x="498" y="118">&gt; 18°C  ➔ 熱帶氣候</text>
+  <text class="mono" x="498" y="138">0–18°C  ➔ 副熱帶（臺灣／九州）</text>
+  <text class="mono" x="498" y="158">&lt;  0°C  ➔ 溫帶（北海道／首爾）</text>
+
+  <text class="teal" x="486" y="188">Step 2：看雨季長條圖（冬雨 vs 夏雨）</text>
+  <text class="txt" x="486" y="206">• 日本海側：冬雨多（西北季風降雪）</text>
+  <text class="txt" x="486" y="224">• 太平洋側＆朝鮮：夏雨多（東南季風）</text>
+  <text class="warn" x="486" y="244">Step 3：年溫差 ➔ 日本(海洋)&lt;朝鮮(大陸)</text>
+</svg>

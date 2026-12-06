@@ -49,7 +49,8 @@
       "linkedSchedule": "12/08 T04、12/10 T06 重算 EX-01",
       "addedDate": "2026-12-05",
       "status": "active",
-      "progressNote": "12/05 溫標比例換算已訂正全對；剩 p.171 兩題觀念辨析需補紅筆訂正。"
+      "progressNote": "12/05 溫標比例換算已訂正全對；剩 p.171 兩題觀念辨析需補紅筆訂正。",
+      "diagram": "assets/diagrams/W01-thermometer.svg"
     },
     {
       "id": "W02",
@@ -62,7 +63,8 @@
       "linkedSchedule": "12/08 T04、12/09 T05、12/10 T06",
       "addedDate": "2026-12-05",
       "status": "active",
-      "progressNote": "已排入今天（12/06）計時練習卷 EX-01 實戰檢核。"
+      "progressNote": "已排入今天（12/06）計時練習卷 EX-01 實戰檢核。",
+      "diagram": "assets/diagrams/W02-specific-heat.svg"
     },
     {
       "id": "W03",
@@ -179,7 +181,8 @@
       "linkedSchedule": "12/26～12/28 備戰地理週考",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "講義 p.75–108 已 100% 拍齊盤點，12/26–12/28 分三天練熟 U5 衝 85+，1/11–1/12 清完無週考盲區 U6。"
+      "progressNote": "講義 p.75–108 已 100% 拍齊盤點，12/26–12/28 分三天練熟 U5 衝 85+，1/11–1/12 清完無週考盲區 U6。",
+      "diagram": "assets/diagrams/W08-northeast-asia.svg"
     },
     {
       "id": "W09",
@@ -192,7 +195,8 @@
       "linkedSchedule": "01/02～01/04、01/13～14 備戰公民",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "元旦連假（1/2–1/4）分三天寫完 U5 52 題迎戰 1/5 週考；1/14 前補拍 p.106–109 兩張。"
+      "progressNote": "元旦連假（1/2–1/4）分三天寫完 U5 52 題迎戰 1/5 週考；1/14 前補拍 p.106–109 兩張。",
+      "diagram": "assets/diagrams/W09-local-gov.svg"
     },
     {
       "id": "W10",
@@ -205,7 +209,8 @@
       "linkedSchedule": "12/19～12/21、01/10、01/15 歷史排程",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "講義 p.77–108 已 100% 拍齊盤點，12/19–12/21 分三天寫完 U5 71 題，1/10 清完無週考盲區 U6。"
+      "progressNote": "講義 p.77–108 已 100% 拍齊盤點，12/19–12/21 分三天寫完 U5 71 題，1/10 清完無週考盲區 U6。",
+      "diagram": "assets/diagrams/W10-late-qing.svg"
     }
   ]
 }
