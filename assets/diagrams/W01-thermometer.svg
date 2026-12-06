@@ -1,80 +1,79 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 285" width="800" height="285">
   <defs>
     <style>
       .bg { fill: #FAFAF8; stroke: #D5D1C8; stroke-width: 1.5; }
       .title { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 15px; font-weight: 800; fill: #141A20; }
-      .sub { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 700; fill: #4A5560; }
-      .txt { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 13px; font-weight: 600; fill: #141A20; }
-      .mono { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; fill: #141A20; }
-      .warn { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 13px; font-weight: 800; fill: #B8432E; }
-      .ok { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 13px; font-weight: 800; fill: #1D634C; }
+      .sub { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 700; fill: #4A5560; }
+      .txt { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 600; fill: #141A20; }
+      .mono { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; fill: #141A20; }
+      .warn { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; fill: #B8432E; }
+      .ok { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; fill: #1D634C; }
       .tube { fill: #FFFFFF; stroke: #222B34; stroke-width: 2; }
       .dash { stroke: #7C8794; stroke-width: 1.4; stroke-dasharray: 5,4; }
     </style>
   </defs>
 
-  <rect class="bg" x="1" y="1" width="758" height="268" rx="10" />
+  <rect class="bg" x="1" y="1" width="798" height="283" rx="10" />
   <text class="title" x="20" y="28">理化 5-1｜自製溫標「雙線段比例法」圖解（永遠畫兩支溫度計標上、中、下三點）</text>
 
   <!-- Left: Celsius Thermometer -->
-  <text class="sub" x="55" y="54" text-anchor="middle">攝氏 (°C)</text>
-  <rect class="tube" x="45" y="64" width="20" height="156" rx="10" />
-  <rect x="49" y="150" width="12" height="66" rx="5" fill="#1D634C" opacity="0.25" />
-  <circle cx="55" cy="222" r="14" fill="#1D634C" stroke="#222B34" stroke-width="2" />
-  <line x1="40" y1="80" x2="70" y2="80" stroke="#222B34" stroke-width="2" />
-  <line x1="40" y1="150" x2="70" y2="150" stroke="#B8432E" stroke-width="2.2" />
-  <line x1="40" y1="200" x2="70" y2="200" stroke="#222B34" stroke-width="2" />
-  <text class="mono" x="78" y="85">100°C</text>
-  <text class="sub" x="128" y="85">沸點</text>
-  <text class="warn" x="78" y="155">C°C（所求）</text>
-  <text class="mono" x="78" y="205">0°C</text>
-  <text class="sub" x="115" y="205">冰點</text>
+  <text class="sub" x="52" y="54" text-anchor="middle">攝氏 (°C)</text>
+  <rect class="tube" x="42" y="64" width="20" height="162" rx="10" />
+  <rect x="46" y="152" width="12" height="70" rx="5" fill="#1D634C" opacity="0.25" />
+  <circle cx="52" cy="230" r="14" fill="#1D634C" stroke="#222B34" stroke-width="2" />
+  <line x1="37" y1="82" x2="67" y2="82" stroke="#222B34" stroke-width="2" />
+  <line x1="37" y1="152" x2="67" y2="152" stroke="#B8432E" stroke-width="2.2" />
+  <line x1="37" y1="204" x2="67" y2="204" stroke="#222B34" stroke-width="2" />
+  <text class="mono" x="74" y="86">100°C 沸點</text>
+  <text class="warn" x="74" y="156">C°C（所求）</text>
+  <text class="mono" x="74" y="208">0°C 冰點</text>
 
   <!-- Connecting dashed lines -->
-  <line class="dash" x1="162" y1="80" x2="215" y2="80" />
-  <line x1="162" y1="150" x2="215" y2="150" stroke="#B8432E" stroke-width="1.6" stroke-dasharray="5,4" />
-  <line class="dash" x1="162" y1="200" x2="215" y2="200" />
+  <line class="dash" x1="156" y1="82" x2="196" y2="82" />
+  <line x1="156" y1="152" x2="196" y2="152" stroke="#B8432E" stroke-width="1.6" stroke-dasharray="5,4" />
+  <line class="dash" x1="156" y1="204" x2="196" y2="204" />
 
   <!-- Middle: Custom Thermometer (Example Q4: -10 to 140, read 50) -->
-  <text class="sub" x="235" y="54" text-anchor="middle">自製溫標 (°E)</text>
-  <rect class="tube" x="225" y="64" width="20" height="156" rx="10" />
-  <rect x="229" y="150" width="12" height="66" rx="5" fill="#B8432E" opacity="0.22" />
-  <circle cx="235" cy="222" r="14" fill="#B8432E" stroke="#222B34" stroke-width="2" />
-  <line x1="220" y1="80" x2="250" y2="80" stroke="#222B34" stroke-width="2" />
-  <line x1="220" y1="150" x2="250" y2="150" stroke="#B8432E" stroke-width="2.2" />
-  <line x1="220" y1="200" x2="250" y2="200" stroke="#222B34" stroke-width="2" />
-  <text class="mono" x="258" y="85">140°E</text>
-  <text class="warn" x="258" y="155">50°E（讀數）</text>
-  <text class="mono" x="258" y="205">-10°E</text>
+  <text class="sub" x="216" y="54" text-anchor="middle">自製溫標 (°E)</text>
+  <rect class="tube" x="206" y="64" width="20" height="162" rx="10" />
+  <rect x="210" y="152" width="12" height="70" rx="5" fill="#B8432E" opacity="0.22" />
+  <circle cx="216" cy="230" r="14" fill="#B8432E" stroke="#222B34" stroke-width="2" />
+  <line x1="201" y1="82" x2="231" y2="82" stroke="#222B34" stroke-width="2" />
+  <line x1="201" y1="152" x2="231" y2="152" stroke="#B8432E" stroke-width="2.2" />
+  <line x1="201" y1="204" x2="231" y2="204" stroke="#222B34" stroke-width="2" />
+  <text class="mono" x="238" y="86">140°E</text>
+  <text class="warn" x="238" y="156">50°E 讀數</text>
+  <text class="mono" x="238" y="208">-10°E</text>
 
-  <!-- Bracket showing segment lengths -->
-  <path d="M 352 80 L 362 80 L 362 200 L 352 200" fill="none" stroke="#1D634C" stroke-width="2" />
-  <text class="ok" x="370" y="135">全長 = 沸點 − 冰點</text>
-  <text class="mono" x="370" y="154">140 − (-10) = 150 格</text>
+  <!-- Segment Brackets -->
+  <path d="M 314 82 L 324 82 L 324 204 L 314 204" fill="none" stroke="#1D634C" stroke-width="2" />
+  <text class="ok" x="334" y="132">全長 = 沸點 − 冰點</text>
+  <text class="mono" x="334" y="150">140 − (-10) = 150</text>
+  <text class="warn" x="334" y="176">短段 = 50 − (-10)</text>
+  <text class="mono" x="334" y="194">= 60 格（減負得加）</text>
 
-  <path d="M 326 150 L 334 150 L 334 200 L 326 200" fill="none" stroke="#B8432E" stroke-width="2" />
+  <!-- Right Formula & Step Card -->
+  <rect x="478" y="46" width="304" height="224" rx="8" fill="#FFFFFF" stroke="#222B34" stroke-width="1.5" />
+  <rect x="478" y="46" width="304" height="28" rx="8" fill="#EAF4F0" />
+  <text class="ok" x="630" y="65" text-anchor="middle">固定兩步驟（絕不漏負號、必加回冰點）</text>
 
-  <!-- Right Formula & Step Box -->
-  <rect x="520" y="48" width="222" height="202" rx="8" fill="#FFFFFF" stroke="#222B34" stroke-width="1.5" />
-  <rect x="520" y="48" width="222" height="30" rx="8" fill="#EAF4F0" />
-  <text class="ok" x="631" y="68" text-anchor="middle">固定兩步驟（絕不漏負號）</text>
+  <text class="txt" x="492" y="94">① 寫比例（短 ÷ 長 ＝ 短 ÷ 長）：</text>
+  <rect x="492" y="102" width="276" height="46" rx="6" fill="#F4F2EC" stroke="#D5D1C8" />
+  <text class="mono" x="564" y="120" text-anchor="middle">(讀數 − 冰點)</text>
+  <line x1="504" y1="126" x2="624" y2="126" stroke="#141A20" stroke-width="1.4" />
+  <text class="mono" x="564" y="142" text-anchor="middle">(沸點 − 冰點)</text>
 
-  <text class="txt" x="534" y="100">① 寫比例（短 ÷ 長 ＝ 短 ÷ 長）：</text>
-  <rect x="534" y="108" width="194" height="44" rx="6" fill="#F4F2EC" stroke="#D5D1C8" />
-  <text class="mono" x="631" y="126" text-anchor="middle">(讀數 − 冰點)   C − 0</text>
-  <line x1="546" y1="131" x2="650" y2="131" stroke="#141A20" stroke-width="1.4" />
-  <text class="mono" x="662" y="135" text-anchor="middle">=</text>
-  <line x1="674" y1="131" x2="718" y2="131" stroke="#141A20" stroke-width="1.4" />
-  <text class="mono" x="631" y="146" text-anchor="middle">(沸點 − 冰點)    100</text>
+  <text class="mono" x="646" y="130" text-anchor="middle">=</text>
 
-  <text class="txt" x="534" y="172">例 Q4：(50 − (-10)) ÷ 150 = C ÷ 100</text>
-  <text class="ok" x="534" y="191">➔ 60 ÷ 150 = C ÷ 100 ➔ C = 40°C</text>
+  <text class="mono" x="710" y="120" text-anchor="middle">C − 0</text>
+  <line x1="668" y1="126" x2="752" y2="126" stroke="#141A20" stroke-width="1.4" />
+  <text class="mono" x="710" y="142" text-anchor="middle">100</text>
 
-  <line x1="534" y1="202" x2="728" y2="202" stroke="#D5D1C8" stroke-dasharray="4,3" />
-  <text class="warn" x="534" y="220">② 雙溫標換算必加回冰點！</text>
-  <text class="txt" x="534" y="238">乙(10~90 共80格)：上升 24 格</text>
-  <text class="warn" x="534" y="247" font-size="12"></text>
-  <text class="ok" x="534" y="244" dy="0"></text>
-  <text class="ok" x="370" y="225">例 Q18：乙冰點 10°乙 ＋ 上升 24 格 = 34°乙</text>
-  <text class="warn" x="370" y="244">（千萬別直接選 24°乙！）</text>
+  <text class="mono" x="492" y="168">例 Q4：60 ÷ 150 = C ÷ 100</text>
+  <text class="ok" x="492" y="187">➔ C = 40°C（選 B）</text>
+
+  <line x1="492" y1="198" x2="768" y2="198" stroke="#D5D1C8" stroke-dasharray="4,3" />
+  <text class="warn" x="492" y="217">② 雙溫標換算最後一定要「加回冰點」！</text>
+  <text class="txt" x="492" y="236">例 Q18：乙(10~90 共 80 格)，上升 24 格</text>
+  <text class="ok" x="492" y="256">➔ 10°乙 ＋ 24 = 34°乙（千萬別選 24！）</text>
 </svg>

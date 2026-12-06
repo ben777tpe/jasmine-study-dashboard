@@ -1,80 +1,80 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 275" width="760" height="275">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 285" width="800" height="285">
   <defs>
     <style>
       .bg { fill: #FAFAF8; stroke: #D5D1C8; stroke-width: 1.5; }
       .card { fill: #FFFFFF; stroke: #222B34; stroke-width: 1.4; }
       .title { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 15px; font-weight: 800; fill: #141A20; }
-      .hd { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 13.5px; font-weight: 800; fill: #141A20; }
-      .txt { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 600; fill: #222B34; }
-      .mono { font-family: 'JetBrains Mono', monospace; font-size: 12.5px; font-weight: 700; fill: #141A20; }
-      .ok { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; fill: #1D634C; }
-      .warn { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; fill: #B8432E; }
-      .blue { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12.5px; font-weight: 800; fill: #1E5B88; }
+      .hd { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 13px; font-weight: 800; fill: #141A20; }
+      .txt { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 600; fill: #222B34; }
+      .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.8px; font-weight: 700; fill: #141A20; }
+      .ok { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 800; fill: #1D634C; }
+      .warn { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 800; fill: #B8432E; }
+      .blue { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 800; fill: #1E5B88; }
     </style>
   </defs>
 
-  <rect class="bg" x="1" y="1" width="758" height="273" rx="10" />
+  <rect class="bg" x="1" y="1" width="798" height="283" rx="10" />
   <text class="title" x="20" y="28">理化 5-2｜比熱 T-t 斜率直覺 ＋ 熱平衡散失百分比流向圖</text>
 
   <!-- Left Panel: T-t Slope Graph -->
-  <rect class="card" x="18" y="42" width="352" height="218" rx="8" />
+  <rect class="card" x="18" y="42" width="356" height="228" rx="8" />
   <text class="hd" x="32" y="64">① 同熱源＋同質量：T-t 線越陡 ➔ 比熱越「小」</text>
 
   <!-- Axes -->
-  <line x1="60" y1="196" x2="215" y2="196" stroke="#222B34" stroke-width="2" />
-  <line x1="60" y1="196" x2="60" y2="82" stroke="#222B34" stroke-width="2" />
+  <line x1="60" y1="198" x2="215" y2="198" stroke="#222B34" stroke-width="2" />
+  <line x1="60" y1="198" x2="60" y2="82" stroke="#222B34" stroke-width="2" />
   <text class="txt" x="36" y="88">T</text>
   <text class="txt" x="24" y="102" font-size="11">(°C)</text>
-  <text class="txt" x="176" y="213">加熱時間 t</text>
+  <text class="txt" x="176" y="216">加熱時間 t</text>
 
   <!-- Steep line (Oil / Sand, small s) -->
-  <line x1="60" y1="184" x2="145" y2="90" stroke="#B8432E" stroke-width="3" />
-  <text class="warn" x="149" y="96">油／沙（s 小）</text>
-  <text class="warn" x="149" y="113">線最陡＝升溫快</text>
+  <line x1="60" y1="186" x2="145" y2="92" stroke="#B8432E" stroke-width="3" />
+  <text class="warn" x="150" y="98">油／沙（s 小）</text>
+  <text class="warn" x="150" y="115">線最陡＝升溫快</text>
 
   <!-- Gentle line (Water, large s=1.0) -->
-  <line x1="60" y1="184" x2="205" y2="144" stroke="#1E5B88" stroke-width="3" />
-  <text class="blue" x="210" y="148">純水（s = 1.0）</text>
-  <text class="blue" x="210" y="165">線平緩＝難升溫</text>
+  <line x1="60" y1="186" x2="205" y2="146" stroke="#1E5B88" stroke-width="3" />
+  <text class="blue" x="210" y="150">純水（s = 1.0）</text>
+  <text class="blue" x="210" y="167">線平緩＝難升溫</text>
 
   <!-- Vertical dashed time line -->
-  <line x1="125" y1="112" x2="125" y2="196" stroke="#7C8794" stroke-width="1.3" stroke-dasharray="4,3" />
-  <text class="mono" x="112" y="213">3分</text>
+  <line x1="125" y1="114" x2="125" y2="198" stroke="#7C8794" stroke-width="1.3" stroke-dasharray="4,3" />
+  <text class="mono" x="112" y="216">3分</text>
 
   <!-- Key 3 rules box at bottom of left panel -->
-  <rect x="30" y="220" width="328" height="32" rx="5" fill="#FCEEEB" />
-  <text class="warn" x="40" y="241">同熱源同時間 ➔ 吸熱 H 必 1:1！倒掉一半水 s 仍是 1.0</text>
+  <rect x="28" y="226" width="336" height="34" rx="6" fill="#FCEEEB" />
+  <text class="warn" x="196" y="247" text-anchor="middle">同熱源同時間 ➔ 吸熱 H 必 1:1 ｜ 倒一半水 s 仍是 1.0</text>
 
   <!-- Right Panel: Heat Loss Flow Diagram -->
-  <rect class="card" x="386" y="42" width="356" height="218" rx="8" />
-  <text class="hd" x="400" y="64">② 熱平衡有散失：先畫流向再列式（先換 kg → g）</text>
+  <rect class="card" x="388" y="42" width="394" height="228" rx="8" />
+  <text class="hd" x="402" y="64">② 熱平衡有散失：先畫流向再列式（先換 kg → g）</text>
 
-  <!-- Hot water box -->
-  <rect x="402" y="86" width="106" height="66" rx="8" fill="#FCEEEB" stroke="#B8432E" stroke-width="1.8" />
-  <text class="warn" x="455" y="108" text-anchor="middle">熱水放熱</text>
-  <text class="mono" x="455" y="126" text-anchor="middle">H放 = m·1·(90−T)</text>
-  <text class="txt" x="455" y="143" text-anchor="middle">（100%）</text>
+  <!-- Hot water box (wider so text never touches edge) -->
+  <rect x="402" y="84" width="138" height="68" rx="8" fill="#FCEEEB" stroke="#B8432E" stroke-width="1.8" />
+  <text class="warn" x="471" y="106" text-anchor="middle">熱水放熱（100%）</text>
+  <text class="mono" x="471" y="126" text-anchor="middle">H放 = m·1·(90−T)</text>
+  <text class="txt" x="471" y="143" text-anchor="middle">200g・90°C</text>
 
   <!-- Split arrows -->
-  <path d="M 508 106 L 552 106 L 552 88 L 584 88" fill="none" stroke="#7C8794" stroke-width="2" />
-  <polygon points="584,83 594,88 584,93" fill="#7C8794" />
+  <path d="M 540 106 L 580 106 L 580 90 L 610 90" fill="none" stroke="#7C8794" stroke-width="2" />
+  <polygon points="610,85 620,90 610,95" fill="#7C8794" />
 
-  <path d="M 508 128 L 584 128" fill="none" stroke="#1D634C" stroke-width="2.6" />
-  <polygon points="584,122 595,128 584,134" fill="#1D634C" />
+  <path d="M 540 130 L 610 130" fill="none" stroke="#1D634C" stroke-width="2.6" />
+  <polygon points="610,124 621,130 610,136" fill="#1D634C" />
 
   <!-- Air loss box -->
-  <rect x="596" y="72" width="132" height="34" rx="6" fill="#F4F2EC" stroke="#7C8794" stroke-width="1.4" stroke-dasharray="4,3" />
-  <text class="txt" x="662" y="94" text-anchor="middle">散失空氣 25%</text>
+  <rect x="622" y="74" width="146" height="32" rx="6" fill="#F4F2EC" stroke="#7C8794" stroke-width="1.4" stroke-dasharray="4,3" />
+  <text class="txt" x="695" y="95" text-anchor="middle">散失空氣 25%</text>
 
   <!-- Cold water box -->
-  <rect x="596" y="112" width="132" height="50" rx="8" fill="#EBF3F9" stroke="#1E5B88" stroke-width="1.8" />
-  <text class="blue" x="662" y="133" text-anchor="middle">冷水吸收 75%</text>
-  <text class="mono" x="662" y="151" text-anchor="middle">H吸 = m·1·(T−20)</text>
+  <rect x="622" y="112" width="146" height="50" rx="8" fill="#EBF3F9" stroke="#1E5B88" stroke-width="1.8" />
+  <text class="blue" x="695" y="132" text-anchor="middle">冷水吸收 75%</text>
+  <text class="mono" x="695" y="150" text-anchor="middle">H吸 = m·1·(T−20)</text>
 
   <!-- Formula box -->
-  <rect x="402" y="172" width="326" height="78" rx="7" fill="#EAF4F0" stroke="#1D634C" stroke-width="1.5" />
-  <text class="ok" x="414" y="193">列式：H放 × 75% ＝ H吸（直接乘 0.75！）</text>
-  <text class="mono" x="414" y="213">200×1×(90−T)×0.75 = 200×1×(T−20) ➔ T = 50°C</text>
-  <text class="txt" x="414" y="232">散失熱量 = H放 − H吸 = 8000 − 6000 = 2,000 卡</text>
-  <text class="warn" x="414" y="246" font-size="11.5">※ 問「每分鐘」要記得除以總分鐘數！</text>
+  <rect x="402" y="172" width="366" height="88" rx="7" fill="#EAF4F0" stroke="#1D634C" stroke-width="1.5" />
+  <text class="ok" x="414" y="192">列式：H放 × 75% ＝ H吸（左邊多乘 0.75！）</text>
+  <text class="mono" x="414" y="211">200×1×(90−T)×0.75 = 200×1×(T−20)</text>
+  <text class="ok" x="414" y="229">➔ T = 50°C ｜ 散失熱量 = 8000 − 6000 = 2,000 卡</text>
+  <text class="warn" x="414" y="249">※ 問「每分鐘」提供幾卡時，務必除以總分鐘數！</text>
 </svg>

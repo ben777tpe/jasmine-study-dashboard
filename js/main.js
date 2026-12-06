@@ -12,7 +12,7 @@ import {
 } from './utils.js?v=11.1';
 import { renderScheduleModule } from './modules/schedule.js?v=11.2';
 import { renderQuizPrepModule } from './modules/quiz-prep.js?v=11.1';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.3';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.4';
 import { renderSubjectsModule } from './modules/subjects.js?v=11.1';
 import {
   renderUploadModal,
@@ -267,6 +267,13 @@ function renderChangelogModal() {
         </div>
         <div class="changelog-list">
           <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v11.3</span> 2026/12/06 — 弱點觀念圖解卡（5 張向量 SVG）、地端自動批改與手機選圖修正</div>
+            <ul>
+              <li><strong>模組化向量圖解</strong>：於理化（溫標雙線段比例、比熱斜率與熱散失）、地理（冬季日本海迎風坡與氣候判讀）、公民（地方政府 6 都 3 市層級）與歷史（晚清戰爭條約改革時間軸）加入 5 張高解析 SVG 圖解，網頁與 A4 列印單同步顯示，並移除列印單多餘空白筆記格。</li>
+              <li><strong>地端雙庫自動批改與手機上傳修正</strong>：修正 iOS Safari 從「今天要寫」上傳選圖問題，並整合公開與私人儲存庫實現本機定時自動批改與 Obsidian 即時同步。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v11.1</span> 2026/12/06 — 七科水位加入雙向扣分機制、警戒底色與自動置頂提醒</div>
             <ul>
               <li><strong>真實扣分規則</strong>：週考逼近（10 天內）尚無上傳作答、任務逾期未交、前次作答留有待補觀念，或最新週考成績下滑時，會即時扣減該科推估水位並標示扣分原因。</li>
@@ -367,7 +374,7 @@ function render() {
             <span>目標：班排前 5（加權約 90 分）</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v11.1 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v11.3 改版說明</button>
           </div>
         </div>
         <div class="header-actions">

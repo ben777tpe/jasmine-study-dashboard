@@ -153,8 +153,8 @@ export function renderWeaknessesModule(data, state) {
           ${
             w.diagram
               ? `<div class="weak-diagram-box">
-                  <a href="./${escapeHtml(w.diagram)}?v=11.3" target="_blank" rel="noopener" title="點圖放大檢視">
-                    <img class="weak-diagram-img" src="./${escapeHtml(w.diagram)}?v=11.3" alt="${escapeHtml(w.unit)} 觀念圖解" loading="lazy" />
+                  <a href="./${escapeHtml(w.diagram)}?v=11.4" target="_blank" rel="noopener" title="點圖放大檢視">
+                    <img class="weak-diagram-img" src="./${escapeHtml(w.diagram)}?v=11.4" alt="${escapeHtml(w.unit)} 觀念圖解" loading="lazy" />
                   </a>
                 </div>`
               : ''
