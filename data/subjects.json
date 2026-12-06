@@ -56,7 +56,7 @@
       "accent": "#1E5B88",
       "accentTint": "#EBF3F9",
       "textbook": "期末考：B3U5–6、空美 12 月、英檢通第四回、瞄準句型 U36 & 46｜週考：12/16(U5)、1/6(U6)、1/12(英聽)、1/13(常春藤U35–38)",
-      "oneLineFocus": "先拍週五未來式文法卷抓錯題，接著準備 12/16(三) 英語 B3U5 週考",
+      "oneLineFocus": "先訂正英講 p.155–166 的 6 處筆誤並補寫 p.163，接著每天 4 頁推進 p.170–190 迎戰 12/16(三) B3U5 週考",
       "weight": 5,
       "weeklyAvg": 97.0,
       "prevScore": 88,
@@ -81,7 +81,7 @@
       "accent": "#2C4C9E",
       "accentTint": "#EEF2FB",
       "textbook": "期末考 Ch4～5-1｜週考：12/10(4-1)、12/17(4-2)、1/7(4-3~5-1)",
-      "oneLineFocus": "週四 12/10 考 4-1 週考！先寫完數講 p.152–154，週二三複習因式分解防漏根",
+      "oneLineFocus": "週四 12/10 考 4-1 週考！週二先訂正家教 KB 第 11 回剛抓出的 7 題盲點與 KC 錯題，後續第 12～16 回跟著家教老師進度走",
       "weight": 6,
       "weeklyAvg": 81.7,
       "prevScore": 84,
@@ -105,8 +105,8 @@
       "name": "歷史",
       "accent": "#8C4A27",
       "accentTint": "#FAF1EB",
-      "textbook": "期末考＆12/22(二) 週考：歷史 B3U5（晚清戰爭條約與改革）",
-      "oneLineFocus": "跟緊學校 U5 進度，12/19 起用晚清四戰三改革因果軸準備 12/22 週考",
+      "textbook": "期末考 B3U5–U6（p.77–108，135 題全空白）｜12/22 考 U5、U6 無週考",
+      "oneLineFocus": "第 17 週（12/19–12/21）分三天清完 U5 71 題迎戰 12/22 週考；1/10 清完無週考盲區 U6",
       "weight": 1,
       "weeklyAvg": 94.0,
       "prevScore": 82,
@@ -130,8 +130,8 @@
       "name": "公民",
       "accent": "#5B3E96",
       "accentTint": "#F3EFFB",
-      "textbook": "期末考＆1/5(二) 週考：公民 B3U5（地方自治、選舉原則、政黨與利益團體）",
-      "oneLineFocus": "平時跟上學校講義填空，元旦連假整理政黨 vs 利益團體比較表迎戰 1/5 週考",
+      "textbook": "期末考 B3U5–U6（p.78–115，僅缺 p.106–109）｜1/5 考 U5、U6 無週考",
+      "oneLineFocus": "元旦連假（1/2–1/4）分三天寫完 U5 52 題迎戰 1/5 週考；1/14 獨立清完無週考盲區 U6",
       "weight": 1,
       "weeklyAvg": 100.0,
       "prevScore": 84,
@@ -151,8 +151,8 @@
       "name": "地理",
       "accent": "#186A6B",
       "accentTint": "#E9F5F5",
-      "textbook": "期末考＆12/29(二) 週考：地理 B3U5（季風亞洲氣候水文與產業判讀）",
-      "oneLineFocus": "拍下地理講義範圍後，12/26 起專練最冷月均溫＋雨季迎風坡看圖法迎戰 12/29 週考",
+      "textbook": "期末考 B3U5–U6（p.75–108，145 題全空白）｜12/29 考 U5、U6 無週考",
+      "oneLineFocus": "12/26–12/28 分三天寫完 U5 58 題練熟判圖法衝 85+；1/11–1/12 清完無週考盲區 U6",
       "weight": 1,
       "weeklyAvg": 72.0,
       "prevScore": 72,
@@ -323,106 +323,225 @@
       "evidence": "分排於 12/06、12/07、12/10、12/11、12/12、12/13 迎戰 12/14 國文週考"
     },
     {
-      "id": "eng-u5-u6",
+      "id": "eng-l5",
       "subjectId": "english",
-      "chapter": "課內與課外總範圍",
-      "code": "B3U5–6＋課外",
-      "title": "B3U5–6 ＋ 空美 12 月 ＋ 常春藤 U35–38 ＋ 英檢通第四回 ＋ 瞄準句型 U36, 46",
-      "schoolStatus": "12/16 考 U5",
-      "schedule": "持續推進",
-      "concepts": "未來式 will / be going to、時間與條件副詞子句、四個花費動詞、瞄準句型 U36 & U46",
-      "traps": "when / before / after / if 表未來時，子句裡只能用「現在簡單式（三單加 -s）」，不能寫 will",
+      "chapter": "課內主線（12/16 週考）",
+      "code": "B3U5",
+      "title": "Lesson 5：曼谷旅遊、未來式與花費動詞（英講 p.153–190）",
+      "schoolStatus": "12/16 週考",
+      "schedule": "12/06–12/15",
+      "concepts": "will vs be going to、There will be、when/before/after 現在式代未來式、spend/cost/pay/take 四大花費句型",
+      "traps": "Will 否定簡答是 No, they won't.（不是 aren't）；英文沒有 There will have；spend 後接 V-ing、cost 過去式三態同形不加 ed",
       "stages": {
         "concept": true,
-        "practice": true,
+        "practice": false,
         "explain": false
       },
-      "evidence": "12/16 考 B3U5、1/6 考 B3U6、1/12 英聽期末考、1/13 考常春藤 U35–38"
+      "evidence": "p.154–162 已寫（待紅筆改 6 處筆誤），p.163 漏頁與 p.166–190 分排於 12/06～12/13 完成迎戰 12/16 週考"
+    },
+    {
+      "id": "eng-l6",
+      "subjectId": "english",
+      "chapter": "課內主線（1/6 週考）",
+      "code": "B3U6",
+      "title": "Lesson 6：問路指路、位置介系詞與交通方式（英講 p.191–224）",
+      "schoolStatus": "1/6 週考",
+      "schedule": "12/19–01/05",
+      "concepts": "方位 in vs to、問路祈使句（Go straight / Turn left / Cross）、交通方式 by / on foot vs take / ride / drive",
+      "traps": "get to 遇 here / there / home 絕不加 to；Cross 是動詞不可寫 Go cross；by 後接單數交通工具不加 a/the，有冠詞要改搭 in (car/taxi) 或 on (bus/train/bike)",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "p.191–224 目前全空白，12/19 起分批推進，12/31 完成段考評量迎戰 1/6 週考"
+    },
+    {
+      "id": "eng-ext-rev3",
+      "subjectId": "english",
+      "chapter": "課外與期末盲區",
+      "code": "空美＋常春藤＋英檢＋句型",
+      "title": "空美 12 月 U1–8（1/12 英聽）＋ 常春藤 U35–38（1/13 週考）＋ 英檢通第四回 ＋ 瞄準句型 U36, 46 ＋ Review 3（p.225–230）",
+      "schoolStatus": "1/12、1/13、期末考",
+      "schedule": "12/19–01/17",
+      "concepts": "空美 12 月聽力對話與核心字彙、常春藤片語搭配、瞄準句型 U36/46 句型轉換、L5–L6 跨課時態混合",
+      "traps": "英檢通第四回、瞄準句型 U36/46 與 Review 3 沒有平時週考，已在週末與元旦連假排定專責時段提前寫完；常春藤必連介系詞整組背",
+      "stages": {
+        "concept": true,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "12/04 已先考常春藤 U35；12/19 寫瞄準 U36、12/27 寫瞄準 U46、1/2 寫英檢通四回、1/10 寫 Review 3"
     },
     {
       "id": "math-4-1",
       "subjectId": "math",
       "chapter": "第四章：一元二次方程式",
       "code": "4-1",
-      "title": "因式分解法解一元二次方程式（數講 p.140–155）",
+      "title": "因式分解法解一元二次方程式（數講 p.140–155｜家教 KA/KB/KC 第 11 回）",
       "schoolStatus": "12/10 週考",
       "schedule": "12/05–12/09",
-      "concepts": "提公因式法、十字交乘法解一元二次方程式、已知一根求另一根與係數",
-      "traps": "等號兩邊絕對不能直接同除含 x 因式（會漏掉一個根）；二次項含參數時係數 ≠ 0",
+      "concepts": "提公因式、十字交乘、平方差移項、同解係數成比例、已知一根求參數",
+      "traps": "等號右邊非 0 必先展開移項；禁同除含 x 因式；參數題必檢驗二次項係數 ≠ 0（如 m+2 ≠ 0）",
       "stages": {
         "concept": true,
         "practice": true,
-        "explain": true
+        "explain": false
       },
-      "evidence": "12/05 已上傳 4-1 學力大考驗 p.152–155 第 1～28 題全對滿分（OK）！"
+      "evidence": "數講 p.152–155 28 題全對；家教 KC 第 11 回已改、KB 第 11 回已抓出 7 處待訂正盲點（排入 12/08 清零）"
     },
     {
-      "id": "math-4-2-5-1",
+      "id": "math-4-2",
       "subjectId": "math",
-      "chapter": "第四～五章",
-      "code": "4-2～5-1",
-      "title": "4-2 配方法與公式解（12/17 週考）＋ 4-3 應用問題與 5-1 統計（1/7 週考）",
-      "schoolStatus": "待授課",
-      "schedule": "12/13–01/06",
-      "concepts": "配方法步驟、判別式 `b² - 4ac`、公式解、應用問題列式與統計次數分配表",
-      "traps": "配方法等號左右同加「一次項係數一半的平方」；應用題負根或不合題意的解必剔除",
+      "chapter": "第四章：一元二次方程式",
+      "code": "4-2",
+      "title": "配方法與公式解（數講 4-2｜家教 KA/KB/KC 第 12 回・依家教進度）",
+      "schoolStatus": "12/17 週考",
+      "schedule": "12/13–12/16",
+      "concepts": "完全平方式、配方法步驟、公式解與判別式 `b² - 4ac`（兩相異根／重根／無解）、大數借根配方",
+      "traps": "完全平方式中間項有正負兩解；配方前先把二次項係數化為 1，左右同加「一次項係數一半的平方」；代 `b² - 4ac` 先寫出 a, b, c 正負號",
       "stages": {
         "concept": false,
         "practice": false,
         "explain": false
       },
-      "evidence": "依 12/17(4-2) 與 1/7(4-3~5-1) 兩場週考分階段驗收"
+      "evidence": "配合家教第 12 回派卷進度推進，12/16 週考前重算錯題"
+    },
+    {
+      "id": "math-4-3",
+      "subjectId": "math",
+      "chapter": "第四章：一元二次方程式",
+      "code": "4-3",
+      "title": "一元二次方程式應用問題（數講 4-3｜家教 KA/KB/KC 第 13 回・依家教進度）",
+      "schoolStatus": "1/7 週考",
+      "schedule": "12/20–01/06",
+      "concepts": "連續整數、道路平移面積、商品升降價最大收益、單循環賽 `n(n-1)/2`、畢氏速率與圖形拼貼",
+      "traps": "開路問題把道路平移到邊緣列 `(長-kx)(寬-mx)`；解出兩根必代回題意剔除負根或超過原長度的解，並確認題目最後問哪一個量",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "第 17～18 週配合家教第 13 回進度優先消化"
+    },
+    {
+      "id": "math-5-1-rev3",
+      "subjectId": "math",
+      "chapter": "第五章＆總複習",
+      "code": "5-1＋複習三",
+      "title": "相對與累積次數分配圖表＋總複習（數講 5-1｜家教第 14～16 回・依家教進度）",
+      "schoolStatus": "1/7 週考＆期末考",
+      "schedule": "12/31–01/16",
+      "concepts": "組中點 vs 組上限折線圖、相對與累積相對次數、中位數組(50%)與眾數組判讀、跨章素養非選題",
+      "traps": "甲乙兩班總人數不同時不可直接比 % 高低；看清「未滿（不含）」與「以上（含）」；第 16 回複習三共 3 份留作考前 40 分鐘計時模考",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "跨年連假跟家教跑第 14～15 回迎戰 1/7 週考；考前一週跑第 16 回複習三"
     },
     {
       "id": "his-u5",
       "subjectId": "history",
-      "chapter": "社會週考與期末",
+      "chapter": "歷史三段（12/22 週考）",
       "code": "B3U5",
-      "title": "歷史精華集 B3U5（晚清四場戰爭與三次改革）",
+      "title": "第 5 課：西力衝擊下的晚清變革（講義 p.77–94，共 71 題）",
       "schoolStatus": "12/22 週考",
       "schedule": "12/19–12/21",
-      "concepts": "鴉片／英法／甲午／八國聯軍條約影響，自強運動➔戊戌變法➔庚子新政與立憲",
-      "traps": "總理衙門（自強）、公車上書（甲午戰後）、廢科舉（庚子新政）不要張冠李戴",
+      "concepts": "廣州一口通商、鴉片《南京》、英法深入內地、自強運動、甲午《馬關》、戊戌變法、八國《辛丑》、庚子廢科舉與立憲",
+      "traps": "廢科舉是庚子後新政（不是戊戌變法）；唯一保留的戊戌新政是京師大學堂；外資口岸設廠始於《馬關條約》",
       "stages": {
-        "concept": true,
+        "concept": false,
         "practice": false,
         "explain": false
       },
-      "evidence": "鎖定 12/22(二) 歷史週考提前三天完成時間軸整理"
+      "evidence": "12/06 盤點 p.77–94 共 71 題全空白未寫；分三天（12/19–12/21）完成迎戰 12/22 週考"
+    },
+    {
+      "id": "his-u6",
+      "subjectId": "history",
+      "chapter": "歷史三段（無週考盲區）",
+      "code": "B3U6＋評量",
+      "title": "第 6 課：晚清社會文化變遷（p.95–105，39 題）＋三段評量（p.106–108，25 題）",
+      "schoolStatus": "無週考・期末考",
+      "schedule": "01/10、01/15",
+      "concepts": "上海租界與物質生活現代化、林樂知《萬國公報》與梁啟超《新民叢報》、女學興起與秋瑾《白話報》、放足",
+      "traps": "上海開港源自《南京條約》；傳教士興女學為提升女性地位，清末知識分子興女學為「保國強種」；p.106–108 留作 1/15 限時 20 分鐘模考",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "12/06 盤點 U6（39 題）與三段評量（25 題）全空白未寫；排入 1/10 與 1/15 獨立驗收"
     },
     {
       "id": "geo-u5",
       "subjectId": "geography",
-      "chapter": "社會週考與期末",
+      "chapter": "地理三段（12/29 週考）",
       "code": "B3U5",
-      "title": "地理 B3U5（季風亞洲氣候圖判讀與迎風坡降水）",
+      "title": "第 5 課：東北亞的自然環境（講義 p.75–89，共 58 題）",
       "schoolStatus": "12/29 週考",
       "schedule": "12/26–12/28",
-      "concepts": "最冷月均溫（18°C / 0°C）定溫度帶、雨季分布定氣候、季風與地形雨",
-      "traps": "冬季季風若先吹過海洋（如日本海側、台灣東北角），迎風坡冬天反而多雨雪",
+      "concepts": "季風亞洲風向、全球氣候圖判讀（p.77）、日本板塊與黑潮親潮（p.78–79）、朝鮮半島「夛」字型太白山脈、合掌造與暖炕",
+      "traps": "冬季西北季風經日本海使日本西側下大雪；太白山脈偏東、平原在西南黃海沿岸；楓前線北→南、櫻前線南→北；臺灣漂流木順黑潮往琉球",
       "stages": {
         "concept": false,
         "practice": false,
         "explain": false
       },
-      "evidence": "鎖定 12/29(二) 地理週考練熟兩步看圖法"
+      "evidence": "12/06 盤點 p.75–89 共 58 題全空白未寫；分三天（12/26–12/28）完成迎戰 12/29 週考"
+    },
+    {
+      "id": "geo-u6",
+      "subjectId": "geography",
+      "chapter": "地理三段（無週考盲區）",
+      "code": "B3U6＋評量",
+      "title": "第 6 課：東北亞的經濟發展（p.90–102，52 題）＋三段評量（p.103–108，35 題）",
+      "schoolStatus": "無週考・期末考",
+      "schedule": "01/11–01/12、01/16",
+      "concepts": "日本智慧農業、太平洋沿岸工業帶與國際分工、南韓大型財閥與韓流、北韓計畫經濟與夜間燈光圖",
+      "traps": "日本原料進口故工業區緊貼海運沿岸；南北韓差距主因是經濟制度而非礦產（北韓礦產反而多）；臺灣中小企業 vs 南韓大財閥；p.103–108 留作 1/16 限時 25 分鐘模考",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "12/06 盤點 U6（52 題）與三段評量（35 題）全空白未寫；排入 1/11–1/12 與 1/16 獨立驗收"
     },
     {
       "id": "civ-u5",
       "subjectId": "civics",
-      "chapter": "社會週考與期末",
+      "chapter": "公民三段（1/5 週考）",
       "code": "B3U5",
-      "title": "公民 B3U5（地方自治、選舉四大原則與政黨 vs 利益團體）",
+      "title": "第 5 課：我國的地方政府（講義 p.78–93，共 52 題）",
       "schoolStatus": "1/5 週考",
       "schedule": "01/02–01/04",
-      "concepts": "中央與地方權限、普通／平等／直接／無記名原則、政黨與利益團體比較",
-      "traps": "政黨會「提名候選人參選執政」；利益團體只遊說施壓政策、不提名參選",
+      "concepts": "均權制度（爭議交立法院）、地方自治四事務、省虛級化、6 都 3 市 13 縣與 6 個直轄市山地原住民區、地方行政與立法職權",
+      "traps": "地方政府只有行政與立法權；先背 6 都＋基竹嘉 3 市，其餘市（竹北／屏東等）皆縣轄市；縣→鄉→村、市→區→里",
       "stages": {
         "concept": false,
         "practice": false,
         "explain": false
       },
-      "evidence": "鎖定 1/5(二) 公民週考完成對照表與 20 題情境題"
+      "evidence": "12/06 盤點 p.78–93 共 52 題拍齊且全空白；元旦連假（1/2–1/4）分三天完食迎戰 1/5 週考"
+    },
+    {
+      "id": "civ-u6",
+      "subjectId": "civics",
+      "chapter": "公民三段（無週考盲區）",
+      "code": "B3U6＋評量",
+      "title": "第 6 課：民主社會的政治參與及投票（p.94–110）＋三段評量（p.111–115，32 題）",
+      "schoolStatus": "無週考・期末考",
+      "schedule": "01/14、01/16",
+      "concepts": "單一選區兩票制（113 席、5% 門檻）、公投創制複決、公平投票四原則、選舉與參選法定年齡（18/20/23/26/30/40）、九合一領票組合",
+      "traps": "112 修法受監護宣告者現有選舉投票權（無公投權與參選權）；預算／租稅／薪俸／人事不得公投；p.111–115 留作 1/16 限時 20 分鐘模考",
+      "stages": {
+        "concept": false,
+        "practice": false,
+        "explain": false
+      },
+      "evidence": "12/06 已拍 U6 26 題＋三段評量 32 題全空白（僅缺 U6 p.106–109 兩張實力挑戰後半）"
     }
   ],
   "practiceExams": [

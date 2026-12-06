@@ -252,6 +252,14 @@ function renderChangelogModal() {
         </div>
         <div class="changelog-list">
           <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v10.2</span> 2026/12/06 — 整合英文、數學與社會三科實拍講義盤點與診斷</div>
+            <ul>
+              <li><strong>社會（歷・地・公）</strong>：盤點三科講義共 390 題空白頁，拆為 6 個進度單元（含無週考盲區三科 U6）；升級 <code>12/22 歷史</code>、<code>12/29 地理</code>、<code>1/5 公民</code> 週考頁碼與抓題（註：僅缺公民 U6 <code>p.106–109</code> 兩張待補拍）。</li>
+              <li><strong>數學（家教 KB 雙軌）</strong>：週二 <code>T04B</code> 直接鎖定家教 <code>KB1141 第 11 回</code> 提前抓出的 7 處盲點；拆細為 4 個單元與兩張習慣弱點卡（<code>W07</code>、<code>W07B</code>）。</li>
+              <li><strong>英文（9 份卷＋L5–L6）</strong>：今日新增 <code>T02C</code>（訂正英講 L5 6 處筆誤＋補寫 <code>p.163, 166–169</code>）與 12/07～12/13 排程；拆出 <code>W06/W06B/W06C</code> 與 3 個單元。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v10.0</span> 2026/12/06 — 保留四頁骨架，融入學生兩層次與週考抓題</div>
             <ul>
               <li><strong>保留四頁主分頁</strong>：「今日課表」、「提分策略」、「弱點與改法」、「七科進度」與電腦寬螢幕雙欄佈局。</li>
@@ -322,7 +330,7 @@ function render() {
             <span class="countdown-text mono">距離段考 ${diffDays} 天</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v10.0 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v10.2 改版說明</button>
           </div>
         </div>
         <div class="header-actions">

@@ -75,12 +75,13 @@
       "subjectId": "english",
       "subject": "英語",
       "scope": "B3U5",
-      "prep": "熟讀英講 U5（p.154–163）、when/if 時間條件副詞子句現在式代未來式，以及 spend/cost/pay/take 句型轉換。",
-      "prepDays": "12/12、12/14、12/15",
+      "prep": "完成英講 L5（p.153–190）全課練習與錯題重寫；特別注意 Will 問句簡答用 won't（別寫 aren't）、There will be 禁寫 have、when/before/after 子句現在式三單加 -s，以及 spend/cost/pay/take 主詞轉換。",
+      "prepDays": "12/06、12/07、12/09、12/11、12/12、12/13、12/14、12/15",
       "hotQuestions": [
-        "必考四大花費動詞轉換：`人 + spend + 時間/錢 + V-ing / on 物`、`物 + cost + 人 + 錢（三態同型 cost）`、`人 + pay + 錢 + for 物`、`It + takes + 人 + 時間 + to V`。",
-        "必考地雷「時間／條件副詞子句」：看到 `when / before / after / if` 表未來時，子句一律用「現在簡單式（三單加 -s）」，絕對不能寫 `will`。",
-        "非選改寫常考題：`It took Jason 3 hours to clean his room.` 改寫成 `Jason spent 3 hours cleaning his room.`（注意 `to V` 變 `V-ing`）。"
+        "最新講義錯題預警：`Will your brothers play...?` 否定簡答必為 `No, they won't.`（不是 `aren't`！）；英文絕沒有 `There will have`，必寫 `There will be`。",
+        "四大花費動詞轉換：先圈主詞——`人 + spend + 時間/錢 + V-ing / on 物`、`物 + cost + 人 + 錢（三態同型 cost）`、`人 + pay + 人 (+ 錢) + to V / for 物`、`It + takes + 人 + 時間 + to V`。",
+        "時間／條件副詞子句地雷：`when / before / after / if` 表未來時，子句一律用「現在簡單式（三單記得加 -s）」，絕不寫 `will`。",
+        "個人拼字黑名單：寫完考卷前特別檢查漏 `r`（`quarter, forward, start, threw`）與雙寫子音（`beginning, swimming`）。"
       ]
     },
     {
@@ -122,9 +123,14 @@
       "weekday": "二",
       "subjectId": "history",
       "subject": "歷史",
-      "scope": "歷史 B3U5",
-      "prep": "用「鴉片 ➔ 英法 ➔ 自強（器物）➔ 甲午 ➔ 戊戌（制度）➔ 八國 ➔ 庚子新政與立憲」因果軸串聯條約與改革。",
-      "prepDays": "12/19、12/20、12/21"
+      "scope": "歷史 B3U5（晚清變革）",
+      "prep": "講義 p.77–94（共 71 題目前全空白）拆三天寫完：12/19 寫即時小試與會考題 p.80–87、12/20 寫基礎題 p.88–91、12/21 寫進階與素養 p.92–94 並背熟 p.85 戰爭與改革總表。",
+      "prepDays": "12/19、12/20、12/21",
+      "hotQuestions": [
+        "必考條約區分：《南京條約》只在東南沿海五口通商；《天津／北京條約》（英法聯軍）後列強勢力才深入內地與臺灣開港；外資口岸設廠始於《馬關條約》。",
+        "高頻混淆點：廢除科舉制度是「庚子後新政」（1905 年），不是戊戌變法！戊戌變法唯一沒被慈禧廢除的是「京師大學堂」。",
+        "會考經典圖表（p.86–87）：1830 年代尚未簽南京條約，上海生絲出口為 0（全由廣州十三行出口）；皇族內閣讓立憲派轉向革命。"
+      ]
     },
     {
       "id": "Q18-2",
@@ -133,9 +139,14 @@
       "weekday": "二",
       "subjectId": "geography",
       "subject": "地理",
-      "scope": "地理 B3U5",
-      "prep": "固定兩步看圖：① 最冷月均溫判溫度帶（18°C／0°C）② 雨季集中度與季風迎風坡方向判氣候。",
-      "prepDays": "12/26、12/27、12/28"
+      "scope": "地理 B3U5（東北亞自然環境）",
+      "prep": "講義 p.75–89（共 58 題目前全空白）拆三天寫完：12/26 讀 p.75–79 寫 p.79–83 即時小試與會考題（17 題）、12/27 寫基礎與進階 p.84–87（30 題）、12/28 寫題組與素養 p.88–89（11 題）；固定練熟「最冷月均溫＋冬季日本海迎風坡降雪＋太白山脈偏東」判圖法。",
+      "prepDays": "12/26、12/27、12/28",
+      "hotQuestions": [
+        "必考三大圖表（p.82–83）：冬季西北季風經日本海吸飽水氣，在日本海側（西側）形成豪雪雪壁；臺灣漂流木順「黑潮」北流至琉球群島；仁川港就近對接中國環渤海。",
+        "兩步看氣候圖（p.77）：先看最冷月均溫（>18°C 熱帶、0–18°C 副熱帶、<0°C 溫帶），再看雨季分布；同緯度 1 月日本比中國暖是受海洋與黑潮調節。",
+        "日韓必背對照：楓前線由北向南（降溫）、櫻前線由南向北（回溫）；太白山脈偏東、朝鮮半島精華區在西南黃海沿岸；合掌造 60 度陡屋頂防積雪。"
+      ]
     },
     {
       "id": "Q19-1",
@@ -155,9 +166,14 @@
       "weekday": "二",
       "subjectId": "civics",
       "subject": "公民",
-      "scope": "公民 B3U5",
-      "prep": "用表格對照「政黨（提名參選執政）vs 利益團體（只施壓不提名）」、中央與地方權限及選舉四大原則。",
-      "prepDays": "01/02～01/04"
+      "scope": "公民 B3U5（我國的地方政府）",
+      "prep": "講義 p.78–93（共 52 題目前全空白）拆三天寫完：1/2 讀 p.78–86 寫 p.80–89 基礎題（27 題）、1/3 寫進階題組素養 p.89–93（25 題）、1/4 考前重看 p.85–86 總表；背熟「6 都＋3 市（基竹嘉）其餘皆縣轄市」、「6 個山地原民區」、「權限爭議交立法院」。",
+      "prepDays": "01/02、01/03、01/04",
+      "hotQuestions": [
+        "必考行政區陷阱：先背「6 都＋3 市（基隆／新竹／嘉義）」，沒列到的市（竹北市、屏東市、花蓮市等）全都是「縣轄市」（選出縣議員＋市民代表）。",
+        "權限與虛級化陷阱：中央與地方權限爭議交由「立法院」解決；地方政府只有行政權與立法權；省、一般區、村里都不是地方自治團體。",
+        "6 個直轄市山地原住民區（烏來／復興／和平／那瑪夏／桃源／茂林）區長民選且具自治團體地位；縣→鄉→村、市→區→里。"
+      ]
     },
     {
       "id": "Q19-3",
@@ -167,8 +183,13 @@
       "subjectId": "english",
       "subject": "英語",
       "scope": "B3U6",
-      "prep": "完成英講 U6 文法與跨課時態混合題，學校英卷錯題當天重寫。",
-      "prepDays": "01/03～01/05"
+      "prep": "完成英講 L6（p.191–224）全課與段考評量；分清台灣內部 in the north 與外部 to the north、get to 遇 here/there/home 不加 to，以及 by bus / on foot 與 take a bus / ride a bike 句型轉換。",
+      "prepDays": "12/19、12/20、12/23、12/25、12/26、12/30、12/31、01/04、01/05",
+      "hotQuestions": [
+        "交通方式三大系統切換：`by + 單數交通工具`（絕不加 a/the）＆ `on foot`；有冠詞時改用 `in a car/taxi` 或 `on a bus/train/bike`；動詞 `take / ride / drive` 必隨句中時態變化。",
+        "問路祈使句陷阱：`get to + 地點` 遇 `here / there / home` 絕不加 `to`；`Cross the street`＝`Go across the street`（不可寫 `Go cross`）。",
+        "方位與地圖判讀：境內用 `in`（`in the north of Taiwan`）、隔海不接壤用 `to`（`to the northeast of Taiwan`）；看地圖左右轉先畫箭頭確認臉朝哪邊。"
+      ]
     },
     {
       "id": "Q19-4",
@@ -303,6 +324,21 @@
       "conceptCorrection": ""
     },
     {
+      "id": "T02C",
+      "date": "2026-12-06",
+      "weekday": "日",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "B3U5",
+      "title": "英講 L5 已寫頁 6 處訂正 ＋ 補寫漏頁 p.163 與 p.166–169",
+      "pages": "先用紅筆訂正英講 `p.155` (`goes`)、`p.157` (`owning`)、`p.159` (`pay you to wash`)、`p.160` (`fans`)、`p.161` (`careful` / `fishing boat`)、`p.166` (`No, they won't.` / `start`)；再補寫漏掉的 `p.163` 片語題與 `p.166, 168, 169` 未來式空格後拍照。",
+      "reason": "清掉 L5 現有 6 處筆誤，補齊 12/03 聯絡簿 p.163 範圍",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
       "id": "T03",
       "date": "2026-12-07",
       "weekday": "一",
@@ -312,6 +348,21 @@
       "title": "舊課曾錯注釋 6 條手寫 ＋ 世說 76–78（3 則）",
       "pages": "手寫曾扣分注釋：致（送達）、任（承受）、遺（贈送）、斯徒輩（這一類的人）、煞是（極／甚／非常）、極其言（推究黔婁之妻的話），並讀熟世說新語 76–78 則人物主語。",
       "reason": "提前準備 12/14(一) 國文 B3L1–L7 與世說週考",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
+      "id": "T03B",
+      "date": "2026-12-07",
+      "weekday": "一",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "B3U5",
+      "title": "英講 L5 四大花費動詞 p.170–173（含 Challenge）",
+      "pages": "寫完【英講 p.170–173】。動筆前先圈主詞是「人（`spend / pay`）」還是「物或 It（`cost / take`）」，注意 `spend` 後接動詞加 `-ing`、`cost` 過去式不加 `-ed`。",
+      "reason": "提前準備 12/16(三) 英語 B3U5 週考核心文法",
       "status": "pending",
       "examDocUrl": "",
       "feedback": "",
@@ -339,9 +390,9 @@
       "subjectId": "math",
       "subject": "數學",
       "unitCode": "4-1",
-      "title": "數學 4-1 因式分解解方程式錯題複習",
-      "pages": "翻開數講 4-1（p.140–154）把之前紅筆改過的題目遮住重算一遍拍照。",
-      "reason": "倒數 2 天準備 12/10(四) 數學 4-1 週考",
+      "title": "家教 KB/KC 第 11 回錯題訂正（共 10 題關鍵盲點）",
+      "pages": "拿出已寫的【家教 KB1141 第 11 回】訂正這 7 題：一-4(兩負根選B)、一-8(同乘-3對齊係數得-9)、二-1(5)(0或2)、二-3(移項解a=7或-2得3或0)、二-5(b=-2/3得4/3)、三-1(根是2不是係數1)、三-2(剔除m=-2只留1)；再重算【KC1141 第 11 回】紅筆錯題一-2(問x-2)、二-1(4)(-1/2)後拍照。",
+      "reason": "直接消滅剛抓出的 4-1 實戰失分點・備戰 12/10 週考",
       "status": "pending",
       "examDocUrl": "",
       "feedback": "",
@@ -354,9 +405,24 @@
       "subjectId": "math",
       "subject": "數學",
       "unitCode": "4-1",
-      "title": "數學 4-1 週考前總檢核 ＋ 理化 5-2 熱平衡",
-      "pages": "數學 4-1 考前重點抽測（移項提公因式防漏 0 根、十字交乘正負號）；再寫【寰宇理化 p.235–237 演練 29 後半】列 `H放 × (1 - 散失%) = H吸`。",
-      "reason": "明日 12/10 考數學 4-1 週考・週五考理化 5-2",
+      "title": "數學 4-1 週考前收尾（配合家教 KA 卷進度）＋ 理化 5-2 熱平衡",
+      "pages": "數學：依家教進度收尾【KA1141 第 11 回】或重看數講 p.140–155 紅筆題（考前口訣：等號右邊先歸 0、二次項係數 ≠ 0、看清最後問什麼）；理化：寫【寰宇 p.235–237 演練 29 後半】列 `H放 × (1 - 散失%) = H吸`。",
+      "reason": "明日 12/10(四) 考數學 4-1 週考・週五考理化 5-2",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
+      "id": "T05B",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "B3U5",
+      "title": "英講 L5 課文對話 p.174–177 精讀填空",
+      "pages": "完成【英講 p.174–177】曼谷旅遊對話填空，把 `on one's own`、`leave for`、`cost an arm and a leg`、`take one's time`、`pay in cash` 連介系詞整組畫起來背熟。",
+      "reason": "防止課文填空換同義字失分・墊底 12/16 B3U5 週考",
       "status": "pending",
       "examDocUrl": "",
       "feedback": "",
@@ -393,15 +459,45 @@
       "conceptCorrection": ""
     },
     {
+      "id": "T07B",
+      "date": "2026-12-11",
+      "weekday": "五",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "B3U5",
+      "title": "英講 L5 閱讀 p.178–181 ＋ 考前重點整理 p.182–183",
+      "pages": "週五考完理化週考後，完成【英講 p.178–183】（美功鐵道市場與安帕瓦水上市場閱讀＋`p.181` 練習＋`p.183` 統整）。",
+      "reason": "完成 12/16 B3U5 課文與重點第一輪推進",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
       "id": "T08",
       "date": "2026-12-12",
       "weekday": "六",
       "subjectId": "chinese",
       "subject": "國文",
       "unitCode": "B3L1–L7",
-      "title": "國文 L1～L7 常錯 25 字聽寫 ＋ 英語 B3U5 預習",
-      "pages": "聽寫 L1～L7 紅筆常錯字音字形（曲線ㄑㄩ、奔喪ㄙㄤ、短褐ㄏㄜˋ、陶然、訣竅、念茲在茲、酣觴、束縛、盤旋等）＋ 複習英講 B3U5 文法。",
-      "reason": "衝刺週一 12/14 國文週考・提前準備 12/16 英語 B3U5 週考",
+      "title": "國文 L1～L7 常錯 25 字聽寫",
+      "pages": "聽寫 L1～L7 紅筆常錯字音字形（曲線ㄑㄩ、奔喪ㄙㄤ、短褐ㄏㄜˋ、陶然、訣竅、念茲在茲、酣觴、束縛、盤旋等）。",
+      "reason": "衝刺週一 12/14 國文大範圍週考",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
+      "id": "T08B",
+      "date": "2026-12-12",
+      "weekday": "六",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "B3U5",
+      "title": "英講 L5 段考評量前半 p.184–187 ＋ 易漏字母 12 字默寫",
+      "pages": "寫【英講 p.184–187】（寫翻譯前先圈時間詞與框主詞）；再拿白紙默寫曾拼錯單字：`quarter, forward, start, threw, secretary, practice, interesting, special, beginning, swimming, careful, fishing boat`。",
+      "reason": "倒數 4 天實戰準備 12/16 B3U5 週考・修正漏 r 習慣",
       "status": "pending",
       "examDocUrl": "",
       "feedback": "",
@@ -417,6 +513,21 @@
       "title": "國文週考全範圍總點名 ＋ 理化 5-3 自修試題",
       "pages": "總檢 B3L1–L7 注釋、成語 P.170–179、世說 76–80 易錯點；再寫【理化翰林自修 p.191–193（5-3）】為下週五 5-2~5-3 週考暖身。",
       "reason": "明日 12/14(一) 考國文大範圍週考",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
+      "id": "T09B",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "B3U5",
+      "title": "英講 L5 段考評量後半 p.188–190 ＋ 未來式文法卷錯題重寫",
+      "pages": "完成【英講 p.188–190】對答案紅筆訂正；並把學校 12/04 未來式文法卷錯題遮住重寫一次拍照。",
+      "reason": "清光 B3U5 評量題迎接 12/16(三) 英語週考",
       "status": "pending",
       "examDocUrl": "",
       "feedback": "",

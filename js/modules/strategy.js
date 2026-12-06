@@ -106,7 +106,7 @@ export function renderStrategyModule(data) {
             </div>
           </div>
           <div style="font-size:15.5px;color:var(--ink-body);line-height:1.6;">
-            ${escapeHtml(a.reason)}
+            ${formatInlineMd(a.reason)}
           </div>
           <div class="mono" style="text-align:right;font-weight:700;color:var(--primary-hover);font-size:15.5px;">
             ${escapeHtml(a.gain)}
