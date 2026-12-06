@@ -16,7 +16,8 @@ import subprocess
 from pathlib import Path
 
 REPO_DIR = Path(__file__).resolve().parents[1]
-SUBMISSIONS_DIR = REPO_DIR / "submissions"
+SIBLING_SUBMISSIONS_REPO = REPO_DIR.parent / "jasmine-submissions"
+SUBMISSIONS_REPOS = [REPO_DIR, SIBLING_SUBMISSIONS_REPO]
 DEFAULT_DRIVE_GLOB = (
     "~/Library/CloudStorage/GoogleDrive-*/我的雲端硬碟/Ben_Vault/"
     "50-Family-School/再興中學"
@@ -36,7 +37,7 @@ def safe_folder_name(text: str) -> str:
     return cleaned[:50] or "未命名作業"
 
 
-def archive_to_google_drive(manifest: dict, mp: Path, drive_school_dir: Path | None) -> str | None:
+def archive_to_google_drive(manifest: dict, mp: Path, repo_root: Path, drive_school_dir: Path | None) -> str | None:
     if drive_school_dir is None or not drive_school_dir.exists():
         return None
 
@@ -50,7 +51,7 @@ def archive_to_google_drive(manifest: dict, mp: Path, drive_school_dir: Path | N
 
     # Copy all uploaded photos / PDFs
     for idx, rel in enumerate(manifest.get("files", []), start=1):
-        src_fp = (REPO_DIR / rel).resolve()
+        src_fp = (repo_root / rel).resolve()
         if src_fp.exists():
             ext = src_fp.suffix or ".jpg"
             dest_fp = dest_dir / f"{subj_name}_{date_str}_p{idx}{ext}"
@@ -74,47 +75,61 @@ def archive_to_google_drive(manifest: dict, mp: Path, drive_school_dir: Path | N
 
 
 def main() -> None:
-    subprocess.run(
-        ["git", "pull", "--rebase", "origin", "main"],
-        cwd=REPO_DIR,
-        capture_output=True,
-        text=True,
-    )
+    for rdir in SUBMISSIONS_REPOS:
+        if rdir.exists():
+            subprocess.run(
+                ["git", "pull", "--rebase", "origin", "main"],
+                cwd=rdir,
+                capture_output=True,
+                text=True,
+            )
 
     drive_school_dir = resolve_drive_school_dir()
     pending_items = []
     archived_count = 0
+    seen_ids: set[str] = set()
 
-    for mp_str in sorted(glob.glob(str(SUBMISSIONS_DIR / "**" / "*.json"), recursive=True)):
-        mp = Path(mp_str)
-        try:
-            manifest = json.loads(mp.read_text(encoding="utf-8"))
-        except Exception:
+    for rdir in SUBMISSIONS_REPOS:
+        sdir = rdir / "submissions"
+        if not sdir.exists():
             continue
+        for mp_str in sorted(glob.glob(str(sdir / "**" / "*.json"), recursive=True)):
+            mp = Path(mp_str)
+            try:
+                manifest = json.loads(mp.read_text(encoding="utf-8"))
+            except Exception:
+                continue
 
-        drive_path = archive_to_google_drive(manifest, mp, drive_school_dir)
-        if drive_path:
-            archived_count += 1
+            sub_id = str(manifest.get("id") or "")
+            if sub_id and sub_id in seen_ids:
+                continue
+            if sub_id:
+                seen_ids.add(sub_id)
 
-        if manifest.get("teacherReviewed") is True:
-            continue
+            drive_path = archive_to_google_drive(manifest, mp, rdir, drive_school_dir)
+            if drive_path:
+                archived_count += 1
 
-        abs_files = [str((REPO_DIR / rel).resolve()) for rel in manifest.get("files", [])]
-        pending_items.append(
-            {
-                "manifestPath": str(mp.resolve()),
-                "driveArchiveDir": drive_path or "",
-                "id": manifest.get("id"),
-                "date": manifest.get("date"),
-                "subjectId": manifest.get("subjectId"),
-                "subjectName": manifest.get("subjectName"),
-                "type": manifest.get("type"),
-                "isCustomExtra": bool(manifest.get("isCustomExtra")),
-                "target": manifest.get("target"),
-                "note": manifest.get("note", ""),
-                "files": abs_files,
-            }
-        )
+            if manifest.get("teacherReviewed") is True:
+                continue
+
+            abs_files = [str((rdir / rel).resolve()) for rel in manifest.get("files", [])]
+            pending_items.append(
+                {
+                    "repoDir": str(rdir.resolve()),
+                    "manifestPath": str(mp.resolve()),
+                    "driveArchiveDir": drive_path or "",
+                    "id": manifest.get("id"),
+                    "date": manifest.get("date"),
+                    "subjectId": manifest.get("subjectId"),
+                    "subjectName": manifest.get("subjectName"),
+                    "type": manifest.get("type"),
+                    "isCustomExtra": bool(manifest.get("isCustomExtra")),
+                    "target": manifest.get("target"),
+                    "note": manifest.get("note", ""),
+                    "files": abs_files,
+                }
+            )
 
     if not pending_items:
         print(f"NO_NEW_SUBMISSIONS (drive_archived_total={archived_count})")

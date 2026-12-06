@@ -673,14 +673,15 @@ def main() -> None:
     new_data["dailyLogs"] = scan_readonly_contact_books(
         vault_root, existing_data.get("dailyLogs", []), warnings
     )
-    # Merge submission manifests on disk into new_data["submissions"]
+    # Merge submission manifests on disk (both dashboard repo and private jasmine-submissions repo)
     merged_subs: dict[str, dict] = {}
     for s in existing_data.get("submissions", []):
         if isinstance(s, dict) and s.get("id"):
             merged_subs[s["id"]] = s
-    subs_dir = repo_dir / "submissions"
-    if subs_dir.exists():
-        for mp_str in sorted(glob.glob(str(subs_dir / "**" / "*.json"), recursive=True)):
+    for sdir in (repo_dir / "submissions", repo_dir.parent / "jasmine-submissions" / "submissions"):
+        if not sdir.exists():
+            continue
+        for mp_str in sorted(glob.glob(str(sdir / "**" / "*.json"), recursive=True)):
             try:
                 m = json.loads(Path(mp_str).read_text(encoding="utf-8"))
                 if isinstance(m, dict) and m.get("id"):
