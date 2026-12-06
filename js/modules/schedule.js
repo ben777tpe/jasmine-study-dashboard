@@ -11,52 +11,18 @@ import {
   statusBadgeHtml,
   computeRollingTasks,
   taskEffectiveStatus,
-  buildSevenDayTrack
-} from '../utils.js?v=8.3';
+  buildSevenDayTrack,
+  daysBetween,
+  hasErrorToFix,
+  renderDualReviewHtml,
+  buildQuizContext,
+  unitPct
+} from '../utils.js?v=10.0';
 
-function daysBetween(fromStr, toStr) {
-  const a = parseDateLocal(fromStr);
-  const b = parseDateLocal(toStr);
-  return Math.round((b - a) / 86400000);
-}
-
-function hasErrorToFix(correctionText) {
-  const txt = String(correctionText || '').trim();
-  if (!txt || /^接下來加強重點[：:]/.test(txt)) return false;
-  return /(?:^\s*1\.|誤選|選成|還空著|待訂正|寫錯)/.test(txt);
-}
-
-export function renderDualReviewHtml(feedback, conceptCorrection) {
-  if (!feedback && !conceptCorrection) return '';
-  const needsFix = hasErrorToFix(conceptCorrection);
-  const rightClass = needsFix ? 'fix' : 'next';
-  const rightLabel = needsFix ? '觀念訂正 ＆ 加強重點' : '接下來加強重點';
-  const bothExist = Boolean(feedback && conceptCorrection);
-  const cleanedFeedback = String(feedback || '').replace(/^老師評語[：:]\s*/, '');
-  const cleanedCorrection = needsFix
-    ? String(conceptCorrection || '')
-    : String(conceptCorrection || '').replace(/^接下來加強重點[：:]\s*/, '');
-
-  return `
-    <div class="review-dual-grid ${bothExist ? '' : 'single-col'}" style="margin-top:12px;">
-      ${
-        cleanedFeedback
-          ? `<div class="review-box praise">
-              <div class="review-box-label">老師評語</div>
-              <div class="review-box-body">${formatInlineMd(cleanedFeedback)}</div>
-            </div>`
-          : ''
-      }
-      ${
-        cleanedCorrection
-          ? `<div class="review-box ${rightClass}">
-              <div class="review-box-label">${rightLabel}</div>
-              <div class="review-box-body">${formatInlineMd(cleanedCorrection)}</div>
-            </div>`
-          : ''
-      }
-    </div>
-  `;
+function readinessTone(pct) {
+  if (pct >= 75) return 'good';
+  if (pct >= 35) return 'mid';
+  return 'low';
 }
 
 export function renderScheduleModule(data, state) {
@@ -342,51 +308,239 @@ export function renderScheduleModule(data, state) {
     `
       : '';
 
-  const quizzesSectionHtml = allQuizzes.length
-    ? `
-      <section class="panel" aria-label="週考範圍與考前準備">
+  const allQuizContexts = allQuizzes.map(q => buildQuizContext(data, q, rolling, localUploads));
+  const visibleQuizContexts = state.showAllQuizzes
+    ? allQuizContexts
+    : allQuizContexts.filter(c => c.daysLeft <= 13);
+  const quizPillsList = visibleQuizContexts.length ? visibleQuizContexts : allQuizContexts;
+  const defaultQuizCtx =
+    quizPillsList.find(c => c.hasTodayTask && !c.isCompositionOnly) ||
+    quizPillsList.find(c => c.hasTodayTask) ||
+    quizPillsList[0] ||
+    null;
+  const activeQuizCtx =
+    allQuizContexts.find(c => c.quiz.id === state.selectedQuizId) || defaultQuizCtx;
+
+  const quizzesSectionHtml = activeQuizCtx
+    ? (() => {
+        const q = activeQuizCtx.quiz;
+        const qColor = getSubjectColor(data, q.subjectId);
+        const leftLabel =
+          activeQuizCtx.daysLeft === 0
+            ? '今天考'
+            : activeQuizCtx.daysLeft === 1
+              ? '明天考'
+              : `還有 ${activeQuizCtx.daysLeft} 天`;
+        const hotList = Array.isArray(q.hotQuestions) ? q.hotQuestions : [];
+        const pastIssuesAll = [...activeQuizCtx.pastIssues, ...activeQuizCtx.extraSubIssues];
+
+        return `
+      <section class="panel" aria-label="週考備戰與考前抓題">
         <div class="panel-head">
           <div>
-            <div class="panel-title">學校週考範圍 ＆ 考前準備</div>
-            <div class="panel-sub">週一國文・週二社會・週三英語・週四數學・週五理化；已提前拆進課表。</div>
+            <div class="panel-title">週考備戰 ＆ 考前抓題</div>
+            <div class="panel-sub">點任一場週考，看範圍、重點抓題、已做哪些、還缺什麼與舊習題盲點。</div>
           </div>
           ${
-            allQuizzes.length > nearQuizzes.length || state.showAllQuizzes
+            allQuizContexts.length > visibleQuizContexts.length || state.showAllQuizzes
               ? `<button type="button" class="btn btn-subtle btn-sm" id="btnToggleAllQuizzes">
-                  ${state.showAllQuizzes ? '近兩週' : `全部 (${allQuizzes.length} 場)`}
+                  ${state.showAllQuizzes ? '只看近兩週' : `全部 (${allQuizContexts.length} 場)`}
                 </button>`
               : ''
           }
         </div>
-        <div>
-          ${nearQuizzes
-            .map(q => {
-              const dLeft = daysBetween(todayStr, q.date);
-              const leftLabel = dLeft === 0 ? '今天考' : dLeft === 1 ? '明天考' : `${dLeft} 天後`;
-              const isSoon = dLeft <= 6;
-              const color = getSubjectColor(data, q.subjectId);
+
+        <div class="quiz-pill-strip" role="tablist" aria-label="選擇近期週考">
+          ${quizPillsList
+            .map(ctx => {
+              const item = ctx.quiz;
+              const c = getSubjectColor(data, item.subjectId);
+              const isAct = item.id === q.id;
               return `
-                <div class="quiz-item" style="--row-accent:${color};">
-                  <div class="quiz-item-top">
-                    <div class="quiz-item-meta">
-                      <span class="mono" style="font-weight:700;color:var(--ink);">${escapeHtml(q.date.slice(5).replace('-', '/'))} (${escapeHtml(q.weekday)})</span>
-                      <span class="${isSoon ? 'reason-urgent' : 'reason-text'} mono">${escapeHtml(leftLabel)} · 第${escapeHtml(q.week)}週</span>
-                      <span class="subj-tag">
-                        <span class="subj-dot" style="--dot-color:${color};"></span>
-                        ${escapeHtml(q.subject)}
-                      </span>
-                    </div>
-                    <span class="quiz-prep-days mono">排入 ${escapeHtml(q.prepDays)}</span>
+                <button type="button"
+                  class="quiz-chip-btn ${isAct ? 'is-active' : ''}"
+                  style="--row-accent:${c};"
+                  data-select-quiz="${escapeHtml(item.id)}">
+                  <div class="quiz-chip-top">
+                    <span class="mono" style="font-weight:700;">${escapeHtml(item.date.slice(5).replace('-', '/'))} (${escapeHtml(item.weekday)})</span>
+                    <span class="mono quiz-chip-pct tone-${readinessTone(ctx.readinessPct)}">${ctx.readinessPct}%</span>
                   </div>
-                  <div class="quiz-scope-title">${escapeHtml(q.scope)}</div>
-                  <div class="quiz-prep-body">${formatInlineMd(q.prep)}</div>
-                </div>
+                  <div class="quiz-chip-name">
+                    <span class="subj-dot" style="--dot-color:${c};"></span>
+                    <span>${escapeHtml(item.subject)}・${escapeHtml(item.scope.slice(0, 12))}${item.scope.length > 12 ? '…' : ''}</span>
+                  </div>
+                </button>
               `;
             })
             .join('')}
         </div>
+
+        <div class="quiz-workspace-body">
+          <!-- 1. 範圍與準備度 -->
+          <div class="quiz-ws-header" style="--row-accent:${qColor};">
+            <div>
+              <div class="row-meta" style="margin-bottom:4px;">
+                <span class="subj-tag">
+                  <span class="subj-dot" style="--dot-color:${qColor};"></span>
+                  ${escapeHtml(q.subject)}週考
+                </span>
+                <span class="mono" style="font-weight:700;color:var(--ink);">${escapeHtml(q.date.slice(5).replace('-', '/'))} (${escapeHtml(q.weekday)})</span>
+                <span class="${activeQuizCtx.daysLeft <= 6 ? 'reason-urgent' : 'reason-text'} mono">${escapeHtml(leftLabel)} · 第${escapeHtml(q.week)}週</span>
+              </div>
+              <div style="font-size:18.5px;font-weight:800;color:var(--ink);">範圍：${escapeHtml(q.scope)}</div>
+            </div>
+            <div class="quiz-readiness-badge tone-${readinessTone(activeQuizCtx.readinessPct)} mono">
+              準備度 ${activeQuizCtx.readinessPct}%
+            </div>
+          </div>
+
+          <div class="progress-track" style="margin:10px 0 16px;">
+            <div class="progress-fill tone-${readinessTone(activeQuizCtx.readinessPct)}" style="width:${activeQuizCtx.readinessPct}%;"></div>
+          </div>
+
+          <!-- 2. 考前重點提示 ＆ 可能抓題 -->
+          <div class="quiz-ws-block is-hot">
+            <div class="quiz-ws-block-title">考前重點提示 ＆ 可能抓題</div>
+            <div style="font-size:14.8px;color:var(--ink-body);line-height:1.58;margin-bottom:${hotList.length ? '10px' : '0'};">
+              ${formatInlineMd(q.prep)}
+            </div>
+            ${
+              hotList.length
+                ? `<ul class="hot-q-list">
+                    ${hotList.map(h => `<li>${formatInlineMd(h)}</li>`).join('')}
+                  </ul>`
+                : ''
+            }
+          </div>
+
+          <!-- 3. 我準備到哪 ＆ 還缺什麼 -->
+          <div class="quiz-ws-dual">
+            <div class="quiz-ws-block">
+              <div class="quiz-ws-block-title">我已經做完（${activeQuizCtx.doneTasks.length} / ${activeQuizCtx.tasks.length} 項）</div>
+              ${
+                activeQuizCtx.units.length
+                  ? activeQuizCtx.units
+                      .map(
+                        u => `
+                      <div class="quiz-mini-unit">
+                        <span class="code-badge mono">${escapeHtml(u.code)}</span>
+                        <div class="stage-inline">
+                          <span class="stage-tag ${u.stages?.concept ? 'done' : ''}">${u.stages?.concept ? '✓ ' : ''}觀念</span>
+                          <span class="stage-tag ${u.stages?.practice ? 'done' : ''}">${u.stages?.practice ? '✓ ' : ''}實作</span>
+                          <span class="stage-tag ${u.stages?.explain ? 'done' : ''}">${u.stages?.explain ? '✓ ' : ''}錯題</span>
+                        </div>
+                        <span class="mono" style="font-weight:800;color:${qColor};margin-left:auto;">${unitPct(u)}%</span>
+                      </div>
+                    `
+                      )
+                      .join('')
+                  : ''
+              }
+              ${
+                activeQuizCtx.doneTasks.length
+                  ? activeQuizCtx.doneTasks
+                      .map(
+                        t => `
+                      <div class="quiz-mini-done">
+                        <div><span class="win-dot">✓</span> <span class="mono" style="font-size:12.5px;color:var(--ink-muted);">${escapeHtml(t.date.slice(5).replace('-', '/'))}</span> <strong>${escapeHtml(t.title)}</strong></div>
+                        ${t.feedback ? `<div style="font-size:13.5px;color:var(--ink-body);margin-top:3px;">${escapeHtml(t.feedback)}</div>` : ''}
+                      </div>
+                    `
+                      )
+                      .join('')
+                  : `<div style="font-size:14px;color:var(--ink-muted);">這場週考尚未有已驗收練習，從右邊「還缺什麼」開始。</div>`
+              }
+            </div>
+
+            <div class="quiz-ws-block">
+              <div class="quiz-ws-block-title">還缺什麼沒做（剩 ${activeQuizCtx.missingTasks.length} 項）</div>
+              ${
+                activeQuizCtx.missingTasks.length
+                  ? activeQuizCtx.missingTasks
+                      .map(t => {
+                        const isToday = t.effectiveDate === todayStr;
+                        return `
+                          <div class="quiz-mini-missing">
+                            <div style="min-width:0;flex:1;">
+                              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
+                                ${isToday ? '<span class="today-tag">今天要寫</span>' : `<span class="mono" style="font-size:12.5px;color:var(--ink-muted);font-weight:700;">${escapeHtml((t.effectiveDate || t.date).slice(5).replace('-', '/'))} (${escapeHtml(t.effectiveWeekday || t.weekday)})</span>`}
+                                <strong style="font-size:14.5px;color:var(--ink);">${escapeHtml(t.title)}</strong>
+                              </div>
+                              <div style="font-size:13.5px;color:var(--ink-muted);line-height:1.45;">${formatInlineMd(t.pages)}</div>
+                            </div>
+                            <div class="row-actions" style="gap:6px;">
+                              ${
+                                t.examDocUrl
+                                  ? `<a class="btn btn-subtle btn-sm" href="${escapeHtml(t.examDocUrl)}" target="_blank" rel="noopener">${ICONS.printer}</a>`
+                                  : ''
+                              }
+                              <button type="button" class="btn ${isToday ? 'btn-primary' : 'btn-subtle'} btn-sm"
+                                data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.unitCode || '')} ${escapeHtml(t.title)}">
+                                ${ICONS.camera}
+                              </button>
+                            </div>
+                          </div>
+                        `;
+                      })
+                      .join('')
+                  : `<div style="font-size:14px;color:var(--primary-hover);font-weight:600;">排定練習都完成了！</div>`
+              }
+            </div>
+          </div>
+
+          <!-- 4. 之前寫的習題有哪些沒準備好？ -->
+          <div class="quiz-ws-block is-fix">
+            <div class="quiz-ws-block-title">之前寫的習題有哪些沒準備好？</div>
+            ${
+              pastIssuesAll.length || activeQuizCtx.weaknesses.length
+                ? `
+                  ${pastIssuesAll
+                    .map(item => {
+                      const itemTitle = item.title || item.target || '先前作業';
+                      const itemDate = (item.date || item.uploadedAt || '').slice(5, 10).replace('-', '/');
+                      return `
+                        <div class="quiz-past-issue-card">
+                          <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px;">
+                            <div style="font-size:14.5px;font-weight:700;color:var(--ink);">
+                              <span class="drawer-badge has-note" style="margin-right:6px;">先前作業待補</span>
+                              ${escapeHtml(itemDate)} ${escapeHtml(itemTitle)}
+                            </div>
+                            <button type="button" class="btn btn-subtle btn-sm"
+                              data-upload-preset="${escapeHtml(q.subjectId)}|correction|${escapeHtml(item.id || '')} 紅筆觀念訂正補拍">
+                              ${ICONS.camera} 拍訂正
+                            </button>
+                          </div>
+                          <div style="font-size:14px;color:var(--ink-body);line-height:1.58;white-space:pre-line;">${formatInlineMd(item.conceptCorrection)}</div>
+                        </div>
+                      `;
+                    })
+                    .join('')}
+                  ${activeQuizCtx.weaknesses
+                    .map(
+                      w => `
+                      <div class="quiz-past-weak-item">
+                        <div style="min-width:0;flex:1;">
+                          <div style="font-size:14.5px;font-weight:700;color:var(--ink);margin-bottom:3px;">
+                            <span class="code-badge mono" style="margin-right:6px;">${escapeHtml(w.id)}</span>${escapeHtml(w.unit)}
+                          </div>
+                          <div style="font-size:13.8px;color:var(--ink-body);line-height:1.52;">${formatInlineMd(w.tip)}</div>
+                        </div>
+                        <button type="button" class="btn btn-subtle btn-sm"
+                          data-upload-preset="${escapeHtml(w.subjectId)}|correction|${escapeHtml(w.id)} ${escapeHtml(w.unit)}">
+                          ${ICONS.camera} 傳訂正
+                        </button>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                `
+                : `<div style="font-size:14.2px;color:var(--primary-hover);font-weight:600;">這場週考目前沒有未清的舊習題錯題，維持現在的手感就好。</div>`
+            }
+          </div>
+        </div>
       </section>
-    `
+    `;
+      })()
     : '';
 
   const futureRowsHtml = futureTasks

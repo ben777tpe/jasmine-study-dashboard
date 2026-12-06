@@ -5,35 +5,41 @@ import {
   getTodayStr,
   getLocalUploads,
   computeRollingTasks,
-  computeExamReadiness,
-  daysBetween,
+  taskEffectiveStatus,
   showToast
-} from './utils.js?v=9.1';
-import { renderExamOverviewModule } from './modules/exam-overview.js?v=9.1';
-import { renderQuizPrepModule } from './modules/quiz-prep.js?v=9.1';
+} from './utils.js?v=10.0';
+import { renderScheduleModule } from './modules/schedule.js?v=10.0';
+import { renderStrategyModule } from './modules/strategy.js?v=10.0';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=10.0';
+import { renderSubjectsModule } from './modules/subjects.js?v=10.0';
 import {
   renderUploadModal,
   renderSettingsModal,
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=9.1';
+} from './modules/upload.js?v=10.0';
 
-const VALID_MODULES = ['exam', 'quiz'];
+const VALID_MODULES = ['schedule', 'strategy', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
 
 let data = null;
 let lastSyncSignature = '';
 
 const state = {
-  activeModule: 'exam',
-  selectedSubjectId: 'science',
-  examDetailTab: 'units',
+  activeModule: 'schedule',
+  selectedTrackDate: null,
   selectedQuizId: null,
+  prevReviewOpen: false,
   weeklyReportOpen: false,
   showAllQuizzes: false,
+  weaknessFilter: 'all',
+  weaknessCategory: 'all',
+  selectedSubjectId: 'science',
+  historyTab: 'logs',
   uploadModalOpen: false,
   settingsModalOpen: false,
+  changelogModalOpen: false,
   uploadErrorMsg: '',
   settingsCheckMsg: '',
   settingsCheckOk: false,
@@ -47,10 +53,6 @@ function syncModuleFromHash() {
   const hash = window.location.hash.replace('#', '').trim();
   if (VALID_MODULES.includes(hash)) {
     state.activeModule = hash;
-  } else if (hash === 'schedule' || hash === 'weaknesses') {
-    state.activeModule = 'quiz';
-  } else if (hash === 'strategy' || hash === 'subjects') {
-    state.activeModule = 'exam';
   }
 }
 
@@ -136,8 +138,12 @@ async function loadAllModules(includeLiveApi = true) {
         subjRes.json()
       ]);
       const weakPayload = Array.isArray(weakData)
-        ? { weeklyReport: null, weaknesses: weakData }
-        : { weeklyReport: weakData.weeklyReport || null, weaknesses: weakData.weaknesses || [] };
+        ? { weeklyReport: null, rootPatterns: [], weaknesses: weakData }
+        : {
+            weeklyReport: weakData.weeklyReport || null,
+            rootPatterns: weakData.rootPatterns || [],
+            weaknesses: weakData.weaknesses || []
+          };
       bundle = {
         meta,
         weeklyQuizzes: sched.weeklyQuizzes || [],
@@ -145,6 +151,7 @@ async function loadAllModules(includeLiveApi = true) {
         dailyLogs: sched.dailyLogs || [],
         strategy,
         weeklyReport: weakPayload.weeklyReport,
+        rootPatterns: weakPayload.rootPatterns,
         weaknesses: weakPayload.weaknesses,
         subjects: subjBundle.subjects || [],
         units: subjBundle.units || [],
@@ -234,24 +241,75 @@ function openUploadModal(subjectId = 'science', type = 'homework', target = '') 
   render();
 }
 
+function renderChangelogModal() {
+  if (!state.changelogModalOpen) return '';
+  return `
+    <div class="modal-backdrop" id="changelogBackdrop">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="改版說明文件" style="max-width:640px;">
+        <div class="modal-head">
+          <div class="modal-title">改版說明文件（Changelog）</div>
+          <button type="button" class="btn btn-subtle btn-sm" id="btnCloseChangelog">關閉</button>
+        </div>
+        <div class="changelog-list">
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v10.0</span> 2026/12/06 — 保留四頁骨架，融入學生兩層次與週考抓題</div>
+            <ul>
+              <li><strong>保留四頁主分頁</strong>：「今日課表」、「提分策略」、「弱點與改法」、「七科進度」與電腦寬螢幕雙欄佈局。</li>
+              <li><strong>今日課表右側升級「週考備戰 ＆ 考前抓題」</strong>：點任一場週考即看範圍、八上高頻抓題與陷阱、已做哪些、還缺什麼、之前習題沒準備好的地方。</li>
+              <li><strong>提分策略補上三張學生總進度卡</strong>：「目前進度走到哪」、「離段考目標還差多少」、「我最近的進步程度」。</li>
+              <li><strong>弱點與改法升級「跨段考根本改善」</strong>：從一段、二段與日常作業抓出根本解題習慣與大單元觀念，並追蹤最近改善進度。</li>
+              <li><strong>新增改版說明</strong>：建立 <code>CHANGELOG.md</code> 並可在頂部隨時點開查看。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v9.0–9.1</span> 2026/12/06 — 學生兩層次探索與防誤判修正</div>
+            <ul>
+              <li>驗證「三張段考總進度卡」與「週考備戰四面向」設計（已整合回 v10.0）。</li>
+              <li>修正過去上傳紀錄誤把未來預排任務標為已完成的判斷邏輯，並修正手機頂部按鈕換行。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v8.1–8.3</span> 2026/12/06 — 抽屜收合、寬螢幕自適應與精簡標籤</div>
+            <ul>
+              <li>前次講評與每週分析改為預設收合抽屜，展開採左右雙框並排（手機上下拉齊）與柔和配色。</li>
+              <li>放寬電腦版容器寬度至 <code>1760px</code>，修正今日進度左側雙重色條重疊並移除多餘的 <code>✓ OK</code>／<code>待驗收</code> 標籤。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function render() {
-  document.body.classList.toggle('modal-open', state.uploadModalOpen || state.settingsModalOpen);
+  document.body.classList.toggle(
+    'modal-open',
+    state.uploadModalOpen || state.settingsModalOpen || state.changelogModalOpen
+  );
 
   const todayStr = getTodayStr();
   const localUploads = getLocalUploads();
+  const remoteSubs = data.submissions || [];
   const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
-  const examStats = computeExamReadiness(data, rolling, localUploads);
-  const nearQuizzesCount = (data.weeklyQuizzes || []).filter(
-    q => q.date >= todayStr && daysBetween(todayStr, q.date) <= 13
+  const todayList = rolling.filter(t => t.effectiveDate === todayStr);
+  const doneToday = todayList.filter(
+    t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified'
   ).length;
+  const activeWeakCount = (data.weaknesses || []).filter(w => w.status !== 'resolved').length;
 
   const diffDays = Math.max(0, Math.ceil((new Date(data.meta.examDate) - new Date()) / 86400000));
   const updatedShort = String(data.meta.updatedAt || data.meta.lastUpdated || '').slice(5, 16).replace('-', '/');
 
-  const moduleViewHtml =
-    state.activeModule === 'quiz'
-      ? renderQuizPrepModule(data, state)
-      : renderExamOverviewModule(data, state);
+  let moduleViewHtml = '';
+  if (state.activeModule === 'schedule') {
+    moduleViewHtml = renderScheduleModule(data, state);
+  } else if (state.activeModule === 'strategy') {
+    moduleViewHtml = renderStrategyModule(data);
+  } else if (state.activeModule === 'weaknesses') {
+    moduleViewHtml = renderWeaknessesModule(data, state);
+  } else {
+    moduleViewHtml = renderSubjectsModule(data, state);
+  }
 
   document.getElementById('app').innerHTML = `
     <div class="page-shell">
@@ -263,6 +321,8 @@ function render() {
             <span class="meta-dot">·</span>
             <span class="countdown-text mono">距離段考 ${diffDays} 天</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
+            <span class="meta-dot">·</span>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v10.0 改版說明</button>
           </div>
         </div>
         <div class="header-actions">
@@ -281,16 +341,24 @@ function render() {
         </div>
       </header>
 
-      <nav class="module-nav module-nav-2" role="tablist" aria-label="學習兩大層次">
-        <button type="button" role="tab" aria-selected="${state.activeModule === 'exam'}"
-          class="module-tab ${state.activeModule === 'exam' ? 'active' : ''}" data-go-module="exam">
-          <span>段考總進度</span>
-          <span class="tab-count mono">${examStats.overallPct}%</span>
+      <nav class="module-nav" role="tablist" aria-label="學習頁四大模組">
+        <button type="button" role="tab" aria-selected="${state.activeModule === 'schedule'}"
+          class="module-tab ${state.activeModule === 'schedule' ? 'active' : ''}" data-go-module="schedule">
+          <span>今日課表</span>
+          <span class="tab-count mono">${doneToday}/${todayList.length}</span>
         </button>
-        <button type="button" role="tab" aria-selected="${state.activeModule === 'quiz'}"
-          class="module-tab ${state.activeModule === 'quiz' ? 'active' : ''}" data-go-module="quiz">
-          <span>週考備戰</span>
-          <span class="tab-count mono">近兩週 ${nearQuizzesCount} 場</span>
+        <button type="button" role="tab" aria-selected="${state.activeModule === 'strategy'}"
+          class="module-tab ${state.activeModule === 'strategy' ? 'active' : ''}" data-go-module="strategy">
+          <span>提分策略</span>
+        </button>
+        <button type="button" role="tab" aria-selected="${state.activeModule === 'weaknesses'}"
+          class="module-tab ${state.activeModule === 'weaknesses' ? 'active' : ''}" data-go-module="weaknesses">
+          <span>弱點與改法</span>
+          <span class="tab-count mono">${activeWeakCount}</span>
+        </button>
+        <button type="button" role="tab" aria-selected="${state.activeModule === 'subjects'}"
+          class="module-tab ${state.activeModule === 'subjects' ? 'active' : ''}" data-go-module="subjects">
+          <span>七科進度</span>
         </button>
       </nav>
 
@@ -299,6 +367,7 @@ function render() {
 
     ${renderUploadModal(data, state)}
     ${renderSettingsModal(state)}
+    ${renderChangelogModal()}
   `;
 
   bindEvents();
@@ -307,8 +376,24 @@ function render() {
 function bindEvents() {
   document.getElementById('btnTopSync')?.addEventListener('click', () => syncCloudNow(true));
 
+  document.getElementById('btnOpenChangelog')?.addEventListener('click', () => {
+    state.changelogModalOpen = true;
+    render();
+  });
+
+  if (state.changelogModalOpen) {
+    const closeLog = () => {
+      state.changelogModalOpen = false;
+      render();
+    };
+    document.getElementById('btnCloseChangelog')?.addEventListener('click', closeLog);
+    document.getElementById('changelogBackdrop')?.addEventListener('click', ev => {
+      if (ev.target.id === 'changelogBackdrop') closeLog();
+    });
+  }
+
   document.getElementById('btnTopUpload')?.addEventListener('click', () => {
-    const defaultSubj = state.selectedSubjectId || 'science';
+    const defaultSubj = state.activeModule === 'subjects' ? state.selectedSubjectId : 'science';
     openUploadModal(defaultSubj, 'homework', '');
   });
 
@@ -326,9 +411,48 @@ function bindEvents() {
     render();
   });
 
+  document.getElementById('btnTogglePrevReview')?.addEventListener('click', () => {
+    state.prevReviewOpen = !state.prevReviewOpen;
+    render();
+  });
+
   document.getElementById('btnToggleWeeklyReport')?.addEventListener('click', () => {
     state.weeklyReportOpen = !state.weeklyReportOpen;
     render();
+  });
+
+  document.querySelectorAll('[data-select-day]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetDate = btn.dataset.selectDay;
+      state.selectedTrackDate = targetDate;
+      render();
+      if (targetDate > getTodayStr()) {
+        const row = document.querySelector(`[data-day-row="${targetDate}"]`);
+        row?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    });
+  });
+
+  document.querySelectorAll('[data-jump-weakness]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sid = btn.dataset.jumpWeakness;
+      state.weaknessFilter = ['history', 'civics', 'geography'].includes(sid) ? 'social' : sid;
+      setModule('weaknesses');
+    });
+  });
+
+  document.querySelectorAll('[data-weak-filter]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.weaknessFilter = btn.dataset.weakFilter;
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-weak-cat]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.weaknessCategory = btn.dataset.weakCat;
+      render();
+    });
   });
 
   document.querySelectorAll('[data-select-subject]').forEach(btn => {
@@ -338,9 +462,9 @@ function bindEvents() {
     });
   });
 
-  document.querySelectorAll('[data-exam-detail-tab]').forEach(btn => {
+  document.querySelectorAll('[data-history-tab]').forEach(btn => {
     btn.addEventListener('click', () => {
-      state.examDetailTab = btn.dataset.examDetailTab;
+      state.historyTab = btn.dataset.historyTab;
       render();
     });
   });
@@ -355,7 +479,7 @@ function bindEvents() {
   document.querySelectorAll('[data-open-quiz]').forEach(btn => {
     btn.addEventListener('click', () => {
       state.selectedQuizId = btn.dataset.openQuiz;
-      setModule('quiz');
+      setModule('schedule');
     });
   });
 

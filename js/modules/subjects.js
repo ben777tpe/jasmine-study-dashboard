@@ -5,9 +5,10 @@ import {
   unitPct,
   subjectStats,
   statusBadgeHtml,
-  allSubmissionsMerged
-} from '../utils.js?v=8.3';
-import { renderDualReviewHtml } from './schedule.js?v=8.3';
+  allSubmissionsMerged,
+  renderDualReviewHtml,
+  getTodayStr
+} from '../utils.js?v=10.0';
 
 export function renderSubjectsModule(data, state) {
   const subjects = Array.isArray(data.subjects) ? data.subjects : [];
@@ -16,6 +17,10 @@ export function renderSubjectsModule(data, state) {
   const stats = subjectStats(data, currentSubj.id);
   const historyTab = state.historyTab || 'logs';
   const allUploads = allSubmissionsMerged(data);
+  const todayStr = getTodayStr();
+  const nextSubjQuiz = (data.weeklyQuizzes || []).find(
+    q => q.date >= todayStr && q.subjectId === currentSubj.id && q.subject !== '期末考'
+  );
 
   const tabsHtml = subjects
     .map(s => {
@@ -152,6 +157,13 @@ export function renderSubjectsModule(data, state) {
               </div>
             </div>
             <div class="row-actions">
+              ${
+                nextSubjQuiz
+                  ? `<button type="button" class="btn btn-subtle btn-sm" data-open-quiz="${escapeHtml(nextSubjQuiz.id)}">
+                      看下次週考 →
+                    </button>`
+                  : ''
+              }
               <button type="button" class="btn btn-subtle btn-sm" data-jump-weakness="${escapeHtml(currentSubj.id)}">
                 本科弱點 (${stats.activeWeak.length})
               </button>

@@ -1,10 +1,83 @@
-import { escapeHtml, formatInlineMd, getSubjectColor } from '../utils.js?v=8.3';
+import {
+  escapeHtml,
+  formatInlineMd,
+  getSubjectColor,
+  getLocalUploads,
+  allSubmissionsMerged,
+  computeRollingTasks,
+  computeExamReadiness
+} from '../utils.js?v=10.0';
 
 export function renderStrategyModule(data) {
   const st = data.strategy || {};
   const milestones = Array.isArray(st.milestones) ? st.milestones : [];
   const allocations = Array.isArray(st.allocations) ? st.allocations : [];
   const gaps = Array.isArray(st.subjectGaps) ? st.subjectGaps : [];
+
+  const localUploads = getLocalUploads();
+  const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
+  const exam = computeExamReadiness(data, rolling, localUploads);
+  const allSubs = allSubmissionsMerged(data);
+  const topGapSubjects = [...exam.subjectCards]
+    .sort((a, b) => b.scoreGap * b.weight - a.scoreGap * a.weight)
+    .slice(0, 3);
+  const recentWins = allSubs.filter(s => s.feedback).slice(0, 3);
+
+  const heroHtml = `
+    <section class="exam-hero-grid" aria-label="段考總進度核心指標">
+      <div class="hero-card">
+        <div class="hero-card-label">目前進度走到哪</div>
+        <div class="hero-card-main">
+          <span class="hero-big-num mono">${exam.overallPct}%</span>
+          <span class="hero-card-unit">三段全範圍</span>
+        </div>
+        <div class="progress-track" style="margin:10px 0 12px;">
+          <div class="progress-fill" style="width:${exam.overallPct}%;"></div>
+        </div>
+        <div class="hero-card-detail">
+          已完成 <strong>${exam.doneUnits}</strong> 單元、進行中 <strong>${exam.inProgressUnits}</strong> 單元，還有 <strong>${exam.notStartedUnits}</strong> 單元未開始（共 ${exam.totalUnits} 單元）。
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-label">離段考目標還差多少</div>
+        <div class="hero-card-main">
+          <span class="hero-big-num mono">+${exam.gapToTop3.toFixed(1)}</span>
+          <span class="hero-card-unit">分（二段 ${exam.baselineAvg.toFixed(1)} ➔ 目標 ${exam.top3TargetAvg.toFixed(0)}）</span>
+        </div>
+        <div class="hero-gap-bar">
+          <span>先跨過頂標 ${exam.topBenchmarkAvg.toFixed(1)} 只差 <strong>+${exam.gapToTopBenchmark.toFixed(1)} 分</strong></span>
+        </div>
+        <div class="hero-card-detail">
+          主要從這三科追回：${topGapSubjects
+            .map(s => `<strong>${escapeHtml(s.name)}</strong> (+${s.scoreGap})`)
+            .join('、')}。
+        </div>
+      </div>
+
+      <div class="hero-card is-progress">
+        <div class="hero-card-label">我最近的進步程度</div>
+        <div class="hero-card-main">
+          <span class="hero-big-num mono">${exam.doneTasksCount}</span>
+          <span class="hero-card-unit">項進度過關 ／ 已批改 ${exam.gradedSubsCount} 份作答</span>
+        </div>
+        <div class="hero-win-list">
+          ${
+            recentWins.length
+              ? recentWins
+                  .map(
+                    w => `<div class="hero-win-item">
+                      <span class="win-dot">✓</span>
+                      <span><strong>${escapeHtml(w.subjectName || w.subjectId)}</strong>：${escapeHtml(w.feedback)}</span>
+                    </div>`
+                  )
+                  .join('')
+              : `<div class="hero-card-detail">上傳講義或考卷作答後，這裡會累積你的每一次進步紀錄。</div>`
+          }
+        </div>
+      </div>
+    </section>
+  `;
 
   const milestoneHtml = milestones
     .map(
@@ -79,6 +152,8 @@ export function renderStrategyModule(data) {
 
   return `
     <div class="module-stack">
+      ${heroHtml}
+
       <div class="desktop-split-strategy">
         <section class="panel" aria-label="三段提分總方向">
           <div class="panel-head">
