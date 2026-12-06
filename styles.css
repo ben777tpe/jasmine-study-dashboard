@@ -2194,6 +2194,8 @@ body.modal-open {
 }
 
 .dropzone {
+  position: relative;
+  overflow: hidden;
   display: block;
   border: 1.5px dashed var(--border-strong);
   border-radius: var(--radius-md);
@@ -2201,6 +2203,16 @@ body.modal-open {
   text-align: center;
   background: var(--surface-subtle);
   cursor: pointer;
+}
+
+.dropzone-input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  font-size: 16px;
 }
 
 .preview-list {

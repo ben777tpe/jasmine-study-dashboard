@@ -163,7 +163,7 @@ export function renderScheduleModule(data, state) {
                   !isOk
                     ? `<button type="button" class="btn ${isSelectedToday ? 'btn-primary' : 'btn-subtle'} btn-sm"
                         data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.unitCode || '')} ${escapeHtml(t.title)}">
-                        ${ICONS.camera} 改完後上傳
+                        ${ICONS.camera} 上傳作答
                       </button>`
                     : ''
                 }

@@ -176,7 +176,6 @@ export function buildUploadDropdownCatalog(data) {
 
   const upcomingItems = rolling
     .filter(t => t.effectiveDate > todayStr)
-    .slice(0, 5)
     .map(t => ({
       key: `task:${t.id}`,
       group: 'upcoming',
@@ -211,16 +210,16 @@ export function renderUploadModal(data, state) {
 
   return `
     <div class="modal-backdrop" id="uploadBackdrop">
-      <div class="modal-card" role="dialog" aria-modal="true" aria-label="傳作業考卷或習作">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="上傳作業或考卷照片">
         <div class="modal-head">
-          <div class="modal-title">傳作業／考卷／習作照片</div>
+          <div class="modal-title">上傳作業或考卷照片</div>
           <button type="button" class="btn btn-subtle btn-sm" id="btnCloseUpload">關閉</button>
         </div>
 
         <div class="notice-box ${ready ? 'ok' : 'warn'}">
           ${
             ready
-              ? `上傳後自動標為 <strong>✓ OK</strong>、備份至 Google Drive，並由地端 AGY 逐題分析納入每週弱點報告。`
+              ? `上傳後會立刻標為 <strong>✓ OK</strong>、備份至 Google Drive，並由系統自動批改分析弱點。`
               : `還沒填寫上傳金鑰。請先點 <button type="button" class="btn btn-subtle btn-sm" id="btnJumpSettings" style="margin-left:6px;">設定金鑰</button>`
           }
         </div>
@@ -326,12 +325,12 @@ export function renderUploadModal(data, state) {
           }
 
           <div class="field">
-            <label for="upFiles">選擇照片或 PDF（可一次選多張）</label>
-            <label class="dropzone" for="upFiles">
-              <div style="font-weight:700;margin-bottom:3px;">點這裡直接拍照或選照片</div>
-              <div style="font-size:14px;color:var(--ink-muted);">支援手機拍照、JPG、PNG、HEIC、PDF</div>
-              <input id="upFiles" type="file" accept="image/*,.pdf" multiple style="display:none;" />
-            </label>
+            <div style="font-weight:600;margin-bottom:6px;font-size:15px;color:var(--ink);">選擇照片或 PDF（可一次選多張）</div>
+            <div class="dropzone">
+              <div style="font-weight:700;margin-bottom:3px;">點這裡拍照或從相簿選照片</div>
+              <div style="font-size:14px;color:var(--ink-muted);">支援手機拍照、相簿多選、JPG、PNG、HEIC、PDF</div>
+              <input id="upFiles" class="dropzone-input" type="file" accept="image/*,application/pdf,.pdf" multiple />
+            </div>
             <div class="preview-list">
               ${state.selectedFiles
                 .map(
@@ -354,7 +353,7 @@ export function renderUploadModal(data, state) {
           <div style="display:flex;justify-content:flex-end;gap:10px;">
             <button type="button" class="btn btn-subtle" id="btnCancelUpload">取消</button>
             <button type="submit" class="btn btn-primary" ${state.isUploading ? 'disabled' : ''}>
-              ${state.isUploading ? '傳送中...' : '送出照片'}
+              ${state.isUploading ? '傳送中...' : state.selectedFiles.length ? `送出照片（已選 ${state.selectedFiles.length} 張）` : '送出照片'}
             </button>
           </div>
         </form>
@@ -440,6 +439,8 @@ export async function submitUploadForm(e, data, state, callbacks) {
     return;
   }
   if (!state.selectedFiles.length) {
+    state.uploadErrorMsg = '請先點上方虛線框，拍照或從相簿選擇照片後再送出。';
+    callbacks.render();
     showToast('請先選擇照片或 PDF');
     return;
   }

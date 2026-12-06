@@ -10,7 +10,7 @@ import {
   daysBetween,
   showToast
 } from './utils.js?v=11.1';
-import { renderScheduleModule } from './modules/schedule.js?v=11.1';
+import { renderScheduleModule } from './modules/schedule.js?v=11.2';
 import { renderQuizPrepModule } from './modules/quiz-prep.js?v=11.1';
 import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.1';
 import { renderSubjectsModule } from './modules/subjects.js?v=11.1';
@@ -20,7 +20,7 @@ import {
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=11.1';
+} from './modules/upload.js?v=11.2';
 
 const VALID_MODULES = ['schedule', 'quiz', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
@@ -378,7 +378,7 @@ function render() {
             ${ICONS.printer} 列印今日單
           </a>
           <button type="button" class="btn btn-primary" id="btnTopUpload">
-            ${ICONS.camera} 上傳批改完作答
+            ${ICONS.camera} 上傳考卷／作業
           </button>
           <button type="button" class="btn btn-subtle" id="btnTopSettings" title="上傳設定">
             ${ICONS.settings} 設定
@@ -532,8 +532,8 @@ function bindEvents() {
 
   document.querySelectorAll('[data-upload-preset]').forEach(btn => {
     btn.addEventListener('click', () => {
-      const [subjectId, type, target] = btn.dataset.uploadPreset.split('|');
-      openUploadModal(subjectId, type, (target || '').trim());
+      const [subjectId, type, ...rest] = btn.dataset.uploadPreset.split('|');
+      openUploadModal(subjectId, type, rest.join('|').trim());
     });
   });
 
