@@ -1,7 +1,16 @@
 name: Instant AI Exam & Homework Grader
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'submissions/**/*.json'
   workflow_dispatch:
+
+concurrency:
+  group: instant-ai-grader
+  cancel-in-progress: false
 
 permissions:
   contents: write

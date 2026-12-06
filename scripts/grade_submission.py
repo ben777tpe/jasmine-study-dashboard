@@ -149,6 +149,7 @@ def write_split_modules(data: dict):
         json.dumps(
             {
                 "weeklyReport": data.get("weeklyReport", {}),
+                "rootPatterns": data.get("rootPatterns", []),
                 "weaknesses": data.get("weaknesses", []),
             },
             ensure_ascii=False,
@@ -289,9 +290,11 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
                 "id": new_id,
                 "subjectId": subj_id,
                 "subject": subj_name,
+                "category": "weekly",
                 "unit": nw.get("unit") or target,
                 "evidence": nw.get("evidence") or f"{today_str} 作業／考卷批改",
                 "tip": nw.get("tip") or "",
+                "progressNote": "",
                 "linkedSchedule": nw.get("linkedSchedule") or "近期課表複習",
                 "addedDate": today_str,
                 "status": "active",
@@ -312,6 +315,7 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
     subs.insert(0, manifest)
     data["submissions"] = subs[:80]
     data["meta"]["lastUpdated"] = today_str
+    data["meta"]["updatedAt"] = now_label
     return True
 
 
@@ -338,9 +342,10 @@ def main():
             print(f"[OK] 已批改：{mp}")
             changed = True
 
-    rebalance_schedule(data, today)
-    DASHBOARD_DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
-    write_split_modules(data)
+    if changed:
+        rebalance_schedule(data, today)
+        DASHBOARD_DATA_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
+        write_split_modules(data)
     print(f"[DONE] changed={changed}, schedule updated for {today_str}.")
 
 
