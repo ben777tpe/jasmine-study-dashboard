@@ -24,6 +24,7 @@ import {
 
 const VALID_MODULES = ['schedule', 'quiz', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
+const PUBLIC_RAW_BASE = 'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main';
 
 let data = null;
 let lastSyncSignature = '';
@@ -119,50 +120,60 @@ async function fetchLiveTodaySubmissions(existingSubs = []) {
   }
 }
 
-async function loadAllModules(includeLiveApi = true) {
+async function fetchModuleSet(baseUrl, bust) {
+  const [metaRes, schedRes, stratRes, weakRes, subjRes] = await Promise.all([
+    fetch(`${baseUrl}/data/meta.json?t=${bust}`, { cache: 'no-store' }),
+    fetch(`${baseUrl}/data/schedule.json?t=${bust}`, { cache: 'no-store' }),
+    fetch(`${baseUrl}/data/strategy.json?t=${bust}`, { cache: 'no-store' }),
+    fetch(`${baseUrl}/data/weaknesses.json?t=${bust}`, { cache: 'no-store' }),
+    fetch(`${baseUrl}/data/subjects.json?t=${bust}`, { cache: 'no-store' })
+  ]);
+  if (!(metaRes.ok && schedRes.ok && stratRes.ok && weakRes.ok && subjRes.ok)) return null;
+  const [meta, sched, strategy, weakData, subjBundle] = await Promise.all([
+    metaRes.json(),
+    schedRes.json(),
+    stratRes.json(),
+    weakRes.json(),
+    subjRes.json()
+  ]);
+  const weakPayload = Array.isArray(weakData)
+    ? { weeklyReport: null, rootPatterns: [], weaknesses: weakData }
+    : {
+        weeklyReport: weakData.weeklyReport || null,
+        rootPatterns: weakData.rootPatterns || [],
+        weaknesses: weakData.weaknesses || []
+      };
+  return {
+    meta,
+    weeklyQuizzes: sched.weeklyQuizzes || [],
+    dailyTasks: sched.dailyTasks || [],
+    dailyLogs: sched.dailyLogs || [],
+    strategy,
+    weeklyReport: weakPayload.weeklyReport,
+    rootPatterns: weakPayload.rootPatterns,
+    weaknesses: weakPayload.weaknesses,
+    subjects: subjBundle.subjects || [],
+    units: subjBundle.units || [],
+    practiceExams: subjBundle.practiceExams || [],
+    submissions: subjBundle.submissions || []
+  };
+}
+
+async function loadAllModules(includeLiveApi = true, preferRaw = false) {
   const bust = Date.now();
   let bundle = null;
 
-  try {
-    const [metaRes, schedRes, stratRes, weakRes, subjRes] = await Promise.all([
-      fetch(`./data/meta.json?t=${bust}`, { cache: 'no-store' }),
-      fetch(`./data/schedule.json?t=${bust}`, { cache: 'no-store' }),
-      fetch(`./data/strategy.json?t=${bust}`, { cache: 'no-store' }),
-      fetch(`./data/weaknesses.json?t=${bust}`, { cache: 'no-store' }),
-      fetch(`./data/subjects.json?t=${bust}`, { cache: 'no-store' })
-    ]);
+  if (preferRaw) {
+    try {
+      bundle = await fetchModuleSet(PUBLIC_RAW_BASE, bust);
+    } catch (_) {}
+  }
 
-    if (metaRes.ok && schedRes.ok && stratRes.ok && weakRes.ok && subjRes.ok) {
-      const [meta, sched, strategy, weakData, subjBundle] = await Promise.all([
-        metaRes.json(),
-        schedRes.json(),
-        stratRes.json(),
-        weakRes.json(),
-        subjRes.json()
-      ]);
-      const weakPayload = Array.isArray(weakData)
-        ? { weeklyReport: null, rootPatterns: [], weaknesses: weakData }
-        : {
-            weeklyReport: weakData.weeklyReport || null,
-            rootPatterns: weakData.rootPatterns || [],
-            weaknesses: weakData.weaknesses || []
-          };
-      bundle = {
-        meta,
-        weeklyQuizzes: sched.weeklyQuizzes || [],
-        dailyTasks: sched.dailyTasks || [],
-        dailyLogs: sched.dailyLogs || [],
-        strategy,
-        weeklyReport: weakPayload.weeklyReport,
-        rootPatterns: weakPayload.rootPatterns,
-        weaknesses: weakPayload.weaknesses,
-        subjects: subjBundle.subjects || [],
-        units: subjBundle.units || [],
-        practiceExams: subjBundle.practiceExams || [],
-        submissions: subjBundle.submissions || []
-      };
-    }
-  } catch (_) {}
+  if (!bundle) {
+    try {
+      bundle = await fetchModuleSet('.', bust);
+    } catch (_) {}
+  }
 
   if (!bundle) {
     const fallback = await fetch(`./data.json?t=${bust}`, { cache: 'no-store' });
@@ -178,16 +189,17 @@ async function loadAllModules(includeLiveApi = true) {
 
 function computeSignature(d) {
   if (!d) return '';
-  const taskSig = (d.dailyTasks || []).map(t => `${t.id}:${t.status}:${t.feedback || ''}:${t.conceptCorrection || ''}`).join('|');
+  const metaSig = `${d.meta?.updatedAt || ''}:${(d.units || []).length}:${(d.weaknesses || []).length}:${(d.weeklyQuizzes || []).length}`;
+  const taskSig = (d.dailyTasks || []).map(t => `${t.id}:${t.title}:${t.status}:${t.feedback || ''}:${t.conceptCorrection || ''}`).join('|');
   const subSig = (d.submissions || []).map(s => `${s.id}:${s.status}:${s.feedback || ''}:${s.conceptCorrection || ''}`).join('|');
-  return `${taskSig}##${subSig}`;
+  return `${metaSig}##${taskSig}##${subSig}`;
 }
 
 async function syncCloudNow(manual = false) {
   // Don't disrupt open modals while user is typing/selecting files
   if (!manual && (state.uploadModalOpen || state.settingsModalOpen || state.isUploading)) return;
   try {
-    const fresh = await loadAllModules(true);
+    const fresh = await loadAllModules(true, manual);
     const newSig = computeSignature(fresh);
     const changed = newSig !== lastSyncSignature;
     data = fresh;

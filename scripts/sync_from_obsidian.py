@@ -149,28 +149,42 @@ def parse_bool(val: str) -> bool:
     return str(val or "").strip().lower() in ("true", "1", "yes", "✓", "done", "已通過")
 
 
-def parse_weekly_quizzes_module(sec_text: str, warnings: list[str]) -> list[dict]:
+def parse_weekly_quizzes_module(
+    sec_text: str, existing_quizzes: list[dict], warnings: list[str]
+) -> list[dict]:
     tables = parse_markdown_tables(sec_text)
     if not tables:
-        return []
+        return existing_quizzes
+    prev_by_id = {q["id"]: q for q in existing_quizzes if "id" in q}
     quizzes: list[dict] = []
     for r in tables[0]:
         qid = r.get("ID", "").strip()
         if not qid:
             continue
-        quizzes.append(
-            {
-                "id": qid,
-                "week": r.get("週次", "").strip(),
-                "date": r.get("日期", "").strip(),
-                "weekday": r.get("星期", "").strip(),
-                "subjectId": r.get("科目ID", "").strip(),
-                "subject": clean_text(r.get("科目", ""), warnings, f"quiz.{qid}"),
-                "scope": clean_text(r.get("考試範圍", ""), warnings, f"quiz.{qid}"),
-                "prep": clean_text(r.get("怎麼準備（具體教材與重點）", ""), warnings, f"quiz.{qid}"),
-                "prepDays": clean_text(r.get("提前排入課表日", ""), warnings, f"quiz.{qid}"),
-            }
-        )
+        prev = prev_by_id.get(qid, {})
+        raw_hot = r.get("考前抓題", "").strip()
+        if raw_hot:
+            hot_questions = [
+                clean_text(x, warnings, f"quiz.{qid}.hot")
+                for x in re.split(r"[；;]|<br\s*/?>", raw_hot)
+                if x.strip()
+            ]
+        else:
+            hot_questions = prev.get("hotQuestions", [])
+        item = {
+            "id": qid,
+            "week": r.get("週次", "").strip(),
+            "date": r.get("日期", "").strip(),
+            "weekday": r.get("星期", "").strip(),
+            "subjectId": r.get("科目ID", "").strip(),
+            "subject": clean_text(r.get("科目", ""), warnings, f"quiz.{qid}"),
+            "scope": clean_text(r.get("考試範圍", ""), warnings, f"quiz.{qid}"),
+            "prep": clean_text(r.get("怎麼準備（具體教材與重點）", ""), warnings, f"quiz.{qid}"),
+            "prepDays": clean_text(r.get("提前排入課表日", ""), warnings, f"quiz.{qid}"),
+        }
+        if hot_questions:
+            item["hotQuestions"] = hot_questions
+        quizzes.append(item)
     return quizzes
 
 
@@ -292,6 +306,30 @@ def parse_weekly_report_module(sec_text: str, existing_report: dict, warnings: l
     }
 
 
+def parse_root_patterns_module(
+    sec_text: str, existing_patterns: list[dict], warnings: list[str]
+) -> list[dict]:
+    tables = parse_markdown_tables(sec_text)
+    if not tables:
+        return existing_patterns
+    patterns: list[dict] = []
+    for r in tables[0]:
+        rid = r.get("ID", "").strip()
+        if not rid:
+            continue
+        patterns.append(
+            {
+                "id": rid,
+                "title": clean_text(r.get("核心習慣", "") or r.get("標題", ""), warnings, f"root.{rid}"),
+                "subjects": clean_text(r.get("科目", ""), warnings, f"root.{rid}"),
+                "history": clean_text(r.get("過去紀錄", ""), warnings, f"root.{rid}"),
+                "habitFix": clean_text(r.get("根本改法", ""), warnings, f"root.{rid}"),
+                "progress": clean_text(r.get("改善進度", ""), warnings, f"root.{rid}"),
+            }
+        )
+    return patterns or existing_patterns
+
+
 def parse_weaknesses_module(sec_text: str, existing_weaks: list[dict], warnings: list[str]) -> list[dict]:
     tables = parse_markdown_tables(sec_text)
     if not tables:
@@ -310,19 +348,36 @@ def parse_weaknesses_module(sec_text: str, existing_weaks: list[dict], warnings:
         md_status = r.get("狀態", "active").strip() or "active"
         final_status = "resolved" if prev.get("status") == "resolved" and md_status == "active" else md_status
 
-        weaks.append(
-            {
-                "id": wid,
-                "subjectId": r.get("科目ID", "").strip(),
-                "subject": clean_text(r.get("科目", ""), warnings, f"weak.{wid}"),
-                "unit": clean_text(r.get("常錯的地方", ""), warnings, f"weak.{wid}"),
-                "evidence": clean_text(r.get("從哪發現的", ""), warnings, f"weak.{wid}"),
-                "tip": clean_text(r.get("怎麼改就會對（具體動作）", ""), warnings, f"weak.{wid}"),
-                "linkedSchedule": clean_text(r.get("對應課表", ""), warnings, f"weak.{wid}"),
-                "addedDate": prev.get("addedDate", datetime.date.today().isoformat()),
-                "status": final_status,
-            }
+        raw_cat = r.get("類型", "").strip()
+        if raw_cat in ("habit", "解題習慣", "習慣"):
+            category = "habit"
+        elif raw_cat in ("concept", "核心觀念", "大單元觀念", "觀念"):
+            category = "concept"
+        else:
+            category = prev.get("category", "concept")
+
+        raw_prog = r.get("改善進度", "").strip()
+        progress_note = (
+            clean_text(raw_prog, warnings, f"weak.{wid}.prog")
+            if raw_prog
+            else prev.get("progressNote", "")
         )
+
+        item = {
+            "id": wid,
+            "category": category,
+            "subjectId": r.get("科目ID", "").strip(),
+            "subject": clean_text(r.get("科目", ""), warnings, f"weak.{wid}"),
+            "unit": clean_text(r.get("常錯的地方", ""), warnings, f"weak.{wid}"),
+            "evidence": clean_text(r.get("從哪發現的", ""), warnings, f"weak.{wid}"),
+            "tip": clean_text(r.get("怎麼改就會對（具體動作）", ""), warnings, f"weak.{wid}"),
+            "linkedSchedule": clean_text(r.get("對應課表", ""), warnings, f"weak.{wid}"),
+            "addedDate": prev.get("addedDate", datetime.date.today().isoformat()),
+            "status": final_status,
+        }
+        if progress_note:
+            item["progressNote"] = progress_note
+        weaks.append(item)
 
     # Keep any newly AI-discovered weaknesses from photo uploads that aren't in MD yet
     for w in existing_weaks:
@@ -382,24 +437,41 @@ def parse_subjects_module(
             continue
         prev = prev_subjs.get(sid, {})
         gap = gap_by_id.get(sid, {})
-        subjects.append(
-            {
-                "id": sid,
-                "name": clean_text(r.get("科目", ""), warnings, f"subj.{sid}"),
-                "accent": r.get("色碼", prev.get("accent", "#1D634C")).strip(),
-                "accentTint": r.get("淺底色", prev.get("accentTint", "#EAF4F0")).strip(),
-                "textbook": clean_text(r.get("範圍摘要", ""), warnings, f"subj.{sid}"),
-                "oneLineFocus": clean_text(r.get("目前這週重點", ""), warnings, f"subj.{sid}"),
-                "weight": gap.get("weight", prev.get("weight", 1)),
-                "weeklyAvg": gap.get("weeklyAvg", prev.get("weeklyAvg", 0)),
-                "prevScore": gap.get("exam2", prev.get("prevScore", 0)),
-                "targetScore": gap.get("target", prev.get("targetScore", 90)),
-                "weightedGainTarget": gap.get("weightedGain", prev.get("weightedGainTarget", "")),
-                "currentWeakness": gap.get("diagnosis", prev.get("currentWeakness", "")),
-                "actionPlan": gap.get("action", prev.get("actionPlan", "")),
-                "webInsights": prev.get("webInsights", []),
-            }
-        )
+        subj_obj = {
+            "id": sid,
+            "name": clean_text(r.get("科目", ""), warnings, f"subj.{sid}"),
+            "accent": r.get("色碼", prev.get("accent", "#1D634C")).strip(),
+            "accentTint": r.get("淺底色", prev.get("accentTint", "#EAF4F0")).strip(),
+            "textbook": clean_text(r.get("範圍摘要", ""), warnings, f"subj.{sid}"),
+            "oneLineFocus": clean_text(r.get("目前這週重點", ""), warnings, f"subj.{sid}"),
+            "weight": gap.get("weight", prev.get("weight", 1)),
+            "weeklyAvg": gap.get("weeklyAvg", prev.get("weeklyAvg", 0)),
+            "prevScore": gap.get("exam2", prev.get("prevScore", 0)),
+            "targetScore": gap.get("target", prev.get("targetScore", 90)),
+            "weightedGainTarget": gap.get("weightedGain", prev.get("weightedGainTarget", "")),
+            "currentWeakness": gap.get("diagnosis", prev.get("currentWeakness", "")),
+            "actionPlan": gap.get("action", prev.get("actionPlan", "")),
+            "webInsights": prev.get("webInsights", []),
+        }
+        raw_rq = r.get("最近週考分", "").strip()
+        if raw_rq:
+            try:
+                subj_obj["recentQuizScore"] = float(raw_rq)
+            except ValueError:
+                pass
+        elif "recentQuizScore" in prev:
+            subj_obj["recentQuizScore"] = prev["recentQuizScore"]
+
+        raw_rqa = r.get("週考班平均", "").strip()
+        if raw_rqa:
+            try:
+                subj_obj["recentQuizClassAvg"] = float(raw_rqa)
+            except ValueError:
+                pass
+        elif "recentQuizClassAvg" in prev:
+            subj_obj["recentQuizClassAvg"] = prev["recentQuizClassAvg"]
+
+        subjects.append(subj_obj)
 
     units: list[dict] = []
     for r in tables[2]:
@@ -558,7 +630,9 @@ def main() -> None:
     new_data["meta"] = meta
 
     if args.module in ("all", "weekly_quizzes", "schedule") and "weekly_quizzes" in sections:
-        new_data["weeklyQuizzes"] = parse_weekly_quizzes_module(sections["weekly_quizzes"], warnings)
+        new_data["weeklyQuizzes"] = parse_weekly_quizzes_module(
+            sections["weekly_quizzes"], existing_data.get("weeklyQuizzes", []), warnings
+        )
 
     if args.module in ("all", "strategy") and "strategy" in sections:
         new_data["strategy"] = parse_strategy_module(
@@ -574,6 +648,13 @@ def main() -> None:
         new_data["weeklyReport"] = parse_weekly_report_module(
             sections["weekly_report"], existing_data.get("weeklyReport", {}), warnings
         )
+
+    if args.module in ("all", "weaknesses") and "root_patterns" in sections:
+        new_data["rootPatterns"] = parse_root_patterns_module(
+            sections["root_patterns"], existing_data.get("rootPatterns", []), warnings
+        )
+    else:
+        new_data.setdefault("rootPatterns", existing_data.get("rootPatterns", []))
 
     if args.module in ("all", "weaknesses") and "weaknesses" in sections:
         new_data["weaknesses"] = parse_weaknesses_module(
@@ -615,6 +696,7 @@ def main() -> None:
         json.dumps(
             {
                 "weeklyReport": new_data.get("weeklyReport", {}),
+                "rootPatterns": new_data.get("rootPatterns", []),
                 "weaknesses": new_data.get("weaknesses", []),
             },
             ensure_ascii=False,
@@ -647,6 +729,13 @@ def main() -> None:
     for w in warnings:
         print(f"  ! {w}")
 
+    # Hard privacy gate before commit/push
+    serialized = json.dumps(new_data, ensure_ascii=False)
+    leaked = re.findall(r"李佳恩|佳恩|再興|八愛|八年愛班|11450140", serialized)
+    if leaked:
+        print(f"[BLOCKED] 偵測到未去識別化敏感字眼：{set(leaked)}，中止推送！", file=sys.stderr)
+        sys.exit(1)
+
     if args.push:
         subprocess.run(["git", "add", "data.json", "data/"], cwd=repo_dir, check=True)
         status = subprocess.run(
@@ -657,10 +746,11 @@ def main() -> None:
             check=True,
         )
         if status.stdout.strip():
-            msg = f"sync({args.module}): update study modules from Obsidian ({today_str})"
+            msg = f"sync({args.module}): update study modules from Obsidian ({today_str}) [skip ci]"
             subprocess.run(["git", "commit", "-m", msg], cwd=repo_dir, check=True)
+            subprocess.run(["git", "pull", "--rebase", "origin", "main"], cwd=repo_dir, check=True)
             subprocess.run(["git", "push", "origin", "main"], cwd=repo_dir, check=True)
-            print("[OK] 已自動推送至 GitHub Pages (origin/main)。")
+            print("[OK] 已自動推送至 GitHub (origin/main)。")
         else:
             print("[OK] 資料無變更，無需推送。")
 
