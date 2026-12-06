@@ -6,8 +6,8 @@ import {
   subjectStats,
   statusBadgeHtml,
   allSubmissionsMerged
-} from '../utils.js?v=8.1';
-import { renderDualReviewHtml } from './schedule.js?v=8.1';
+} from '../utils.js?v=8.2';
+import { renderDualReviewHtml } from './schedule.js?v=8.2';
 
 export function renderSubjectsModule(data, state) {
   const subjects = Array.isArray(data.subjects) ? data.subjects : [];

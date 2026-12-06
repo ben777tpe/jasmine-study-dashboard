@@ -1,4 +1,4 @@
-import { escapeHtml, formatInlineMd, getSubjectColor } from '../utils.js?v=8.1';
+import { escapeHtml, formatInlineMd, getSubjectColor } from '../utils.js?v=8.2';
 
 export function renderStrategyModule(data) {
   const st = data.strategy || {};

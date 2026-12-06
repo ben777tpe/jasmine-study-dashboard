@@ -1,4 +1,4 @@
-import { ICONS, escapeHtml, formatInlineMd, getSubjectColor, statusBadgeHtml } from '../utils.js?v=8.1';
+import { ICONS, escapeHtml, formatInlineMd, getSubjectColor, statusBadgeHtml } from '../utils.js?v=8.2';
 
 export function renderWeaknessesModule(data, state) {
   const filter = state.weaknessFilter || 'all';

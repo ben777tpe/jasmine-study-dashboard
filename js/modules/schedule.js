@@ -12,7 +12,7 @@ import {
   computeRollingTasks,
   taskEffectiveStatus,
   buildSevenDayTrack
-} from '../utils.js?v=8.1';
+} from '../utils.js?v=8.2';
 
 function daysBetween(fromStr, toStr) {
   const a = parseDateLocal(fromStr);
@@ -21,7 +21,9 @@ function daysBetween(fromStr, toStr) {
 }
 
 function hasErrorToFix(correctionText) {
-  return /(?:^\s*1\.|第\s*\d+\s*題|誤選|選成|還空著)/.test(String(correctionText || ''));
+  const txt = String(correctionText || '').trim();
+  if (!txt || /^接下來加強重點[：:]/.test(txt)) return false;
+  return /(?:^\s*1\.|誤選|選成|還空著|待訂正|寫錯)/.test(txt);
 }
 
 export function renderDualReviewHtml(feedback, conceptCorrection) {
@@ -30,22 +32,26 @@ export function renderDualReviewHtml(feedback, conceptCorrection) {
   const rightClass = needsFix ? 'fix' : 'next';
   const rightLabel = needsFix ? '觀念訂正 ＆ 加強重點' : '接下來加強重點';
   const bothExist = Boolean(feedback && conceptCorrection);
+  const cleanedFeedback = String(feedback || '').replace(/^老師評語[：:]\s*/, '');
+  const cleanedCorrection = needsFix
+    ? String(conceptCorrection || '')
+    : String(conceptCorrection || '').replace(/^接下來加強重點[：:]\s*/, '');
 
   return `
     <div class="review-dual-grid ${bothExist ? '' : 'single-col'}" style="margin-top:12px;">
       ${
-        feedback
+        cleanedFeedback
           ? `<div class="review-box praise">
               <div class="review-box-label">老師評語</div>
-              <div class="review-box-body">${formatInlineMd(feedback)}</div>
+              <div class="review-box-body">${formatInlineMd(cleanedFeedback)}</div>
             </div>`
           : ''
       }
       ${
-        conceptCorrection
+        cleanedCorrection
           ? `<div class="review-box ${rightClass}">
               <div class="review-box-label">${rightLabel}</div>
-              <div class="review-box-body">${formatInlineMd(conceptCorrection)}</div>
+              <div class="review-box-body">${formatInlineMd(cleanedCorrection)}</div>
             </div>`
           : ''
       }
