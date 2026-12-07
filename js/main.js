@@ -9,9 +9,9 @@ import {
   computeExamReadiness,
   daysBetween,
   showToast
-} from './utils.js?v=12.0';
-import { renderScheduleModule } from './modules/schedule.js?v=12.0';
-import { renderQuizPrepModule } from './modules/quiz-prep.js?v=11.1';
+} from './utils.js?v=12.1';
+import { renderScheduleModule } from './modules/schedule.js?v=12.1';
+import { renderQuizPrepModule } from './modules/quiz-prep.js?v=12.1';
 import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.4';
 import { renderSubjectsModule } from './modules/subjects.js?v=11.1';
 import {
@@ -267,6 +267,14 @@ function renderChangelogModal() {
         </div>
         <div class="changelog-list">
           <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v12.1</span> 2026/12/08 — 動態全寬大螢幕適配、移除貼紙與綠色按鈕、全寬大字日曆與圓環週考備戰</div>
+            <ul>
+              <li><strong>寬螢幕動態滿版</strong>：解除固定 1220px 寬度上限，大螢幕動態延伸至 <code>min(96vw, 1840px)</code>，iPad 與桌機皆充分利用畫面寬度。</li>
+              <li><strong>乾淨手帳細節修正</strong>：頁首資訊盒與主卡片左緣切齊、四個分頁標籤改為四邊封閉黑框、移除綠色按鈕底色與所有紙膠帶／傾斜貼紙效果，並讓 10 日手帳日曆獨享 100% 寬度大幅放大字體。</li>
+              <li><strong>週考備戰全面改版</strong>：上方改為帶圓形百分比進度環的精簡切換列，下方 100% 全寬只顯示選中單場週考的準備重點與雙欄抓題。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v12.0</span> 2026/12/07 — 日式手繪高校手帳風（Techo Study）＋ 純黑白網點 A4 列印單</div>
             <ul>
               <li><strong>日本高校手帳視覺升級</strong>：套用 5mm 方眼格紙底紋、抹茶綠 Mildliner 螢光筆標題、粉彩紙質分頁索引標籤、紙膠帶點綴、紅墨「済」完成印章與珊瑚粉便利貼警訊，並整合 10 日橫向長條日曆與 70–100 目標水位尺。</li>
@@ -381,7 +389,7 @@ function render() {
             <span>目標：班排前 5（加權約 90 分）</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.0 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.1 改版說明</button>
           </div>
         </div>
         <div class="header-actions">
@@ -391,7 +399,7 @@ function render() {
           <a class="btn btn-subtle" href="./print-today.html">
             ${ICONS.printer} 列印今日單
           </a>
-          <button type="button" class="btn btn-primary" id="btnTopUpload">
+          <button type="button" class="btn btn-subtle btn-upload-key" id="btnTopUpload">
             ${ICONS.camera} 上傳考卷／作業
           </button>
           <button type="button" class="btn btn-subtle" id="btnTopSettings" title="上傳設定">

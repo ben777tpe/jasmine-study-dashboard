@@ -3124,3 +3124,541 @@ body.techo-theme .panel-title {
     font-size: 14.5px;
   }
 }
+
+
+/* ==========================================================================
+   v12.1 — Fluid Full-Width Monitor Support, Flush Header, Closed 4-Sided Tabs,
+   Zero Stickers/Tape, Larger Calendar Typography & Circular-Ring Quiz Prep
+   ========================================================================== */
+
+body.techo-theme .page-shell {
+  width: 100%;
+  max-width: min(96vw, 1840px);
+  padding: 24px clamp(16px, 2.4vw, 36px) 48px;
+}
+
+/* 1. Flush-aligned Header (Title + Info Box aligned with cards below) */
+body.techo-theme .techo-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px 20px;
+  padding-bottom: 16px;
+  margin-bottom: 14px;
+}
+
+body.techo-theme .techo-header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+body.techo-theme .techo-hl-title {
+  font-size: clamp(26px, 2.4vw, 32px);
+  padding: 0 2px;
+}
+
+body.techo-theme .techo-meta-pill {
+  padding: 7px 14px;
+  font-size: 14.5px;
+  border-radius: 9px;
+}
+
+/* 2. Clean White Upload Button (No Green Fill) */
+body.techo-theme .btn-upload-key {
+  background: #FFFFFF;
+  color: #181E1A;
+  border: 2px solid #1F2421;
+  font-weight: 800;
+}
+
+body.techo-theme .btn-upload-key:hover {
+  background: #F4F1EA;
+}
+
+/* 3. Closed 4-Sided Black Borders on ALL 4 Nav Tabs */
+body.techo-theme .techo-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  border-bottom: none;
+  margin-bottom: 20px;
+}
+
+body.techo-theme .techo-tabs .module-tab {
+  width: 100%;
+  justify-content: space-between;
+  border: 1.6px solid #222824;
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 0;
+  font-size: 17px;
+  box-shadow: 1.5px 2px 0 rgba(34, 40, 36, 0.35);
+}
+
+body.techo-theme .techo-tabs .module-tab.active {
+  background: #FFFFFF;
+  border: 2.2px solid #1F2421;
+  padding: 12px 18px;
+  box-shadow: 2.5px 3px 0 #1F2421;
+}
+
+body.techo-theme .techo-tabs .module-tab .tab-count {
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(34, 40, 36, 0.35);
+  border-radius: 6px;
+  padding: 2px 8px;
+  margin-left: 8px;
+}
+
+/* 4. Straight Full-Width Score & Alert Strip (Zero Stickers, Zero Tilt) */
+.techo-score-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 1fr);
+  overflow: hidden;
+}
+
+.techo-score-strip-left {
+  padding: 16px 22px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.techo-score-strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.techo-score-strip-title {
+  font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  color: #1F2421;
+}
+
+.techo-score-strip .techo-score-readout {
+  padding: 0;
+  font-size: 16.5px;
+}
+
+.techo-score-strip .techo-ruler-wrap {
+  padding: 0;
+}
+
+.techo-score-strip .techo-ruler-ticks {
+  font-size: 12.5px;
+  margin-top: 6px;
+}
+
+.techo-score-strip-right {
+  background: #FDECE7;
+  border-left: 1.5px solid #222824;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.techo-alert-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #B8432E;
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 15px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.techo-alert-text {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #3A1D16;
+  line-height: 1.55;
+}
+
+/* 5. Full-Width 10-Day Vertical-Strip Calendar with LARGER Typography */
+.techo-strip-row {
+  gap: 10px;
+  padding: 18px 22px 20px;
+}
+
+.techo-day-strip {
+  padding: 12px 8px;
+  min-height: 170px;
+  gap: 8px;
+}
+
+.techo-strip-date {
+  font-size: 15.5px;
+  font-weight: 800;
+}
+
+.techo-strip-wk {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.techo-stamp {
+  width: 34px;
+  height: 34px;
+  font-size: 16px;
+}
+
+.techo-stamp-label {
+  font-size: 13px;
+}
+
+.techo-today-pill {
+  font-size: 13px;
+  padding: 3px 10px;
+}
+
+.techo-dot-empty,
+.techo-dot-done {
+  width: 14px;
+  height: 14px;
+}
+
+.techo-fdot {
+  width: 7px;
+  height: 7px;
+}
+
+.techo-strip-sub {
+  font-size: 13px;
+}
+
+.techo-quiz-chip {
+  font-size: 12.5px;
+  padding: 4px 6px;
+  line-height: 1.3;
+}
+
+/* Larger Task & Review Typography */
+.techo-task-title {
+  font-size: 19.5px;
+}
+
+.techo-task-desc {
+  font-size: 16.5px;
+}
+
+.techo-ml-tag {
+  font-size: 14.5px;
+  padding: 3px 11px;
+}
+
+.techo-note-box {
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* 6. Redesigned Weekly Quiz Prep — Circular Progress Rings + 100% Full-Width Detail */
+.quiz-ring-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  padding: 16px 22px 20px;
+}
+
+.quiz-ring-card {
+  appearance: none;
+  font-family: inherit;
+  text-align: left;
+  background: #FCFBF8;
+  border: 1.5px solid #222824;
+  border-radius: 11px;
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.quiz-ring-card:hover {
+  transform: translateY(-2px);
+  background: #FFFFFF;
+  box-shadow: 2px 3px 0 #222824;
+}
+
+.quiz-ring-card.is-active {
+  background: #FFFFFF;
+  border: 2.2px solid #1F2421;
+  box-shadow: 3px 3.5px 0 #1F2421;
+}
+
+.quiz-ring-card.is-urgent.is-active {
+  background: #FEF3EF;
+}
+
+.quiz-ring-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.quiz-ring-card-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.quiz-ring-date {
+  font-size: 13px;
+  font-weight: 700;
+  color: #49524C;
+  margin-bottom: 3px;
+}
+
+.quiz-ring-scope {
+  font-size: 15.5px;
+  font-weight: 800;
+  color: #181E1A;
+  line-height: 1.35;
+}
+
+.quiz-ring-svg {
+  flex-shrink: 0;
+}
+
+.quiz-ring-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.quiz-ring-pill {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 800;
+  padding: 2.5px 9px;
+  border-radius: 6px;
+  border: 1.2px solid #222824;
+  background: #F4F1EA;
+  color: #1F2421;
+}
+
+.quiz-ring-pill.is-done {
+  background: #DCEFD9;
+  color: #1E4627;
+}
+
+.quiz-ring-pill.is-urgent {
+  background: #FADCD3;
+  color: #8C2716;
+}
+
+.quiz-ring-pill.is-sky {
+  background: #D8EBFB;
+  color: #174166;
+}
+
+.quiz-ring-today {
+  font-size: 12px;
+  font-weight: 800;
+  color: #2D633A;
+}
+
+.quiz-detail-banner {
+  padding: 18px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.quiz-detail-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 0;
+  flex: 1;
+}
+
+.quiz-detail-heading {
+  font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+  font-size: 22px;
+  font-weight: 900;
+  color: #181E1A;
+  margin-bottom: 8px;
+}
+
+.quiz-detail-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.quiz-full-body {
+  padding: 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quiz-prep-lead {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #1F2421;
+  background: #FAF8F3;
+  border: 1.3px solid #CFC9BE;
+  border-radius: 10px;
+  padding: 15px 18px;
+}
+
+.quiz-hot-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.quiz-hot-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1.4px solid #222824;
+  border-radius: 10px;
+  padding: 15px 18px;
+}
+
+.quiz-hot-num {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #1F2421;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.quiz-hot-text {
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: #222824;
+}
+
+.quiz-full-dual {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 18px;
+  padding: 20px 24px 22px;
+}
+
+.quiz-col-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quiz-col-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #1F2421;
+}
+
+.quiz-task-item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  background: #FCFBF8;
+  border: 1.3px solid #222824;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.quiz-task-item-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 17px;
+  color: #181E1A;
+  margin-bottom: 5px;
+}
+
+.quiz-task-date {
+  font-size: 14px;
+  font-weight: 700;
+  color: #5C665E;
+}
+
+.quiz-task-item-pages {
+  font-size: 16px;
+  line-height: 1.6;
+  color: #364038;
+}
+
+.quiz-done-item {
+  background: #EFF7EF;
+  border: 1.2px solid #B4D3B2;
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 16px;
+  color: #1F2421;
+}
+
+.quiz-done-fb {
+  font-size: 15px;
+  color: #364038;
+  margin-top: 5px;
+  line-height: 1.55;
+}
+
+.quiz-empty-ok {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #2D633A;
+  padding: 14px;
+  background: #EFF7EF;
+  border-radius: 10px;
+}
+
+@media (max-width: 1040px) {
+  .techo-score-strip {
+    grid-template-columns: 1fr;
+  }
+  .techo-score-strip-right {
+    border-left: none;
+    border-top: 1.5px solid #222824;
+  }
+  .quiz-hot-grid,
+  .quiz-full-dual {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) {
+  body.techo-theme .techo-tabs {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+  .techo-strip-row {
+    grid-template-columns: repeat(10, 96px);
+    overflow-x: auto;
+  }
+}
