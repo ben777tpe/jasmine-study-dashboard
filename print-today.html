@@ -3,19 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jasmine 今日讀書任務單（A4 列印版）</title>
+  <title>Jasmine 每日任務單（A4 黑白網點手帳版）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #11161B;
-      --ink-sec: #36404A;
-      --ink-muted: #5C6773;
-      --line: #222B34;
-      --border: #C5CCD3;
-      --border-light: #DFE4E8;
-      --subtle: #F5F7F8;
+      --ink: #111111;
+      --ink-sec: #2D2D2D;
+      --ink-muted: #555555;
+      --paper: #FFFFFF;
     }
 
     * {
@@ -26,14 +23,14 @@
 
     @page {
       size: A4 portrait;
-      margin: 7.5mm 11mm;
+      margin: 6.5mm 9.5mm;
     }
 
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #E8E6E1;
+      background: #E2E2E0;
       color: var(--ink);
-      line-height: 1.5;
+      line-height: 1.45;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -43,20 +40,40 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Japanese Manga Screentone Patterns (Pure B&W Laser Print Safe) */
+    .tone-dots-light {
+      background-image: radial-gradient(#111111 0.65px, transparent 0.65px);
+      background-size: 4.5px 4.5px;
+    }
+
+    .tone-dots-dense {
+      background-image: radial-gradient(#111111 0.85px, transparent 0.85px);
+      background-size: 3.5px 3.5px;
+    }
+
+    .tone-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #FFFFFF 0px,
+        #FFFFFF 3px,
+        #111111 3px,
+        #111111 4.2px
+      );
+    }
+
     /* Screen-only Toolbar */
     .screen-bar {
       max-width: 210mm;
-      margin: 18px auto 14px;
+      margin: 16px auto 12px;
       background: #FFFFFF;
-      border: 1px solid #D5D1C8;
-      border-radius: 10px;
-      padding: 12px 18px;
+      border: 1.6px solid #111111;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      gap: 10px;
+      box-shadow: 3px 3px 0 #111111;
     }
 
     .bar-group {
@@ -68,14 +85,13 @@
 
     .bar-btn {
       appearance: none;
-      border: 1px solid #C4BFB4;
+      border: 1.5px solid #111111;
       background: #FFFFFF;
-      color: var(--ink);
+      color: #111111;
       font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 600;
-      padding: 8px 14px;
-      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 7px 14px;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
@@ -84,362 +100,450 @@
     }
 
     .bar-btn:hover {
-      background: #F3F1EC;
+      background: #F2F2F2;
     }
 
     .bar-btn.primary {
-      background: #1D634C;
-      border-color: #1D634C;
+      background: #111111;
       color: #FFFFFF;
     }
 
     .bar-btn.primary:hover {
-      background: #154C3A;
+      background: #2C2C2C;
     }
 
     .bar-select {
-      border: 1px solid #C4BFB4;
-      border-radius: 7px;
-      padding: 7px 11px;
+      border: 1.5px solid #111111;
+      padding: 6px 10px;
       font-family: inherit;
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      color: #111111;
       background: #FFFFFF;
     }
 
-    .bar-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
-      color: var(--ink-sec);
-      cursor: pointer;
-      user-select: none;
-    }
-
-    /* A4 Sheet Preview & Print Container */
+    /* A4 Single-Page Monochrome Screentone Sheet */
     .a4-sheet {
       width: 210mm;
-      min-height: 297mm;
-      margin: 0 auto 36px;
-      background: #FFFFFF;
-      padding: 8.5mm 12mm;
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.10);
+      min-height: 284mm;
+      max-height: 297mm;
+      margin: 0 auto 32px;
+      background-color: #FFFFFF;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.24) 0.75px, transparent 0.75px);
+      background-size: 5mm 5mm;
+      border: 1.8px solid #111111;
+      padding: 7mm 9.5mm 6.5mm;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
       display: flex;
       flex-direction: column;
-      gap: 7.5px;
+      gap: 8.5px;
+      overflow: hidden;
     }
 
-    /* Sheet Header */
+    /* Top Monochrome Techo Header */
     .sheet-header {
       display: flex;
-      align-items: flex-end;
+      align-items: stretch;
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 8px;
-      border-bottom: 2px solid var(--line);
+      border-bottom: 2px solid #111111;
+    }
+
+    .head-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .kicker-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .kicker-badge {
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 1.5px 6px;
+    }
+
+    .kicker-no {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-sec);
     }
 
     .sheet-title {
-      font-size: 21px;
-      font-weight: 800;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 23px;
+      font-weight: 900;
+      line-height: 1.18;
       letter-spacing: -0.01em;
-      line-height: 1.2;
+      color: #111111;
     }
 
-    .sheet-subtitle {
+    .hatch-bar {
+      height: 6.5px;
+      margin: 4px 0 5px;
+      border: 1px solid #111111;
+    }
+
+    .sheet-meta {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .head-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .score-frame {
+      border: 1.6px solid #111111;
+      background: #FFFFFF;
+      padding: 2.5px;
+    }
+
+    .score-inner {
+      border: 1px solid #111111;
+      min-width: 142px;
+      text-align: center;
+    }
+
+    .score-top {
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 2.5px 6px;
+      border-bottom: 1px solid #111111;
+    }
+
+    .score-top span {
+      background: #FFFFFF;
+      padding: 0 5px;
+    }
+
+    .score-val {
+      padding: 5px 8px;
       font-size: 13px;
-      color: var(--ink-sec);
-      margin-top: 3px;
+      font-weight: 800;
+      color: #111111;
       white-space: nowrap;
     }
 
-    .time-box {
+    .stamp-circle {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1.6px dashed #111111;
+      background: #FFFFFF;
       display: flex;
       flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
-      font-size: 12px;
-      color: var(--ink-sec);
-      white-space: nowrap;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 800;
+      line-height: 1.25;
+      text-align: center;
     }
 
-    /* Section Headings */
+    /* Section Header */
     .sec-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      margin-bottom: 3.5px;
+      margin-bottom: 4px;
     }
 
     .sec-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--ink);
-      display: flex;
+      font-size: 14.5px;
+      font-weight: 900;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      background: #FFFFFF;
+      padding-right: 6px;
     }
 
-    .sec-hint {
-      font-size: 12px;
-      color: var(--ink-muted);
+    .sec-sq {
+      width: 10px;
+      height: 10px;
+      background: #111111;
+      display: inline-block;
     }
 
-    /* Task Checklist Table */
-    .task-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1.5px solid var(--line);
-    }
-
-    .task-table th {
-      background: var(--subtle);
-      border-bottom: 1.5px solid var(--line);
-      border-right: 1px solid var(--border);
-      padding: 7px 10px;
-      text-align: left;
-      font-size: 12.5px;
+    .sec-right {
+      font-size: 11px;
       font-weight: 700;
-      color: var(--ink);
+      color: var(--ink-sec);
+      background: #FFFFFF;
+      padding-left: 6px;
     }
 
-    .task-table th:last-child,
-    .task-table td:last-child {
-      border-right: none;
+    /* Monochrome Screentone Task Cards */
+    .task-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
 
-    .task-table td {
-      border-bottom: 1px solid var(--border);
-      border-right: 1px solid var(--border);
-      padding: 6px 9px;
-      vertical-align: top;
-      font-size: 12.5px;
+    .task-card-wrap {
+      position: relative;
+      padding: 0 4px 4px 0;
     }
 
-    .task-table tr:last-child td {
-      border-bottom: none;
+    .task-card-shadow {
+      position: absolute;
+      inset: 4px 0 0 4px;
+      z-index: 0;
+    }
+
+    .task-card {
+      position: relative;
+      z-index: 1;
+      background: #FFFFFF;
+      border: 1.8px solid #111111;
+      padding: 8.5px 11px 9px;
+    }
+
+    .task-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
     }
 
     .big-check {
-      width: 18px;
-      height: 18px;
-      border: 1.8px solid var(--line);
-      border-radius: 3px;
-      display: inline-block;
-      margin-top: 2px;
-    }
-
-    .subj-cell {
-      font-weight: 800;
-      font-size: 14px;
-      white-space: nowrap;
-    }
-
-    .unit-sub {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    .quiz-flag {
-      display: inline-block;
-      margin-top: 4px;
-      padding: 1px 6px;
-      border: 1px solid var(--line);
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-
-    .task-item-title {
-      font-size: 14.5px;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-
-    .step-checks {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-
-    .step-checks li {
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-      font-size: 12.2px;
-      color: var(--ink-sec);
-      line-height: 1.36;
-    }
-
-    .mini-box {
-      width: 12px;
-      height: 12px;
-      border: 1.3px solid var(--ink-sec);
-      border-radius: 2px;
+      width: 20px;
+      height: 20px;
+      border: 1.8px solid #111111;
+      background: #FFFFFF;
       flex-shrink: 0;
-      margin-top: 3.5px;
+      margin-top: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 900;
     }
 
-    .self-check-col {
-      font-size: 12px;
-      color: var(--ink-sec);
-      line-height: 1.7;
-      white-space: nowrap;
+    .task-body {
+      flex: 1;
+      min-width: 0;
     }
 
-    /* Pre-Study Reminders */
-    .reminder-box {
-      border: 1px solid var(--border);
-      border-left: 3.5px solid var(--line);
-      border-radius: 4px;
-      padding: 6px 10px;
+    .task-tags {
       display: flex;
-      flex-direction: column;
-      gap: 3.5px;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
     }
 
-    .reminder-item {
+    .subj-inv {
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1.5px 8px;
+    }
+
+    .countdown-tone {
+      border: 1.2px solid #111111;
+      padding: 1px 7px;
+      font-size: 10.5px;
+      font-weight: 800;
+    }
+
+    .countdown-tone span {
+      background: rgba(255, 255, 255, 0.88);
+      padding: 0 3px;
+    }
+
+    .task-title {
+      font-size: 14px;
+      font-weight: 900;
+      line-height: 1.32;
+      margin-bottom: 3px;
+    }
+
+    .task-desc {
       font-size: 11.8px;
       color: var(--ink-sec);
-      line-height: 1.36;
-    }
-
-    .reminder-item strong {
-      color: var(--ink);
+      line-height: 1.42;
     }
 
     .inline-code {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
-      background: var(--subtle);
-      padding: 0 4px;
-      border-radius: 3px;
-    }
-
-    /* Dictation / Scratch Practice Grid */
-    .practice-box {
-      border: 1.2px solid var(--line);
-      border-radius: 4px;
-      overflow: hidden;
-    }
-
-    .dict-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-    }
-
-    /* Weekly Quiz Mini Table */
-    .quiz-table {
-      width: 100%;
-      border-collapse: collapse;
-      border: 1.2px solid var(--line);
-    }
-
-    .quiz-table th {
-      background: var(--subtle);
-      border-bottom: 1px solid var(--line);
-      border-right: 1px solid var(--border);
-      padding: 5px 8px;
-      text-align: left;
-      font-size: 11.8px;
-      font-weight: 700;
-    }
-
-    .quiz-table td {
-      border-bottom: 1px solid var(--border-light);
-      border-right: 1px solid var(--border);
-      padding: 4.5px 8px;
-      font-size: 11.8px;
-      line-height: 1.34;
-      vertical-align: middle;
-    }
-
-    .quiz-table th:last-child,
-    .quiz-table td:last-child {
-      border-right: none;
-    }
-
-    .quiz-table tr:last-child td {
-      border-bottom: none;
-    }
-
-    .dict-cell {
-      display: flex;
-      align-items: baseline;
-      gap: 6px;
-      padding: 4px 9px;
-      border-bottom: 1px solid var(--border-light);
-      border-right: 1px solid var(--border-light);
-      font-size: 12.4px;
-    }
-
-    .dict-cell:nth-child(2n) {
-      border-right: none;
-    }
-
-    .dict-word {
-      font-weight: 800;
-      min-width: 58px;
-    }
-
-    .dict-line {
-      flex: 1;
-      border-bottom: 1px dashed #9AA3AC;
-      height: 18px;
-    }
-
-    .scratch-area {
-      padding: 10px 12px;
-      min-height: 92px;
-      background-image: linear-gradient(to bottom, transparent 23px, var(--border-light) 24px);
-      background-size: 100% 24px;
-      font-size: 12px;
-      color: var(--ink-muted);
-    }
-
-    /* Parent / Photo Footer + Fold Answer Strip */
-    .sheet-footer {
-      margin-top: auto;
-      padding-top: 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .signoff-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 12.5px;
-      color: var(--ink-sec);
-      padding: 7px 10px;
-      background: var(--subtle);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-    }
-
-    .fold-answer {
-      border-top: 1px dashed #8C96A0;
-      padding-top: 6px;
-    }
-
-    .fold-label {
       font-size: 11px;
-      color: var(--ink-muted);
+      border: 1px solid #111111;
+      padding: 0 3px;
+    }
+
+    /* Generous Handwriting Box for Stuck Questions */
+    .qa-box {
+      margin-top: 7px;
+      border-top: 1.2px solid #111111;
+      padding-top: 5px;
+      display: flex;
+      gap: 7px;
+    }
+
+    .qa-margin-tone {
+      width: 5px;
+      flex-shrink: 0;
+      border-right: 1px dotted #111111;
+    }
+
+    .qa-inner {
+      flex: 1;
+    }
+
+    .qa-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
       margin-bottom: 3px;
     }
 
-    .upside-down-key {
+    .qa-label {
+      font-size: 10.8px;
+      font-weight: 800;
+      color: #111111;
+    }
+
+    .qa-hint {
+      font-size: 9.8px;
+      color: var(--ink-muted);
+    }
+
+    .qa-lines {
+      height: 54px;
+      background-image: linear-gradient(to bottom, transparent 17px, #666666 18px);
+      background-size: 100% 18px;
+    }
+
+    .qa-lines.compact {
+      height: 36px;
+    }
+
+    /* Previous Teacher Review 2-Column Strip */
+    .review-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .rev-card {
+      background: #FFFFFF;
+      border: 1.5px solid #111111;
+      padding: 7px 9px;
+    }
+
+    .rev-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+
+    .rev-title {
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .rev-badge {
+      font-size: 9.8px;
+      font-weight: 800;
+      border: 1.2px solid #111111;
+      padding: 1.5px 5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .rev-badge.is-fix span {
+      background: #FFFFFF;
+      padding: 0 3px;
+    }
+
+    .rev-text {
       font-size: 11px;
       color: var(--ink-sec);
-      line-height: 1.4;
-      transform: rotate(180deg);
+      line-height: 1.42;
+    }
+
+    /* Bottom Upcoming Quizzes Strip + Signature */
+    .sheet-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .quiz-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .quiz-cell {
+      border: 1.4px solid #111111;
+      background: #FFFFFF;
+      padding: 3px;
+    }
+
+    .quiz-cell-inner {
+      border: 1px solid #111111;
+      padding: 5px 6px;
+      text-align: center;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.3;
+      background: #FFFFFF;
+    }
+
+    .quiz-cell.is-urgent {
+      padding: 3.5px;
+    }
+
+    .quiz-cell.is-urgent .quiz-cell-inner {
+      background: #111111;
+      color: #FFFFFF;
+      border-color: #111111;
+    }
+
+    .signoff-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1.4px solid #111111;
+      padding-top: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .sign-line {
+      display: inline-block;
+      width: 110px;
+      border-bottom: 1.2px solid #111111;
+      margin-left: 4px;
+    }
+
+    .mini-sq {
+      display: inline-block;
+      width: 13px;
+      height: 13px;
+      border: 1.5px solid #111111;
+      vertical-align: -2px;
+      margin-right: 4px;
+      background: #FFFFFF;
     }
 
     @media print {
@@ -451,9 +555,10 @@
       }
       .a4-sheet {
         width: 100%;
-        min-height: auto;
+        min-height: 280mm;
+        max-height: none;
         margin: 0;
-        padding: 0;
+        padding: 5.5mm 7mm 5mm;
         box-shadow: none;
       }
     }
@@ -465,9 +570,11 @@
       .a4-sheet {
         width: calc(100% - 20px);
         min-height: auto;
-        padding: 18px;
+        max-height: none;
+        padding: 14px;
       }
-      .dict-grid {
+      .review-grid,
+      .quiz-strip {
         grid-template-columns: 1fr;
       }
     }
@@ -475,6 +582,6 @@
 </head>
 <body>
   <div id="printApp"></div>
-  <script type="module" src="./js/print-today.js?v=11.0"></script>
+  <script type="module" src="./js/print-today.js?v=12.0"></script>
 </body>
 </html>

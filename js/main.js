@@ -9,8 +9,8 @@ import {
   computeExamReadiness,
   daysBetween,
   showToast
-} from './utils.js?v=11.1';
-import { renderScheduleModule } from './modules/schedule.js?v=11.2';
+} from './utils.js?v=12.0';
+import { renderScheduleModule } from './modules/schedule.js?v=12.0';
 import { renderQuizPrepModule } from './modules/quiz-prep.js?v=11.1';
 import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.4';
 import { renderSubjectsModule } from './modules/subjects.js?v=11.1';
@@ -267,6 +267,13 @@ function renderChangelogModal() {
         </div>
         <div class="changelog-list">
           <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v12.0</span> 2026/12/07 — 日式手繪高校手帳風（Techo Study）＋ 純黑白網點 A4 列印單</div>
+            <ul>
+              <li><strong>日本高校手帳視覺升級</strong>：套用 5mm 方眼格紙底紋、抹茶綠 Mildliner 螢光筆標題、粉彩紙質分頁索引標籤、紙膠帶點綴、紅墨「済」完成印章與珊瑚粉便利貼警訊，並整合 10 日橫向長條日曆與 70–100 目標水位尺。</li>
+              <li><strong>純黑白網點 A4 每日任務單</strong>：<code>print-today.html</code> 與每日 07:00 自動產生的 PDF 全面改為專為黑白雷射列印設計的日式點陣／斜線網點手帳版，零色彩依賴、對比更銳利。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v11.3</span> 2026/12/06 — 弱點觀念圖解卡（5 張向量 SVG）、地端自動批改與手機選圖修正</div>
             <ul>
               <li><strong>模組化向量圖解</strong>：於理化（溫標雙線段比例、比熱斜率與熱散失）、地理（冬季日本海迎風坡與氣候判讀）、公民（地方政府 6 都 3 市層級）與歷史（晚清戰爭條約改革時間軸）加入 5 張高解析 SVG 圖解，網頁與 A4 列印單同步顯示，並移除列印單多餘空白筆記格。</li>
@@ -365,16 +372,16 @@ function render() {
 
   document.getElementById('app').innerHTML = `
     <div class="page-shell">
-      <header class="site-header">
-        <div>
-          <h1 class="brand-title">${escapeHtml(data.meta.studentName || 'Jasmine')} 八上期末考計畫</h1>
-          <div class="brand-meta">
+      <header class="site-header techo-header">
+        <div class="techo-header-left">
+          <h1 class="brand-title techo-hl-title">${escapeHtml(data.meta.studentName || 'Jasmine')} 八上期末考手帳</h1>
+          <div class="brand-meta techo-meta-pill">
             <span class="countdown-text mono">距離期末考 ${diffDays} 天</span>
             <span class="meta-dot">·</span>
             <span>目標：班排前 5（加權約 90 分）</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v11.3 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.0 改版說明</button>
           </div>
         </div>
         <div class="header-actions">
@@ -393,26 +400,26 @@ function render() {
         </div>
       </header>
 
-      <nav class="module-nav" role="tablist" aria-label="學習頁四大分頁">
+      <nav class="module-nav techo-tabs" role="tablist" aria-label="學習頁四大分頁">
         <button type="button" role="tab" aria-selected="${state.activeModule === 'schedule'}"
-          class="module-tab ${state.activeModule === 'schedule' ? 'active' : ''}" data-go-module="schedule">
+          class="module-tab techo-tab-schedule ${state.activeModule === 'schedule' ? 'active' : ''}" data-go-module="schedule">
           <span>每日課表</span>
           <span class="tab-count mono">${doneToday}/${todayList.length}</span>
         </button>
         <button type="button" role="tab" aria-selected="${state.activeModule === 'quiz'}"
-          class="module-tab ${state.activeModule === 'quiz' ? 'active' : ''}" data-go-module="quiz">
+          class="module-tab techo-tab-quiz ${state.activeModule === 'quiz' ? 'active' : ''}" data-go-module="quiz">
           <span>週考備戰</span>
           <span class="tab-count mono">${nearQuizzesCount} 場</span>
         </button>
         <button type="button" role="tab" aria-selected="${state.activeModule === 'weaknesses'}"
-          class="module-tab ${state.activeModule === 'weaknesses' ? 'active' : ''}" data-go-module="weaknesses">
+          class="module-tab techo-tab-weak ${state.activeModule === 'weaknesses' ? 'active' : ''}" data-go-module="weaknesses">
           <span>弱點與補強</span>
           <span class="tab-count mono">${activeWeakCount}</span>
         </button>
         <button type="button" role="tab" aria-selected="${state.activeModule === 'subjects'}"
-          class="module-tab ${state.activeModule === 'subjects' ? 'active' : ''}" data-go-module="subjects">
+          class="module-tab techo-tab-subjects ${state.activeModule === 'subjects' ? 'active' : ''}" data-go-module="subjects">
           <span>七科水位</span>
-          <span class="tab-count mono">${examStats.predictedAvg.toFixed(1)}</span>
+          <span class="tab-count mono">${Number(data.meta.baselineAvg || 82.4).toFixed(1)} → ${Number(data.meta.top3TargetAvg || 90).toFixed(1)}</span>
         </button>
       </nav>
 

@@ -14,7 +14,110 @@ import {
   daysBetween,
   hasErrorToFix,
   renderDualReviewHtml
-} from '../utils.js?v=11.1';
+} from '../utils.js?v=12.0';
+
+function computeQuickScoreOverview(data, rolling, localUploads) {
+  const todayStr = getTodayStr();
+  const remoteSubs = data.submissions || [];
+  const allSubs = allSubmissionsMerged(data);
+  const subjects = data.subjects || [];
+  const units = data.units || [];
+  const quizzes = data.weeklyQuizzes || [];
+
+  let weightedBaseSum = 0;
+  let weightedEstSum = 0;
+  let weightTotal = 0;
+  let urgentAlert = null;
+
+  for (const s of subjects) {
+    const w = Number(s.weight) || 1;
+    const base = Number(s.exam2) || 80;
+    const target = Number(s.target) || 90;
+    const subjUnits = units.filter(u => u.subjectId === s.id);
+    const stageDone = subjUnits.reduce(
+      (acc, u) => acc + (u.stages?.concept ? 1 : 0) + (u.stages?.practice ? 1 : 0) + (u.stages?.explain ? 1 : 0),
+      0
+    );
+    const stageTotal = Math.max(1, subjUnits.length * 3);
+    const unitRatio = stageDone / stageTotal;
+
+    const subjTasks = rolling.filter(t => t.subjectId === s.id);
+    const verifiedTasks = subjTasks.filter(t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified').length;
+    const overdueTasks = subjTasks.filter(
+      t => t.date < todayStr && taskEffectiveStatus(t, localUploads, remoteSubs) !== 'verified'
+    ).length;
+
+    const nextQuiz = quizzes
+      .filter(q => q.subjectId === s.id && daysBetween(todayStr, q.date) >= 0)
+      .sort((a, b) => String(a.date).localeCompare(String(b.date)))[0];
+    const nextQuizDays = nextQuiz ? daysBetween(todayStr, nextQuiz.date) : null;
+    const hasRecentSub = allSubs.some(sub => sub.subjectId === s.id && daysBetween(sub.date || todayStr, todayStr) <= 7);
+
+    let gain = Math.min(target - base, unitRatio * (target - base) * 0.65 + verifiedTasks * 0.9);
+    let penalty = 0;
+    let alertReason = '';
+
+    if (nextQuiz && nextQuizDays <= 10 && !hasRecentSub) {
+      penalty += 2.0;
+      alertReason = `${s.name} 距離 ${nextQuiz.date.slice(5).replace('-', '/')} 週考剩 ${nextQuizDays} 天，尚未上傳作答`;
+    }
+    if (overdueTasks > 0) {
+      penalty += overdueTasks * 1.5;
+      alertReason = alertReason || `${s.name} 有 ${overdueTasks} 項逾期任務尚未補完`;
+    }
+
+    // Check latest scored practice exam / submission for urgent reminder
+    const latestScoredSub = allSubs.find(sub => sub.subjectId === s.id && typeof sub.score === 'number');
+    if (latestScoredSub && latestScoredSub.score < 70 && nextQuiz && nextQuizDays <= 7) {
+      const candPriority = 100 - latestScoredSub.score + (10 - nextQuizDays) * 5;
+      if (!urgentAlert || candPriority > urgentAlert.priority) {
+        urgentAlert = {
+          priority: candPriority,
+          subjectId: s.id,
+          text: `${s.name} ${nextQuiz.scope.slice(0, 6)} 練習卷 ${latestScoredSub.score} 分（距離 ${nextQuiz.date.slice(5).replace('-', '/')} 週考剩 ${nextQuizDays} 天）· 優先補通錯題觀念`
+        };
+      }
+    }
+
+    if (typeof s.recentQuizScore === 'number' && s.recentQuizScore < base) {
+      const drop = Math.min(6, (base - s.recentQuizScore) * 0.45);
+      penalty += drop;
+      alertReason = `${s.name} 最近週考 ${s.recentQuizScore} 分低於二段 ${base} 分`;
+    }
+
+    if (alertReason && (!urgentAlert || penalty * 10 > urgentAlert.priority)) {
+      urgentAlert = {
+        priority: penalty * 10,
+        subjectId: s.id,
+        text: alertReason
+      };
+    }
+
+    const est = Math.max(50, Math.min(100, Number((base + gain - penalty).toFixed(1))));
+    weightedBaseSum += base * w;
+    weightedEstSum += est * w;
+    weightTotal += w;
+  }
+
+  const baselineAvg = weightTotal ? Number((weightedBaseSum / weightTotal).toFixed(1)) : Number(data.meta?.baselineAvg || 82.4);
+  const estAvg = weightTotal ? Number((weightedEstSum / weightTotal).toFixed(1)) : baselineAvg;
+  const targetAvg = Number(data.meta?.top3TargetAvg || 90.0);
+
+  return { baselineAvg, estAvg, targetAvg, urgentAlert };
+}
+
+function getMildlinerClass(subjectId) {
+  const map = {
+    chinese: 'ml-coral',
+    english: 'ml-sky',
+    science: 'ml-matcha',
+    math: 'ml-butter',
+    history: 'ml-amber',
+    geography: 'ml-teal',
+    civics: 'ml-lavender'
+  };
+  return map[subjectId] || 'ml-matcha';
+}
 
 export function renderScheduleModule(data, state) {
   const todayStr = getTodayStr();
@@ -22,12 +125,14 @@ export function renderScheduleModule(data, state) {
   const rolling = computeRollingTasks(data.dailyTasks, data.dailyLogs);
   const trackDays = buildSevenDayTrack(data, rolling, localUploads);
   const remoteSubs = data.submissions || [];
+  const scoreInfo = computeQuickScoreOverview(data, rolling, localUploads);
 
   const selectedDate = state.selectedTrackDate || todayStr;
   const isSelectedToday = selectedDate === todayStr;
   const isSelectedPast = selectedDate < todayStr;
   const selShort = selectedDate.slice(5).replace('-', '/');
   const selWk = getWeekdayLabel(selectedDate);
+  const isWeekend = ['六', '日'].includes(selWk);
 
   const selectedDayTasks = rolling
     .filter(t => (isSelectedPast ? t.effectiveDate === selectedDate || t.date === selectedDate : t.effectiveDate === selectedDate))
@@ -46,111 +151,165 @@ export function renderScheduleModule(data, state) {
     return !selectedTaskIds.some(tid => tid && tgt.includes(tid));
   });
 
-  // Previous 1-2 day teacher review drawer
+  // Recent 1-2 day reviewed tasks for bottom Teacher Notes section
   const prevReviewedTasks = (data.dailyTasks || []).filter(t => {
     if (!t.feedback && !t.conceptCorrection) return false;
     const diff = daysBetween(t.date, todayStr);
     return diff >= 1 && diff <= 2;
   });
-  const fixCount = prevReviewedTasks.filter(t => hasErrorToFix(t.conceptCorrection)).length;
+
+  // Subject diagram lookup for "查看圖解卡 →"
+  const subjHasDiagram = new Set(
+    (data.weaknesses || []).filter(w => w.diagram).map(w => w.subjectId)
+  );
+
+  // Build 10-day horizontal vertical-strip Techo calendar
+  const rangeLabel = trackDays.length
+    ? `${trackDays[0].shortDate} – ${trackDays[trackDays.length - 1].shortDate}`
+    : '';
+  const monthNum = Number((trackDays.find(d => d.isToday) || trackDays[0] || {}).date?.slice(5, 7) || 12);
 
   const stripHtml = trackDays
-    .map(
-      d => `
-      <button type="button"
-        class="day-cell ${d.isToday ? 'is-today' : ''} ${d.allDone ? 'all-done' : ''} ${selectedDate === d.date ? 'is-selected' : ''}"
-        data-select-day="${escapeHtml(d.date)}">
-        <div class="day-top">
-          <span class="mono">${escapeHtml(d.shortDate)} (${escapeHtml(d.weekday)})</span>
-          ${d.isToday ? '<span>今天</span>' : ''}
-        </div>
-        <div class="day-state mono">${escapeHtml(d.stateText)}</div>
-        ${
-          d.quizTag
-            ? `<div style="margin-top:4px;font-size:13px;font-weight:700;color:var(--alert);line-height:1.3;">${escapeHtml(d.quizTag)}</div>`
-            : ''
-        }
-      </button>
-    `
-    )
+    .map(d => {
+      let middleHtml = '';
+      if (d.allDone && d.taskCount > 0) {
+        middleHtml = `
+          <div class="techo-stamp-wrap">
+            <span class="techo-stamp">済</span>
+            <span class="techo-stamp-label">全完成</span>
+          </div>
+        `;
+      } else if (d.isToday) {
+        const total = Math.max(1, d.taskCount);
+        const circles = Array.from({ length: Math.min(total, 4) }, (_, idx) =>
+          idx < d.doneCount
+            ? '<span class="techo-dot-done">✓</span>'
+            : '<span class="techo-dot-empty"></span>'
+        ).join('');
+        middleHtml = `
+          <span class="techo-today-pill">今天</span>
+          <div class="techo-today-dots">${circles}</div>
+          <span class="techo-strip-sub mono">${escapeHtml(d.stateText)}</span>
+        `;
+      } else {
+        const dotCnt = Math.min(Math.max(d.taskCount, 0), 3);
+        const dots = dotCnt
+          ? `<div class="techo-future-dots">${'<span class="techo-fdot"></span>'.repeat(dotCnt)}</div>`
+          : '<div class="techo-future-dots"><span class="techo-fdot muted"></span></div>';
+        middleHtml = `${dots}`;
+      }
+
+      const quizHtml = (d.quizBadges || []).length
+        ? d.quizBadges
+            .slice(0, 1)
+            .map(
+              q =>
+                `<div class="techo-quiz-chip ${getMildlinerClass(q.subjectId)}">${escapeHtml(q.shortText)}</div>`
+            )
+            .join('')
+        : !d.allDone && !d.isToday
+          ? `<span class="techo-strip-sub">${d.taskCount ? `${d.taskCount} 項` : '複習'}</span>`
+          : '';
+
+      return `
+        <button type="button"
+          class="techo-day-strip ${d.isToday ? 'is-today' : ''} ${d.allDone ? 'all-done' : ''} ${selectedDate === d.date ? 'is-selected' : ''}"
+          data-select-day="${escapeHtml(d.date)}">
+          <div class="techo-strip-head">
+            <span class="techo-strip-date mono">${escapeHtml(d.shortDate)}</span>
+            <span class="techo-strip-wk">${escapeHtml(d.weekday)}</span>
+          </div>
+          <div class="techo-strip-mid">${middleHtml}</div>
+          <div class="techo-strip-foot">${quizHtml}</div>
+        </button>
+      `;
+    })
     .join('');
 
-  const prevReviewDrawerHtml = prevReviewedTasks.length
-    ? `
-      <section class="drawer-bar" aria-label="前次作業老師講評">
-        <button type="button" class="drawer-trigger" id="btnTogglePrevReview" aria-expanded="${Boolean(state.prevReviewOpen)}">
-          <div class="drawer-trigger-left">
-            <span class="drawer-badge ${fixCount ? 'has-note' : ''}">
-              ${fixCount ? `${fixCount} 科有觀念待留意` : '全數過關'}
-            </span>
-            <span class="drawer-title-text">前次作業老師講評（${prevReviewedTasks.map(t => t.subject).join('・')}）</span>
-          </div>
-          <span class="drawer-chevron">${state.prevReviewOpen ? '收合 ▴' : '展開查看 ▾'}</span>
-        </button>
+  // Right card: 70–100 Ruler + Tilted Coral Sticky Note
+  const clampPct = val => Math.max(0, Math.min(100, ((val - 70) / 30) * 100));
+  const basePct = clampPct(scoreInfo.baselineAvg);
+  const estPct = clampPct(scoreInfo.estAvg);
+  const targetPct = clampPct(scoreInfo.targetAvg);
+  const fillLeft = Math.min(basePct, estPct);
+  const fillWidth = Math.max(2, Math.abs(estPct - basePct));
+  const isEstDrop = scoreInfo.estAvg < scoreInfo.baselineAvg;
 
-        ${
-          state.prevReviewOpen
-            ? `<div class="drawer-content">
-                ${prevReviewedTasks
-                  .map(t => {
-                    const color = getSubjectColor(data, t.subjectId);
-                    return `
-                      <div class="review-item" style="--row-accent:${color};">
-                        <div class="review-item-head" style="align-items:center;">
-                          <div class="row-meta" style="margin-bottom:0;">
-                            <span class="subj-tag">
-                              <span class="subj-dot" style="--dot-color:${color};"></span>
-                              ${escapeHtml(t.subject)} · ${escapeHtml(t.date.slice(5).replace('-', '/'))}
-                            </span>
-                            <span class="reason-text">${escapeHtml(t.title)}</span>
-                          </div>
-                        </div>
-                        ${renderDualReviewHtml(t.feedback, t.conceptCorrection)}
-                      </div>
-                    `;
-                  })
-                  .join('')}
-              </div>`
-            : ''
-        }
-      </section>
-    `
-    : '';
+  const urgentNoteText = scoreInfo.urgentAlert
+    ? scoreInfo.urgentAlert.text
+    : '目前各科進度穩定推進中，維持每天按課表完成並上傳作答！';
+
+  const scoreRulerCardHtml = `
+    <section class="techo-card techo-score-card" aria-label="目前水位與最急科目">
+      <div class="techo-card-head">
+        <div class="techo-card-title">目前水位與最急科目</div>
+        <button type="button" class="techo-mini-link" data-go-module="subjects">七科明細 →</button>
+      </div>
+      <div class="techo-score-readout mono">
+        <span>二段 <strong>${scoreInfo.baselineAvg.toFixed(1)}</strong></span>
+        <span class="techo-arrow">➔</span>
+        <span class="${isEstDrop ? 'text-coral' : 'text-matcha'}">預估 <strong>${scoreInfo.estAvg.toFixed(1)}</strong></span>
+        <span class="techo-slash">／</span>
+        <span>目標 <strong>${scoreInfo.targetAvg.toFixed(1)}</strong></span>
+      </div>
+
+      <div class="techo-ruler-wrap">
+        <div class="techo-ruler-target-flag mono" style="left:${targetPct}%;">目標 ${scoreInfo.targetAvg.toFixed(1)}</div>
+        <div class="techo-ruler-track">
+          <div class="techo-ruler-base-fill" style="width:${basePct}%;"></div>
+          <div class="techo-ruler-delta-fill ${isEstDrop ? 'is-neg' : ''}" style="left:${fillLeft}%;width:${fillWidth}%;"></div>
+          <div class="techo-ruler-target-pin" style="left:${targetPct}%;"></div>
+        </div>
+        <div class="techo-ruler-ticks mono">
+          <span>70</span>
+          <span>80</span>
+          <span>90</span>
+          <span>100</span>
+        </div>
+      </div>
+
+      <div class="techo-sticky-alert">
+        <span class="techo-washi-mini" aria-hidden="true"></span>
+        <div class="techo-sticky-body">${escapeHtml(urgentNoteText)}</div>
+      </div>
+    </section>
+  `;
 
   const dayHeadingTitle = isSelectedToday
-    ? `今天要寫（${selShort} 週${selWk}）`
+    ? `${selShort} (${selWk}) 今天要寫的進度`
     : isSelectedPast
-      ? `${selShort}（週${selWk}）完成紀錄`
-      : `${selShort}（週${selWk}）預排進度`;
+      ? `${selShort} (${selWk}) 完成紀錄`
+      : `${selShort} (${selWk}) 預排進度`;
 
   const selectedDayRowsHtml = selectedDayTasks.length
     ? selectedDayTasks
         .map(t => {
           const effStatus = taskEffectiveStatus(t, localUploads, remoteSubs);
           const isOk = effStatus === 'verified';
-          const color = getSubjectColor(data, t.subjectId);
           const reasonText = t.scheduleNote || t.reason || '';
           const hasReview = Boolean(t.feedback || t.conceptCorrection);
+          const mlClass = getMildlinerClass(t.subjectId);
+
+          // Find next quiz days for this subject
+          const nextQ = (data.weeklyQuizzes || [])
+            .filter(q => q.subjectId === t.subjectId && daysBetween(todayStr, q.date) >= 0)
+            .sort((a, b) => String(a.date).localeCompare(String(b.date)))[0];
+          const quizCountdown = nextQ
+            ? `${nextQ.date.slice(5).replace('-', '/')} 週考倒數 ${daysBetween(todayStr, nextQ.date)} 天`
+            : reasonText;
 
           return `
-          <div class="review-item ${isOk ? 'is-done' : ''}" style="--row-accent:${color};">
-            <div class="review-item-head" style="align-items:center;">
-              <div style="min-width:0;flex:1;">
-                <div class="row-meta">
-                  <span class="subj-tag" style="font-size:15.5px;">
-                    <span class="subj-dot" style="--dot-color:${color};"></span>
-                    ${escapeHtml(t.subject)}${t.unitCode ? ` · ${escapeHtml(t.unitCode)}` : ''}
+          <div class="techo-task-row ${isOk ? 'is-done' : ''}">
+            <div class="techo-task-main">
+              <div class="techo-check-circle ${isOk ? 'is-checked' : ''}" aria-hidden="true">${isOk ? '✓' : ''}</div>
+              <div class="techo-task-content">
+                <div class="techo-task-meta">
+                  <span class="techo-ml-tag ${mlClass}">
+                    ${escapeHtml(t.subject)}${quizCountdown ? ` · ${escapeHtml(quizCountdown)}` : ''}
                   </span>
-                  ${
-                    t.quizUrgent && !isOk
-                      ? `<span class="reason-urgent">${escapeHtml(reasonText)}</span>`
-                      : reasonText
-                        ? `<span class="reason-text">${escapeHtml(reasonText)}</span>`
-                        : ''
-                  }
                 </div>
-                <div class="row-title" style="font-size:18.5px;">${escapeHtml(t.title)}</div>
-                <div class="row-desc" style="font-size:16.5px;">${formatInlineMd(t.pages)}</div>
+                <div class="techo-task-title">${escapeHtml(t.title)}</div>
+                <div class="techo-task-desc">${formatInlineMd(t.pages)}</div>
               </div>
               <div class="row-actions">
                 ${isOk ? statusBadgeHtml('verified') : ''}
@@ -161,7 +320,7 @@ export function renderScheduleModule(data, state) {
                 }
                 ${
                   !isOk
-                    ? `<button type="button" class="btn ${isSelectedToday ? 'btn-primary' : 'btn-subtle'} btn-sm"
+                    ? `<button type="button" class="btn btn-subtle btn-sm techo-upload-btn"
                         data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.unitCode || '')} ${escapeHtml(t.title)}">
                         ${ICONS.camera} 上傳作答
                       </button>`
@@ -184,16 +343,16 @@ export function renderScheduleModule(data, state) {
     ? selectedDayLogs
         .map(
           l => `
-        <div class="action-row" style="--row-accent:${getSubjectColor(data, l.subjectId)};">
-          <div>
-            <div class="row-meta">
-              <span class="subj-tag">
-                <span class="subj-dot" style="--dot-color:${getSubjectColor(data, l.subjectId)};"></span>
-                ${escapeHtml(l.subject)} · 聯絡簿
-              </span>
-              ${l.quiz ? `<span class="reason-urgent">小考：${escapeHtml(l.quiz)}</span>` : ''}
+        <div class="techo-task-row">
+          <div class="techo-task-main">
+            <div class="techo-check-circle is-checked">✓</div>
+            <div class="techo-task-content">
+              <div class="techo-task-meta">
+                <span class="techo-ml-tag ${getMildlinerClass(l.subjectId)}">${escapeHtml(l.subject)} · 聯絡簿</span>
+                ${l.quiz ? `<span class="reason-urgent">小考：${escapeHtml(l.quiz)}</span>` : ''}
+              </div>
+              <div class="techo-task-title">${escapeHtml(l.content)}</div>
             </div>
-            <div class="row-title">${escapeHtml(l.content)}</div>
           </div>
         </div>
       `
@@ -201,31 +360,74 @@ export function renderScheduleModule(data, state) {
         .join('')
     : '';
 
+  const prevReviewSectionHtml = prevReviewedTasks.length
+    ? `
+      <section class="techo-card" aria-label="老師批改筆記">
+        <div class="techo-card-head">
+          <div class="techo-card-title">老師批改筆記（近期已完成 ${prevReviewedTasks.length} 項）</div>
+        </div>
+        <div class="techo-review-list">
+          ${prevReviewedTasks
+            .map(t => {
+              const color = getSubjectColor(data, t.subjectId);
+              const hasDiag = subjHasDiagram.has(t.subjectId);
+              return `
+                <div class="techo-review-entry">
+                  <div class="techo-review-entry-head">
+                    <span class="subj-dot" style="--dot-color:${color};"></span>
+                    <strong>${escapeHtml(t.subject)} · ${escapeHtml(t.title)}</strong>
+                    <span class="mono techo-review-date">${escapeHtml(t.date.slice(5).replace('-', '/'))}</span>
+                  </div>
+                  <div class="techo-review-grid">
+                    ${
+                      t.feedback
+                        ? `<div class="techo-note-box is-matcha">
+                            <div class="techo-note-body"><strong>做穩的地方：</strong>${formatInlineMd(t.feedback)}</div>
+                          </div>`
+                        : ''
+                    }
+                    ${
+                      t.conceptCorrection
+                        ? `<div class="techo-note-box ${hasErrorToFix(t.conceptCorrection) ? 'is-coral' : 'is-butter'}">
+                            <div class="techo-note-body"><strong>${hasErrorToFix(t.conceptCorrection) ? '考前必補：' : '順手修正：'}</strong>${formatInlineMd(t.conceptCorrection)}</div>
+                            ${
+                              hasDiag
+                                ? `<div style="margin-top:8px;">
+                                    <a class="techo-diagram-link" href="./print-weakness.html?subject=${escapeHtml(t.subjectId)}" target="_blank" rel="noopener">查看圖解卡 →</a>
+                                  </div>`
+                                : ''
+                            }
+                          </div>`
+                        : ''
+                    }
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+    `
+    : '';
+
   const extraUploadsHtml = extraSelectedUploads.length
     ? `
-      <section class="panel" aria-label="當日其他上傳紀錄">
-        <div class="panel-head">
-          <div class="panel-title">${selShort} 其他上傳紀錄</div>
+      <section class="techo-card" aria-label="當日其他上傳紀錄">
+        <div class="techo-card-head">
+          <div class="techo-card-title">${selShort} 其他上傳紀錄</div>
         </div>
-        <div>
+        <div class="techo-review-list">
           ${extraSelectedUploads
             .map(u => {
               const color = getSubjectColor(data, u.subjectId);
               return `
-                <div class="review-item" style="--row-accent:${color};">
-                  <div class="review-item-head">
-                    <div>
-                      <div class="row-meta" style="margin-bottom:4px;">
-                        <span class="subj-tag">
-                          <span class="subj-dot" style="--dot-color:${color};"></span>
-                          ${escapeHtml(u.subjectName || u.subjectId)}
-                        </span>
-                        <span class="reason-text mono">共 ${(u.files || []).length} 份檔案</span>
-                      </div>
-                      <div class="row-title" style="margin-bottom:0;">${escapeHtml(u.target)}</div>
-                      ${u.note ? `<div class="row-desc" style="margin-top:4px;">備註：${escapeHtml(u.note)}</div>` : ''}
-                    </div>
+                <div class="techo-review-entry">
+                  <div class="techo-review-entry-head">
+                    <span class="subj-dot" style="--dot-color:${color};"></span>
+                    <strong>${escapeHtml(u.subjectName || u.subjectId)} · ${escapeHtml(u.target)}</strong>
+                    <span class="mono techo-review-date">共 ${(u.files || []).length} 份</span>
                   </div>
+                  ${u.note ? `<div class="techo-task-desc" style="margin-bottom:8px;">備註：${escapeHtml(u.note)}</div>` : ''}
                   ${renderDualReviewHtml(u.feedback, u.conceptCorrection)}
                 </div>
               `;
@@ -238,29 +440,35 @@ export function renderScheduleModule(data, state) {
 
   return `
     <div class="module-stack">
-      <section class="panel" aria-label="本週課表">
-        <div class="panel-head">
-          <div class="panel-title">本週課表</div>
-          ${
-            !isSelectedToday
-              ? `<button type="button" class="btn btn-subtle btn-sm" data-select-day="${escapeHtml(todayStr)}">回到今天</button>`
-              : ''
-          }
+      <div class="techo-top-spread">
+        <section class="techo-card techo-cal-card" aria-label="手帳日曆">
+          <span class="techo-washi-top" aria-hidden="true"></span>
+          <div class="techo-card-head">
+            <div class="techo-card-title">${monthNum} 月手帳日曆</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              ${
+                !isSelectedToday
+                  ? `<button type="button" class="btn btn-subtle btn-sm" data-select-day="${escapeHtml(todayStr)}">回到今天</button>`
+                  : ''
+              }
+              <span class="techo-range-pill mono">${escapeHtml(rangeLabel)}</span>
+            </div>
+          </div>
+          <div class="techo-strip-row">${stripHtml}</div>
+        </section>
+
+        ${scoreRulerCardHtml}
+      </div>
+
+      <section class="techo-card" aria-label="選定日期進度">
+        <div class="techo-card-head">
+          <div class="techo-card-title">${escapeHtml(dayHeadingTitle)}</div>
+          <span class="techo-quota-badge">${isWeekend ? '週末配額' : '平日配額'} ${selectedDayTasks.length} 項</span>
         </div>
-        <div class="panel-body">
-          <div class="week-strip">${stripHtml}</div>
-        </div>
+        <div class="techo-task-list">${selectedDayRowsHtml}${pastLogsHtml}</div>
       </section>
 
-      ${prevReviewDrawerHtml}
-
-      <section class="panel" aria-label="選定日期進度">
-        <div class="panel-head">
-          <div class="panel-title">${escapeHtml(dayHeadingTitle)}</div>
-        </div>
-        <div>${selectedDayRowsHtml}${pastLogsHtml}</div>
-      </section>
-
+      ${prevReviewSectionHtml}
       ${extraUploadsHtml}
     </div>
   `;

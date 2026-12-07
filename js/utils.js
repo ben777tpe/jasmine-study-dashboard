@@ -264,7 +264,7 @@ export function buildSevenDayTrack(data, rollingTasks, localUploads) {
   const remoteSubs = data.submissions || [];
   const days = [];
 
-  for (let offset = -2; offset <= 4; offset++) {
+  for (let offset = -2; offset <= 7; offset++) {
     const dStr = addDaysStr(todayStr, offset);
     const wk = getWeekdayLabel(dStr);
     const dayTasks = rollingTasks.filter(t => t.effectiveDate === dStr);
@@ -272,40 +272,50 @@ export function buildSevenDayTrack(data, rollingTasks, localUploads) {
 
     let stateText = '無排程';
     let allDone = false;
+    let doneCount = 0;
 
     if (dStr < todayStr) {
       const doneTasks = dayTasks.filter(t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified').length;
       const doneLogs = dayLogs.filter(l => l.status === 'verified').length;
+      doneCount = doneTasks;
       if (dayTasks.length > 0) {
         allDone = doneTasks === dayTasks.length;
-        stateText = allDone ? `✓ ${doneTasks}/${dayTasks.length} OK` : `${doneTasks}/${dayTasks.length} OK`;
+        stateText = allDone ? '全完成' : `${doneTasks}/${dayTasks.length}`;
       } else if (dayLogs.length > 0) {
         allDone = doneLogs === dayLogs.length;
-        stateText = allDone ? `✓ 聯絡簿 ${doneLogs}/${dayLogs.length}` : `併入今日課表`;
+        stateText = allDone ? '全完成' : '併入今日';
       } else {
         stateText = '—';
       }
     } else if (dStr === todayStr) {
-      const doneCnt = dayTasks.filter(t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified').length;
-      allDone = dayTasks.length > 0 && doneCnt === dayTasks.length;
-      stateText = dayTasks.length ? (allDone ? `✓ ${doneCnt}/${dayTasks.length} OK` : `今日 ${doneCnt}/${dayTasks.length}`) : '✓ 今日 OK';
+      doneCount = dayTasks.filter(t => taskEffectiveStatus(t, localUploads, remoteSubs) === 'verified').length;
+      allDone = dayTasks.length > 0 && doneCount === dayTasks.length;
+      stateText = dayTasks.length ? (allDone ? '全完成' : `待寫 ${dayTasks.length - doneCount}`) : '全完成';
     } else {
-      stateText = dayTasks.length ? `預排 ${dayTasks.length} 項` : '彈性複習';
+      stateText = dayTasks.length ? `預排 ${dayTasks.length}` : '複習';
     }
 
     const dayQuizzes = (data.weeklyQuizzes || []).filter(q => q.date === dStr);
     const quizTag = dayQuizzes.length
-      ? `週考：${dayQuizzes.map(q => `${q.subject}${q.scope.slice(0, 5)}`).join('、')}`
+      ? dayQuizzes.map(q => `${q.subject.slice(0, 1)} ${q.scope.replace(/^[^\dA-Za-zL]+/, '').slice(0, 5)} 週考`).join('、')
       : '';
+    const quizBadges = dayQuizzes.map(q => ({
+      subjectId: q.subjectId,
+      subject: q.subject,
+      shortText: `${q.subject.slice(0, 1)} ${q.scope.replace(/（[^）]*）/g, '').slice(0, 5).trim()} 週考`
+    }));
 
     days.push({
       date: dStr,
       shortDate: dStr.slice(5).replace('-', '/'),
       weekday: wk,
       isToday: dStr === todayStr,
+      isPast: dStr < todayStr,
       allDone,
+      doneCount,
       stateText,
       quizTag,
+      quizBadges,
       taskCount: dayTasks.length
     });
   }
