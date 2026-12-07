@@ -5,7 +5,8 @@ import {
   getTodayStr,
   getWeekdayLabel,
   computeRollingTasks,
-  hasErrorToFix
+  hasErrorToFix,
+  computeExamReadiness
 } from './utils.js?v=12.0';
 
 let data = null;
@@ -51,48 +52,17 @@ async function loadData() {
   return fallback.json();
 }
 
-function computeProjectedAvg(d, rolling, refDate) {
-  const subjects = d.subjects || [];
-  const units = d.units || [];
-  const quizzes = d.weeklyQuizzes || [];
-  const subs = d.submissions || [];
-  let baseSum = 0;
-  let estSum = 0;
-  let wSum = 0;
-
-  for (const s of subjects) {
-    const w = Number(s.weight) || 1;
-    const base = Number(s.exam2) || 80;
-    const target = Number(s.target) || 90;
-    const su = units.filter(u => u.subjectId === s.id);
-    const doneStages = su.reduce(
-      (acc, u) => acc + (u.stages?.concept ? 1 : 0) + (u.stages?.practice ? 1 : 0) + (u.stages?.explain ? 1 : 0),
-      0
-    );
-    const ratio = doneStages / Math.max(1, su.length * 3);
-    const verifiedCnt = rolling.filter(t => t.subjectId === s.id && t.status === 'verified').length;
-    const nextQ = quizzes
-      .filter(q => q.subjectId === s.id && daysBetween(refDate, q.date) >= 0)
-      .sort((a, b) => String(a.date).localeCompare(String(b.date)))[0];
-    const hasRecentSub = subs.some(sub => sub.subjectId === s.id && daysBetween(sub.date || refDate, refDate) <= 7);
-
-    const gain = Math.min(target - base, ratio * (target - base) * 0.65 + verifiedCnt * 0.9);
-    const penalty = nextQ && daysBetween(refDate, nextQ.date) <= 10 && !hasRecentSub ? 2.0 : 0;
-    const est = Math.max(50, Math.min(100, base + gain - penalty));
-    baseSum += base * w;
-    estSum += est * w;
-    wSum += w;
-  }
-
+function computeProjectedAvg(d, rolling) {
+  const readiness = computeExamReadiness(d, rolling, []);
   return {
-    baseAvg: wSum ? (baseSum / wSum).toFixed(1) : Number(d.meta?.baselineAvg || 82.4).toFixed(1),
-    estAvg: wSum ? (estSum / wSum).toFixed(1) : Number(d.meta?.baselineAvg || 82.4).toFixed(1),
+    baseAvg: Number(readiness.baselineAvg || d.meta?.baselineAvg || 82.4).toFixed(1),
+    estAvg: Number(readiness.predictedAvg || d.meta?.baselineAvg || 82.4).toFixed(1),
     targetAvg: Number(d.meta?.top3TargetAvg || 90).toFixed(0)
   };
 }
 
-function summarizeCorrection(text, maxLen = 112) {
-  const clean = String(text || '').replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
+function summarizeCorrection(text, maxLen = 108) {
+  const clean = String(text || '').replace(/`/g, '').replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
   return clean.length > maxLen ? clean.slice(0, maxLen - 1) + '…' : clean;
 }
 

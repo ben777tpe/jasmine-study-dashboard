@@ -13,7 +13,8 @@ import {
   buildSevenDayTrack,
   daysBetween,
   hasErrorToFix,
-  renderDualReviewHtml
+  renderDualReviewHtml,
+  computeExamReadiness
 } from '../utils.js?v=12.0';
 
 function computeQuickScoreOverview(data, rolling, localUploads) {
@@ -99,8 +100,9 @@ function computeQuickScoreOverview(data, rolling, localUploads) {
     weightTotal += w;
   }
 
-  const baselineAvg = weightTotal ? Number((weightedBaseSum / weightTotal).toFixed(1)) : Number(data.meta?.baselineAvg || 82.4);
-  const estAvg = weightTotal ? Number((weightedEstSum / weightTotal).toFixed(1)) : baselineAvg;
+  const readiness = computeExamReadiness(data, rolling, localUploads);
+  const baselineAvg = Number(readiness.baselineAvg || data.meta?.baselineAvg || 82.4);
+  const estAvg = Number(readiness.predictedAvg || baselineAvg);
   const targetAvg = Number(data.meta?.top3TargetAvg || 90.0);
 
   return { baselineAvg, estAvg, targetAvg, urgentAlert };
