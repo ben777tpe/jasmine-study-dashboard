@@ -46,12 +46,12 @@
       "subjectId": "science",
       "subject": "理化",
       "unit": "5-1 自製溫標比例公式卡關 ＆ 算出格數忘記加回冰點",
-      "evidence": "寰宇 p.215 紅筆訂正 ＋ 12/06 練習卷 EX-01（Q4/5/19 空白、Q18 忘加冰點 10 誤選 24）",
-      "tip": "遇自製溫標固定列 `(讀數 - 冰點) ÷ (沸點 - 冰點) = C ÷ 100`，特別注意冰點負號（如 `-(-10)` 變加 10）；算兩支溫度計換算時，最後一步一定要「加回目標溫度計的冰點」。",
-      "linkedSchedule": "12/08 T04、12/10 T06 重算 EX-01",
+      "evidence": "寰宇 p.215 紅筆訂正 ＋ 12/06 練習卷 EX-01（5-1 二段已考過）",
+      "tip": "5-1 為二段已考範圍，三段從 5-2 熱量與比熱開始考，不再耗時複習 5-1，全力鎖定 W02。",
+      "linkedSchedule": "二段已考過（三段免排）",
       "addedDate": "2026-12-05",
-      "status": "active",
-      "progressNote": "12/05 溫標比例換算已訂正全對；剩 p.171 兩題觀念辨析需補紅筆訂正。",
+      "status": "resolved",
+      "progressNote": "12/07 確認三段理化從 5-2 開始考，5-1 歸檔結案。",
       "diagram": "assets/diagrams/W01-thermometer.svg"
     },
     {
@@ -92,7 +92,8 @@
       "linkedSchedule": "12/11 T07（備戰 12/14 國文週考）",
       "addedDate": "2026-12-05",
       "status": "active",
-      "progressNote": "已排入 12/11 專練 10 題迎戰 12/14 跨七課大範圍週考。"
+      "progressNote": "已排入 12/11 專練 10 題迎戰 12/14 跨七課大範圍週考。",
+      "diagram": "assets/diagrams/W04-chinese-sentence-types.svg"
     },
     {
       "id": "W05",
@@ -131,7 +132,8 @@
       "linkedSchedule": "12/06 T02C、12/14 ENG-07",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "今天（12/06 T02C）先紅筆訂正英講 p.155 `goes` 與 p.166 `No, they won't.`。"
+      "progressNote": "今天（12/06 T02C）先紅筆訂正英講 p.155 `goes` 與 p.166 `No, they won't.`。",
+      "diagram": "assets/diagrams/W06B-english-spend-cost-tense.svg"
     },
     {
       "id": "W06C",
@@ -157,7 +159,8 @@
       "linkedSchedule": "12/08 T04B、12/09 T05（備戰 12/10 週考）",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "12/05 數講第 16 題已成功避開同除漏根；週二（12/08 T04B）直接訂正 KB 第 11 回剛抓出的 7 題盲點。"
+      "progressNote": "12/05 數講第 16 題已成功避開同除漏根；週二（12/08 T04B）直接訂正 KB 第 11 回剛抓出的 7 題盲點。",
+      "diagram": "assets/diagrams/W07-math-quadratic-3rules.svg"
     },
     {
       "id": "W07B",
