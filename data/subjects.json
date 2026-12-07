@@ -31,7 +31,7 @@
       "accent": "#B8432E",
       "accentTint": "#FCEEEB",
       "textbook": "期末考：B3 全、歷史典故 13–18｜週考：12/7 作文、12/14(L1–L7＋成語170–179＋世說76–80)、1/4(L1–L9＋成語180–189＋世說81–85)",
-      "oneLineFocus": "先背熟 L7 注釋與準備週一作文週考 5，下週分批讀完世說 76–80 與成語 P.170–179",
+      "oneLineFocus": "12/07 T03 舊課 6 條注釋與世說 76–78 全對、成語 P.170–174 已看過；接下來補讀成語 P.175–179、世說 79–80 與週末 25 字聽寫迎戰 12/14(一) 週考",
       "weight": 5,
       "weeklyAvg": 89.0,
       "prevScore": 81,
@@ -56,7 +56,7 @@
       "accent": "#1E5B88",
       "accentTint": "#EBF3F9",
       "textbook": "期末考：B3U5–6、空美 12 月、英檢通第四回、瞄準句型 U36 & 46｜週考：12/16(U5)、1/6(U6)、1/12(英聽)、1/13(常春藤U35–38)",
-      "oneLineFocus": "先訂正英講 p.155–166 的 6 處筆誤並補寫 p.163，接著每天 4 頁推進 p.170–190 迎戰 12/16(三) B3U5 週考",
+      "oneLineFocus": "12/07 T03B 僅上傳花費動詞整理截圖，待補拍《英講 p.170–173（含 Challenge）》手寫作答頁重傳；本週續推 p.174–190 迎戰 12/16(三) B3U5 週考",
       "weight": 5,
       "weeklyAvg": 97.0,
       "prevScore": 88,
@@ -317,10 +317,10 @@
       "traps": "曾錯注釋：致＝送達、任＝承受、遺＝贈送、煞是＝極/甚/非常、登時＝立刻；曾錯字音：曲線ㄑㄩ、奔喪ㄙㄤ、短褐ㄏㄜˋ、陶然、訣竅、念茲在茲、酣觴、束縛、盤旋",
       "stages": {
         "concept": true,
-        "practice": false,
+        "practice": true,
         "explain": false
       },
-      "evidence": "分排於 12/06、12/07、12/10、12/11、12/12、12/13 迎戰 12/14 國文週考"
+      "evidence": "12/07 T03 已驗收：舊課曾錯注釋 6 條手寫 6/6 全對、《世說》76–78 則 15 題全對、成語 P.170–174 已在學校看完；待續完成語 P.175–179、世說 79–80 與 12/12 聽寫迎接 12/14 週考"
     },
     {
       "id": "eng-l5",
@@ -337,7 +337,7 @@
         "practice": true,
         "explain": false
       },
-      "evidence": "12/06 已完成 p.155–166 全部 6 處紅筆訂正，並補齊 p.163 與 p.166–169（僅 p.163 #8 Dave 改過去式 paid、p.166 Mom 大寫）；12/07 續推 p.170–173 四大花費動詞"
+      "evidence": "12/06 已完成 p.155–169 訂正與補寫；12/07 T03B 僅上傳網路「四大花費動詞比較表」截圖，未附《英講 p.170–173》手寫作答照（已標為 retry 待補拍）"
     },
     {
       "id": "eng-l6",
@@ -560,6 +560,51 @@
     }
   ],
   "submissions": [
+    {
+      "id": "SUB-20261207141239-z7f-english",
+      "uploadedAt": "2026-12-07T14:12:39.857Z",
+      "date": "2026-12-07",
+      "subjectId": "english",
+      "subjectName": "英語",
+      "type": "homework",
+      "isCustomExtra": false,
+      "target": "T03B B3U5 英講 L5 四大花費動詞 p.170–173（含 Challenge）",
+      "note": "",
+      "files": [
+        "submissions/2026-12-07/SUB-20261207141239-z7f-english_1.jpg",
+        "submissions/2026-12-07/SUB-20261207141239-z7f-english_2.jpg"
+      ],
+      "repo": "ben777tpe/jasmine-submissions",
+      "status": "retry",
+      "teacherReviewed": true,
+      "feedback": "Jasmine，老師有看到你傳上來兩張 Safari 查詢「四大花費動詞比較表」和「快速解題三步驟」的截圖，願意先查表把 spend / pay / cost / take 的主詞與介系詞整理清楚很不錯。不過這次沒有拍到《英講 L5 p.170–173（含 Challenge）》的講義作答照片，老師沒辦法幫你對答案跟抓題目盲點，這項先標成需補交喔！",
+      "conceptCorrection": "1. 講義照片待補交（p.170–173 寫錯／漏傳修正）：請翻開《英講 L5 p.170–173》，把四大花費動詞例題與 Challenge 寫完，直接拍講義內頁重傳上來（如果已經寫好了只是傳錯照片，補拍 p.170–173 四頁上傳就可以）。\n2. 寫題時記得套用你自己查到的三步驟：先圈主詞是「人（spend / pay）」還是「事物或 It（cost / take）」，再看花「時間」不能用 pay 或 cost，最後檢查 spend 後接 V-ing / on、pay 後接 for、cost 過去式三態同形不加 -ed。",
+      "gradedAt": "2026-12-07T15:40:00+00:00"
+    },
+    {
+      "id": "SUB-20261207141116-7cg-chinese",
+      "uploadedAt": "2026-12-07T14:11:16.107Z",
+      "date": "2026-12-07",
+      "subjectId": "chinese",
+      "subjectName": "國文",
+      "type": "homework",
+      "isCustomExtra": false,
+      "target": "T03 L1～L6＋世說＋成語 舊課曾錯注釋 6 條手寫 ＋ 世說 76–78 ＋ 補讀成語 P.170–174",
+      "note": "成語典都會（在學校看了一點",
+      "files": [
+        "submissions/2026-12-07/SUB-20261207141116-7cg-chinese_1.jpg",
+        "submissions/2026-12-07/SUB-20261207141116-7cg-chinese_2.jpg",
+        "submissions/2026-12-07/SUB-20261207141116-7cg-chinese_3.jpg",
+        "submissions/2026-12-07/SUB-20261207141116-7cg-chinese_4.jpg",
+        "submissions/2026-12-07/SUB-20261207141116-7cg-chinese_5.jpg"
+      ],
+      "repo": "ben777tpe/jasmine-submissions",
+      "status": "verified",
+      "teacherReviewed": true,
+      "feedback": "Jasmine 這份寫得很紮實！任務單上 6 條舊課曾錯注釋（致、任、遺、斯徒輩、煞是、極其言）照課本原字手寫 6 題全對，字跡也很工整，「黔婁」兩個字沒有寫錯。另外《世說新語》第 76 則〈面脂眼漆〉、第 77 則〈周處除三害〉、第 78 則〈投劍自新〉學力檢測站共 15 題選擇題也 15/15 全對，人物主語跟文意都有讀進去。",
+      "conceptCorrection": "接下來加強重點：第 76 則第 2 題「恨諸人不見」選 (A)「諸公袞袞」（諸＝眾、各位），記得跟 (B)(C)(D) 當「之於」用的「諸」繼續分清楚。另外你備註寫《成語典》P.170–174 在學校看過都會了，不過成語最常扣在形近字跟讀音，12/10 讀後 5 頁（P.175–179）和週末總點名時，記得遮住解釋挑幾個易錯字實際寫過一次，才不會考試寫錯字。",
+      "gradedAt": "2026-12-07T15:40:00+00:00"
+    },
     {
       "id": "SUB-20261206092441-hgd-chinese",
       "uploadedAt": "2026-12-06T09:24:41.677Z",

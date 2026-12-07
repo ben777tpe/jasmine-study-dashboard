@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 265" width="800" height="265">
+  <defs>
+    <style>
+      .bg { fill: #FAFAF8; stroke: #D5D1C8; stroke-width: 1.5; }
+      .card { fill: #FFFFFF; stroke: #222B34; stroke-width: 1.4; }
+      .title { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 15px; font-weight: 800; fill: #141A20; }
+      .hd { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 13px; font-weight: 800; fill: #141A20; }
+      .txt { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 600; fill: #222B34; }
+      .mono { font-family: 'JetBrains Mono', monospace; font-size: 11.8px; font-weight: 700; fill: #141A20; }
+      .ok { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 800; fill: #1D634C; }
+      .warn { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 800; fill: #B8432E; }
+      .blue { font-family: 'Noto Sans TC', -apple-system, sans-serif; font-size: 12px; font-weight: 800; fill: #2C4C9E; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="1" y="1" width="798" height="263" rx="10" />
+  <text class="title" x="20" y="28">數學 Ch4｜一元二次方程式「防漏根＆防失分三鐵律」檢查流程</text>
+
+  <!-- Box 1 -->
+  <rect class="card" x="18" y="44" width="246" height="204" rx="8" />
+  <rect x="18" y="44" width="246" height="32" rx="8" fill="#FCEEEB" />
+  <text class="warn" x="141" y="65" text-anchor="middle">鐵律 ① 右邊先歸 0・禁同除含 x 因式</text>
+  <text class="txt" x="30" y="96">錯法：(x−3)(x+2) = 2(x−3) 直接約掉 x−3</text>
+  <text class="warn" x="30" y="114">➔ 直接漏掉 x = 3 這一個根！</text>
+  <text class="ok" x="30" y="142">正法：一律移項提公因式：</text>
+  <text class="mono" x="30" y="162">(x−3)[(x+2) − 2] = 0</text>
+  <text class="mono" x="30" y="182">(x−3) · x = 0 ➔ x = 3 或 0</text>
+  <text class="txt" x="30" y="214" font-size="11.2">※ a(a−5) = 14 右邊非 0，必先乘開移項</text>
+  <text class="mono" x="30" y="232" font-size="11.2">a² − 5a − 14 = 0 才能十字交乘！</text>
+
+  <!-- Box 2 -->
+  <rect class="card" x="277" y="44" width="246" height="204" rx="8" />
+  <rect x="277" y="44" width="246" height="32" rx="8" fill="#EEF2FB" />
+  <text class="blue" x="400" y="65" text-anchor="middle">鐵律 ② 二次項係數必 ≠ 0</text>
+  <text class="txt" x="289" y="96">題目寫「一元二次方程式」：</text>
+  <text class="mono" x="289" y="116">(m + 2)x² + 3x + m² − 4 = 0</text>
+  <text class="txt" x="289" y="142">若已知一根 x = 0 代入得：</text>
+  <text class="mono" x="289" y="162">m² − 4 = 0 ➔ m = 2 或 −2</text>
+  <rect x="289" y="176" width="222" height="58" rx="6" fill="#FCEEEB" />
+  <text class="warn" x="300" y="196">必檢查首項：m + 2 ≠ 0 ➔ m ≠ −2</text>
+  <text class="ok" x="300" y="218">剔除 m = −2，唯一正解 m = 2！</text>
+
+  <!-- Box 3 -->
+  <rect class="card" x="536" y="44" width="246" height="204" rx="8" />
+  <rect x="536" y="44" width="246" height="32" rx="8" fill="#EAF4F0" />
+  <text class="ok" x="659" y="65" text-anchor="middle">鐵律 ③ 配方開根號必寫 ±・看清所求</text>
+  <text class="txt" x="548" y="96">• 4-2 配方法：首項先化為 1，</text>
+  <text class="txt" x="548" y="115">  左右同加「一次項係數一半的平方」</text>
+  <text class="mono" x="548" y="138">• (x − 3)² = 5 ➔ x = 3 ± √5（勿漏 ±）</text>
+  <text class="txt" x="548" y="166">• 4-3 應用題解出兩根必代回題意</text>
+  <text class="txt" x="548" y="185">  剔除負數或超過原邊長的不合解</text>
+  <text class="warn" x="548" y="216">• 交卷前圈最後問誰：問 x 還是 x−2？</text>
+</svg>

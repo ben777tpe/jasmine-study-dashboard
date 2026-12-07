@@ -1,0 +1,491 @@
+{
+  "date": "2026-12-08",
+  "weekday": "二",
+  "note": "對齊週二課表（第1節歷史、第3節理化、第4節國文、第8節英檢）：每堂課一張獨立 A4，寫完老師課堂交代事項後拿出該科單子練習，回家拍照上傳即可對答案並抵扣基礎題。",
+  "sheets": [
+    {
+      "id": "PK-1208-HIS",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "period": "第一節（08:00–08:45）",
+      "classLabel": "歷史課專用",
+      "subjectId": "history",
+      "subject": "歷史",
+      "unitCode": "B3U5",
+      "title": "晚清開港條約・四大改革辨析與長文史料挑戰",
+      "quizTarget": "備戰 12/22(二) 歷史 B3U5 週考・修正二段挑戰題漏看史料習慣",
+      "targetWeaknessIds": ["W10"],
+      "estimatedMinutes": 10,
+      "ruleBanner": "題幹超過 2 行必用筆圈出「年代／地點／條約關鍵字」與「不符合」等否定字；只寫 ABCD 沒圈證據線不算過關。",
+      "deductionRule": "本單全對且證據線清楚 ➔ 12/19《歷史課堂精華集》U5 隨堂小試可免寫，直攻會考題組！",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "防秒選・開港範圍",
+          "stem": "清末某官員在日記寫道：「自從這次戰敗簽約後，洋人不僅能在東南沿海做生意，連長江沿岸的漢口、九江都出現了外國商船，甚至還有洋人拿著護照直接走進內陸省分傳教與遊歷。」這位官員感嘆的現象最早出現於哪場戰爭之後？",
+          "options": ["(A) 鴉片戰爭", "(B) 英法聯軍之役", "(C) 甲午戰爭", "(D) 八國聯軍"],
+          "answer": "B",
+          "mustCircle": ["長江沿岸", "漢口", "內陸", "傳教與遊歷"],
+          "explanation": "《南京條約》僅開放東南沿海五口；英法聯軍簽訂《天津／北京條約》後，外國勢力才深入長江沿岸（漢口、九江）與中國內地（並包含臺灣開港）。"
+        },
+        {
+          "no": 2,
+          "tag": "防秒選・改革張冠李戴",
+          "stem": "1905 年（光緒 31 年），山西讀書人劉大鵬在日記痛哭寫下：「今日忽聞朝廷下旨，自明年起停止鄉會試，千年以來讀書人賴以晉身之途，一朝斷絕！」讓劉大鵬崩潰的政策屬於清末哪一場改革？",
+          "options": ["(A) 自強運動", "(B) 戊戌變法（百日維新）", "(C) 庚子後新政", "(D) 立憲運動"],
+          "answer": "C",
+          "mustCircle": ["1905 年", "停止鄉會試"],
+          "explanation": "廢除科舉制度（1905 年）是八國聯軍後慈禧推動的「庚子後新政」，千萬不能誤選成戊戌變法。"
+        },
+        {
+          "no": 3,
+          "tag": "否定字細讀檢查",
+          "stem": "關於 1898 年「戊戌變法」的敘述，下列何者「不符合」史實？",
+          "options": [
+            "(A) 受甲午戰敗簽訂《馬關條約》與列強瓜分風潮刺激而起",
+            "(B) 由光緒皇帝支持康有為、梁啟超等人推動制度層面的改革",
+            "(C) 慈禧太后發動戊戌政變後，將所有新政連同「京師大學堂」一併廢除",
+            "(D) 改革僅維持一百多天便宣告失敗，又稱「百日維新」"
+          ],
+          "answer": "C",
+          "mustCircle": ["不符合", "戊戌變法"],
+          "explanation": "戊戌政變後，大多數新政均遭廢除，唯有「京師大學堂」（今北京大學前身）被保留下來。"
+        },
+        {
+          "no": 4,
+          "tag": "長文史料挑戰・條約影響",
+          "stem": "近代實業家張謇回憶：「1895 年以前，洋貨雖傾銷中國，但洋商尚須負擔遠洋運費；自該年新約簽訂後，日商與歐美各國竟紛紛直接在上海、蘇州等地買地蓋紗廠，就地生產銷售，我國本土工廠遂陷入絕境。」造成此現象的條款出自哪一條約？歐美各國又能依哪一特權跟著享有？",
+          "options": [
+            "(A) 《南京條約》；協定關稅",
+            "(B) 《天津條約》；領事裁判權",
+            "(C) 《馬關條約》；片面最惠國待遇",
+            "(D) 《辛丑和約》；劃定租界"
+          ],
+          "answer": "C",
+          "mustCircle": ["1895 年", "買地蓋紗廠", "歐美各國"],
+          "explanation": "1895 年甲午戰後《馬關條約》允許日人在通商口岸設廠製造；歐美列強再援引「片面最惠國待遇」一體均霑，重創中國本土民生工業。"
+        },
+        {
+          "no": 5,
+          "tag": "長文史料挑戰・特權辨析",
+          "stem": "1870 年代上海曾發生一樁案件：一名英國水手酒後在街頭毆傷中國車夫，清朝知縣派衙役捉拿審問，英國領事卻出面攔阻：「依兩國條約規定，英國臣民在華犯罪，應交由英國領事依英國法律審理，清朝官員無權審判。」英國領事引用的特權與最早出處為何？",
+          "options": [
+            "(A) 協定關稅；1842 年《南京條約》",
+            "(B) 領事裁判權；1843 年《南京條約》續約",
+            "(C) 片面最惠國待遇；1858 年《天津條約》",
+            "(D) 使館區駐兵權；1901 年《辛丑和約》"
+          ],
+          "answer": "B",
+          "mustCircle": ["英國領事依英國法律審理", "清朝官員無權審判"],
+          "explanation": "外國人在中國犯罪不受中國法律審判、改由該國領事審理，稱為「領事裁判權」，始於 1843 年中英《虎門條約》／五口通商章程（《南京條約》續約），嚴重侵犯中國司法主權。"
+        },
+        {
+          "no": 6,
+          "tag": "長文史料挑戰・立憲轉革命",
+          "stem": "清末某報刊評論：「彈丸島國日本，竟能擊敗橫跨歐亞之專制大帝國俄國！可見勝負不在版圖大小，而在『立憲』與『專制』之別耳！」清廷受此戰役震撼而宣布預備立憲，但最終卻因哪一事件讓立憲派徹底失望、轉而支持革命？",
+          "options": [
+            "(A) 慈禧太后將光緒帝囚禁於瀛臺",
+            "(B) 八國聯軍攻占北京並簽訂《辛丑和約》",
+            "(C) 1911 年公布首屆內閣名單，皇族與滿人占多數（皇族內閣）",
+            "(D) 北洋艦隊在威海衛全軍覆沒"
+          ],
+          "answer": "C",
+          "mustCircle": ["日本", "擊敗", "俄國", "立憲派徹底失望"],
+          "explanation": "1904–1905 日俄戰爭刺激清廷推動立憲，但 1911 年首屆內閣 13 人中滿人占 9 人、皇族占 7 人（或 6 人），史稱「皇族內閣」，證明清廷無意交出實權。"
+        },
+        {
+          "no": 7,
+          "tag": "跨段考縱向比較（二段×三段）",
+          "stem": "比較清代前期（二段範圍）與清代晚期（三段範圍）的對外貿易制度：【甲時期（1757 年乾隆下令後）】僅開放單一港口並由官方特許「十三行」代辦外貿；【乙時期（1842 年道光戰敗後）】廢除公行獨占，開放東南沿海五口通商並實施協定關稅。請問甲、乙配對何者正確？",
+          "options": [
+            "(A) 甲：明初海禁政策；乙：英法聯軍《天津條約》",
+            "(B) 甲：廣州一口通商；乙：鴉片戰爭《南京條約》",
+            "(C) 甲：廣州一口通商；乙：甲午戰爭《馬關條約》",
+            "(D) 甲：元代市舶司制度；乙：八國聯軍《辛丑和約》"
+          ],
+          "answer": "B",
+          "mustCircle": ["1757 年乾隆", "十三行", "1842 年道光", "東南沿海五口"],
+          "explanation": "學校歷史挑戰題最愛考跨段比較！1757 乾隆限縮為「廣州一口通商」（十三行），直到 1842 鴉片戰爭《南京條約》才改為五口通商。"
+        },
+        {
+          "no": 8,
+          "tag": "段考壓軸・史料時序排列",
+          "stem": "以下是晚清四個時期的史料片段：(甲)「扶清滅洋！拆鐵道、拔電線桿，洋鬼子盡除完！」 (乙)「中國文武制度事事遠出西人之上，獨火器萬不能及，宜購外洋船砲設局仿造。」 (丙)「若只學西人船堅砲利而不改官制政法，終無以救亡。」 (丁)「頒布欽定憲法大綱，設諮議局與資政院。」請依發生「先後順序」排列：",
+          "options": [
+            "(A) 乙 ➔ 甲 ➔ 丙 ➔ 丁",
+            "(B) 乙 ➔ 丙 ➔ 甲 ➔ 丁",
+            "(C) 丙 ➔ 乙 ➔ 甲 ➔ 丁",
+            "(D) 乙 ➔ 丙 ➔ 丁 ➔ 甲"
+          ],
+          "answer": "B",
+          "mustCircle": ["火器", "官制政法", "扶清滅洋", "欽定憲法大綱"],
+          "explanation": "乙：1860 年代自強運動（器物）➔ 丙：1898 戊戌變法（制度）➔ 甲：1900 義和團事件 ➔ 丁：1906 年後立憲運動。"
+        }
+      ],
+      "microWrite": {
+        "title": "手寫微檢核（把第 8 題四段史料對應的「歷史事件名稱」寫出來）",
+        "items": [
+          { "label": "(乙) 只學火器船砲：", "answer": "自強運動" },
+          { "label": "(丙) 改官制政法：", "answer": "戊戌變法（百日維新）" },
+          { "label": "(甲) 扶清滅洋：", "answer": "義和團事件" },
+          { "label": "(丁) 欽定憲法大綱：", "answer": "立憲運動" }
+        ]
+      }
+    },
+    {
+      "id": "PK-1208-SCI",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "period": "第三節（09:50–10:35）",
+      "classLabel": "理化課專用",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "5-2 熱量與比熱",
+      "title": "比熱本質・T-t 圖斜率判讀與百分比熱散失平衡（三段從 5-2 起考）",
+      "quizTarget": "直擊本週五 12/11(五) 理化 5-2 週考・複測練習卷 EX-01 比熱與散失錯題",
+      "targetWeaknessIds": ["W02"],
+      "estimatedMinutes": 12,
+      "ruleBanner": "計算題必在題目旁空白處寫出算式（kg 先換成 g、熱散失必乘留存比例、問每分鐘必除以時間），不可只猜 ABCD！",
+      "deductionRule": "本單全對且算式完整 ➔ 證明 EX-01 比熱與熱散失錯題已徹底打通，週五理化週考穩衝 92+！",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "錯題複測・比熱本質",
+          "stem": "將一杯 200 g、初溫 20°C 的純水（比熱 1.0 cal/g·°C）先倒掉一半（剩 100 g），再放到酒精燈上加熱至 60°C。請問加熱後這杯水的「比熱」變為多少 cal/g·°C？",
+          "options": ["(A) 0.5", "(B) 1.0", "(C) 2.0", "(D) 3.0"],
+          "answer": "B",
+          "mustCircle": ["純水", "倒掉一半", "比熱"],
+          "explanation": "練習卷 EX-01 第 8 題複測！比熱是物質的固有特性，只與「物質種類」及「狀態（固／液／氣）」有關，倒掉一半或加熱升溫都不會改變水的比熱，仍為 1.0！"
+        },
+        {
+          "no": 2,
+          "tag": "錯題複測・溫升與比熱反比",
+          "stem": "用相同的穩定熱源，同時加熱質量均為 100 g 的甲、乙兩種液體（甲比熱 0.4 cal/g·°C、乙比熱 0.8 cal/g·°C）。若均加熱 2 分鐘且未沸騰，甲、乙「上升的溫度比（ΔT甲 : ΔT乙）」為何？",
+          "options": ["(A) 1 : 1", "(B) 1 : 2", "(C) 2 : 1", "(D) 4 : 1"],
+          "answer": "C",
+          "mustCircle": ["相同的穩定熱源", "質量均為 100 g", "上升的溫度比"],
+          "explanation": "EX-01 第 10 題複測！同熱源加熱 2 分鐘代表吸熱 H 為 1:1；質量 m 也相同，故溫升 ΔT 與比熱 s 成「反比」：ΔT甲 : ΔT乙 = 0.8 : 0.4 = 2 : 1。"
+        },
+        {
+          "no": 3,
+          "tag": "5-2 核心・同熱源吸熱比",
+          "stem": "承上題，以「相同的酒精燈」分別加熱 100 g 的水（比熱 1.0）與 100 g 的橄欖油（比熱 0.5），若均加熱 3 分鐘（無熱散失），請問水與橄欖油「吸收的熱量比（H水 : H油）」為何？",
+          "options": ["(A) 1 : 2", "(B) 2 : 1", "(C) 1 : 1", "(D) 1 : 4"],
+          "answer": "C",
+          "mustCircle": ["相同的酒精燈", "均加熱 3 分鐘", "吸收的熱量比"],
+          "explanation": "看清楚問的是「吸收的熱量 H」不是溫度！同一穩定熱源加熱相同時間，提供的熱量 H 必為 1 : 1。"
+        },
+        {
+          "no": 4,
+          "tag": "5-2 必考圖表・T-t 圖斜率",
+          "diagram": "assets/diagrams/PK-1208-SCI-tt-graph.svg",
+          "stem": "如右方附圖，將「質量均為 100 g」的甲、乙、丙三種不同液體以同一熱源加熱，測得溫度對時間（T-t）關係直線（甲最陡、丙最平緩）。請問三種液體「比熱（s）由大到小」的順序為何？",
+          "options": ["(A) 甲 > 乙 > 丙", "(B) 丙 > 乙 > 甲", "(C) 甲 ＝ 乙 ＝ 丙", "(D) 乙 > 甲 > 丙"],
+          "answer": "B",
+          "mustCircle": ["質量均為 100 g", "比熱（s）由大到小"],
+          "explanation": "同質量同熱源下，T-t 圖線越陡代表升溫越快（越容易熱＝比熱越小）；最平緩的丙最難升溫，故比熱最大（丙 > 乙 > 甲）。"
+        },
+        {
+          "no": 5,
+          "tag": "5-2 進階・同物質不同質量",
+          "stem": "以同一酒精燈分別加熱甲、乙兩杯「純水」（比熱皆為 1.0 cal/g·°C），測得甲杯每分鐘上升 8°C，乙杯每分鐘上升 4°C。請問甲、乙兩杯水的「質量比」為何？",
+          "options": ["(A) 1 : 2", "(B) 2 : 1", "(C) 1 : 1", "(D) 1 : 4"],
+          "answer": "A",
+          "mustCircle": ["純水", "每分鐘上升 8°C", "每分鐘上升 4°C", "質量比"],
+          "explanation": "H 相同且皆為純水（s 相同），由 H = m × s × ΔT 可知質量 m 與升溫 ΔT 成反比：ΔT 比為 8 : 4 = 2 : 1，故質量比為 1 : 2（水越少熱越快）。"
+        },
+        {
+          "no": 6,
+          "tag": "單位＋每分鐘陷阱（EX-01 Q20）",
+          "stem": "某熱源均勻加熱質量「1.5 kg」、初溫 20°C 的水，經過「5 分鐘」後水溫上升至 40°C（假設無熱散失）。請問此熱源「每分鐘」提供多少「卡（cal）」的熱量？",
+          "options": ["(A) 6 cal/分", "(B) 30 cal/分", "(C) 6,000 cal/分", "(D) 30,000 cal/分"],
+          "answer": "C",
+          "mustCircle": ["1.5 kg", "5 分鐘", "每分鐘", "卡（cal）"],
+          "explanation": "雙重陷阱題！① 1.5 kg = 1500 g，5 分鐘總吸熱 H = 1500 × 1 × (40 - 20) = 30,000 cal；② 題目問「每分鐘」，必除以 5 ➔ 30,000 ÷ 5 = 6,000 cal/分！"
+        },
+        {
+          "no": 7,
+          "tag": "比熱與海陸風觀念",
+          "stem": "夏天白天去海邊時，常覺得沙灘燙腳而海水清涼，且風從海面吹向陸地。關於此現象的解釋，下列何者「錯誤」？",
+          "options": [
+            "(A) 沙石比熱比水小，白天日照吸熱後沙灘升溫比海水快",
+            "(B) 白天陸地空氣受熱上升，海面較冷空氣吹向陸地形成「海風」",
+            "(C) 到了夜晚，沙灘散熱降溫比海水快，風向會改吹「陸風」",
+            "(D) 水的比熱較大，代表同質量的水與沙石吸收相同熱量時，水的溫度變化較大"
+          ],
+          "answer": "D",
+          "mustCircle": ["錯誤"],
+          "explanation": "比熱越大代表越「難冷難熱」，同質量吸收相同熱量時，水的溫度變化 ΔT 較「小」。"
+        },
+        {
+          "no": 8,
+          "tag": "週考壓軸・含熱散失熱平衡",
+          "stem": "將 250 g、80°C 的熱水與 200 g、20°C 的冷水混合，若混合過程中有「20% 的熱量散失到空氣中」，請問達成熱平衡時的末溫 T 為多少 °C？",
+          "options": ["(A) 45°C", "(B) 50°C", "(C) 53.3°C", "(D) 55°C"],
+          "answer": "B",
+          "mustCircle": ["250 g、80°C", "200 g、20°C", "20% 的熱量散失"],
+          "explanation": "列式：H放 × (1 - 20%) = H吸 ➔ 250 × 1 × (80 - T) × 0.8 = 200 × 1 × (T - 20) ➔ 200(80 - T) = 200(T - 20) ➔ 80 - T = T - 20 ➔ 2T = 100 ➔ T = 50°C！（選 53.3°C 代表漏乘 0.8）。"
+        }
+      ],
+      "microWrite": {
+        "title": "手寫算式檢核（請把第 8 題的熱平衡等式完整寫在下方，練熟週五必考步驟）",
+        "items": [
+          { "label": "熱平衡列式（含散失 20%）：", "answer": "250 × 1 × (80 - T) × 0.8 = 200 × 1 × (T - 20)，T = 50°C" }
+        ]
+      }
+    },
+    {
+      "id": "PK-1208-CHI",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "period": "第四節（10:45–11:30）",
+      "classLabel": "國文課專用",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "unitCode": "B3L1–L7＋世說＋成語",
+      "title": "愛蓮說句型一字多義・世說新語主語判讀與易錯字音",
+      "quizTarget": "備戰下週一 12/14(一) 國文大範圍週考（B3L1–L7、成語 P.170–179、世說 76–80）",
+      "targetWeaknessIds": ["W03", "W04", "W05"],
+      "estimatedMinutes": 10,
+      "ruleBanner": "《世說新語》文言題必在題幹圈出「動作對應的人物主語」；下方注釋默寫須一字不差照課本標準字寫！",
+      "deductionRule": "本單全對 ➔ 代表判斷句／表態句與「之」字已打通，12/11 語法複習可減半！",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "語法弱點・判斷句 vs 表態句",
+          "stem": "複習四大句型時，請問下列哪一個課文句子屬於解釋主語「是什麼」的「判斷句」？",
+          "options": [
+            "(A) 香遠益清，亭亭淨植",
+            "(B) 環堵蕭然，不蔽風日",
+            "(C) 蓮，花之君子者也",
+            "(D) 水陸草木之花，可愛者甚蕃"
+          ],
+          "answer": "C",
+          "mustCircle": ["判斷句"],
+          "explanation": "(A)(B)(D) 皆沒有繫詞，是在描寫事物的性質或狀態，屬於「表態句」；(C)「蓮＝花中君子（……者也）」為標準「判斷句」。"
+        },
+        {
+          "no": 2,
+          "tag": "語法弱點・「之」字詞性",
+          "stem": "下列各句「之」字的用法，何者與「予獨愛蓮『之』出淤泥而不染」相同？（皆為取消句子獨立性的無義助詞）",
+          "options": [
+            "(A) 昂首觀「之」，項為之強",
+            "(B) 水陸草木「之」花",
+            "(C) 孤「之」有孔明，猶魚「之」有水也",
+            "(D) 送孟浩然「之」廣陵"
+          ],
+          "answer": "C",
+          "mustCircle": ["蓮『之』出淤泥"],
+          "explanation": "題幹與 (C) 皆置於主語與謂語之間，作無義助詞；(A) 代詞（蚊子）；(B) 助詞「的」；(D) 動詞「往、到」。"
+        },
+        {
+          "no": 3,
+          "tag": "一字多義辨析",
+          "stem": "下列各組「　」內的字義，哪一組「前後相同」？",
+          "options": [
+            "(A) 陶後「鮮」有聞 ／ 芳草「鮮」美，落英繽紛",
+            "(B) 香遠「益」清 ／ 精「益」求精",
+            "(C) 亭亭淨「植」 ／ 攀條「植」樹",
+            "(D) 「宜」乎眾矣 ／ 不合時「宜」"
+          ],
+          "answer": "B",
+          "mustCircle": ["前後相同"],
+          "explanation": "(B) 皆為「更加」；(A) 少 ≠ 鮮豔；(C) 直立 ≠ 種植；(D) 應當 ≠ 合適的事宜。"
+        },
+        {
+          "no": 4,
+          "tag": "L1–L7 曾錯字音字形複測",
+          "stem": "下列選項「　」中的注音或國字，何者「完全正確」？",
+          "options": [
+            "(A) 彎「曲」小徑：ㄑㄩˇ ／ 「奔喪」返鄉：ㄅㄣ ㄙㄤˋ",
+            "(B) 「短褐」穿結：ㄉㄨㄢˇ ㄏㄜˊ ／ 念「茲」在「茲」",
+            "(C) 「酣」觴賦詩：ㄍㄢ ／ 掌握訣「竅」",
+            "(D) 「短褐」穿結：ㄉㄨㄢˇ ㄏㄜˋ ／ 陶「然」忘機"
+          ],
+          "answer": "D",
+          "mustCircle": ["完全正確"],
+          "explanation": "(A) 彎曲讀「ㄑㄩ」（一聲）、奔喪讀「ㄙㄤ」（一聲）；(B) 短褐讀「ㄏㄜˋ」（四聲）；(C) 酣讀「ㄏㄢ」。"
+        },
+        {
+          "no": 5,
+          "tag": "世說新語・主語與文意 ①",
+          "stem": "閱讀下文並圈出人物主語：「華歆、王朗俱乘船避難，有一人欲依附，歆輒難之。朗曰：『幸尚寬，何為不可？』後賊追至，王欲舍所攜人。歆曰：『本所以疑，正為此耳。既已納其自託，寧可以急相棄邪？』遂攜拯如初。世以此定華、王之優劣。」下列判讀何者正確？",
+          "options": [
+            "(A) 一開始爽快答應讓陌生人上船的是華歆",
+            "(B) 賊兵追來時，堅持就算危險也不能拋棄對方的是王朗",
+            "(C) 華歆在承諾前先謹慎考量能力與後果，一旦答應便負責到底",
+            "(D) 世人認為王朗心地仁慈，品格優於冷漠的華歆"
+          ],
+          "answer": "C",
+          "mustCircle": ["歆輒難之", "王欲舍所攜人", "遂攜拯如初"],
+          "explanation": "王朗起初輕率答應（朗曰何為不可），遇險卻想丟下對方（王欲舍）；華歆謹慎重諾（遂攜拯如初），故華優於王。"
+        },
+        {
+          "no": 6,
+          "tag": "世說新語・省略主語 ②",
+          "stem": "閱讀下文：「陳太丘與友期行，期日中。過中不至，太丘舍去，去後乃至。元方時年七歲，門外戲。客問元方：『尊君在不？』答曰：『待君久不至，已去。』友人便怒曰：『非人哉！與人期行，相委而去。』」請問文中「去後乃至」遲到的人，與友人罵「相委而去」丟下別人離開的人，依序分別是誰？",
+          "options": [
+            "(A) 皆指陳太丘",
+            "(B) 皆指友人",
+            "(C) 陳太丘；友人",
+            "(D) 友人；陳太丘"
+          ],
+          "answer": "D",
+          "mustCircle": ["去後乃至", "相委而去"],
+          "explanation": "「（太丘）去後，（友人）乃至」遲到的是友人；友人發怒罵「（太丘）與人期行，相委（丟下我）而去」指的是陳太丘。"
+        },
+        {
+          "no": 7,
+          "tag": "成語語境辨析",
+          "stem": "下列各句「　」中成語的使用，何者最恰當？",
+          "options": [
+            "(A) 他上課總是專心聽講、「心猿意馬」，深受師長讚賞",
+            "(B) 這位作家文筆優美，每篇散文都「味同嚼蠟」，令人回味無窮",
+            "(C) 面對突如其來的地震，班長依然「處之泰然」，冷靜引導同學避難",
+            "(D) 他們兩人從小互相扶持、真心相待，真是「貌合神離」的摯友"
+          ],
+          "answer": "C",
+          "mustCircle": ["最恰當"],
+          "explanation": "(A) 心猿意馬形容心神不專；(B) 味同嚼蠟形容文章枯燥乏味；(D) 貌合神離指表面和好內心隔閡。"
+        },
+        {
+          "no": 8,
+          "tag": "跨課比較（L4 五柳 vs L7 愛蓮）",
+          "stem": "比較〈五柳先生傳〉與〈愛蓮說〉兩文，下列敘述何者「錯誤」？",
+          "options": [
+            "(A) 周敦頤以「菊，花之隱逸者也」正面襯托蓮花，菊的代表正是陶淵明",
+            "(B) 文中以「牡丹」反襯君子不慕榮利，並感嘆世人大多追逐富貴",
+            "(C) 五柳先生「不慕榮利」的心境，與蓮花「出淤泥而不染」的品格相呼應",
+            "(D) 兩文皆主張讀書人必須隱居深山、絕不出仕當官，才能保有清白"
+          ],
+          "answer": "D",
+          "mustCircle": ["錯誤"],
+          "explanation": "〈愛蓮說〉核心在「出淤泥而不染」——即使身處混濁世俗或官場仍能潔身自愛、積極淑世，並非主張消極避世隱居。"
+        }
+      ],
+      "microWrite": {
+        "title": "手寫標準注釋快篩（照課本原字寫，禁止自己換成大概的白話詞！）",
+        "items": [
+          { "label": "① 可愛者甚「蕃」：", "answer": "多" },
+          { "label": "② 不可「褻」玩焉：", "answer": "親近而不莊重" },
+          { "label": "③ 陶後「鮮」有聞：", "answer": "少" }
+        ]
+      }
+    },
+    {
+      "id": "PK-1208-ENG",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "period": "第八節（16:15–17:00）",
+      "classLabel": "英檢／英語課專用",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "B3U5＋英檢閱測",
+      "title": "B3U5 未來式副詞子句・四大花費動詞・學校段考四句挑錯與閱測",
+      "quizTarget": "備戰 12/16(三) 英語 B3U5 週考・仿學校段考 Q26-27 挑錯與閱測 NOT 陷阱",
+      "targetWeaknessIds": ["W06", "W06B", "W06C"],
+      "estimatedMinutes": 12,
+      "ruleBanner": "文法題必用 [ ] 框出主詞並圈時間詞；閱讀測驗必在文章中畫出證據句並圈出 NOT！",
+      "deductionRule": "本單全對且拼字零漏字母 ➔ 證明花費動詞與未來式已穩，週末單字罰寫直接免除！",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "錯題複測・助動詞簡答對齊",
+          "stem": "A: ______ your twin brothers join the science camp next month?  B: No, they ______. They already have plans to visit Bangkok.",
+          "options": ["(A) Will; aren't", "(B) Are; won't", "(C) Will; won't", "(D) Do; don't"],
+          "answer": "C",
+          "mustCircle": ["next month", "No, they"],
+          "explanation": "誰問就誰答！join 是原形動詞，問句開頭用 Will，否定簡答必用 No, they won't.（切勿再混寫成 aren't！）。"
+        },
+        {
+          "no": 2,
+          "tag": "L5 必考陷阱・There will be",
+          "stem": "Look at the dark clouds! I think there ______ heavy rain in the mountains tomorrow afternoon. Let's stay home.",
+          "options": ["(A) will have", "(B) is going to have", "(C) will be", "(D) are going to be"],
+          "answer": "C",
+          "mustCircle": ["there", "heavy rain", "tomorrow afternoon"],
+          "explanation": "「將會有……」英文只能說 There will be 或 There is/are going to be，絕對沒有 There will have！且 rain 不可數，不可用 are。"
+        },
+        {
+          "no": 3,
+          "tag": "L5 核心・時間副詞子句",
+          "stem": "Please remember to turn off all the lights before your sister ______ the classroom this evening.",
+          "options": ["(A) will leave", "(B) leaves", "(C) leave", "(D) left"],
+          "answer": "B",
+          "mustCircle": ["before", "your sister", "this evening"],
+          "explanation": "when / before / after 引導的時間副詞子句，要用「現在簡單式」代替未來式；主詞 [your sister] 是第三人稱單數，必加 -s（leaves）！"
+        },
+        {
+          "no": 4,
+          "tag": "L5 核心・四大花費動詞",
+          "stem": "The new hiking shoes ______ my dad NT$3,200 yesterday, and he also ______ twenty minutes waiting in line to pay in cash.",
+          "options": ["(A) spent; took", "(B) paid; cost", "(C) took; spent", "(D) cost; spent"],
+          "answer": "D",
+          "mustCircle": ["The new hiking shoes", "yesterday", "he", "waiting"],
+          "explanation": "第一格主詞是「物（shoes）」花錢用 cost（cost 三態同形，過去式不加 ed！）；第二格主詞是「人（he）」配 V-ing（waiting）用 spent。"
+        },
+        {
+          "no": 5,
+          "tag": "仿學校段考 Q26・選錯誤句",
+          "stem": "Which sentence is WRONG（請選出文法「有錯」的句子，並把錯的地方圈起來）?",
+          "options": [
+            "(A) It took Emma and her brother half an hour to walk to the floating market yesterday.",
+            "(B) If it will rain tomorrow morning, we won't go hiking on our own.",
+            "(C) How much did your aunt pay for those special postcards at the temple?",
+            "(D) Buying souvenirs at the airport usually costs travelers an arm and a leg."
+          ],
+          "answer": "B",
+          "mustCircle": ["WRONG", "If it will rain"],
+          "explanation": "If（如果）引導條件副詞子句，必須用現在簡單式代替未來式：應改為 If it rains tomorrow morning。"
+        },
+        {
+          "no": 6,
+          "tag": "仿學校段考 Q27・選正確句",
+          "stem": "Which sentence is CORRECT（請選出文法「完全正確」的句子）?",
+          "options": [
+            "(A) My cousin spent two hundreds dollars buying a ticket for the concert last night.",
+            "(B) Did it cost you a lot of time finishing the history report yesterday?",
+            "(C) When Mom comes back home tonight, my brother and I will give her a big surprise.",
+            "(D) There are going to have many foreign visitors at the night market this weekend."
+          ],
+          "answer": "C",
+          "mustCircle": ["CORRECT"],
+          "explanation": "(A) two hundred 不加 s；(B) 花時間用 take 且接 to finish（Did it take you... to finish）；(D) 應為 There are going to be。"
+        },
+        {
+          "no": 7,
+          "tag": "英檢素養閱測（必畫證據句）",
+          "passage": "【Bangkok Rail & River Tour Notice】\nWelcome to our Saturday tour! We will meet at Hotel Siam at 7:30 a.m. and leave for the Maeklong Railway Market ten minutes later. Unlike most markets, vendors here put their fresh fruit and seafood right next to the train tracks. Every time a train passes through, they pull back their umbrellas in seconds!\nAt 11:45 a.m., we will take a bus to the Amphawa Floating Market for lunch. Note that most boat vendors only take cash—credit cards do NOT work there. The whole trip costs 900 baht per person (free for kids under six, and half price for students aged 7 to 15).",
+          "stem": "Jasmine is 14 years old, and she is joining the Saturday tour with both of her parents. How much will they pay in total?",
+          "options": ["(A) 1,800 baht", "(B) 2,250 baht", "(C) 2,700 baht", "(D) 1,350 baht"],
+          "answer": "B",
+          "mustCircle": ["14 years old", "both of her parents", "900 baht", "half price for students aged 7 to 15"],
+          "explanation": "爸媽 2 位大人：900 × 2 = 1,800；14 歲符合 7～15 歲學生半價：450；合計 1,800 + 450 = 2,250 baht。"
+        },
+        {
+          "no": 8,
+          "tag": "閱測細節防秒選（仿二段鯨魚題）",
+          "stem": "According to the tour notice above, which is NOT true?（先圈出 NOT 再對照文章！）",
+          "options": [
+            "(A) The tour group will leave Hotel Siam at 7:40 a.m.",
+            "(B) Vendors at Maeklong Market sell food very close to the railway tracks.",
+            "(C) Visitors will head to the Amphawa Floating Market before noon.",
+            "(D) Tourists can easily pay for boat noodles by credit card at Amphawa Market."
+          ],
+          "answer": "D",
+          "mustCircle": ["NOT true"],
+          "explanation": "文章第二段明寫 credit cards do NOT work there（只收現金 cash），故 (D) 錯誤！"
+        }
+      ],
+      "microWrite": {
+        "title": "易漏字母黑名單拆音節默寫（完整拼出英文單字，注意別漏 r 或雙寫子音！）",
+        "items": [
+          { "label": "① 四分之一／一刻鐘（quar-___）：", "answer": "quarter" },
+          { "label": "② 期待 look ______ to（for-___）：", "answer": "forward" },
+          { "label": "③ 秘書（sec-re-___）：", "answer": "secretary" },
+          { "label": "④ 開始的 V-ing（be-gin-___）：", "answer": "beginning" }
+        ]
+      }
+    }
+  ]
+}

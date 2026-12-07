@@ -1,0 +1,46 @@
+{
+  "availableDates": ["2026-12-08"],
+  "latestDate": "2026-12-08",
+  "sheets": [
+    {
+      "id": "PK-1208-HIS",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "週二第1節・歷史隨身單：晚清開港條約與長文史料挑戰（8題＋手寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1208-SCI",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "period": "第三節（09:50–10:35）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週二第3節・理化隨身單：溫標複測、比熱T-t圖與熱散失計算（8題＋列式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1208-CHI",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "period": "第四節（10:45–11:30）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週二第4節・國文隨身單：愛蓮說句型、世說主語與易錯字音（8題＋注釋）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1208-ENG",
+      "date": "2026-12-08",
+      "weekday": "二",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週二第8節・英檢隨身單：B3U5花費動詞、四句挑錯與閱測（8題＋拼字）",
+      "status": "pending"
+    }
+  ]
+}

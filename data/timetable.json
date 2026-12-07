@@ -1,0 +1,77 @@
+{
+  "title": "八年級 115-1 每週課表（去識別化版）",
+  "updatedAt": "2026-12-07",
+  "quizSlot": "11:30-12:15 導師／週考（固定：週一國文、週二社會、週三英語、週四數學、週五理化）",
+  "days": {
+    "1": {
+      "weekday": "一",
+      "periods": [
+        { "period": "早自習", "time": "07:30-08:00", "raw": "晨間閱讀", "subjectId": null, "pocketEligible": false },
+        { "period": "第一節", "time": "08:00-08:45", "raw": "英文", "subjectId": "english", "pocketEligible": true },
+        { "period": "第二節", "time": "08:55-09:40", "raw": "數學", "subjectId": "math", "pocketEligible": false },
+        { "period": "第三節", "time": "09:50-10:35", "raw": "英會／資訊", "subjectId": "english", "pocketEligible": true },
+        { "period": "第四節", "time": "10:45-11:30", "raw": "英會／資訊", "subjectId": "english", "pocketEligible": false },
+        { "period": "第五節", "time": "13:30-14:15", "raw": "集數先鋒", "subjectId": "math", "pocketEligible": false },
+        { "period": "第六節", "time": "14:25-15:10", "raw": "集數先鋒", "subjectId": "math", "pocketEligible": false },
+        { "period": "第七節", "time": "15:20-16:05", "raw": "體育", "subjectId": null, "pocketEligible": false },
+        { "period": "第八節", "time": "16:15-17:00", "raw": "國文", "subjectId": "chinese", "pocketEligible": true }
+      ]
+    },
+    "2": {
+      "weekday": "二",
+      "periods": [
+        { "period": "早自習", "time": "07:30-08:00", "raw": "英文聽力", "subjectId": "english", "pocketEligible": false },
+        { "period": "第一節", "time": "08:00-08:45", "raw": "歷史", "subjectId": "history", "pocketEligible": true },
+        { "period": "第二節", "time": "08:55-09:40", "raw": "視覺藝術", "subjectId": null, "pocketEligible": false },
+        { "period": "第三節", "time": "09:50-10:35", "raw": "理化", "subjectId": "science", "pocketEligible": true },
+        { "period": "第四節", "time": "10:45-11:30", "raw": "國文", "subjectId": "chinese", "pocketEligible": true },
+        { "period": "第五節", "time": "13:30-14:15", "raw": "本土語言", "subjectId": null, "pocketEligible": false },
+        { "period": "第六節", "time": "14:25-15:10", "raw": "健康", "subjectId": null, "pocketEligible": false },
+        { "period": "第七節", "time": "15:20-16:05", "raw": "數學", "subjectId": "math", "pocketEligible": false },
+        { "period": "第八節", "time": "16:15-17:00", "raw": "英檢", "subjectId": "english", "pocketEligible": true }
+      ]
+    },
+    "3": {
+      "weekday": "三",
+      "periods": [
+        { "period": "早自習", "time": "07:30-08:00", "raw": "晨間閱讀", "subjectId": null, "pocketEligible": false },
+        { "period": "第一節", "time": "08:00-08:45", "raw": "國文", "subjectId": "chinese", "pocketEligible": true },
+        { "period": "第二節", "time": "08:55-09:40", "raw": "班週會", "subjectId": null, "pocketEligible": false },
+        { "period": "第三節", "time": "09:50-10:35", "raw": "表演藝術", "subjectId": null, "pocketEligible": false },
+        { "period": "第四節", "time": "10:45-11:30", "raw": "體育", "subjectId": null, "pocketEligible": false },
+        { "period": "第五節", "time": "13:30-14:15", "raw": "英文", "subjectId": "english", "pocketEligible": true },
+        { "period": "第六節", "time": "14:25-15:10", "raw": "數學", "subjectId": "math", "pocketEligible": false },
+        { "period": "第七節", "time": "15:20-16:05", "raw": "生活科技", "subjectId": null, "pocketEligible": false },
+        { "period": "第八節", "time": "16:15-17:00", "raw": "理化", "subjectId": "science", "pocketEligible": true }
+      ]
+    },
+    "4": {
+      "weekday": "四",
+      "periods": [
+        { "period": "早自習", "time": "07:30-08:00", "raw": "英文聽力", "subjectId": "english", "pocketEligible": false },
+        { "period": "第一節", "time": "08:00-08:45", "raw": "空美", "subjectId": "english", "pocketEligible": true },
+        { "period": "第二節", "time": "08:55-09:40", "raw": "國文", "subjectId": "chinese", "pocketEligible": true },
+        { "period": "第三節", "time": "09:50-10:35", "raw": "輔導", "subjectId": null, "pocketEligible": false },
+        { "period": "第四節", "time": "10:45-11:30", "raw": "地理", "subjectId": "geography", "pocketEligible": true },
+        { "period": "第五節", "time": "13:30-14:15", "raw": "童軍", "subjectId": null, "pocketEligible": false },
+        { "period": "第六節", "time": "14:25-15:10", "raw": "數學", "subjectId": "math", "pocketEligible": false },
+        { "period": "第七節", "time": "15:20-16:05", "raw": "公民", "subjectId": "civics", "pocketEligible": true },
+        { "period": "第八節", "time": "16:15-17:00", "raw": "理化", "subjectId": "science", "pocketEligible": true }
+      ]
+    },
+    "5": {
+      "weekday": "五",
+      "periods": [
+        { "period": "早自習", "time": "07:30-08:00", "raw": "晨間閱讀", "subjectId": null, "pocketEligible": false },
+        { "period": "第一節", "time": "08:00-08:45", "raw": "國文", "subjectId": "chinese", "pocketEligible": true },
+        { "period": "第二節", "time": "08:55-09:40", "raw": "家政", "subjectId": null, "pocketEligible": false },
+        { "period": "第三節", "time": "09:50-10:35", "raw": "理化", "subjectId": "science", "pocketEligible": true },
+        { "period": "第四節", "time": "10:45-11:30", "raw": "音樂", "subjectId": null, "pocketEligible": false },
+        { "period": "第五節", "time": "13:30-14:15", "raw": "英文", "subjectId": "english", "pocketEligible": true },
+        { "period": "第六節", "time": "14:25-15:10", "raw": "社團", "subjectId": null, "pocketEligible": false },
+        { "period": "第七節", "time": "15:20-16:05", "raw": "數學", "subjectId": "math", "pocketEligible": false },
+        { "period": "第八節", "time": "16:15-17:00", "raw": "數學", "subjectId": "math", "pocketEligible": false }
+      ]
+    }
+  }
+}
