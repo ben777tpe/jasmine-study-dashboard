@@ -194,15 +194,24 @@ export function buildUploadDropdownCatalog(data) {
     label: `練習卷 ${ex.id}｜${ex.title}`
   }));
 
-  return { todayItems, upcomingItems, examItems };
+  const pocketItems = (data.pocketQuizzes?.sheets || []).map(s => ({
+    key: `pocket:${s.id}`,
+    group: 'pocket',
+    subjectId: s.subjectId,
+    type: 'exam',
+    target: `${s.id} ${s.title}`,
+    label: `${s.date.slice(5).replace('-', '/')} ${s.subject}｜${s.title.replace(/^週[一二三四五]第\d+節・/, '')}`
+  }));
+
+  return { todayItems, upcomingItems, examItems, pocketItems };
 }
 
 export function renderUploadModal(data, state) {
   if (!state.uploadModalOpen) return '';
   const cfg = getGhConfig();
   const ready = Boolean(cfg.token && cfg.owner && cfg.repo);
-  const { todayItems, upcomingItems, examItems } = buildUploadDropdownCatalog(data);
-  const allCatalog = [...todayItems, ...upcomingItems, ...examItems];
+  const { todayItems, upcomingItems, examItems, pocketItems } = buildUploadDropdownCatalog(data);
+  const allCatalog = [...todayItems, ...pocketItems, ...upcomingItems, ...examItems];
 
   const selectedKey = state.uploadPreset.quickKey || '__custom__';
   const isCustom = selectedKey === '__custom__';
@@ -243,6 +252,18 @@ export function renderUploadModal(data, state) {
                 todayItems.length
                   ? `<optgroup label="📍 今日課表項目">
                       ${todayItems
+                        .map(
+                          it =>
+                            `<option value="${escapeHtml(it.key)}" ${it.key === selectedKey ? 'selected' : ''}>${escapeHtml(it.label)}</option>`
+                        )
+                        .join('')}
+                    </optgroup>`
+                  : ''
+              }
+              ${
+                pocketItems.length
+                  ? `<optgroup label="課堂隨身挑戰單">
+                      ${pocketItems
                         .map(
                           it =>
                             `<option value="${escapeHtml(it.key)}" ${it.key === selectedKey ? 'selected' : ''}>${escapeHtml(it.label)}</option>`

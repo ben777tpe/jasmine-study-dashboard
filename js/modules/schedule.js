@@ -412,6 +412,58 @@ export function renderScheduleModule(data, state) {
     `
     : '';
 
+  // Pocket quizzes for selectedDate (from data/pocket_quizzes/index.json)
+  const dayPockets = (data.pocketQuizzes?.sheets || []).filter(s => s.date === selectedDate);
+  const pocketSectionHtml = dayPockets.length
+    ? `
+      <section class="techo-card" aria-label="課堂隨身挑戰單">
+        <div class="techo-card-head">
+          <div class="techo-card-title">課堂隨身挑戰單（${escapeHtml(selShort)} 共 ${dayPockets.length} 張）</div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}&key=1" target="_blank" rel="noopener">
+              詳解檢視
+            </a>
+            <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}" target="_blank" rel="noopener">
+              ${ICONS.printer} 列印全部 ${dayPockets.length} 張
+            </a>
+          </div>
+        </div>
+        <div class="pocket-grid">
+          ${dayPockets
+            .map(s => {
+              const isPocketDone =
+                s.status === 'verified' ||
+                allMergedSubs.some(u => String(u.target || '').includes(s.id));
+              const mlClass = getMildlinerClass(s.subjectId);
+              return `
+                <div class="pocket-card ${isPocketDone ? 'is-done' : ''}">
+                  <div class="pocket-card-top">
+                    <span class="techo-ml-tag ${mlClass}">${escapeHtml(s.subject)}</span>
+                    <span class="pocket-period mono">${escapeHtml(s.period || '')}</span>
+                  </div>
+                  <div class="pocket-title">${escapeHtml(s.title.replace(/^週[一二三四五]第\d+節・/, ''))}</div>
+                  <div class="pocket-actions">
+                    <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}&id=${escapeHtml(s.id)}" target="_blank" rel="noopener">
+                      ${ICONS.printer} 列印
+                    </a>
+                    ${
+                      isPocketDone
+                        ? statusBadgeHtml('verified')
+                        : `<button type="button" class="btn btn-subtle btn-sm"
+                            data-upload-preset="${escapeHtml(s.subjectId)}|exam|${escapeHtml(s.id)} ${escapeHtml(s.title)}">
+                            ${ICONS.camera} 上傳作答
+                          </button>`
+                    }
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </section>
+    `
+    : '';
+
   return `
     <div class="module-stack">
       ${scoreStripHtml}
@@ -439,6 +491,7 @@ export function renderScheduleModule(data, state) {
         <div class="techo-task-list">${selectedDayRowsHtml}${pastLogsHtml}</div>
       </section>
 
+      ${pocketSectionHtml}
       ${prevReviewSectionHtml}
       ${extraUploadsHtml}
     </div>

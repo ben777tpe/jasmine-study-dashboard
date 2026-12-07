@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jasmine 課堂隨身挑戰單（一科一頁 A4 版）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #111111;
+      --ink-sec: #2B2B2B;
+      --ink-muted: #555555;
+      --paper: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 6mm 8.5mm;
+    }
+
+    body {
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #E2E2E0;
+      color: var(--ink);
+      line-height: 1.38;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tone-hatch {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #FFFFFF 0px,
+        #FFFFFF 2.8px,
+        #111111 2.8px,
+        #111111 3.9px
+      );
+    }
+
+    /* Screen Toolbar */
+    .screen-bar {
+      max-width: 210mm;
+      margin: 14px auto 12px;
+      background: #FFFFFF;
+      border: 1.6px solid #111111;
+      padding: 10px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 3px 3px 0 #111111;
+    }
+
+    .bar-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bar-btn {
+      appearance: none;
+      border: 1.5px solid #111111;
+      background: #FFFFFF;
+      color: #111111;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .bar-btn.primary {
+      background: #111111;
+      color: #FFFFFF;
+    }
+
+    .bar-select {
+      border: 1.5px solid #111111;
+      padding: 5px 9px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 700;
+      background: #FFFFFF;
+      color: #111111;
+    }
+
+    /* Single A4 Sheet per Subject */
+    .pocket-sheet {
+      width: 210mm;
+      height: 296mm;
+      margin: 0 auto 24px;
+      background-color: #FFFFFF;
+      background-image: radial-gradient(rgba(17, 17, 17, 0.18) 0.65px, transparent 0.65px);
+      background-size: 5mm 5mm;
+      border: 1.8px solid #111111;
+      padding: 6.5mm 8.5mm 5.5mm;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      overflow: hidden;
+    }
+
+    .sheet-top {
+      display: flex;
+      flex-direction: column;
+      gap: 5.5px;
+    }
+
+    .sheet-header {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 5.5px;
+      border-bottom: 2px solid #111111;
+    }
+
+    .head-left {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .kicker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2.5px;
+    }
+
+    .badge-dark {
+      background: #111111;
+      color: #FFFFFF;
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 1.5px 6px;
+    }
+
+    .badge-outline {
+      border: 1.3px solid #111111;
+      background: #FFFFFF;
+      color: #111111;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 6px;
+    }
+
+    .sheet-title {
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+      font-size: 17.5px;
+      font-weight: 900;
+      line-height: 1.22;
+      color: #111111;
+    }
+
+    .sheet-sub {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-sec);
+      margin-top: 2px;
+    }
+
+    .score-box {
+      border: 1.6px solid #111111;
+      background: #FFFFFF;
+      min-width: 146px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+
+    .score-box-head {
+      font-size: 9.5px;
+      font-weight: 800;
+      text-align: center;
+      padding: 2px 6px;
+      border-bottom: 1px solid #111111;
+      background: #F4F4F2;
+    }
+
+    .score-box-body {
+      padding: 4px 8px;
+      font-size: 11.5px;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rule-banner {
+      border: 1.4px solid #111111;
+      background: #FFFFFF;
+      padding: 4.5px 8px;
+      font-size: 10.4px;
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rule-line strong {
+      font-weight: 900;
+    }
+
+    /* Questions Container */
+    .q-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+      justify-content: space-around;
+    }
+
+    .passage-box {
+      border: 1.3px solid #111111;
+      background: #FAFAFA;
+      padding: 5px 8px;
+      font-size: 10.4px;
+      line-height: 1.36;
+      white-space: pre-line;
+      margin-bottom: 3px;
+    }
+
+    .q-item {
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1px dashed #CCCCCC;
+      padding-bottom: 4.5px;
+    }
+
+    .q-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .q-stem-row {
+      display: flex;
+      align-items: baseline;
+      gap: 5px;
+      font-size: 11.3px;
+      font-weight: 600;
+      color: #111111;
+    }
+
+    .ans-slot {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      font-size: 12px;
+      flex-shrink: 0;
+      letter-spacing: 0.02em;
+    }
+
+    .q-tag {
+      display: inline-block;
+      font-size: 9.5px;
+      font-weight: 800;
+      border: 1px solid #111111;
+      padding: 0 4px;
+      margin-right: 4px;
+      background: #F4F4F2;
+      vertical-align: 0.5px;
+    }
+
+    .opts-grid {
+      margin-top: 3px;
+      padding-left: 42px;
+      display: grid;
+      gap: 2.5px 10px;
+      font-size: 10.9px;
+      font-weight: 500;
+    }
+
+    .opts-cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .opts-cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .opts-cols-1 {
+      grid-template-columns: 1fr;
+      gap: 1.5px;
+    }
+
+    .q-with-fig {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .q-with-fig-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-fig-img {
+      width: 196px;
+      height: auto;
+      flex-shrink: 0;
+      display: block;
+    }
+
+    .ans-key-hint {
+      margin-top: 3px;
+      margin-left: 42px;
+      padding: 3px 7px;
+      background: #FFF9DB;
+      border-left: 3px solid #111111;
+      font-size: 10px;
+      color: #111111;
+    }
+
+    /* Micro Written Box */
+    .micro-box {
+      border: 1.5px solid #111111;
+      background: #FFFFFF;
+      padding: 5px 8px 6px;
+    }
+
+    .micro-title {
+      font-size: 10.5px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .micro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5px 14px;
+      font-size: 10.8px;
+      font-weight: 700;
+    }
+
+    .micro-grid.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .micro-item {
+      display: flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    .micro-line {
+      flex: 1;
+      border-bottom: 1.2px solid #111111;
+      min-height: 16px;
+      padding-left: 4px;
+      font-weight: 800;
+    }
+
+    .sheet-footer {
+      border-top: 1.5px solid #111111;
+      padding-top: 3.5px;
+      font-size: 9.8px;
+      font-weight: 700;
+      color: var(--ink-sec);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    @media print {
+      body {
+        background: #FFFFFF;
+      }
+      .screen-bar {
+        display: none !important;
+      }
+      .ans-key-hint,
+      .teacher-only {
+        display: none !important;
+      }
+      .pocket-sheet {
+        width: 100%;
+        height: 284mm;
+        margin: 0;
+        padding: 3mm 3.5mm 2.5mm;
+        box-shadow: none;
+        border: 1.6px solid #111111;
+        break-after: page;
+        page-break-after: always;
+      }
+      .pocket-sheet:last-child {
+        break-after: auto;
+        page-break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="screen-bar">
+    <div class="bar-group">
+      <a class="bar-btn" href="./index.html">← 返回學習主控台</a>
+      <label for="selDate" style="font-size:13px;font-weight:800;">日期：</label>
+      <select id="selDate" class="bar-select"></select>
+      <label for="selSheet" style="font-size:13px;font-weight:800;">課堂單：</label>
+      <select id="selSheet" class="bar-select"></select>
+    </div>
+    <div class="bar-group">
+      <button type="button" id="btnToggleKey" class="bar-btn">👁️ 螢幕預覽解答（列印自動隱藏）</button>
+      <button type="button" id="btnPrint" class="bar-btn primary">🖨️ 列印 A4 課堂隨身單</button>
+    </div>
+  </div>
+
+  <main id="sheetsRoot"></main>
+
+  <script type="module" src="./js/print-pocket.js"></script>
+</body>
+</html>

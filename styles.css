@@ -3662,3 +3662,58 @@ body.techo-theme .techo-tabs .module-tab .tab-count {
     overflow-x: auto;
   }
 }
+
+
+/* v12.2 — Pocket Challenge Cards on Daily Schedule */
+.pocket-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  padding: 18px 22px 20px;
+}
+
+.pocket-card {
+  background: #FCFBF8;
+  border: 1.5px solid #222824;
+  border-radius: 10px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pocket-card.is-done {
+  background: #EFF7EF;
+  border-color: #3B6B44;
+}
+
+.pocket-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pocket-period {
+  font-size: 13px;
+  font-weight: 700;
+  color: #5C665E;
+}
+
+.pocket-title {
+  font-size: 16.5px;
+  font-weight: 800;
+  color: #181E1A;
+  line-height: 1.45;
+}
+
+.pocket-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #D5CFC4;
+}

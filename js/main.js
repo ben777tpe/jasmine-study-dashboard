@@ -10,7 +10,7 @@ import {
   daysBetween,
   showToast
 } from './utils.js?v=12.1';
-import { renderScheduleModule } from './modules/schedule.js?v=12.1';
+import { renderScheduleModule } from './modules/schedule.js?v=12.2';
 import { renderQuizPrepModule } from './modules/quiz-prep.js?v=12.1';
 import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.4';
 import { renderSubjectsModule } from './modules/subjects.js?v=11.1';
@@ -20,7 +20,7 @@ import {
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=11.2';
+} from './modules/upload.js?v=12.2';
 
 const VALID_MODULES = ['schedule', 'quiz', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
@@ -121,20 +121,24 @@ async function fetchLiveTodaySubmissions(existingSubs = []) {
 }
 
 async function fetchModuleSet(baseUrl, bust) {
-  const [metaRes, schedRes, stratRes, weakRes, subjRes] = await Promise.all([
+  const [metaRes, schedRes, stratRes, weakRes, subjRes, pocketRes, ttRes] = await Promise.all([
     fetch(`${baseUrl}/data/meta.json?t=${bust}`, { cache: 'no-store' }),
     fetch(`${baseUrl}/data/schedule.json?t=${bust}`, { cache: 'no-store' }),
     fetch(`${baseUrl}/data/strategy.json?t=${bust}`, { cache: 'no-store' }),
     fetch(`${baseUrl}/data/weaknesses.json?t=${bust}`, { cache: 'no-store' }),
-    fetch(`${baseUrl}/data/subjects.json?t=${bust}`, { cache: 'no-store' })
+    fetch(`${baseUrl}/data/subjects.json?t=${bust}`, { cache: 'no-store' }),
+    fetch(`${baseUrl}/data/pocket_quizzes/index.json?t=${bust}`, { cache: 'no-store' }).catch(() => null),
+    fetch(`${baseUrl}/data/timetable.json?t=${bust}`, { cache: 'no-store' }).catch(() => null)
   ]);
   if (!(metaRes.ok && schedRes.ok && stratRes.ok && weakRes.ok && subjRes.ok)) return null;
-  const [meta, sched, strategy, weakData, subjBundle] = await Promise.all([
+  const [meta, sched, strategy, weakData, subjBundle, pocketQuizzes, timetable] = await Promise.all([
     metaRes.json(),
     schedRes.json(),
     stratRes.json(),
     weakRes.json(),
-    subjRes.json()
+    subjRes.json(),
+    pocketRes && pocketRes.ok ? pocketRes.json().catch(() => null) : Promise.resolve(null),
+    ttRes && ttRes.ok ? ttRes.json().catch(() => null) : Promise.resolve(null)
   ]);
   const weakPayload = Array.isArray(weakData)
     ? { weeklyReport: null, rootPatterns: [], weaknesses: weakData }
@@ -155,7 +159,9 @@ async function fetchModuleSet(baseUrl, bust) {
     subjects: subjBundle.subjects || [],
     units: subjBundle.units || [],
     practiceExams: subjBundle.practiceExams || [],
-    submissions: subjBundle.submissions || []
+    submissions: subjBundle.submissions || [],
+    pocketQuizzes,
+    timetable
   };
 }
 
@@ -234,14 +240,18 @@ function startLiveGradingWatch(subId) {
 }
 
 function openUploadModal(subjectId = 'science', type = 'homework', target = '') {
-  const { todayItems, upcomingItems, examItems } = buildUploadDropdownCatalog(data);
-  const allCatalog = [...todayItems, ...upcomingItems, ...examItems];
+  const { todayItems, upcomingItems, examItems, pocketItems = [] } = buildUploadDropdownCatalog(data);
+  const allCatalog = [...todayItems, ...pocketItems, ...upcomingItems, ...examItems];
 
   let quickKey = '__custom__';
   if (target) {
     const idPrefix = target.split(/\s+/)[0];
     const found = allCatalog.find(
-      it => it.key === `task:${idPrefix}` || it.key === `exam:${idPrefix}` || it.target === target
+      it =>
+        it.key === `task:${idPrefix}` ||
+        it.key === `pocket:${idPrefix}` ||
+        it.key === `exam:${idPrefix}` ||
+        it.target === target
     );
     if (found) quickKey = found.key;
   } else {
@@ -266,6 +276,13 @@ function renderChangelogModal() {
           <button type="button" class="btn btn-subtle btn-sm" id="btnCloseChangelog">關閉</button>
         </div>
         <div class="changelog-list">
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v12.2</span> 2026/12/08 — 整合「課堂隨身挑戰單」與 8 張全科弱點 SVG 圖解</div>
+            <ul>
+              <li><strong>課堂隨身挑戰單整合</strong>：「每日課表」自動讀取 <code>data/pocket_quizzes/</code> 與學校課表節次，當天有隨身挑戰單時直接顯示分科卡片，支援單張／全套 A4 黑白網點列印與詳解版切換。</li>
+              <li><strong>上傳彈窗連動</strong>：上傳作答選單新增「課堂隨身挑戰單」清單，寫完拍照即可直接對號歸檔與批改。</li>
+            </ul>
+          </div>
           <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v12.1</span> 2026/12/08 — 動態全寬大螢幕適配、移除貼紙與綠色按鈕、全寬大字日曆與圓環週考備戰</div>
             <ul>
@@ -389,7 +406,7 @@ function render() {
             <span>目標：班排前 5（加權約 90 分）</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.1 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.2 改版說明</button>
           </div>
         </div>
         <div class="header-actions">
