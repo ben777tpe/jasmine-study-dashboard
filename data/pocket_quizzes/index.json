@@ -1,6 +1,6 @@
 {
-  "availableDates": ["2026-12-08"],
-  "latestDate": "2026-12-08",
+  "availableDates": ["2026-12-08", "2026-12-09"],
+  "latestDate": "2026-12-09",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -10,7 +10,7 @@
       "subjectId": "history",
       "subject": "歷史",
       "title": "週二第1節・歷史隨身單：晚清開港條約與長文史料挑戰（8題＋手寫）",
-      "status": "pending"
+      "status": "retry"
     },
     {
       "id": "PK-1208-SCI",
@@ -20,7 +20,7 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週二第3節・理化隨身單：溫標複測、比熱T-t圖與熱散失計算（8題＋列式）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1208-CHI",
@@ -30,7 +30,7 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週二第4節・國文隨身單：愛蓮說句型、世說主語與易錯字音（8題＋注釋）",
-      "status": "pending"
+      "status": "retry"
     },
     {
       "id": "PK-1208-ENG",
@@ -40,6 +40,46 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週二第8節・英檢隨身單：B3U5花費動詞、四句挑錯與閱測（8題＋拼字）",
+      "status": "verified"
+    },
+    {
+      "id": "PK-1209-CHI",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週三第1節・國文隨身單：愛蓮說注釋句型與昨日三錯題複測（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1209-ENG",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "period": "第五節（13:30–14:15）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週三第5節・英語隨身單：B3U5對話片語、四大花費動詞與4大錯題快篩（8題＋拼字）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1209-MAT",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "period": "第六節（14:25–15:10）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週三第6節・數學隨身單：4-1因式分解防漏根三鐵律與讀題特訓（8題＋列式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1209-SCI",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週三第8節・理化隨身單：5-2熱流方向、純水T-t圖、三行算式與顯微鏡熱身（8題＋列式）",
       "status": "pending"
     }
   ]
