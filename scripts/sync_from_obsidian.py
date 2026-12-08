@@ -364,6 +364,7 @@ def parse_weaknesses_module(sec_text: str, existing_weaks: list[dict], warnings:
         )
 
         raw_diag = r.get("圖解", "").strip()
+        raw_diag = re.sub(r"^!?\[\[|\]\]$", "", raw_diag).strip()
         if raw_diag in ("-", "無", "none", "NONE"):
             diagram_path = ""
         elif raw_diag:
@@ -677,6 +678,21 @@ def main() -> None:
         new_data["practiceExams"] = exams
         new_data["subjects"] = subjs
         new_data["units"] = units
+
+    # Sync native Obsidian SVGs (圖解SVG/*.svg -> assets/diagrams/*.svg) with de-identification
+    obsidian_svg_dir = master_md_path.parent / "圖解SVG"
+    if obsidian_svg_dir.exists():
+        dest_svg_dir = repo_dir / "assets" / "diagrams"
+        dest_svg_dir.mkdir(parents=True, exist_ok=True)
+        for svg_fp in sorted(obsidian_svg_dir.glob("*.svg")):
+            try:
+                raw_svg = svg_fp.read_text(encoding="utf-8")
+                cleaned_svg = clean_text(raw_svg, warnings, f"svg.{svg_fp.name}")
+                out_fp = dest_svg_dir / svg_fp.name
+                if not out_fp.exists() or out_fp.read_text(encoding="utf-8") != cleaned_svg:
+                    out_fp.write_text(cleaned_svg, encoding="utf-8")
+            except Exception as exc:
+                warnings.append(f"無法同步 SVG {svg_fp.name}: {exc}")
 
     # Read-only scan for any newer contact books in Ben_Vault
     vault_root = master_md_path.parents[2] if len(master_md_path.parents) >= 3 else master_md_path.parent

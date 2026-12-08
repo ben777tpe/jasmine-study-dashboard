@@ -6,12 +6,44 @@ function escapeHtml(str) {
     .replace(/"/g, '&quot;');
 }
 
+// 7-Day Contact-Book Rotating Theme Palette (EPSON Color InkTank Friendly!)
+const DAY_THEMES = {
+  1: { name: '週一・櫻霧珊瑚粉', en: 'MON', main: '#C84B5A', soft: '#FFF6F7', tint: '#FDE3E7', border: '#EBB6BE' },
+  2: { name: '週二・抹茶森綠', en: 'TUE', main: '#1D634C', soft: '#F2F9F6', tint: '#DCF0E8', border: '#A8D5C4' },
+  3: { name: '週三・晴空海藍', en: 'WED', main: '#1E5B88', soft: '#F2F8FC', tint: '#DCECF8', border: '#A9CBE6' },
+  4: { name: '週四・暖陽琥珀橘', en: 'THU', main: '#B86B14', soft: '#FFF9F0', tint: '#FDEBD0', border: '#EBC896' },
+  5: { name: '週五・薰衣草紫', en: 'FRI', main: '#5B3E96', soft: '#F7F4FC', tint: '#EAE2FA', border: '#C7B6E8' },
+  6: { name: '週六・湖水青瓷', en: 'SAT', main: '#186A6B', soft: '#F1FAFA', tint: '#D7F0F0', border: '#A3D7D7' },
+  0: { name: '週日・莓果玫瑰', en: 'SUN', main: '#9A3B5E', soft: '#FDF4F7', tint: '#F7DFE7', border: '#E0AFC0' }
+};
+
+// Subject Accent Colors (Matches Dashboard 7-Subject Palette)
+const SUBJECT_THEMES = {
+  history: { main: '#8C4A27', soft: '#FAF1EB' },
+  science: { main: '#1D634C', soft: '#EAF4F0' },
+  chinese: { main: '#B8432E', soft: '#FCEEEB' },
+  english: { main: '#1E5B88', soft: '#EBF3F9' },
+  math: { main: '#2C4C9E', soft: '#EEF2FB' },
+  geography: { main: '#186A6B', soft: '#E9F5F5' },
+  civics: { main: '#5B3E96', soft: '#F3EFFB' }
+};
+
 const params = new URLSearchParams(window.location.search);
 let currentDate = params.get('date') || '';
 let filterSheetId = params.get('id') || 'ALL';
 let showAnswerKey = params.get('key') === '1';
+let themeOverride = params.get('theme') || 'auto';
 let indexData = null;
 let bundleData = null;
+
+function getDayTheme(dateStr) {
+  if (themeOverride !== 'auto' && DAY_THEMES[themeOverride]) {
+    return DAY_THEMES[themeOverride];
+  }
+  const [y, m, d] = String(dateStr || '2026-12-08').split('-').map(Number);
+  const dow = new Date(y, (m || 1) - 1, d || 1).getDay();
+  return DAY_THEMES[dow] || DAY_THEMES[2];
+}
 
 function pickOptionGridClass(options) {
   const maxLen = Math.max(...(options || []).map(o => String(o).length), 0);
@@ -22,6 +54,18 @@ function pickOptionGridClass(options) {
 
 function renderSheet(sheet) {
   const qCount = (sheet.questions || []).length;
+  const dayTheme = getDayTheme(sheet.date);
+  const subjTheme = SUBJECT_THEMES[sheet.subjectId] || { main: dayTheme.main, soft: dayTheme.soft };
+
+  const styleVars = [
+    `--day-main:${dayTheme.main}`,
+    `--day-soft:${dayTheme.soft}`,
+    `--day-tint:${dayTheme.tint}`,
+    `--day-border:${dayTheme.border}`,
+    `--subj-main:${subjTheme.main}`,
+    `--subj-soft:${subjTheme.soft}`
+  ].join(';');
+
   const questionsHtml = (sheet.questions || [])
     .map(q => {
       const gridCls = pickOptionGridClass(q.options);
@@ -88,42 +132,52 @@ function renderSheet(sheet) {
   }
 
   return `
-    <section class="pocket-sheet" data-sheet-id="${escapeHtml(sheet.id)}">
-      <div class="sheet-top">
-        <header class="sheet-header">
-          <div class="head-left">
-            <div class="kicker-row">
-              <span class="badge-dark mono">CLASSROOM POCKET · ${escapeHtml(sheet.id)}</span>
-              <span class="badge-outline">${escapeHtml(sheet.date)}（週${escapeHtml(sheet.weekday)}）${escapeHtml(sheet.period)}｜${escapeHtml(sheet.classLabel)}</span>
-            </div>
-            <h1 class="sheet-title">【${escapeHtml(sheet.subject)} ${escapeHtml(sheet.unitCode)}】${escapeHtml(sheet.title)}</h1>
-            <div class="sheet-sub">🎯 目標：${escapeHtml(sheet.quizTarget || '')}</div>
-          </div>
-          <div class="score-box">
-            <div class="score-box-head mono">CHECK &amp; SCORE</div>
-            <div class="score-box-body">
-              <div>□ 已圈題幹證據字</div>
-              <div>得分：＿＿＿ / ${qCount} 題</div>
-            </div>
-          </div>
-        </header>
-
-        <div class="rule-banner">
-          <div class="rule-line"><strong>★ 課堂動筆規矩：</strong>${escapeHtml(sheet.ruleBanner || '')}</div>
-          <div class="rule-line"><strong>★ 回家抵扣獎勵：</strong>${escapeHtml(sheet.deductionRule || '')}</div>
+    <section class="pocket-sheet" style="${styleVars}" data-sheet-id="${escapeHtml(sheet.id)}">
+      <div class="day-ribbon">
+        <span>🎨 JASMINE DAILY POCKET QUIZ · ${escapeHtml(sheet.date)}（${escapeHtml(dayTheme.name)}）</span>
+        <div class="day-ribbon-right">
+          <span class="ribbon-pill mono">${escapeHtml(sheet.id)}</span>
+          <span class="ribbon-pill">${escapeHtml(sheet.classLabel)}</span>
         </div>
       </div>
 
-      <div class="q-list">
-        ${questionsHtml}
+      <div class="sheet-inner">
+        <div class="sheet-top">
+          <header class="sheet-header">
+            <div class="head-left">
+              <div class="kicker-row">
+                <span class="badge-subj">${escapeHtml(sheet.subject)} · ${escapeHtml(sheet.unitCode)}</span>
+                <span class="badge-period">${escapeHtml(sheet.period)}</span>
+              </div>
+              <h1 class="sheet-title">${escapeHtml(sheet.title)}</h1>
+              <div class="sheet-sub">🎯 ${escapeHtml(sheet.quizTarget || '')}</div>
+            </div>
+            <div class="score-box">
+              <div class="score-box-head mono">CHECK &amp; SCORE</div>
+              <div class="score-box-body">
+                <div>□ 已圈題幹證據字</div>
+                <div>得分：＿＿＿ / ${qCount} 題</div>
+              </div>
+            </div>
+          </header>
+
+          <div class="rule-banner">
+            <div class="rule-line"><strong>★ 課堂動筆規矩：</strong>${escapeHtml(sheet.ruleBanner || '')}</div>
+            <div class="rule-line"><strong>★ 回家抵扣獎勵：</strong>${escapeHtml(sheet.deductionRule || '')}</div>
+          </div>
+        </div>
+
+        <div class="q-list">
+          ${questionsHtml}
+        </div>
+
+        ${microHtml}
+
+        <footer class="sheet-footer">
+          <span>Jasmine 課堂隨身挑戰單 · 一堂課一張 A4（寫完老師課堂指定內容後再拿出來寫）</span>
+          <span class="footer-id-pill mono">回家拍照上傳選：${escapeHtml(sheet.id)}</span>
+        </footer>
       </div>
-
-      ${microHtml}
-
-      <footer class="sheet-footer">
-        <span>Jasmine 課堂隨身挑戰單 · 一堂課一張 A4（寫完老師課堂指定內容後再拿出來寫）</span>
-        <span class="mono">回家拍照上傳選單號：<strong>${escapeHtml(sheet.id)}</strong></span>
-      </footer>
     </section>
   `;
 }
@@ -147,11 +201,7 @@ async function loadBundle(dateStr) {
   const res = await fetch(`./data/pocket_quizzes/${encodeURIComponent(dateStr)}.json?t=${bust}`, {
     cache: 'no-store'
   });
-  if (!res.ok) {
-    bundleData = null;
-  } else {
-    bundleData = await res.json();
-  }
+  bundleData = res.ok ? await res.json() : null;
 
   const selSheet = document.getElementById('selSheet');
   if (bundleData && Array.isArray(bundleData.sheets)) {
@@ -193,12 +243,21 @@ async function init() {
     renderAll();
   });
 
+  const selTheme = document.getElementById('selTheme');
+  if (selTheme) {
+    selTheme.value = themeOverride;
+    selTheme.addEventListener('change', e => {
+      themeOverride = e.target.value;
+      renderAll();
+    });
+  }
+
   const btnToggleKey = document.getElementById('btnToggleKey');
   btnToggleKey.addEventListener('click', () => {
     showAnswerKey = !showAnswerKey;
     btnToggleKey.textContent = showAnswerKey
       ? '🙈 隱藏解答（回到學生版）'
-      : '👁️ 螢幕預覽解答（列印自動隱藏）';
+      : '👁️ 螢幕預覽解答';
     renderAll();
   });
 

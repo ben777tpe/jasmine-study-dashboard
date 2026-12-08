@@ -3,16 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jasmine 課堂隨身挑戰單（一科一頁 A4 版）</title>
+  <title>Jasmine 課堂隨身挑戰單（每日換色手帳 A4 版）</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #111111;
-      --ink-sec: #2B2B2B;
-      --ink-muted: #555555;
+      --ink: #1C242B;
+      --ink-sec: #3C4854;
+      --ink-muted: #647280;
       --paper: #FFFFFF;
+      --day-main: #1D634C;
+      --day-soft: #F2F9F6;
+      --day-tint: #DCF0E8;
+      --day-border: #A8D5C4;
+      --subj-main: #1D634C;
+      --subj-soft: #EAF4F0;
     }
 
     * {
@@ -28,9 +34,9 @@
 
     body {
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background: #E2E2E0;
+      background: #E8E6E1;
       color: var(--ink);
-      line-height: 1.38;
+      line-height: 1.4;
       -webkit-print-color-adjust: exact;
       print-color-adjust: exact;
     }
@@ -40,29 +46,20 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .tone-hatch {
-      background-image: repeating-linear-gradient(
-        -45deg,
-        #FFFFFF 0px,
-        #FFFFFF 2.8px,
-        #111111 2.8px,
-        #111111 3.9px
-      );
-    }
-
     /* Screen Toolbar */
     .screen-bar {
       max-width: 210mm;
       margin: 14px auto 12px;
       background: #FFFFFF;
-      border: 1.6px solid #111111;
+      border: 1.6px solid #222B34;
+      border-radius: 10px;
       padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      box-shadow: 3px 3px 0 #111111;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
     }
 
     .bar-group {
@@ -74,9 +71,10 @@
 
     .bar-btn {
       appearance: none;
-      border: 1.5px solid #111111;
+      border: 1.4px solid #222B34;
+      border-radius: 7px;
       background: #FFFFFF;
-      color: #111111;
+      color: #1C242B;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
@@ -89,36 +87,73 @@
     }
 
     .bar-btn.primary {
-      background: #111111;
+      background: #1D634C;
+      border-color: #1D634C;
       color: #FFFFFF;
     }
 
     .bar-select {
-      border: 1.5px solid #111111;
+      border: 1.4px solid #222B34;
+      border-radius: 7px;
       padding: 5px 9px;
       font-family: inherit;
       font-size: 13.5px;
       font-weight: 700;
       background: #FFFFFF;
-      color: #111111;
+      color: #1C242B;
     }
 
-    /* Single A4 Sheet per Subject */
+    /* Single A4 Sheet per Subject — Contact-Book Daily Color Theme */
     .pocket-sheet {
       width: 210mm;
       height: 296mm;
       margin: 0 auto 24px;
       background-color: #FFFFFF;
-      background-image: radial-gradient(rgba(17, 17, 17, 0.18) 0.65px, transparent 0.65px);
-      background-size: 5mm 5mm;
-      border: 1.8px solid #111111;
-      padding: 6.5mm 8.5mm 5.5mm;
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+      background-image: radial-gradient(var(--day-border) 0.75px, transparent 0.75px);
+      background-size: 5.5mm 5.5mm;
+      border: 2px solid var(--day-main);
+      border-radius: 10px;
+      padding: 0;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Colored Top Ribbon (Rotates by Day of Week!) */
+    .day-ribbon {
+      background: var(--day-main);
+      color: #FFFFFF;
+      padding: 5px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .day-ribbon-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ribbon-pill {
+      background: rgba(255, 255, 255, 0.22);
+      padding: 1px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+    }
+
+    .sheet-inner {
+      flex: 1;
+      padding: 5.5mm 8mm 4.5mm;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
-      overflow: hidden;
     }
 
     .sheet-top {
@@ -128,12 +163,15 @@
     }
 
     .sheet-header {
+      background: #FFFFFF;
+      border: 1.5px solid var(--day-border);
+      border-left: 5px solid var(--subj-main);
+      border-radius: 8px;
+      padding: 6.5px 10px;
       display: flex;
       align-items: stretch;
       justify-content: space-between;
       gap: 10px;
-      padding-bottom: 5.5px;
-      border-bottom: 2px solid #111111;
     }
 
     .head-left {
@@ -146,49 +184,52 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      margin-bottom: 2.5px;
+      margin-bottom: 3px;
     }
 
-    .badge-dark {
-      background: #111111;
+    .badge-subj {
+      background: var(--subj-main);
       color: #FFFFFF;
-      font-size: 9.5px;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      padding: 1.5px 6px;
-    }
-
-    .badge-outline {
-      border: 1.3px solid #111111;
-      background: #FFFFFF;
-      color: #111111;
       font-size: 10px;
       font-weight: 800;
-      padding: 1px 6px;
+      padding: 1.5px 8px;
+      border-radius: 999px;
+    }
+
+    .badge-period {
+      background: var(--day-soft);
+      border: 1px solid var(--day-border);
+      color: var(--day-main);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 999px;
     }
 
     .sheet-title {
       font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
-      font-size: 17.5px;
+      font-size: 16.8px;
       font-weight: 900;
-      line-height: 1.22;
-      color: #111111;
+      line-height: 1.24;
+      color: var(--ink);
     }
 
     .sheet-sub {
-      font-size: 10.5px;
+      font-size: 10.3px;
       font-weight: 700;
       color: var(--ink-sec);
       margin-top: 2px;
     }
 
     .score-box {
-      border: 1.6px solid #111111;
-      background: #FFFFFF;
+      border: 1.5px solid var(--day-main);
+      border-radius: 8px;
+      background: var(--day-soft);
       min-width: 146px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      overflow: hidden;
       flex-shrink: 0;
     }
 
@@ -196,26 +237,29 @@
       font-size: 9.5px;
       font-weight: 800;
       text-align: center;
-      padding: 2px 6px;
-      border-bottom: 1px solid #111111;
-      background: #F4F4F2;
+      padding: 2.5px 6px;
+      background: var(--day-tint);
+      color: var(--day-main);
+      border-bottom: 1px solid var(--day-border);
     }
 
     .score-box-body {
-      padding: 4px 8px;
-      font-size: 11.5px;
+      padding: 4.5px 8px;
+      font-size: 11px;
       font-weight: 800;
+      color: var(--ink);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 2.5px;
     }
 
     .rule-banner {
-      border: 1.4px solid #111111;
-      background: #FFFFFF;
-      padding: 4.5px 8px;
-      font-size: 10.4px;
-      line-height: 1.35;
+      border: 1.3px solid var(--day-border);
+      border-radius: 7px;
+      background: var(--day-soft);
+      padding: 4.5px 9px;
+      font-size: 10.3px;
+      line-height: 1.36;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -223,31 +267,34 @@
 
     .rule-line strong {
       font-weight: 900;
+      color: var(--day-main);
     }
 
     /* Questions Container */
     .q-list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 5.5px;
       flex: 1;
       justify-content: space-around;
     }
 
     .passage-box {
-      border: 1.3px solid #111111;
-      background: #FAFAFA;
-      padding: 5px 8px;
-      font-size: 10.4px;
-      line-height: 1.36;
+      border: 1.3px solid var(--subj-main);
+      border-radius: 7px;
+      background: var(--subj-soft);
+      padding: 5.5px 9px;
+      font-size: 10.3px;
+      line-height: 1.38;
       white-space: pre-line;
       margin-bottom: 3px;
+      color: var(--ink);
     }
 
     .q-item {
-      background: rgba(255, 255, 255, 0.94);
-      border-bottom: 1px dashed #CCCCCC;
-      padding-bottom: 4.5px;
+      background: rgba(255, 255, 255, 0.96);
+      border-bottom: 1px dashed var(--day-border);
+      padding: 2px 3px 4.5px;
     }
 
     .q-item:last-child {
@@ -259,27 +306,30 @@
       display: flex;
       align-items: baseline;
       gap: 5px;
-      font-size: 11.3px;
+      font-size: 11.2px;
       font-weight: 600;
-      color: #111111;
+      color: var(--ink);
     }
 
     .ans-slot {
       font-family: 'JetBrains Mono', monospace;
       font-weight: 800;
-      font-size: 12px;
+      font-size: 11.8px;
+      color: var(--subj-main);
       flex-shrink: 0;
       letter-spacing: 0.02em;
     }
 
     .q-tag {
       display: inline-block;
-      font-size: 9.5px;
+      font-size: 9.3px;
       font-weight: 800;
-      border: 1px solid #111111;
-      padding: 0 4px;
+      border: 1px solid var(--subj-main);
+      border-radius: 4px;
+      padding: 0 5px;
       margin-right: 4px;
-      background: #F4F4F2;
+      background: var(--subj-soft);
+      color: var(--subj-main);
       vertical-align: 0.5px;
     }
 
@@ -288,8 +338,9 @@
       padding-left: 42px;
       display: grid;
       gap: 2.5px 10px;
-      font-size: 10.9px;
+      font-size: 10.8px;
       font-weight: 500;
+      color: var(--ink);
     }
 
     .opts-cols-4 {
@@ -329,21 +380,23 @@
       margin-left: 42px;
       padding: 3px 7px;
       background: #FFF9DB;
-      border-left: 3px solid #111111;
+      border-left: 3px solid var(--subj-main);
       font-size: 10px;
-      color: #111111;
+      color: var(--ink);
     }
 
     /* Micro Written Box */
     .micro-box {
-      border: 1.5px solid #111111;
-      background: #FFFFFF;
-      padding: 5px 8px 6px;
+      border: 1.5px solid var(--subj-main);
+      border-radius: 8px;
+      background: var(--subj-soft);
+      padding: 5.5px 9px 6.5px;
     }
 
     .micro-title {
       font-size: 10.5px;
       font-weight: 900;
+      color: var(--subj-main);
       margin-bottom: 4px;
       display: flex;
       align-items: center;
@@ -354,8 +407,9 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 5px 14px;
-      font-size: 10.8px;
+      font-size: 10.7px;
       font-weight: 700;
+      color: var(--ink);
     }
 
     .micro-grid.single-col {
@@ -370,21 +424,29 @@
 
     .micro-line {
       flex: 1;
-      border-bottom: 1.2px solid #111111;
+      border-bottom: 1.3px solid var(--subj-main);
       min-height: 16px;
       padding-left: 4px;
       font-weight: 800;
     }
 
     .sheet-footer {
-      border-top: 1.5px solid #111111;
+      border-top: 1.4px solid var(--day-border);
       padding-top: 3.5px;
-      font-size: 9.8px;
+      font-size: 9.7px;
       font-weight: 700;
       color: var(--ink-sec);
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .footer-id-pill {
+      background: var(--day-tint);
+      color: var(--day-main);
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-weight: 800;
     }
 
     @media print {
@@ -402,9 +464,9 @@
         width: 100%;
         height: 284mm;
         margin: 0;
-        padding: 3mm 3.5mm 2.5mm;
         box-shadow: none;
-        border: 1.6px solid #111111;
+        border: 1.8px solid var(--day-main);
+        border-radius: 8px;
         break-after: page;
         page-break-after: always;
       }
@@ -423,10 +485,21 @@
       <select id="selDate" class="bar-select"></select>
       <label for="selSheet" style="font-size:13px;font-weight:800;">課堂單：</label>
       <select id="selSheet" class="bar-select"></select>
+      <label for="selTheme" style="font-size:13px;font-weight:800;">每日色：</label>
+      <select id="selTheme" class="bar-select">
+        <option value="auto">自動依星期換色</option>
+        <option value="1">週一・櫻霧珊瑚粉</option>
+        <option value="2">週二・抹茶森綠</option>
+        <option value="3">週三・晴空海藍</option>
+        <option value="4">週四・暖陽琥珀橘</option>
+        <option value="5">週五・薰衣草紫</option>
+        <option value="6">週六・湖水青瓷</option>
+        <option value="0">週日・莓果玫瑰</option>
+      </select>
     </div>
     <div class="bar-group">
-      <button type="button" id="btnToggleKey" class="bar-btn">👁️ 螢幕預覽解答（列印自動隱藏）</button>
-      <button type="button" id="btnPrint" class="bar-btn primary">🖨️ 列印 A4 課堂隨身單</button>
+      <button type="button" id="btnToggleKey" class="bar-btn">👁️ 螢幕預覽解答</button>
+      <button type="button" id="btnPrint" class="bar-btn primary">🖨️ 彩色列印 A4</button>
     </div>
   </div>
 

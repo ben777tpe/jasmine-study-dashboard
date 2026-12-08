@@ -127,30 +127,33 @@
     const params = new URLSearchParams(window.location.search);
     const subjFilter = params.get('subject') || 'all';
     const idFilter = params.get('id') || '';
+    const includeResolved = params.get('includeResolved') === '1';
 
     async function init() {
-      const res = await fetch(`./data/weaknesses.json?t=${Date.now()}`, { cache: 'no-store' });
+      const bust = Date.now();
+      const res = await fetch(`./data/weaknesses.json?t=${bust}`, { cache: 'no-store' });
       const payload = await res.json();
       const all = payload.weaknesses || [];
       const list = all.filter(w => {
-        if (idFilter && w.id !== idFilter) return false;
+        if (idFilter) return w.id === idFilter;
+        if (!includeResolved && w.status === 'resolved') return false;
         if (subjFilter === 'all') return true;
         if (subjFilter === 'social') return ['history', 'civics', 'geography'].includes(w.subjectId);
         return w.subjectId === subjFilter;
       });
 
       const titleSuffix = idFilter ? idFilter : subjFilter === 'all' ? '全科彙整' : (list[0]?.subject || subjFilter);
-      document.getElementById('toolbarTitle').textContent = `Jasmine 弱點觀念整理單（${titleSuffix}）`;
+      document.getElementById('toolbarTitle').textContent = `Jasmine 弱點觀念圖解卡（${titleSuffix}）`;
 
       document.getElementById('sheet').innerHTML = `
         <div class="head">
           <div>
             <h1>Jasmine 弱點觀念圖解卡（${escapeHtml(titleSuffix)}）</h1>
-            <div class="meta">列印日期：${new Date().toISOString().slice(0, 10)} ｜ 考前複習與訂正對照用</div>
+            <div class="meta">列印日期：${new Date().toISOString().slice(0, 10)} ｜ 考前複習與訂正對照用（僅顯示進行中項目）</div>
           </div>
           <div class="meta mono">共 ${list.length} 項</div>
         </div>
-        ${list.map(w => `
+        ${list.length ? list.map(w => `
           <div class="card">
             <div class="card-top">
               <div class="card-title">${escapeHtml(w.subject)}｜${escapeHtml(w.unit)}</div>
@@ -159,11 +162,11 @@
             <div class="tip"><strong>怎麼改就會對：</strong>${formatInlineMd(w.tip)}</div>
             ${w.diagram ? `
               <div class="diagram-box">
-                <img class="diagram-img" src="./${escapeHtml(w.diagram)}?v=11.4" alt="${escapeHtml(w.unit)} 觀念圖解" />
+                <img class="diagram-img" src="./${escapeHtml(w.diagram)}?t=${bust}" alt="${escapeHtml(w.unit)} 觀念圖解" />
               </div>
             ` : ''}
           </div>
-        `).join('')}
+        `).join('') : '<div style="padding:24px;text-align:center;color:#555;">本科目前沒有待補強的進行中弱點！</div>'}
       `;
     }
     init();

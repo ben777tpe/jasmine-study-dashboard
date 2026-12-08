@@ -3717,3 +3717,68 @@ body.techo-theme .techo-tabs .module-tab .tab-count {
   padding-top: 6px;
   border-top: 1px dashed #D5CFC4;
 }
+
+
+/* v12.3 — Inline Active SVG Concept Diagrams across all 4 tabs */
+.inline-svg-drawer {
+  margin-top: 12px;
+  border: 1.3px dashed #B9B2A6;
+  border-radius: 10px;
+  background: #FAF8F3;
+  padding: 10px 14px;
+}
+
+.inline-svg-drawer summary {
+  cursor: pointer;
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #1F5E43;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-svg-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.inline-svg-drawer summary::before {
+  content: '▸';
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.inline-svg-drawer[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.inline-svg-drawer-body,
+.inline-svg-grid,
+.subj-svg-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.subj-svg-strip {
+  padding: 16px 20px 6px;
+  margin-top: 0;
+}
+
+.inline-svg-card {
+  background: #FFFFFF;
+  border: 1.4px solid #222824;
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.inline-svg-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 15px;
+  margin-bottom: 8px;
+}

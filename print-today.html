@@ -9,10 +9,14 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --ink: #111111;
-      --ink-sec: #2D2D2D;
-      --ink-muted: #555555;
+      --ink: #1C242B;
+      --ink-sec: #34404B;
+      --ink-muted: #5C6773;
       --paper: #FFFFFF;
+      --day-main: #1D634C;
+      --day-soft: #F2F9F6;
+      --day-tint: #DCF0E8;
+      --day-border: #A8D5C4;
     }
 
     * {
@@ -40,24 +44,26 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Japanese Manga Screentone Patterns (Pure B&W Laser Print Safe) */
+    /* Japanese Techo Screentone Patterns tinted with Daily Color Theme */
     .tone-dots-light {
-      background-image: radial-gradient(#111111 0.65px, transparent 0.65px);
+      background-color: var(--day-soft);
+      background-image: radial-gradient(var(--day-border) 0.9px, transparent 0.9px);
       background-size: 4.5px 4.5px;
     }
 
     .tone-dots-dense {
-      background-image: radial-gradient(#111111 0.85px, transparent 0.85px);
-      background-size: 3.5px 3.5px;
+      background-color: var(--day-tint);
+      background-image: radial-gradient(var(--day-main) 0.85px, transparent 0.85px);
+      background-size: 3.8px 3.8px;
     }
 
     .tone-hatch {
       background-image: repeating-linear-gradient(
         -45deg,
-        #FFFFFF 0px,
-        #FFFFFF 3px,
-        #111111 3px,
-        #111111 4.2px
+        var(--day-soft) 0px,
+        var(--day-soft) 3px,
+        var(--day-main) 3px,
+        var(--day-main) 4.2px
       );
     }
 
@@ -129,25 +135,25 @@
       max-height: 297mm;
       margin: 0 auto 32px;
       background-color: #FFFFFF;
-      background-image: radial-gradient(rgba(17, 17, 17, 0.24) 0.75px, transparent 0.75px);
+      background-image: radial-gradient(var(--day-border) 0.85px, transparent 0.85px);
       background-size: 5mm 5mm;
-      border: 1.8px solid #111111;
+      border: 2px solid var(--day-main);
       padding: 7mm 9.5mm 6.5mm;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
       display: flex;
       flex-direction: column;
       gap: 8.5px;
       overflow: hidden;
     }
 
-    /* Top Monochrome Techo Header */
+    /* Top Daily-Theme Techo Header */
     .sheet-header {
       display: flex;
       align-items: stretch;
       justify-content: space-between;
       gap: 12px;
       padding-bottom: 8px;
-      border-bottom: 2px solid #111111;
+      border-bottom: 2px solid var(--day-main);
     }
 
     .head-left {
@@ -163,12 +169,13 @@
     }
 
     .kicker-badge {
-      background: #111111;
+      background: var(--day-main);
       color: #FFFFFF;
       font-size: 9.5px;
       font-weight: 800;
       letter-spacing: 0.08em;
-      padding: 1.5px 6px;
+      padding: 1.5px 7px;
+      border-radius: 3px;
     }
 
     .kicker-no {
@@ -274,7 +281,8 @@
     .sec-sq {
       width: 10px;
       height: 10px;
-      background: #111111;
+      background: var(--day-main);
+      border-radius: 2px;
       display: inline-block;
     }
 
@@ -308,7 +316,8 @@
       position: relative;
       z-index: 1;
       background: #FFFFFF;
-      border: 1.8px solid #111111;
+      border: 1.6px solid var(--day-main);
+      border-left: 5px solid var(--subj-color, var(--day-main));
       padding: 8.5px 11px 9px;
     }
 
@@ -321,8 +330,9 @@
     .big-check {
       width: 20px;
       height: 20px;
-      border: 1.8px solid #111111;
+      border: 1.8px solid var(--subj-color, var(--day-main));
       background: #FFFFFF;
+      color: var(--subj-color, var(--day-main));
       flex-shrink: 0;
       margin-top: 2px;
       display: inline-flex;
@@ -346,11 +356,12 @@
     }
 
     .subj-inv {
-      background: #111111;
+      background: var(--subj-color, var(--day-main));
       color: #FFFFFF;
       font-size: 11px;
       font-weight: 800;
       padding: 1.5px 8px;
+      border-radius: 3px;
     }
 
     .countdown-tone {
@@ -514,9 +525,9 @@
     }
 
     .quiz-cell.is-urgent .quiz-cell-inner {
-      background: #111111;
+      background: var(--day-main);
       color: #FFFFFF;
-      border-color: #111111;
+      border-color: var(--day-main);
     }
 
     .signoff-row {
@@ -582,6 +593,6 @@
 </head>
 <body>
   <div id="printApp"></div>
-  <script type="module" src="./js/print-today.js?v=12.0"></script>
+  <script type="module" src="./js/print-today.js?v=12.3"></script>
 </body>
 </html>

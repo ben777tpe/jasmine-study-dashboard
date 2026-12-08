@@ -1,21 +1,2 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 135" width="260" height="135">
-  <rect x="1" y="1" width="258" height="133" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
-  <text x="14" y="19" font-family="'Noto Sans TC', sans-serif" font-size="10.5" font-weight="800" fill="#111111">附圖：同質量 100g 加熱 T-t 圖</text>
-  <!-- Axes -->
-  <line x1="38" y1="112" x2="232" y2="112" stroke="#111111" stroke-width="1.6" />
-  <line x1="38" y1="112" x2="38" y2="28" stroke="#111111" stroke-width="1.6" />
-  <polygon points="232,109 239,112 232,115" fill="#111111" />
-  <polygon points="35,28 38,21 41,28" fill="#111111" />
-  <text x="10" y="34" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="700" fill="#111111">溫</text>
-  <text x="10" y="46" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="700" fill="#111111">度</text>
-  <text x="8" y="59" font-family="monospace" font-size="9.5" font-weight="700" fill="#111111">T(°C)</text>
-  <text x="182" y="127" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="700" fill="#111111">加熱時間 t (分)</text>
-  <text x="16" y="106" font-family="monospace" font-size="9.5" font-weight="700" fill="#111111">20°</text>
-  <!-- Lines A, B, C starting at (38, 102) -->
-  <line x1="38" y1="102" x2="118" y2="30" stroke="#111111" stroke-width="2.2" />
-  <text x="122" y="34" font-family="'Noto Sans TC', sans-serif" font-size="11" font-weight="900" fill="#111111">甲</text>
-  <line x1="38" y1="102" x2="176" y2="48" stroke="#111111" stroke-width="1.8" stroke-dasharray="5,3" />
-  <text x="180" y="52" font-family="'Noto Sans TC', sans-serif" font-size="11" font-weight="900" fill="#111111">乙</text>
-  <line x1="38" y1="102" x2="220" y2="76" stroke="#111111" stroke-width="1.8" />
-  <text x="224" y="80" font-family="'Noto Sans TC', sans-serif" font-size="11" font-weight="900" fill="#111111">丙</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 138" width="260" height="138"> <rect x="1" y="1" width="258" height="136" rx="8" fill="#FAFAF8" stroke="#1D634C" stroke-width="1.5" /> <rect x="1" y="1" width="258" height="24" rx="8" fill="#EAF4F0" /> <text x="130" y="17" text-anchor="middle" font-family="'Noto Sans TC', sans-serif" font-size="10.5" font-weight="800" fill="#1D634C">附圖：同質量 100g 加熱 T-t 圖</text> <!-- Axes --> <line x1="40" y1="115" x2="232" y2="115" stroke="#222B34" stroke-width="1.7" /> <line x1="40" y1="115" x2="40" y2="33" stroke="#222B34" stroke-width="1.7" /> <polygon points="232,112 240,115 232,118" fill="#222B34" /> <polygon points="37,33 40,25 43,33" fill="#222B34" /> <text x="11" y="42" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="800" fill="#222B34">溫</text> <text x="11" y="54" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="800" fill="#222B34">度</text> <text x="8" y="67" font-family="monospace" font-size="9.2" font-weight="700" fill="#555555">T(°C)</text> <text x="176" y="130" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="700" fill="#222B34">加熱時間 t (分)</text> <text x="16" y="109" font-family="monospace" font-size="9.5" font-weight="700" fill="#555555">20°</text> <!-- Lines A (red), B (amber), C (blue) starting at (40, 105) --> <line x1="40" y1="105" x2="116" y2="35" stroke="#C0392B" stroke-width="2.6" stroke-linecap="round" /> <text x="121" y="39" font-family="'Noto Sans TC', sans-serif" font-size="11.5" font-weight="900" fill="#C0392B">甲</text> <line x1="40" y1="105" x2="176" y2="53" stroke="#C87514" stroke-width="2.3" stroke-dasharray="5,3" stroke-linecap="round" /> <text x="181" y="57" font-family="'Noto Sans TC', sans-serif" font-size="11.5" font-weight="900" fill="#C87514">乙</text> <line x1="40" y1="105" x2="220" y2="80" stroke="#1E5B88" stroke-width="2.6" stroke-linecap="round" /> <text x="225" y="84" font-family="'Noto Sans TC', sans-serif" font-size="11.5" font-weight="900" fill="#1E5B88">丙</text>
 </svg>

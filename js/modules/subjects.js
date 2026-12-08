@@ -115,6 +115,32 @@ export function renderSubjectsModule(data, state) {
     })
     .join('');
 
+  const svgBust = encodeURIComponent(data.meta?.updatedAt || data.meta?.lastUpdated || '12.3');
+  const subjActiveDiagrams = (data.weaknesses || []).filter(
+    w => w.subjectId === currentSubj.id && w.status !== 'resolved' && w.diagram
+  );
+  const subjDiagramsHtml = subjActiveDiagrams.length
+    ? `
+      <div class="subj-svg-strip">
+        ${subjActiveDiagrams
+          .map(
+            d => `
+            <div class="inline-svg-card">
+              <div class="inline-svg-card-head">
+                <strong>${escapeHtml(d.unit)}</strong>
+                <a class="techo-diagram-link" href="./${escapeHtml(d.diagram)}?v=${svgBust}" target="_blank" rel="noopener">放大檢視 ↗</a>
+              </div>
+              <a href="./${escapeHtml(d.diagram)}?v=${svgBust}" target="_blank" rel="noopener">
+                <img class="weak-diagram-img" src="./${escapeHtml(d.diagram)}?v=${svgBust}" alt="${escapeHtml(d.unit)} 觀念圖解" loading="lazy" />
+              </a>
+            </div>
+          `
+          )
+          .join('')}
+      </div>
+    `
+    : '';
+
   const unitsHtml = currentSubj.units.length
     ? currentSubj.units
         .map(u => {
@@ -237,7 +263,7 @@ export function renderSubjectsModule(data, state) {
             </button>
           </div>
 
-          <div>${historyTab === 'units' ? unitsHtml : historyHtml}</div>
+          <div>${historyTab === 'units' ? `${subjDiagramsHtml}${unitsHtml}` : historyHtml}</div>
         </section>
       </div>
     </div>

@@ -107,6 +107,13 @@ export function renderQuizPrepModule(data, state) {
     subjObj && subjObj.exam2 && subjObj.target
       ? `二段 ${subjObj.exam2} ➔ 目標 ${subjObj.target}`
       : '';
+  const svgBust = encodeURIComponent(data.meta?.updatedAt || data.meta?.lastUpdated || '12.3');
+  const activeDiagrams = (data.weaknesses || []).filter(
+    w => w.subjectId === q.subjectId && w.status !== 'resolved' && w.diagram
+  );
+  if (q.diagram && !activeDiagrams.some(w => w.diagram === q.diagram)) {
+    activeDiagrams.unshift({ unit: `${q.subject}・${q.scope} 觀念圖解`, diagram: q.diagram });
+  }
 
   return `
     <div class="module-stack">
@@ -159,6 +166,29 @@ export function renderQuizPrepModule(data, state) {
                       <div class="quiz-hot-card">
                         <div class="quiz-hot-num mono">${idx + 1}</div>
                         <div class="quiz-hot-text">${formatInlineMd(h)}</div>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>
+              `
+              : ''
+          }
+          ${
+            activeDiagrams.length
+              ? `
+                <div class="inline-svg-grid">
+                  ${activeDiagrams
+                    .map(
+                      d => `
+                      <div class="inline-svg-card">
+                        <div class="inline-svg-card-head">
+                          <strong>${escapeHtml(d.unit)}</strong>
+                          <a class="techo-diagram-link" href="./${escapeHtml(d.diagram)}?v=${svgBust}" target="_blank" rel="noopener">放大檢視 ↗</a>
+                        </div>
+                        <a href="./${escapeHtml(d.diagram)}?v=${svgBust}" target="_blank" rel="noopener">
+                          <img class="weak-diagram-img" src="./${escapeHtml(d.diagram)}?v=${svgBust}" alt="${escapeHtml(d.unit)} 觀念圖解" loading="lazy" />
+                        </a>
                       </div>
                     `
                     )

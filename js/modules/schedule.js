@@ -137,9 +137,15 @@ export function renderScheduleModule(data, state) {
     return diff >= 1 && diff <= 2;
   });
 
-  const subjHasDiagram = new Set(
-    (data.weaknesses || []).filter(w => w.diagram).map(w => w.subjectId)
-  );
+  const svgBust = encodeURIComponent(data.meta?.updatedAt || data.meta?.lastUpdated || '12.3');
+  const activeDiagramsBySubj = new Map();
+  for (const w of data.weaknesses || []) {
+    if (w.status === 'resolved' || !w.diagram) continue;
+    const arr = activeDiagramsBySubj.get(w.subjectId) || [];
+    arr.push(w);
+    activeDiagramsBySubj.set(w.subjectId, arr);
+  }
+  const subjHasDiagram = new Set(activeDiagramsBySubj.keys());
 
   const rangeLabel = trackDays.length
     ? `${trackDays[0].shortDate} – ${trackDays[trackDays.length - 1].shortDate}`
@@ -272,6 +278,32 @@ export function renderScheduleModule(data, state) {
             ? `${nextQ.date.slice(5).replace('-', '/')} 週考倒數 ${daysBetween(todayStr, nextQ.date)} 天`
             : reasonText;
 
+          const subjDiags = activeDiagramsBySubj.get(t.subjectId) || [];
+          const diagDrawerHtml = subjDiags.length
+            ? `
+              <details class="inline-svg-drawer">
+                <summary>展開本課必考觀念圖解（${subjDiags.length} 張）</summary>
+                <div class="inline-svg-drawer-body">
+                  ${subjDiags
+                    .map(
+                      d => `
+                      <div class="inline-svg-card">
+                        <div class="inline-svg-card-head">
+                          <strong>${escapeHtml(d.unit)}</strong>
+                          <a class="techo-diagram-link" href="./${escapeHtml(d.diagram)}?v=${svgBust}" target="_blank" rel="noopener">放大檢視 ↗</a>
+                        </div>
+                        <a href="./${escapeHtml(d.diagram)}?v=${svgBust}" target="_blank" rel="noopener">
+                          <img class="weak-diagram-img" src="./${escapeHtml(d.diagram)}?v=${svgBust}" alt="${escapeHtml(d.unit)} 觀念圖解" loading="lazy" />
+                        </a>
+                      </div>
+                    `
+                    )
+                    .join('')}
+                </div>
+              </details>
+            `
+            : '';
+
           return `
           <div class="techo-task-row ${isOk ? 'is-done' : ''}">
             <div class="techo-task-main">
@@ -302,6 +334,7 @@ export function renderScheduleModule(data, state) {
                 }
               </div>
             </div>
+            ${diagDrawerHtml}
             ${hasReview ? renderDualReviewHtml(t.feedback, t.conceptCorrection) : ''}
           </div>
         `;

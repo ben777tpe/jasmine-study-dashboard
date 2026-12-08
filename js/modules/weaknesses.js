@@ -114,6 +114,7 @@ export function renderWeaknessesModule(data, state) {
     })
     .join('');
 
+  const svgBust = encodeURIComponent(data.meta?.updatedAt || data.meta?.lastUpdated || '12.3');
   const weakRowsHtml = filteredWeaks
     .map(w => {
       const color = getSubjectColor(data, w.subjectId);
@@ -144,17 +145,17 @@ export function renderWeaknessesModule(data, state) {
           <div style="display:flex;justify-content:flex-end;">
             ${
               isResolved
-                ? '<span class="status-label status-verified">✓ 已克服</span>'
+                ? '<span class="status-label status-verified">✓ 已結案</span>'
                 : `<a class="btn btn-subtle btn-sm" href="./print-weakness.html?subject=${escapeHtml(w.subjectId)}&id=${escapeHtml(w.id)}" target="_blank" rel="noopener">
                     ${ICONS.printer} 列印圖解卡
                   </a>`
             }
           </div>
           ${
-            w.diagram
+            !isResolved && w.diagram
               ? `<div class="weak-diagram-box">
-                  <a href="./${escapeHtml(w.diagram)}?v=11.4" target="_blank" rel="noopener" title="點圖放大檢視">
-                    <img class="weak-diagram-img" src="./${escapeHtml(w.diagram)}?v=11.4" alt="${escapeHtml(w.unit)} 觀念圖解" loading="lazy" />
+                  <a href="./${escapeHtml(w.diagram)}?v=${svgBust}" target="_blank" rel="noopener" title="點圖放大檢視">
+                    <img class="weak-diagram-img" src="./${escapeHtml(w.diagram)}?v=${svgBust}" alt="${escapeHtml(w.unit)} 觀念圖解" loading="lazy" />
                   </a>
                 </div>`
               : ''

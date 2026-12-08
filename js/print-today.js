@@ -6,8 +6,29 @@ import {
   getWeekdayLabel,
   computeRollingTasks,
   hasErrorToFix,
-  computeExamReadiness
-} from './utils.js?v=12.0';
+  computeExamReadiness,
+  getSubjectColor
+} from './utils.js?v=12.1';
+
+const DAY_THEMES = {
+  '一': { name: '櫻霧珊瑚粉', main: '#C84B5A', soft: '#FFF6F7', tint: '#FDE3E7', border: '#EBB6BE' },
+  '二': { name: '抹茶森綠', main: '#1D634C', soft: '#F2F9F6', tint: '#DCF0E8', border: '#A8D5C4' },
+  '三': { name: '晴空海藍', main: '#1E5B88', soft: '#F2F8FC', tint: '#DCECF8', border: '#A9CBE6' },
+  '四': { name: '暖陽琥珀橘', main: '#B86B14', soft: '#FFF9F0', tint: '#FDEBD0', border: '#EBC896' },
+  '五': { name: '薰衣草紫', main: '#5B3E96', soft: '#F7F4FC', tint: '#EAE2FA', border: '#C7B6E8' },
+  '六': { name: '湖水青瓷', main: '#186A6B', soft: '#F1FAFA', tint: '#D7F0F0', border: '#A3D7D7' },
+  '日': { name: '莓果玫瑰', main: '#9A3B5E', soft: '#FDF4F7', tint: '#F7DFE7', border: '#E0AFC0' }
+};
+
+function applyDayTheme(wk) {
+  const th = DAY_THEMES[wk] || DAY_THEMES['二'];
+  const root = document.documentElement;
+  root.style.setProperty('--day-main', th.main);
+  root.style.setProperty('--day-soft', th.soft);
+  root.style.setProperty('--day-tint', th.tint);
+  root.style.setProperty('--day-border', th.border);
+  return th;
+}
 
 let data = null;
 let selectedDate = null;
@@ -81,6 +102,7 @@ function render() {
 
   const dayTasks = rolling.filter(t => t.effectiveDate === selectedDate);
   const wk = getWeekdayLabel(selectedDate);
+  const dayTheme = applyDayTheme(wk);
   const shortDate = selectedDate.slice(5).replace('-', '/');
   const noCode = selectedDate.slice(5).replace('-', '');
   const diffDays = Math.max(0, Math.ceil((new Date(data.meta.examDate) - new Date(selectedDate)) / 86400000));
@@ -119,10 +141,11 @@ function render() {
             ? `${nextQ.date.slice(5).replace('-', '/')} 週考倒數 ${daysBetween(selectedDate, nextQ.date)} 天`
             : t.unitCode || '本週進度';
 
+          const subjColor = getSubjectColor(data, t.subjectId);
           return `
             <div class="task-card-wrap">
               <div class="task-card-shadow tone-dots-dense" aria-hidden="true"></div>
-              <div class="task-card">
+              <div class="task-card" style="--subj-color:${escapeHtml(subjColor)};">
                 <div class="task-top">
                   <span class="big-check">${isOk ? '✓' : ''}</span>
                   <div class="task-body">
@@ -213,7 +236,8 @@ function render() {
         <select class="bar-select" id="dateSelect">${dateOptionsHtml}</select>
       </div>
       <div class="bar-group">
-        <button type="button" class="bar-btn primary" id="btnPrintNow">列印 ／ 匯出 A4 黑白 PDF</button>
+        <span class="mono" style="font-size:12.5px;font-weight:700;color:var(--day-main);">今日主題色：${escapeHtml(dayTheme.name)}</span>
+        <button type="button" class="bar-btn primary" style="background:var(--day-main);border-color:var(--day-main);" id="btnPrintNow">列印 ／ 匯出 A4 PDF</button>
       </div>
     </div>
 

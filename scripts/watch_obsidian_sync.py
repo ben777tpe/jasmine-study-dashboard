@@ -33,25 +33,37 @@ def find_master() -> Path | None:
     return Path(matches[0]).resolve() if matches else None
 
 
+def get_latest_mtime(master: Path) -> float:
+    latest = master.stat().st_mtime if master.exists() else 0.0
+    svg_dir = master.parent / "圖解SVG"
+    if svg_dir.exists():
+        for fp in svg_dir.glob("*.svg"):
+            try:
+                latest = max(latest, fp.stat().st_mtime)
+            except OSError:
+                pass
+    return latest
+
+
 def main() -> None:
     master = find_master()
     if not master:
         log(f"ERROR: Could not find Obsidian master file matching {MASTER_GLOB}")
         sys.exit(1)
 
-    last_mtime = master.stat().st_mtime
-    log(f"Watching Obsidian master file: {master} (mtime={last_mtime})")
+    last_mtime = get_latest_mtime(master)
+    log(f"Watching Obsidian master & 圖解SVG: {master} (mtime={last_mtime})")
 
     while True:
         time.sleep(POLL_SECONDS)
         try:
             if not master.exists():
                 continue
-            cur_mtime = master.stat().st_mtime
+            cur_mtime = get_latest_mtime(master)
             if cur_mtime != last_mtime:
-                log("Detected Obsidian save! Waiting 3s debounce...")
+                log("Detected Obsidian or SVG save! Waiting 3s debounce...")
                 time.sleep(DEBOUNCE_SECONDS)
-                last_mtime = master.stat().st_mtime
+                last_mtime = get_latest_mtime(master)
                 res = subprocess.run(
                     [sys.executable, str(SYNC_SCRIPT), "--repo-dir", str(REPO_DIR), "--push"],
                     capture_output=True,

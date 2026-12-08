@@ -10,10 +10,10 @@ import {
   daysBetween,
   showToast
 } from './utils.js?v=12.1';
-import { renderScheduleModule } from './modules/schedule.js?v=12.2';
-import { renderQuizPrepModule } from './modules/quiz-prep.js?v=12.1';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=11.4';
-import { renderSubjectsModule } from './modules/subjects.js?v=11.1';
+import { renderScheduleModule } from './modules/schedule.js?v=12.3';
+import { renderQuizPrepModule } from './modules/quiz-prep.js?v=12.3';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=12.3';
+import { renderSubjectsModule } from './modules/subjects.js?v=12.3';
 import {
   renderUploadModal,
   renderSettingsModal,
@@ -277,6 +277,13 @@ function renderChangelogModal() {
         </div>
         <div class="changelog-list">
           <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v12.3</span> 2026/12/08 — 內生 SVG 全分頁內嵌、自動過濾已結案弱點、每日換色手帳列印單與頂部隨身單入口</div>
+            <ul>
+              <li><strong>圖解卡自動汰舊換新</strong>：<code>print-weakness.html</code> 與四大分頁（每日課表摺疊抽屜、週考備戰、弱點與補強、七科水位）預設僅顯示 <code>status !== 'resolved'</code> 進行中弱點圖解，並支援 Obsidian <code>圖解SVG/</code> 自動同步。</li>
+              <li><strong>每日換色手帳 A4 列印單</strong>：<code>print-today.html</code> 與每日 07:00 PDF 套用週一～週日 7 色柔和主題（專為彩色連供印表機最佳化），頂部新增「課堂隨身單」快速入口。</li>
+            </ul>
+          </div>
+          <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v12.2</span> 2026/12/08 — 整合「課堂隨身挑戰單」與 8 張全科弱點 SVG 圖解</div>
             <ul>
               <li><strong>課堂隨身挑戰單整合</strong>：「每日課表」自動讀取 <code>data/pocket_quizzes/</code> 與學校課表節次，當天有隨身挑戰單時直接顯示分科卡片，支援單張／全套 A4 黑白網點列印與詳解版切換。</li>
@@ -406,7 +413,7 @@ function render() {
             <span>目標：班排前 5（加權約 90 分）</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.2 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.3 改版說明</button>
           </div>
         </div>
         <div class="header-actions">
@@ -415,6 +422,9 @@ function render() {
           </button>
           <a class="btn btn-subtle" href="./print-today.html">
             ${ICONS.printer} 列印今日單
+          </a>
+          <a class="btn btn-subtle" href="./print-pocket.html">
+            ${ICONS.printer} 課堂隨身單
           </a>
           <button type="button" class="btn btn-subtle btn-upload-key" id="btnTopUpload">
             ${ICONS.camera} 上傳考卷／作業
