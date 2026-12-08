@@ -1,0 +1,485 @@
+{
+  "date": "2026-12-09",
+  "weekday": "三",
+  "theme": {
+    "name": "晴空海藍",
+    "main": "#1E5B88",
+    "soft": "#F2F8FC",
+    "tint": "#DCECF8",
+    "border": "#A9CBE6"
+  },
+  "note": "對齊週三課表（第1節國文、第5節英文、第6節數學、第8節理化）與 12/09 學校三科小考（英 B3U5 文法對話、國 L7 注釋、數 4-1）及 12/11 理化 5-2 週考：一科一張單面 A4，融入昨日錯題變形複測與顯微鏡舊基礎熱身。",
+  "sheets": [
+    {
+      "id": "PK-1209-CHI",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "period": "第一節（08:00–08:45）",
+      "classLabel": "國文課專用",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "color": "#B8432E",
+      "unitCode": "B3L1–L7＋世說＋成語",
+      "title": "愛蓮說注釋句型・昨日三錯題複測（益／短褐／世說主語）",
+      "quizTarget": "直擊今日 12/09 L7 注釋小考 ＋ 備戰 12/14(一) 國文 B3L1–L7 週考",
+      "targetWeaknessIds": ["W03", "W04", "W05"],
+      "estimatedMinutes": 10,
+      "ruleBanner": "先圈出題幹「完全正確／沒有錯別字」與人物主語再作答；下方 4 題 L7 注釋必須照課本原字寫！",
+      "deductionRule": "本單全對且注釋零錯字 ➔ 證明昨日 3 題小地雷已清零，週末字音抽考直接過關！",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "昨日錯題複測・一字多義",
+          "stem": "下列各選項中「益」字的字義，何者與〈愛蓮說〉「香遠『益』清」相同？（先想清楚「益」在課文中的意思！）",
+          "options": ["(A) 受益匪淺", "(B) 日益壯大", "(C) 開卷有益", "(D) 延年益壽"],
+          "answer": "B",
+          "mustCircle": ["香遠『益』清", "相同"],
+          "explanation": "題幹與 (B) 皆作副詞「更加」；(A)(C) 為利益、好處，(D) 為增加。"
+        },
+        {
+          "no": 2,
+          "tag": "昨日錯題複測・高頻字音",
+          "stem": "下列各組「　」中的讀音，何者「完全正確」？（小心上次錯過的「短褐」！）",
+          "options": [
+            "(A) 「短褐」穿結：ㄏㄜˊ",
+            "(B) 不可「褻」玩：ㄓˊ",
+            "(C) 可愛者甚「蕃」：ㄈㄢˊ",
+            "(D) 陶後「鮮」有聞：ㄒㄧㄢ"
+          ],
+          "answer": "C",
+          "mustCircle": ["完全正確", "短褐"],
+          "explanation": "(A) 短褐讀四聲「ㄏㄜˋ」；(B) 褻讀「ㄒㄧㄝˋ」；(D) 鮮（少）讀三聲「ㄒㄧㄢˇ」。"
+        },
+        {
+          "no": 3,
+          "tag": "昨日錯題複測・世說省略主語",
+          "stem": "《世說新語》：「荀巨伯遠看友人疾，值胡賊攻郡，友人語巨伯曰：『吾今死矣，子可去。』巨伯曰：『遠來相視，子令吾去，敗義以求生，豈荀巨伯所行邪？』」請問「遠來相視」的「相」與「子令吾去」的「子」，依序分別指稱誰？",
+          "options": [
+            "(A) 荀巨伯；友人",
+            "(B) 友人；友人",
+            "(C) 友人；荀巨伯",
+            "(D) 胡賊；友人"
+          ],
+          "answer": "B",
+          "mustCircle": ["巨伯曰", "相視", "子令吾去"],
+          "explanation": "兩句都是荀巨伯對友人說的話：「相」是偏指一方的代詞「你（友人）」，「子」也是對友人的尊稱「你（友人）」。"
+        },
+        {
+          "no": 4,
+          "tag": "L7 語文補充包・賓語提前",
+          "stem": "〈愛蓮說〉「菊之愛，陶後鮮有聞」中的「菊之愛」是將賓語提前的倒裝句（原意為愛菊）。請問下列哪一個詞語結構與之「相同」？",
+          "options": [
+            "(A) 水陸草木之花",
+            "(B) 唯利是圖",
+            "(C) 予獨愛蓮之出淤泥",
+            "(D) 送孟浩然之廣陵"
+          ],
+          "answer": "B",
+          "mustCircle": ["賓語提前", "相同"],
+          "explanation": "(B)「唯利是圖」＝唯圖利，以「是」字將賓語「利」提前，與「菊之愛」同為賓語提前倒裝句。"
+        },
+        {
+          "no": 5,
+          "tag": "L7 文意與語氣",
+          "stem": "周敦頤在〈愛蓮說〉文末感嘆「牡丹之愛，宜乎眾矣」，這句話主要流露出作者何種語氣與情感？",
+          "options": [
+            "(A) 欣喜世人懂得欣賞牡丹的華貴",
+            "(B) 委婉譴責並感嘆世人大多追逐富貴",
+            "(C) 憤怒斥責朝廷官員貪汙腐敗",
+            "(D) 慶幸自己找到許多志同道合的朋友"
+          ],
+          "answer": "B",
+          "mustCircle": ["牡丹之愛，宜乎眾矣", "語氣"],
+          "explanation": "「宜乎眾矣」表面說應當很多，實則委婉譴責世俗追名逐利的風氣。"
+        },
+        {
+          "no": 6,
+          "tag": "L7 蓮與君子象徵",
+          "stem": "〈愛蓮說〉中以蓮花「中通外直，不蔓不枝」的特質，最主要用來比喻君子的哪一項品格？",
+          "options": [
+            "(A) 處身汙濁環境仍能潔身自愛",
+            "(B) 德行芳名遠播四方、愈久愈清香",
+            "(C) 內心通達、行為正直，不攀附權貴",
+            "(D) 儀態莊重端正，不容他人輕慢戲弄"
+          ],
+          "answer": "C",
+          "mustCircle": ["中通外直，不蔓不枝"],
+          "explanation": "「中通外直」比喻內心通達、行為正直；「不蔓不枝」比喻不攀附權貴、不結黨營私。"
+        },
+        {
+          "no": 7,
+          "tag": "L1–L6 舊課曾錯注釋複測",
+          "stem": "下列各課文標準注釋的配對，何者「完全正確」？",
+          "options": [
+            "(A) 路遠莫「致」之：到達",
+            "(B) 「登時」天昏地暗：那時",
+            "(C) 「煞是」好看：極、甚、非常",
+            "(D) 「斯徒輩」：這些年長的人"
+          ],
+          "answer": "C",
+          "mustCircle": ["完全正確"],
+          "explanation": "(A) 致＝送達；(B) 登時＝立刻；(D) 斯徒輩＝這一類的人。"
+        },
+        {
+          "no": 8,
+          "tag": "成語 P.170–179 改錯與語境",
+          "stem": "下列各句成語「沒有錯別字」且使用最恰當的是哪一項？",
+          "options": [
+            "(A) 他向來「孤芳自賞」，總是謙虛傾聽大家的意見",
+            "(B) 小人為了升官發財而「趨炎赴勢」，令人不齒",
+            "(C) 這份報告「言簡意賅」，重點清楚絕不拖泥帶水",
+            "(D) 我們應該和班上同學「同流合汙」，一起進步"
+          ],
+          "answer": "C",
+          "mustCircle": ["沒有錯別字", "最恰當"],
+          "explanation": "(A) 孤芳自賞指自命清高；(B) 應為趨炎「附」勢；(D) 同流合汙為貶義詞。"
+        }
+      ],
+      "microWrite": {
+        "title": "今日 L7 注釋小考原字默寫（一字不差，不換白話詞！）",
+        "items": [
+          { "label": "① 濯清漣而不「妖」：", "answer": "妖媚" },
+          { "label": "② 亭亭淨「植」：", "answer": "立" },
+          { "label": "③ 香遠「益」清：", "answer": "更加" },
+          { "label": "④ 宜乎「眾」矣：", "answer": "多" }
+        ]
+      }
+    },
+    {
+      "id": "PK-1209-ENG",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "period": "第五節（13:30–14:15）",
+      "classLabel": "英語課專用",
+      "subjectId": "english",
+      "subject": "英語",
+      "color": "#1E5B88",
+      "unitCode": "B3U5 考前急救",
+      "title": "B3U5 對話片語・四大花費動詞與講義 4 大錯題考前快篩",
+      "quizTarget": "直擊今日 12/09 B3U5 對話填空與文法卷・備戰 12/16 週考",
+      "targetWeaknessIds": ["W06", "W06B", "W06C"],
+      "estimatedMinutes": 10,
+      "ruleBanner": "先框出主詞 [ ]、圈出介系詞（on / for）與時間詞；下方 4 個易漏字母黑名單考前再默寫一遍！",
+      "deductionRule": "本單全對且 4 字零漏 r ➔ 今日學校 B3U5 文法與對話卷穩衝 95+！",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "昨日 p.171 Q3 複測・spend + V-ing",
+          "stem": "Tom spent two hours ______ his old bike in the yard yesterday, but it still didn't work.",
+          "options": ["(A) fix", "(B) to fix", "(C) fixed", "(D) fixing"],
+          "answer": "D",
+          "mustCircle": ["spent", "two hours"],
+          "explanation": "人 + spend + 時間/金錢 + V-ing，不可接 to V，故選 (D) fixing。"
+        },
+        {
+          "no": 2,
+          "tag": "昨日 p.171 Q5 複測・How much",
+          "stem": "A: ______ will you spend on the new backpack?  B: Well, no more than NT$1,200.",
+          "options": ["(A) How much", "(B) How many", "(C) How long", "(D) How often"],
+          "answer": "A",
+          "mustCircle": ["spend on", "NT$1,200"],
+          "explanation": "詢問「多少錢」一律用不可數的 How much。"
+        },
+        {
+          "no": 3,
+          "tag": "昨日 p.173 Q1 複測・pay ... for",
+          "stem": "My aunt ______ NT$2,500 for that handmade bag at the floating market last weekend.",
+          "options": ["(A) spent", "(B) cost", "(C) paid", "(D) took"],
+          "answer": "C",
+          "mustCircle": ["My aunt", "for", "last weekend"],
+          "explanation": "看到介系詞 for 反射選 pay（過去式 paid）；spend 搭配 on。"
+        },
+        {
+          "no": 4,
+          "tag": "昨日 p.173 Q6 複測・簡答對齊",
+          "stem": "We are going to visit the night market tonight, and Kevin ______, too.",
+          "options": ["(A) will", "(B) does", "(C) is", "(D) can"],
+          "answer": "C",
+          "mustCircle": ["are going to", "Kevin"],
+          "explanation": "前句用 be going to，後句簡答必須對齊 be 動詞，主詞 Kevin 配 is（不可換成 will）。"
+        },
+        {
+          "no": 5,
+          "tag": "B3U5 對話填空必考片語 ①",
+          "stem": "My sister is old enough to travel to Bangkok ______ her own. She will leave ______ the airport at 6 a.m.",
+          "options": ["(A) by; to", "(B) on; for", "(C) in; for", "(D) on; to"],
+          "answer": "B",
+          "mustCircle": ["her own", "leave"],
+          "explanation": "獨自＝on one's own；動身前往某地＝leave for + 目的地。"
+        },
+        {
+          "no": 6,
+          "tag": "B3U5 對話填空必考片語 ②",
+          "stem": "The watch was so expensive that it ______ me an arm and a leg, and the shop only let me pay ______ cash.",
+          "options": ["(A) spent; by", "(B) took; with", "(C) cost; in", "(D) paid; in"],
+          "answer": "C",
+          "mustCircle": ["it", "an arm and a leg", "cash"],
+          "explanation": "cost someone an arm and a leg（花大錢，物為主詞用 cost）；付現金＝pay in cash。"
+        },
+        {
+          "no": 7,
+          "tag": "時間副詞子句・三單加 -s",
+          "stem": "When the train ______ through the market tomorrow, all the vendors ______ back their umbrellas quickly.",
+          "options": [
+            "(A) passes; will pull",
+            "(B) will pass; pull",
+            "(C) pass; will pull",
+            "(D) passed; pull"
+          ],
+          "answer": "A",
+          "mustCircle": ["When", "the train", "tomorrow"],
+          "explanation": "When 引導時間副詞子句用現在簡單式代未來式，主詞 the train 為三單須加 es（passes），主要子句用未來式 will pull。"
+        },
+        {
+          "no": 8,
+          "tag": "文法挑錯・There will be",
+          "stem": "Which sentence is WRONG（請選出文法「有錯」的句子並圈出錯誤處）?",
+          "options": [
+            "(A) It took me ten minutes to walk to the train station.",
+            "(B) How long did you spend doing your math homework?",
+            "(C) There will have a big concert in the park next Sunday.",
+            "(D) Taking a boat to the market costs 200 baht."
+          ],
+          "answer": "C",
+          "mustCircle": ["WRONG", "There will have"],
+          "explanation": "英文沒有 There will have，應改為 There will be。"
+        }
+      ],
+      "microWrite": {
+        "title": "易漏字母黑名單 4 字默寫（完整拼出，特別注意別漏 r 與雙寫 n！）",
+        "items": [
+          { "label": "① 四分之一／一刻鐘（quar-___）：", "answer": "quarter" },
+          { "label": "② 期待 look ______ to：", "answer": "forward" },
+          { "label": "③ 秘書（sec-re-___）：", "answer": "secretary" },
+          { "label": "④ 開始的 V-ing（be-gin-___）：", "answer": "beginning" }
+        ]
+      }
+    },
+    {
+      "id": "PK-1209-MAT",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "period": "第六節（14:25–15:10）",
+      "classLabel": "數學課專用",
+      "subjectId": "math",
+      "subject": "數學",
+      "color": "#2C4C9E",
+      "unitCode": "4-1 一元二次方程式",
+      "title": "4-1 因式分解防漏根三鐵律・係數 ≠ 0 與讀題防秒選特訓",
+      "quizTarget": "直擊今日 12/09 數學 4-1 小考 ＋ 明日 12/10(四) 數學 4-1 週考",
+      "targetWeaknessIds": ["W07", "W07B"],
+      "estimatedMinutes": 12,
+      "ruleBanner": "三條鐵律：① 禁同除含 x 因式；② 右邊非 0 先展開移項；③ 必圈題目最後問「x」還是「x-2 / 另一根」！",
+      "deductionRule": "本單 8 題全對且兩根均有代回驗算 ➔ 明日 12/10 數學 4-1 週考穩衝 95+！",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "鐵律 ①・禁同除含 x 因式",
+          "stem": "解一元二次方程式 (x − 3)(2x + 1) = 5(x − 3)，可得 x 的解為何？",
+          "options": ["(A) x = 2", "(B) x = 3", "(C) x = 3 或 2", "(D) x = 3 或 −2"],
+          "answer": "C",
+          "mustCircle": ["(x − 3)"],
+          "explanation": "移項提公因式：(x − 3)[(2x + 1) − 5] = 0 ➔ (x − 3)(2x − 4) = 0 ➔ x = 3 或 2（不可直接同除 x − 3）。"
+        },
+        {
+          "no": 2,
+          "tag": "鐵律 ②・右邊非 0 先移項",
+          "stem": "解一元二次方程式 x(x − 5) = 14，請問此方程式的兩個根為何？",
+          "options": ["(A) 7 或 2", "(B) 7 或 −2", "(C) −7 或 2", "(D) 14 或 5"],
+          "answer": "B",
+          "mustCircle": ["= 14"],
+          "explanation": "先展開移項使右邊歸 0：x² − 5x − 14 = 0 ➔ (x − 7)(x + 2) = 0 ➔ x = 7 或 −2。"
+        },
+        {
+          "no": 3,
+          "tag": "鐵律 ③・二次項係數 ≠ 0",
+          "stem": "若 (m + 2)x² + 3x + (m² − 4) = 0 為 x 的「一元二次方程式」，且已知有一根為 0，則 m 之值為何？",
+          "options": ["(A) 2", "(B) −2", "(C) 2 或 −2", "(D) 4"],
+          "answer": "A",
+          "mustCircle": ["一元二次方程式", "一根為 0"],
+          "explanation": "代入 x = 0 得 m² − 4 = 0 ➔ m = 2 或 −2；因題目限定為一元二次方程式，m + 2 ≠ 0，剔除 m = −2，僅留 m = 2！"
+        },
+        {
+          "no": 4,
+          "tag": "同解係數對齊",
+          "stem": "若一元二次方程式 2x² + ax + b = 0 與 (x − 3)(2x + 1) = 0 有完全相同的解，請問 a + b 的值為何？",
+          "options": ["(A) 8", "(B) 2", "(C) −2", "(D) −8"],
+          "answer": "D",
+          "mustCircle": ["2x²", "a + b"],
+          "explanation": "展開 (x − 3)(2x + 1) = 2x² − 5x − 3 = 0，對齊係數得 a = −5、b = −3，故 a + b = −8。"
+        },
+        {
+          "no": 5,
+          "tag": "讀題防秒選・看清最後問什麼",
+          "stem": "若 x 為方程式 3x² − 11x − 4 = 0 的「正根」，請問「x − 2」的值為何？",
+          "options": ["(A) 4", "(B) 2", "(C) −1/3", "(D) −7/3"],
+          "answer": "B",
+          "mustCircle": ["正根", "x − 2"],
+          "explanation": "(3x + 1)(x − 4) = 0 ➔ x = −1/3 或 4；取正根 x = 4，題目問的是 x − 2 = 4 − 2 = 2（別秒選 4！）。"
+        },
+        {
+          "no": 6,
+          "tag": "完全平方式重根",
+          "stem": "解一元二次方程式 4x² − 12x + 9 = 0，可得 x 的解為何？",
+          "options": [
+            "(A) 3/2 或 −3/2",
+            "(B) 2/3（重根）",
+            "(C) 3/2（重根）",
+            "(D) −3/2（重根）"
+          ],
+          "answer": "C",
+          "mustCircle": ["4x² − 12x + 9"],
+          "explanation": "(2x − 3)² = 0 ➔ x = 3/2（重根）。"
+        },
+        {
+          "no": 7,
+          "tag": "已知一根求另一根",
+          "stem": "若 x = 2 是方程式 x² + kx − 10 = 0 的一個解，請問此方程式的「另一個解」為何？",
+          "options": ["(A) −5", "(B) 5", "(C) 3", "(D) −3"],
+          "answer": "A",
+          "mustCircle": ["x = 2", "另一個解"],
+          "explanation": "代入 x = 2 得 4 + 2k − 10 = 0 ➔ k = 3；原式 x² + 3x − 10 = (x + 5)(x − 2) = 0，另一根為 −5。"
+        },
+        {
+          "no": 8,
+          "tag": "平方差移項分解",
+          "stem": "利用平方差公式解 (2x − 1)² = (x + 3)²，請問兩根為何？",
+          "options": [
+            "(A) 4 或 2/3",
+            "(B) −4 或 2/3",
+            "(C) 4 或 −3/2",
+            "(D) 4 或 −2/3"
+          ],
+          "answer": "D",
+          "mustCircle": ["(2x − 1)² = (x + 3)²"],
+          "explanation": "移項用平方差：[(2x − 1) + (x + 3)][(2x − 1) − (x + 3)] = 0 ➔ (3x + 2)(x − 4) = 0 ➔ x = −2/3 或 4。"
+        }
+      ],
+      "microWrite": {
+        "title": "手寫步驟檢核（把第 1 題完整移項提公因式算式寫出來，養成零漏根習慣）",
+        "items": [
+          { "label": "第 1 題完整列式與兩根：", "answer": "(x−3)(2x+1)−5(x−3)=0 ➔ (x−3)(2x−4)=0 ➔ x = 3 或 2" }
+        ]
+      }
+    },
+    {
+      "id": "PK-1209-SCI",
+      "date": "2026-12-09",
+      "weekday": "三",
+      "period": "第八節（16:15–17:00）",
+      "classLabel": "理化課專用",
+      "subjectId": "science",
+      "subject": "理化",
+      "color": "#1D634C",
+      "unitCode": "5-2 熱量＋顯微鏡熱身",
+      "title": "5-2 熱流方向拆雷・純水 T-t 圖・讀題三行算式與國一顯微鏡熱身",
+      "quizTarget": "備戰週五 12/11 理化 5-2 週考・直擊理化老師點名三大細節",
+      "targetWeaknessIds": ["W02"],
+      "estimatedMinutes": 12,
+      "ruleBanner": "讀題必圈「單位 (g/kg)、升高了 vs 升高到、每分鐘、散失 %」；計算題必寫完整三行算式不跳步！",
+      "deductionRule": "本單 8 題全對且算式完整 ➔ 週五 12/11 理化 5-2 週考穩衝 95+！",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "昨日演練 28 Q5 複測・熱流方向",
+          "stem": "甲杯裝 50 g、80°C 的油（比熱 0.5），乙杯裝 500 g、40°C 的水（比熱 1.0）。若將兩杯接觸傳熱，請問熱能的流動方向與最終狀態為何？",
+          "options": [
+            "(A) 由甲流向乙，直到兩杯溫度相同",
+            "(B) 由乙流向甲，因乙的質量與比熱較大",
+            "(C) 由乙流向甲，直到兩杯含熱量相同",
+            "(D) 由甲流向乙，直到兩杯比熱相同"
+          ],
+          "answer": "A",
+          "mustCircle": ["80°C", "40°C", "流動方向"],
+          "explanation": "決定熱流方向的唯一條件是「溫度高低」（80°C > 40°C），與質量、比熱無關，最後達成溫度相同（熱平衡）。"
+        },
+        {
+          "no": 2,
+          "tag": "翰林自修 p.173・純水 T-t 斜線",
+          "diagram": "assets/diagrams/PK-1209-SCI-water-tt.svg",
+          "stem": "以同一穩定熱源分別加熱初溫皆為 20°C 的甲（100 g 水）與乙（200 g 水），加熱過程均未沸騰。關於兩杯水的「水溫對加熱時間（T-t）」關係圖，下列敘述何者正確？",
+          "options": [
+            "(A) 兩直線皆從原點 0°C 出發，且甲較陡",
+            "(B) 兩直線皆從 20°C 出發，且乙較陡",
+            "(C) 兩直線皆從 20°C 出發，且甲較陡",
+            "(D) 兩直線重疊在一起，因皆為純水"
+          ],
+          "answer": "C",
+          "mustCircle": ["初溫皆為 20°C", "100 g", "200 g"],
+          "explanation": "初溫 20°C 故起點在縱軸 20°C；水量越少（甲 100 g）吸同樣熱量升溫越快，故直線更陡！"
+        },
+        {
+          "no": 3,
+          "tag": "昨日 Q3 複測・同熱源吸熱 1:1",
+          "stem": "承上題，以相同的酒精燈分別加熱 100 g 純水與 200 g 純水，各加熱 4 分鐘且無熱散失。請問兩杯水「吸收的熱量比（H100 : H200）」與「上升的溫度比（ΔT100 : ΔT200）」依序為何？",
+          "options": ["(A) 1 : 2；2 : 1", "(B) 1 : 1；2 : 1", "(C) 2 : 1；1 : 1", "(D) 1 : 1；1 : 2"],
+          "answer": "B",
+          "mustCircle": ["相同的酒精燈", "各加熱 4 分鐘", "吸收的熱量比", "上升的溫度比"],
+          "explanation": "同熱源同時間吸熱 H 必 1:1；因水量比 1:2，溫升 ΔT 與水量成反比，故為 2:1。"
+        },
+        {
+          "no": 4,
+          "tag": "昨日 Q6 複測・kg 與每分鐘陷阱",
+          "stem": "某穩定熱源均勻加熱質量「2 kg」、初溫 25°C 的純水，經過「4 分鐘」後水溫「升高了」15°C（無熱散失）。請問此熱源「每分鐘」提供多少卡（cal）熱量？",
+          "options": ["(A) 7.5 cal/分", "(B) 3,750 cal/分", "(C) 7,500 cal/分", "(D) 30,000 cal/分"],
+          "answer": "C",
+          "mustCircle": ["2 kg", "4 分鐘", "升高了 15°C", "每分鐘"],
+          "explanation": "① 2 kg = 2000 g；②「升高了 15°C」就是 ΔT = 15；③ 總熱量 H = 2000 × 1 × 15 = 30,000 cal；④ 除以 4 分鐘 ➔ 7,500 cal/分！"
+        },
+        {
+          "no": 5,
+          "tag": "讀題陷阱・升高到 vs 升高了",
+          "stem": "將 200 g、20°C 的純水放在熱源上吸收 6,000 cal 熱量後（無熱散失），請問水溫會「升高到」多少 °C？",
+          "options": ["(A) 10°C", "(B) 30°C", "(C) 40°C", "(D) 50°C"],
+          "answer": "D",
+          "mustCircle": ["200 g、20°C", "升高到"],
+          "explanation": "ΔT = 6000 ÷ (200 × 1) = 30°C；題目問「升高到」（末溫），故 20 + 30 = 50°C（別秒選 30°C！）。"
+        },
+        {
+          "no": 6,
+          "tag": "5-2 壓軸・含 20% 散失熱平衡",
+          "stem": "將 300 g、90°C 的熱水與 240 g、30°C 的冷水混合，若混合過程中有「20% 的熱量散失到空氣中」，請問達成熱平衡時的末溫 T 為多少 °C？",
+          "options": ["(A) 55°C", "(B) 60°C", "(C) 63.3°C", "(D) 65°C"],
+          "answer": "B",
+          "mustCircle": ["300 g、90°C", "240 g、30°C", "20% 的熱量散失"],
+          "explanation": "列式：300 × 1 × (90 − T) × 0.8 = 240 × 1 × (T − 30) ➔ 240(90 − T) = 240(T − 30) ➔ 90 − T = T − 30 ➔ T = 60°C！"
+        },
+        {
+          "no": 7,
+          "tag": "老師點名・觀念似是而非拆雷",
+          "stem": "關於「熱量與溫度」的觀念，下列哪一項敘述「完全正確」？",
+          "options": [
+            "(A) 溫度越高的物體，所含的熱量一定越多",
+            "(B) 10 g、20°C 的純水所含的熱量剛好為 200 卡",
+            "(C) 兩個溫度相同的物體接觸時，不會有淨熱量流動",
+            "(D) 物體吸收熱量後，溫度一定會上升"
+          ],
+          "answer": "C",
+          "mustCircle": ["完全正確"],
+          "explanation": "(A)(B) 不可談物體「所含熱量」；(D) 狀態變化（熔化／沸騰）吸熱時溫度不變；(C) 達熱平衡無淨熱流，完全正確。"
+        },
+        {
+          "no": 8,
+          "tag": "國一舊基礎熱身・顯微鏡成像",
+          "stem": "使用「複式顯微鏡」觀察寫有英文字母「b」的玻片時，若發現影像出現在視野的「右上方」，請問看到的影像形狀與要把影像移回中央時玻片的移動方向分別為何？",
+          "options": [
+            "(A) 看到「d」；玻片往左下方移動",
+            "(B) 看到「p」；玻片往右上方移動",
+            "(C) 看到「q」；玻片往左下方移動",
+            "(D) 看到「q」；玻片往右上方移動"
+          ],
+          "answer": "D",
+          "mustCircle": ["複式顯微鏡", "b", "右上方"],
+          "explanation": "複式顯微鏡呈「上下左右顛倒」（平面旋轉 180°）：b ➔ q；影像偏哪裡，玻片就往哪裡移（右上方）！"
+        }
+      ],
+      "microWrite": {
+        "title": "三行算式 ＆ 顯微鏡口訣微檢核",
+        "items": [
+          { "label": "① 第 6 題熱平衡列式（含散失 20%）：", "answer": "300×1×(90−T)×0.8 = 240×1×(T−30) ➔ T = 60°C" },
+          { "label": "② 複式顯微鏡兩句口訣（成像／移玻片）：", "answer": "上下左右顛倒（轉180°）／偏哪裡就往哪裡移" }
+        ]
+      }
+    }
+  ]
+}
