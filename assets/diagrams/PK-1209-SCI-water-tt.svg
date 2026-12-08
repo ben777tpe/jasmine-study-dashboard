@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 135" width="260" height="135">
+  <rect x="1" y="1" width="258" height="133" rx="6" fill="#FFFFFF" stroke="#111111" stroke-width="1.4" />
+  <text x="14" y="19" font-family="'Noto Sans TC', sans-serif" font-size="10.5" font-weight="800" fill="#111111">附圖：純水甲(100g)與乙(200g) T-t 圖</text>
+  <!-- Axes -->
+  <line x1="38" y1="112" x2="232" y2="112" stroke="#111111" stroke-width="1.6" />
+  <line x1="38" y1="112" x2="38" y2="28" stroke="#111111" stroke-width="1.6" />
+  <polygon points="232,109 239,112 232,115" fill="#111111" />
+  <polygon points="35,28 38,21 41,28" fill="#111111" />
+  <text x="10" y="34" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="700" fill="#111111">溫</text>
+  <text x="10" y="46" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="700" fill="#111111">度</text>
+  <text x="8" y="59" font-family="monospace" font-size="9.5" font-weight="700" fill="#111111">T(°C)</text>
+  <text x="176" y="127" font-family="'Noto Sans TC', sans-serif" font-size="10" font-weight="700" fill="#111111">加熱時間 t (分)</text>
+  <text x="16" y="106" font-family="monospace" font-size="9.5" font-weight="700" fill="#111111">20°</text>
+  <circle cx="38" cy="102" r="2.5" fill="#111111" />
+  <!-- Line 甲 (100g, steeper) & Line 乙 (200g, gentler) starting at (38, 102) -->
+  <line x1="38" y1="102" x2="128" y2="32" stroke="#111111" stroke-width="2.2" />
+  <text x="132" y="36" font-family="'Noto Sans TC', sans-serif" font-size="10.5" font-weight="900" fill="#111111">甲 (100g)</text>
+  <line x1="38" y1="102" x2="206" y2="56" stroke="#111111" stroke-width="1.8" stroke-dasharray="5,3" />
+  <text x="192" y="50" font-family="'Noto Sans TC', sans-serif" font-size="10.5" font-weight="900" fill="#111111">乙 (200g)</text>
+</svg>
