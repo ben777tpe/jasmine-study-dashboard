@@ -1,6 +1,6 @@
 {
-  "availableDates": ["2026-12-08", "2026-12-09"],
-  "latestDate": "2026-12-09",
+  "availableDates": ["2026-12-08", "2026-12-09", "2026-12-10"],
+  "latestDate": "2026-12-10",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -86,6 +86,46 @@
       "scoreText": "8/8",
       "feedback": "訂正後 8/8 全對！Q4 已將 2 kg 換算為 2000 g 寫出 2000×15=30000 並除以 4 分鐘選對 (C)；Q6 已補上完整含 20% 散失的熱平衡列式 0.8×300(90−x)=240(x−30) 算出 60°C 選對 (B)。今日四科隨身單全數過關！",
       "conceptCorrection": ""
+    },
+    {
+      "id": "PK-1210-ENG",
+      "date": "2026-12-10",
+      "weekday": "四",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週四第1節・英語隨身單：be going to簡答對齊、leave for與B3U5片語複測（8題＋拼字）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1210-CHI",
+      "date": "2026-12-10",
+      "weekday": "四",
+      "period": "第二節（08:55–09:40）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週四第2節・國文隨身單：成語P.175–179、世說79–80主語與句型實戰（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1210-MAT",
+      "date": "2026-12-10",
+      "weekday": "四",
+      "period": "週考考前／第六節（14:25–15:10）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週四・數學隨身單：昨日Q7變形、KA1141 Q3/Q10變形與4-1週考防呆快篩（8題＋列式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1210-SCI",
+      "date": "2026-12-10",
+      "weekday": "四",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週四第8節・理化隨身單：昨日Q4/Q6變形複測（每分鐘＋25%/30%散失）與顯微鏡倍率（8題＋列式）",
+      "status": "pending"
     }
   ]
 }
