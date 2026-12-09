@@ -80,7 +80,12 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週三第8節・理化隨身單：5-2熱流方向、純水T-t圖、三行算式與顯微鏡熱身（8題＋列式）",
-      "status": "retry"
+      "status": "verified",
+      "gradedAt": "2026-12-09T11:26:00Z",
+      "submissionId": "SUB-20261209112054-ama-science",
+      "scoreText": "8/8",
+      "feedback": "訂正後 8/8 全對！Q4 已將 2 kg 換算為 2000 g 寫出 2000×15=30000 並除以 4 分鐘選對 (C)；Q6 已補上完整含 20% 散失的熱平衡列式 0.8×300(90−x)=240(x−30) 算出 60°C 選對 (B)。今日四科隨身單全數過關！",
+      "conceptCorrection": ""
     }
   ]
 }
