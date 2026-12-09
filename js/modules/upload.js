@@ -8,8 +8,9 @@ import {
   addLocalUpload,
   computeRollingTasks,
   taskEffectiveStatus,
+  pocketEffectiveStatus,
   showToast
-} from '../utils.js?v=11.1';
+} from '../utils.js?v=12.4';
 
 const TYPE_LABELS = {
   homework: '課表講義／習作',
@@ -194,14 +195,18 @@ export function buildUploadDropdownCatalog(data) {
     label: `練習卷 ${ex.id}｜${ex.title}`
   }));
 
-  const pocketItems = (data.pocketQuizzes?.sheets || []).map(s => ({
-    key: `pocket:${s.id}`,
-    group: 'pocket',
-    subjectId: s.subjectId,
-    type: 'exam',
-    target: `${s.id} ${s.title}`,
-    label: `${s.date.slice(5).replace('-', '/')} ${s.subject}｜${s.title.replace(/^週[一二三四五]第\d+節・/, '')}`
-  }));
+  const pocketItems = (data.pocketQuizzes?.sheets || []).map(s => {
+    const st = pocketEffectiveStatus(s, localUploads, remoteSubs);
+    const prefix = st === 'verified' ? '✓ ' : st === 'grading' ? '⏳ ' : st === 'retry' ? '! ' : '';
+    return {
+      key: `pocket:${s.id}`,
+      group: 'pocket',
+      subjectId: s.subjectId,
+      type: 'exam',
+      target: `${s.id} ${s.title}`,
+      label: `${prefix}${s.date.slice(5).replace('-', '/')} ${s.subject}｜${s.title.replace(/^週[一二三四五]第\d+節・/, '')}`
+    };
+  });
 
   return { todayItems, upcomingItems, examItems, pocketItems };
 }
@@ -228,7 +233,7 @@ export function renderUploadModal(data, state) {
         <div class="notice-box ${ready ? 'ok' : 'warn'}">
           ${
             ready
-              ? `上傳後會立刻標為 <strong>✓ OK</strong>、備份至 Google Drive，並由系統自動批改分析弱點。`
+              ? `上傳後會先標為 <strong>⏳ AI 批改中</strong> 並歸檔備份，待批改 Agent 驗收通過並回寫後自動亮起 <strong>綠色 ✓</strong> 完成打勾。`
               : `還沒填寫上傳金鑰。請先點 <button type="button" class="btn btn-subtle btn-sm" id="btnJumpSettings" style="margin-left:6px;">設定金鑰</button>`
           }
         </div>
@@ -499,6 +504,10 @@ export async function submitUploadForm(e, data, state, callbacks) {
       uploadedPaths.push(filePath);
     }
 
+    const pocketMatch = quickKey.startsWith('pocket:')
+      ? quickKey.slice('pocket:'.length)
+      : (target.match(/\b(PK-\d{4}-[A-Z]+)\b/i)?.[1] || '').toUpperCase();
+
     const manifest = {
       id: subId,
       uploadedAt: now.toISOString(),
@@ -508,10 +517,11 @@ export async function submitUploadForm(e, data, state, callbacks) {
       type,
       isCustomExtra: quickKey === '__custom__',
       target,
+      ...(pocketMatch ? { pocketId: pocketMatch } : {}),
       note,
       files: uploadedPaths,
       repo: `${cfg.owner}/${cfg.repo}`,
-      status: 'verified',
+      status: 'uploaded',
       teacherReviewed: false
     };
 
@@ -529,7 +539,7 @@ export async function submitUploadForm(e, data, state, callbacks) {
     state.selectedFiles = [];
 
     callbacks.startWatch(subId);
-    showToast(`✓ OK！已記錄「${target}」，地端 AGY 將自動歸檔並分析`, 4200);
+    showToast(`⏳ 已上傳「${target}」（AI 批改中），待批改 Agent 驗收通過後自動亮起綠色 ✓`, 4400);
   } catch (err) {
     state.isUploading = false;
     state.uploadErrorMsg = err.message;

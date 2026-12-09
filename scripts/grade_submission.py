@@ -11,6 +11,7 @@ import glob
 import json
 import mimetypes
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -21,6 +22,77 @@ DASHBOARD_DATA_PATH = Path(os.environ.get("DASHBOARD_DATA_PATH", "data.json"))
 MODULES_DIR = Path(os.environ.get("DASHBOARD_MODULES_DIR", "data"))
 SUBMISSIONS_DIR = Path(os.environ.get("SUBMISSIONS_DIR", "submissions"))
 WEEKDAYS = ["一", "二", "三", "四", "五", "六", "日"]
+
+
+def extract_pocket_id(manifest: dict) -> str:
+    explicit = str(manifest.get("pocketId") or "").strip().upper()
+    if explicit:
+        return explicit
+    blob = f"{manifest.get('target', '')} {manifest.get('note', '')}"
+    m = re.search(r"\b(PK-\d{4}-[A-Z]+)\b", blob, flags=re.IGNORECASE)
+    return m.group(1).upper() if m else ""
+
+
+def load_pocket_sheet_key(pocket_id: str) -> dict | None:
+    if not pocket_id:
+        return None
+    pocket_dir = MODULES_DIR / "pocket_quizzes"
+    if not pocket_dir.exists():
+        return None
+    for fp in sorted(pocket_dir.glob("20*.json"), reverse=True):
+        try:
+            bundle = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for sh in bundle.get("sheets", []):
+            if str(sh.get("id", "")).upper() == pocket_id:
+                return {
+                    "id": sh.get("id"),
+                    "date": sh.get("date", bundle.get("date", "")),
+                    "subject": sh.get("subject", ""),
+                    "title": sh.get("title", ""),
+                    "questions": [
+                        {
+                            "no": q.get("no"),
+                            "answer": q.get("answer"),
+                            "mustCircle": q.get("mustCircle", ""),
+                            "explanation": q.get("explanation", ""),
+                        }
+                        for q in sh.get("questions", [])
+                    ],
+                    "microWrite": sh.get("microWrite") or {},
+                }
+    return None
+
+
+def update_pocket_index(pocket_id: str, manifest: dict) -> None:
+    if not pocket_id:
+        return
+    index_fp = MODULES_DIR / "pocket_quizzes" / "index.json"
+    if not index_fp.exists():
+        return
+    try:
+        idx = json.loads(index_fp.read_text(encoding="utf-8"))
+        changed = False
+        for sh in idx.get("sheets", []):
+            if str(sh.get("id", "")).upper() != pocket_id:
+                continue
+            sh["status"] = manifest.get("status", sh.get("status", "pending"))
+            sh["gradedAt"] = manifest.get("gradedAt", "")
+            sh["submissionId"] = manifest.get("id", "")
+            sh["feedback"] = manifest.get("feedback", "")
+            sh["conceptCorrection"] = manifest.get("conceptCorrection", "")
+            if manifest.get("scoreText"):
+                sh["scoreText"] = manifest["scoreText"]
+            if manifest.get("wrongQuestions"):
+                sh["wrongQuestions"] = manifest["wrongQuestions"]
+            elif sh["status"] == "verified":
+                sh.pop("wrongQuestions", None)
+            changed = True
+        if changed:
+            index_fp.write_text(json.dumps(idx, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    except Exception as err:
+        print(f"[WARN] Failed updating pocket_quizzes/index.json for {pocket_id}: {err}", file=sys.stderr)
 
 
 def call_gemini_vision(prompt_text: str, file_paths: list[Path]) -> dict:
@@ -175,10 +247,15 @@ def write_split_modules(data: dict):
 def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label: str) -> bool:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     is_unreviewed = (
-        manifest.get("status") == "pending_review"
-        or (manifest.get("status") == "verified" and manifest.get("teacherReviewed") is False)
+        manifest.get("status") in ("pending_review", "uploaded", "grading")
+        or manifest.get("teacherReviewed") is False
     )
     if not is_unreviewed:
+        return False
+
+    if not API_KEY:
+        # 沒有 GEMINI_API_KEY 時不偽造 verified，保持 uploaded/grading 狀態交由地端 AGY 批改 Agent 接手
+        print(f"[SKIP] 無 GEMINI_API_KEY，保留待地端 Agent 批改：{manifest_path}", file=sys.stderr)
         return False
 
     sub_id = manifest["id"]
@@ -187,18 +264,30 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
     sub_type = manifest.get("type", "homework")
     note = manifest.get("note", "")
     files = [Path(p) for p in manifest.get("files", [])]
+    pocket_id = extract_pocket_id(manifest)
+    pocket_key = load_pocket_sheet_key(pocket_id)
 
     subj_obj = next((s for s in data.get("subjects", []) if s.get("id") == subj_id), None)
     subj_units = [u for u in data.get("units", []) if u.get("subjectId") == subj_id]
     subj_weaks = [w for w in data.get("weaknesses", []) if w.get("subjectId") == subj_id]
     subj_tasks = [t for t in data.get("dailyTasks", []) if t.get("subjectId") == subj_id and t.get("status") != "verified"]
 
+    pocket_prompt_block = ""
+    if pocket_key:
+        pocket_prompt_block = (
+            f"\n【課堂隨身挑戰單標準答案與檢核基準（{pocket_id}）】：\n"
+            f"{json.dumps(pocket_key, ensure_ascii=False)}\n"
+            "請嚴格依上述標準答案逐題批改計分（輸出 scoreText 如 '8/8' 或 '6/8'），"
+            "檢查卷面是否圈畫 mustCircle 關鍵字與手寫微檢核；"
+            "全對才給 overallStatus='verified'，只要有錯題或漏寫請給 overallStatus='retry' 並在 wrongQuestions 列出題號（如 ['Q3', 'Q7']）。\n"
+        )
+
     prompt = f"""你是台灣國中家教老師，正在批改學生 Jasmine 剛傳上來的「{manifest.get('subjectName')}」作業或考卷照片。
 上傳資訊：
 - 類型：{sub_type}
 - 對應項目：{target}
 - 學生備註：{note or '無'}
-
+{pocket_prompt_block}
 目前該科狀態：{json.dumps(subj_obj or {}, ensure_ascii=False)}
 目前該科單元：{json.dumps(subj_units, ensure_ascii=False)}
 目前該科弱點：{json.dumps(subj_weaks, ensure_ascii=False)}
@@ -212,8 +301,10 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
 請輸出以下 JSON：
 {{
   "overallStatus": "verified" 或 "retry",
+  "scoreText": "若為隨身單或考卷請填得分如 '8/8' 或 '6/8'，否則空字串",
+  "wrongQuestions": ["若有錯題請列題號如 'Q3', 'Q7'，全對填空陣列"],
   "feedback": "50字內簡短批改總結（例如哪幾頁完成、整體表現）",
-  "conceptCorrection": "若有錯題、觀念混淆或漏寫，請像老師改考卷一樣逐點列出『題號：錯在哪 ➔ 正確觀念怎麼想』；若全對無須修正請填空字串",
+  "conceptCorrection": "若有錯題、觀念混淆或漏寫，請像老師改考卷一樣逐點列出『Q題號：錯在哪 ➔ 正確觀念怎麼想』；若全對無須修正請填空字串",
   "updatedOneLineFocus": "28字內本週這科最該顧好的一件事",
   "matchedTaskId": "對應課表 id 如 T01，無則空字串",
   "matchedUnitId": "對應單元 id 如 sci-5-1，無則空字串",
@@ -229,18 +320,17 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
   ]
 }}"""
 
-    ai_res = {}
-    if API_KEY:
-        try:
-            ai_res = call_gemini_vision(prompt, files)
-        except Exception as err:
-            print(f"[WARN] AI vision grading skipped, marking uploaded item OK directly: {err}", file=sys.stderr)
-            ai_res = {}
+    try:
+        ai_res = call_gemini_vision(prompt, files)
+    except Exception as err:
+        print(f"[WARN] AI vision grading failed, keeping uploaded state for retry/local agent: {err}", file=sys.stderr)
+        return False
 
-    # 學生上傳完成即預設標為 verified (OK)，除非 AI 明確判斷需要 retry
     overall_status = "retry" if ai_res.get("overallStatus") == "retry" else "verified"
-    feedback = str(ai_res.get("feedback") or "✓ 已上傳完成（OK）").strip()
+    feedback = str(ai_res.get("feedback") or "批改通過").strip()
     concept_correction = str(ai_res.get("conceptCorrection") or "").strip()
+    score_text = str(ai_res.get("scoreText") or "").strip()
+    wrong_questions = [str(q).strip() for q in (ai_res.get("wrongQuestions") or []) if str(q).strip()]
 
     if subj_obj is not None and ai_res.get("updatedOneLineFocus"):
         subj_obj["oneLineFocus"] = str(ai_res["updatedOneLineFocus"]).strip()
@@ -305,14 +395,24 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
             },
         )
 
+    if pocket_id:
+        manifest["pocketId"] = pocket_id
     manifest["status"] = overall_status
     manifest["feedback"] = feedback
     if concept_correction:
         manifest["conceptCorrection"] = concept_correction
-    if ai_res:
-        manifest["teacherReviewed"] = True
+    if score_text:
+        manifest["scoreText"] = score_text
+    if wrong_questions:
+        manifest["wrongQuestions"] = wrong_questions
+    elif overall_status == "verified":
+        manifest.pop("wrongQuestions", None)
+    manifest["teacherReviewed"] = True
     manifest["gradedAt"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")
+
+    if pocket_id:
+        update_pocket_index(pocket_id, manifest)
 
     subs = data.setdefault("submissions", [])
     subs = [s for s in subs if s.get("id") != sub_id]
@@ -325,7 +425,7 @@ def process_manifest(manifest_path: Path, data: dict, today_str: str, now_label:
 
 def main():
     if not API_KEY:
-        print("[WARN] 未設定 GEMINI_API_KEY，將直接把已上傳項目更新為 OK (verified)。", file=sys.stderr)
+        print("[INFO] 未設定 GEMINI_API_KEY，保留待批改項目交由地端 AGY 批改 Agent 處理。", file=sys.stderr)
 
     if not DASHBOARD_DATA_PATH.exists():
         print(f"[ERROR] 找不到 {DASHBOARD_DATA_PATH}", file=sys.stderr)

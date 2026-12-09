@@ -10,12 +10,14 @@ import {
   statusBadgeHtml,
   computeRollingTasks,
   taskEffectiveStatus,
+  getPocketEvaluation,
+  pocketEffectiveStatus,
   buildSevenDayTrack,
   daysBetween,
   hasErrorToFix,
   renderDualReviewHtml,
   computeExamReadiness
-} from '../utils.js?v=12.1';
+} from '../utils.js?v=12.4';
 
 function computeQuickScoreOverview(data, rolling, localUploads) {
   const todayStr = getTodayStr();
@@ -304,10 +306,14 @@ export function renderScheduleModule(data, state) {
             `
             : '';
 
+          const isRetry = effStatus === 'retry';
+          const isGrading = effStatus === 'grading';
+          const circleCls = isOk ? 'is-checked' : isRetry ? 'is-retry' : isGrading ? 'is-grading' : '';
+          const circleChar = isOk ? '✓' : isRetry ? '!' : isGrading ? '⋯' : '';
           return `
           <div class="techo-task-row ${isOk ? 'is-done' : ''}">
             <div class="techo-task-main">
-              <div class="techo-check-circle ${isOk ? 'is-checked' : ''}" aria-hidden="true">${isOk ? '✓' : ''}</div>
+              <div class="techo-check-circle ${circleCls}" aria-hidden="true">${circleChar}</div>
               <div class="techo-task-content">
                 <div class="techo-task-meta">
                   <span class="techo-ml-tag ${mlClass}">
@@ -318,19 +324,21 @@ export function renderScheduleModule(data, state) {
                 <div class="techo-task-desc">${formatInlineMd(t.pages)}</div>
               </div>
               <div class="row-actions">
-                ${isOk ? statusBadgeHtml('verified') : ''}
+                ${isOk || isRetry || isGrading ? statusBadgeHtml(effStatus) : ''}
                 ${
                   t.examDocUrl
                     ? `<a class="btn btn-subtle btn-sm" href="${escapeHtml(t.examDocUrl)}" target="_blank" rel="noopener">${ICONS.printer} 列印練習卷</a>`
                     : ''
                 }
                 ${
-                  !isOk
-                    ? `<button type="button" class="btn btn-subtle btn-sm techo-upload-btn"
-                        data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.unitCode || '')} ${escapeHtml(t.title)}">
-                        ${ICONS.camera} 上傳作答
-                      </button>`
-                    : ''
+                  isGrading
+                    ? `<button type="button" class="btn btn-subtle btn-sm" data-check-grading="1">${ICONS.refresh} 檢查結果</button>`
+                    : !isOk
+                      ? `<button type="button" class="btn ${isRetry ? 'btn-retry-upload' : 'btn-subtle'} btn-sm techo-upload-btn"
+                          data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.unitCode || '')} ${escapeHtml(t.title)}">
+                          ${ICONS.camera} ${isRetry ? '上傳重算' : '上傳作答'}
+                        </button>`
+                      : ''
                 }
               </div>
             </div>
@@ -445,53 +453,210 @@ export function renderScheduleModule(data, state) {
     `
     : '';
 
-  // Pocket quizzes for selectedDate (from data/pocket_quizzes/index.json)
+  // Pocket quizzes for selectedDate (from data/pocket_quizzes/index.json + live/synced submissions)
+  const formatShortStamp = iso => {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return String(iso).slice(5, 16).replace('-', '/');
+    const mm = String(d.getMonth() + 1).padStart(2, '0');
+    const dd = String(d.getDate()).padStart(2, '0');
+    const hh = String(d.getHours()).padStart(2, '0');
+    const mi = String(d.getMinutes()).padStart(2, '0');
+    return `${mm}/${dd} ${hh}:${mi}`;
+  };
+  const compactSnippet = (txt, maxLen = 74) => {
+    const clean = String(txt || '').replace(/`/g, '').replace(/\n+/g, ' ').replace(/\s+/g, ' ').trim();
+    return clean.length > maxLen ? `${clean.slice(0, maxLen - 1)}…` : clean;
+  };
+
   const dayPockets = (data.pocketQuizzes?.sheets || []).filter(s => s.date === selectedDate);
+  const evaluatedPockets = dayPockets.map(sheet => ({
+    sheet,
+    ev: getPocketEvaluation(sheet, localUploads, remoteSubs)
+  }));
+  const pocketDoneCount = evaluatedPockets.filter(x => x.ev.state === 'verified').length;
+
+  const pocketProgressDotsHtml = evaluatedPockets
+    .map(({ sheet, ev }) => {
+      if (ev.state === 'verified') {
+        return `<span class="pocket-dot is-verified" title="${escapeHtml(sheet.subject)}：AI 批改通過">✓</span>`;
+      }
+      if (ev.state === 'retry') {
+        return `<span class="pocket-dot is-retry" title="${escapeHtml(sheet.subject)}：需重算">!</span>`;
+      }
+      if (ev.state === 'grading') {
+        return `<span class="pocket-dot is-grading" title="${escapeHtml(sheet.subject)}：AI 批改中">⋯</span>`;
+      }
+      return `<span class="pocket-dot is-pending" title="${escapeHtml(sheet.subject)}：待寫"></span>`;
+    })
+    .join('');
+
   const pocketSectionHtml = dayPockets.length
     ? `
       <section class="techo-card" aria-label="課堂隨身挑戰單">
         <div class="techo-card-head">
           <div class="techo-card-title">課堂隨身挑戰單（${escapeHtml(selShort)} 共 ${dayPockets.length} 張）</div>
-          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}&key=1" target="_blank" rel="noopener">
-              詳解檢視
-            </a>
-            <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}" target="_blank" rel="noopener">
-              ${ICONS.printer} 列印全部 ${dayPockets.length} 張
-            </a>
+          <div class="pocket-head-right">
+            <div class="pocket-progress-strip" aria-label="隨身單批改進度">
+              ${pocketProgressDotsHtml}
+              <span class="pocket-done-count mono">今日 <strong class="pocket-done-num">${pocketDoneCount}</strong> / ${dayPockets.length} 完成</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}&key=1" target="_blank" rel="noopener">
+                詳解檢視
+              </a>
+              <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}" target="_blank" rel="noopener">
+                ${ICONS.printer} 列印全部 ${dayPockets.length} 張
+              </a>
+            </div>
           </div>
         </div>
         <div class="pocket-grid">
-          ${dayPockets
-            .map(s => {
-              const isPocketDone =
-                s.status === 'verified' ||
-                allMergedSubs.some(u => String(u.target || '').includes(s.id));
+          ${evaluatedPockets
+            .map(({ sheet: s, ev }) => {
+              const st = ev.state;
+              const isVerified = st === 'verified';
+              const isRetry = st === 'retry';
+              const isGrading = st === 'grading';
               const mlClass = getMildlinerClass(s.subjectId);
-              return `
-                <div class="pocket-card ${isPocketDone ? 'is-done' : ''}">
-                  <div class="pocket-card-top">
-                    <span class="techo-ml-tag ${mlClass}">${escapeHtml(s.subject)}</span>
-                    <span class="pocket-period mono">${escapeHtml(s.period || '')}</span>
+              const cleanTitle = s.title.replace(/^週[一二三四五]第\d+節・/, '');
+              const cardStateCls = isVerified
+                ? 'is-verified is-done'
+                : isRetry
+                  ? 'is-retry'
+                  : isGrading
+                    ? 'is-grading'
+                    : '';
+              const circleCls = isVerified
+                ? 'is-checked'
+                : isRetry
+                  ? 'is-retry'
+                  : isGrading
+                    ? 'is-grading'
+                    : '';
+              const circleChar = isVerified ? '✓' : isRetry ? '!' : isGrading ? '⋯' : '';
+              const gradedShort = formatShortStamp(ev.gradedAt);
+              const uploadedShort = formatShortStamp(ev.uploadedAt);
+              const hasReviewDetail = Boolean(ev.feedback || ev.conceptCorrection);
+
+              let midBodyHtml = '';
+              if (isVerified && (ev.feedback || ev.scoreText || gradedShort)) {
+                midBodyHtml = `
+                  <div class="pocket-verified-summary">
+                    ${ev.scoreText ? `<span class="pocket-score-pill mono">${escapeHtml(ev.scoreText)}</span>` : ''}
+                    <span>${escapeHtml(compactSnippet(ev.feedback || 'AI 批改通過', 56))}</span>
+                    ${gradedShort ? `<span class="pocket-time-meta mono">· ${escapeHtml(gradedShort)}</span>` : ''}
                   </div>
-                  <div class="pocket-title">${escapeHtml(s.title.replace(/^週[一二三四五]第\d+節・/, ''))}</div>
-                  <div class="pocket-actions">
+                `;
+              } else if (isRetry) {
+                const retryHead = ev.wrongQuestions.length
+                  ? `要重算 ${ev.wrongQuestions.length} 題才算完成`
+                  : '請訂正錯題後重新上傳';
+                const retryChips = ev.wrongQuestions
+                  .map(q => `<span class="pocket-q-chip mono">${escapeHtml(q)}</span>`)
+                  .join('');
+                const retryText = compactSnippet(
+                  ev.conceptCorrection || ev.feedback || '批改判定尚有錯題待訂正，完成訂正後請重新拍照上傳。',
+                  84
+                );
+                midBodyHtml = `
+                  <div class="pocket-sticky-note">
+                    <div class="pocket-sticky-tape" aria-hidden="true"></div>
+                    <div class="pocket-sticky-head">
+                      <span class="pocket-retry-mark" aria-hidden="true">再</span>
+                      <span>${escapeHtml(retryHead)}</span>
+                    </div>
+                    <div class="pocket-sticky-body">
+                      ${retryChips}
+                      <span>${escapeHtml(retryText)}</span>
+                    </div>
+                  </div>
+                `;
+              } else if (isGrading) {
+                midBodyHtml = `
+                  <div class="pocket-grading-box">
+                    已上傳${ev.fileCount ? ` ${ev.fileCount} 張作答` : '作答'}${uploadedShort ? `（${escapeHtml(uploadedShort)}）` : ''}，等待批改 Agent 檢視並回寫結果
+                  </div>
+                `;
+              }
+
+              let actionsHtml = '';
+              if (isVerified) {
+                actionsHtml = `
+                  <span class="pocket-badge-verified">✓ 批改通過${ev.scoreText ? ` · ${escapeHtml(ev.scoreText)}` : ''}</span>
+                  <div class="pocket-action-right">
+                    ${
+                      hasReviewDetail
+                        ? `<button type="button" class="pocket-review-link" data-view-pocket-review="${escapeHtml(s.id)}">查看批改 ›</button>`
+                        : ''
+                    }
                     <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}&id=${escapeHtml(s.id)}" target="_blank" rel="noopener">
                       ${ICONS.printer} 列印
                     </a>
-                    ${
-                      isPocketDone
-                        ? statusBadgeHtml('verified')
-                        : `<button type="button" class="btn btn-subtle btn-sm"
-                            data-upload-preset="${escapeHtml(s.subjectId)}|exam|${escapeHtml(s.id)} ${escapeHtml(s.title)}">
-                            ${ICONS.camera} 上傳作答
-                          </button>`
-                    }
                   </div>
+                `;
+              } else if (isRetry) {
+                actionsHtml = `
+                  <span class="pocket-badge-retry">需重算${ev.scoreText ? ` · ${escapeHtml(ev.scoreText)}` : ''}</span>
+                  <div class="pocket-action-right">
+                    ${
+                      hasReviewDetail
+                        ? `<button type="button" class="pocket-review-link is-retry" data-view-pocket-review="${escapeHtml(s.id)}">看評語</button>`
+                        : ''
+                    }
+                    <button type="button" class="btn btn-sm btn-retry-upload"
+                      data-upload-preset="${escapeHtml(s.subjectId)}|exam|${escapeHtml(s.id)} ${escapeHtml(s.title)}">
+                      ${ICONS.camera} 上傳重算
+                    </button>
+                  </div>
+                `;
+              } else if (isGrading) {
+                actionsHtml = `
+                  <span class="pocket-badge-grading">⏳ AI 批改中</span>
+                  <div class="pocket-action-right">
+                    <button type="button" class="btn btn-subtle btn-sm" data-check-grading="1">
+                      ${ICONS.refresh} 檢查結果
+                    </button>
+                  </div>
+                `;
+              } else {
+                actionsHtml = `
+                  <a class="btn btn-subtle btn-sm" href="./print-pocket.html?date=${escapeHtml(selectedDate)}&id=${escapeHtml(s.id)}" target="_blank" rel="noopener">
+                    ${ICONS.printer} 列印
+                  </a>
+                  <div class="pocket-action-right">
+                    <button type="button" class="btn btn-subtle btn-sm"
+                      data-upload-preset="${escapeHtml(s.subjectId)}|exam|${escapeHtml(s.id)} ${escapeHtml(s.title)}">
+                      ${ICONS.camera} 上傳作答
+                    </button>
+                  </div>
+                `;
+              }
+
+              return `
+                <div class="pocket-card ${cardStateCls}" data-pocket-id="${escapeHtml(s.id)}">
+                  <div class="pocket-card-main">
+                    <div class="techo-check-circle pocket-check-circle ${circleCls}" aria-hidden="true">${circleChar}</div>
+                    <div class="pocket-card-body">
+                      <div class="pocket-card-top">
+                        <span class="techo-ml-tag ${mlClass}">${escapeHtml(s.subject)}</span>
+                        <span class="pocket-period mono">${escapeHtml(s.period || '')}</span>
+                      </div>
+                      <div class="pocket-title">${escapeHtml(cleanTitle)}</div>
+                    </div>
+                  </div>
+                  ${midBodyHtml}
+                  <div class="pocket-actions">${actionsHtml}</div>
                 </div>
               `;
             })
             .join('')}
+        </div>
+        <div class="pocket-legend" aria-label="狀態圖例">
+          <span class="pocket-legend-item"><span class="pocket-dot is-verified">✓</span> AI 批改通過＝完成</span>
+          <span class="pocket-legend-item"><span class="pocket-dot is-retry">!</span> 需重算＝不算完成，附錯題提示</span>
+          <span class="pocket-legend-item"><span class="pocket-dot is-grading">⋯</span> 已上傳、等待 Agent 批改回寫</span>
+          <span class="pocket-legend-item"><span class="pocket-dot is-pending"></span> 待寫</span>
         </div>
       </section>
     `

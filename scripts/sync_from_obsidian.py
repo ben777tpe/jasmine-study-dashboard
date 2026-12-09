@@ -737,6 +737,75 @@ def main() -> None:
                 if s.get("status") in ("verified", "retry"):
                     t["status"] = s["status"]
 
+    # Sync latest submission states (verified / retry / grading) back onto data/pocket_quizzes/index.json
+    pocket_index_path = modules_dir / "pocket_quizzes" / "index.json"
+    pocket_index_serialized = ""
+    if pocket_index_path.exists():
+        try:
+            pocket_idx = json.loads(pocket_index_path.read_text(encoding="utf-8"))
+            sheets = pocket_idx.get("sheets") or []
+            for sh in sheets:
+                pk_id = str(sh.get("id") or "").strip().upper()
+                if not pk_id:
+                    continue
+                pk_re = re.compile(rf"\b{re.escape(pk_id)}\b", re.IGNORECASE)
+                matched = [
+                    sub for sub in new_data["submissions"]
+                    if str(sub.get("pocketId") or "").strip().upper() == pk_id
+                    or pk_re.search(str(sub.get("target") or ""))
+                ]
+                if not matched:
+                    continue
+                matched.sort(
+                    key=lambda x: str(x.get("gradedAt") or x.get("uploadedAt") or x.get("date") or ""),
+                    reverse=True,
+                )
+                latest = matched[0]
+                latest_ts = str(latest.get("gradedAt") or latest.get("uploadedAt") or "")
+                sheet_ts = str(sh.get("gradedAt") or "")
+                if sheet_ts and latest_ts and sheet_ts > latest_ts:
+                    continue
+
+                st_raw = str(latest.get("status") or "").strip().lower()
+                reviewed = latest.get("teacherReviewed") is True
+                if reviewed and st_raw in ("verified", "ok", "retry"):
+                    sh["status"] = "retry" if st_raw == "retry" else "verified"
+                    sh["gradedAt"] = str(latest.get("gradedAt") or latest.get("uploadedAt") or "")
+                    sh["submissionId"] = str(latest.get("id") or "")
+                    fb = clean_text(latest.get("feedback", ""), warnings, f"pocket.{pk_id}.feedback")
+                    cc = clean_text(latest.get("conceptCorrection", ""), warnings, f"pocket.{pk_id}.correction")
+                    if fb:
+                        sh["feedback"] = fb
+                    elif "feedback" in sh and sh["status"] == "verified":
+                        sh["feedback"] = ""
+                    if cc:
+                        sh["conceptCorrection"] = cc
+                    elif "conceptCorrection" in sh and sh["status"] == "verified":
+                        sh["conceptCorrection"] = ""
+
+                    score_txt = str(latest.get("scoreText") or "").strip()
+                    if not score_txt:
+                        m_sc = re.search(r"\b(\d{1,2}\s*/\s*\d{1,2})\b", f"{fb} {cc}")
+                        if m_sc:
+                            score_txt = re.sub(r"\s+", "", m_sc.group(1))
+                    if score_txt:
+                        sh["scoreText"] = score_txt
+
+                    wrong_qs = latest.get("wrongQuestions")
+                    if isinstance(wrong_qs, list) and wrong_qs:
+                        sh["wrongQuestions"] = [str(q).strip() for q in wrong_qs if str(q).strip()]
+                    elif sh["status"] == "verified":
+                        sh.pop("wrongQuestions", None)
+                elif not reviewed and st_raw in ("uploaded", "grading", "pending_review", "pending"):
+                    sh["status"] = "grading"
+                    sh["uploadedAt"] = str(latest.get("uploadedAt") or "")
+                    sh["submissionId"] = str(latest.get("id") or "")
+
+            pocket_index_serialized = json.dumps(pocket_idx, ensure_ascii=False, indent=2)
+            pocket_index_path.write_text(pocket_index_serialized + "\n", encoding="utf-8")
+        except Exception as exc:
+            warnings.append(f"無法同步隨身單批改狀態至 data/pocket_quizzes/index.json: {exc}")
+
     # Write split module JSON files + unified data.json
     (modules_dir / "meta.json").write_text(json.dumps(new_data["meta"], ensure_ascii=False, indent=2), encoding="utf-8")
     (modules_dir / "schedule.json").write_text(
@@ -792,7 +861,7 @@ def main() -> None:
         print(f"  ! {w}")
 
     # Hard privacy gate before commit/push
-    serialized = json.dumps(new_data, ensure_ascii=False)
+    serialized = json.dumps(new_data, ensure_ascii=False) + "\n" + pocket_index_serialized
     leaked = re.findall(r"李佳恩|佳恩|再興|八愛|八年愛班|11450140", serialized)
     if leaked:
         print(f"[BLOCKED] 偵測到未去識別化敏感字眼：{set(leaked)}，中止推送！", file=sys.stderr)

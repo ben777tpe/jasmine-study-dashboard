@@ -1,6 +1,46 @@
 # Jasmine 三段讀書桌｜改版說明文件（Changelog）
 
-這份文件記錄每次網站改版**保留了什麼、新增了什麼、調整了什麼**，方便隨時確認版本變化。
+這份文件記錄每次網站改版**保留了什麼、新增了什麼、調整了什麼**，方便隨時確認版本變化與跨 Agent 協作契約。
+
+---
+
+## v12.4（2026-12-08）— 課堂隨身挑戰單四態視覺（綠色圓形打勾 ✓）與 Agent 批改回寫全鏈路打通
+- **綠色圓形打勾（✓）＆ 四態卡片視覺**（`js/modules/schedule.js`、`styles.css`）：
+  - 採用家長指定與每日課表一致的左側圓形狀態標示，嚴格區分四態（**僅 `verified` 計入完成數**）：
+    1. **`verified`（AI 批改通過）**：左側亮起綠色實心圓＋白色 `✓`（`.techo-check-circle.is-checked`），淡綠底框、中段顯示得分與批改摘要，底部顯示 `✓ 批改通過` 與可點擊的 `查看批改 ›`（開啟完整評語／訂正彈窗）。
+    2. **`retry`（需重算／待訂正）**：紅框＋左側紅圓 `!`，中段顯示微傾斜珊瑚色便利貼（自動擷取 `Q3`、`Q7` 等錯題題號標籤與訂正摘要），底部顯示 `需重算`（含得分）與實心紅色 `📷 上傳重算` 按鈕。
+    3. **`grading`（已上傳、等待 Agent 批改回寫）**：黃色虛線框＋左側黃圓 `⋯`，顯示上傳張數與時間，底部顯示 `⏳ AI 批改中` 與 `↻ 檢查結果` 按鈕（點擊立即強制拉取 GitHub 最新狀態）。
+    4. **`pending`（待寫）**：白底黑框＋空心圓，`列印` 與 `上傳作答`。
+  - 標題列右側新增四態進度小圓點列（`.pocket-progress-strip`）與 `今日 X / N 完成`，卡片下方補上四態圖例。
+- **修正「上傳即顯示 OK」狀態誤判**（`js/utils.js`、`js/modules/upload.js`、`js/main.js`）：
+  - `upload.js` 上傳作答改寫入 `status: "uploaded"`、`teacherReviewed: false`，若為課堂隨身單額外帶入 `pocketId: "PK-MMDD-XXX"`（不再預設寫入 `verified`）。
+  - `utils.js` 修正 `statusBadgeHtml()`（不再將 `uploaded`／`grading`／`pending_review` 顯示為 `✓ OK`）、修正 `taskEffectiveStatus()`，並新增 `getPocketEvaluation()` 依最新時間戳（`gradedAt` / `uploadedAt`）與 `teacherReviewed === true` 嚴格判定四態；同時升級 `main.js` 即時同步支援讀取私人提交庫（若已設定 token）並追蹤 `pocketQuizzes.sheets` 批改欄位變化。
+- **Agent 收件批改 ➔ 回寫網頁鏈路（跨 Agent 寫回契約）**：
+  - `scripts/list_unreviewed_submissions.py`：撈出 `teacherReviewed != True` 清單時，自動辨識 `PK-*` 隨身單並附上 `pocketQuizId`、`pocketQuizJsonPath`、`pocketAnswerKey`（含各題 `answer`、`mustCircle`、`explanation` 與 `microWrite`）及 `writeBackContract` 提示。
+  - `scripts/sync_from_obsidian.py`：合併公開與私人 `submissions/` 後，自動將最新批改結果（`status`、`gradedAt`、`submissionId`、`feedback`、`conceptCorrection`、`scoreText`、`wrongQuestions`）同步回寫至 `data/pocket_quizzes/index.json`（並通過隱私去識別化檢查）。
+  - `scripts/grade_submission.py`：支援辨識 `uploaded`/`grading` 狀態、注入隨身單標準答案批改並回寫 `data/pocket_quizzes/index.json`；若無 `GEMINI_API_KEY` 不再偽造 `verified`，保留給地端 AGY 批改 Agent 接手。
+- **版本與快取同步**：`index.html`、`js/main.js`、`js/modules/schedule.js`、`js/modules/upload.js` 統一升至 `?v=12.4`，並於 `OBSIDIAN_AGENT_SYNC.md` 補上隨身單批改回寫欄位說明。
+
+---
+
+## v12.3（2026-12-08）— 內生 SVG 全分頁內嵌、自動過濾已結案弱點、每日換色手帳列印單與頂部隨身單入口
+- **圖解卡自動汰舊換新**：`print-weakness.html` 與四大分頁預設僅顯示進行中弱點圖解，並支援 Obsidian `圖解SVG/` 自動同步。
+- **每日換色手帳 A4 列印單**：`print-today.html` 與每日 PDF 套用週一～週日 7 色主題，頂部新增「課堂隨身單」入口。
+
+---
+
+## v12.2（2026-12-08）— 整合「課堂隨身挑戰單」與 8 張全科弱點 SVG 圖解
+- 「每日課表」整合 `data/pocket_quizzes/` 隨身單卡片與 A4 列印／詳解檢視，上傳彈窗同步納入隨身單選單。
+
+---
+
+## v12.0 – v12.1（2026-12-07 – 2026-12-08）— 日式手繪高校手帳風（Techo Study）與寬螢幕動態滿版
+- 套用方眼格紙底紋、Mildliner 螢光筆科目標籤、10 日橫向手帳日曆、目標水位尺與圓環週考備戰頁。
+
+---
+
+## v11.3（2026-12-06）— 弱點觀念圖解卡（向量 SVG）與地端自動批改整合
+- 加入理化、地理、公民、歷史高解析 SVG 觀念圖解，修正 iOS Safari 選圖並整合公開／私人雙庫自動批改。
 
 ---
 

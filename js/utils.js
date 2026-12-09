@@ -107,10 +107,13 @@ export function getSubjectColor(data, subjectId) {
 }
 
 export function statusBadgeHtml(status) {
-  if (status === 'verified' || status === 'uploaded' || status === 'pending_review' || status === 'ok') {
+  if (status === 'verified' || status === 'ok') {
     return '<span class="status-label status-verified">✓ OK</span>';
   }
   if (status === 'retry') return '<span class="status-label status-retry">需重算</span>';
+  if (status === 'grading' || status === 'uploaded' || status === 'pending_review') {
+    return '<span class="status-label status-uploaded">⏳ AI 批改中</span>';
+  }
   return '<span class="status-label status-pending">待驗收</span>';
 }
 
@@ -242,21 +245,172 @@ export function computeRollingTasks(rawTasks, allLogs) {
   return [...urgentTasks, ...scheduledNormal, ...verifiedTasks];
 }
 
+function submissionSortMs(u) {
+  const raw = String(u?.gradedAt || u?.uploadedAt || u?.date || '').trim();
+  if (!raw) return 0;
+  const parsed = Date.parse(raw);
+  return Number.isNaN(parsed) ? 0 : parsed;
+}
+
+function mergeSubmissionsUnique(localUploads, remoteSubmissions) {
+  const byKey = new Map();
+  for (const u of [...(localUploads || []), ...(remoteSubmissions || [])]) {
+    if (!u) continue;
+    const key = u.id || `${u.uploadedAt || ''}:${u.target || ''}`;
+    const prev = byKey.get(key);
+    if (!prev) {
+      byKey.set(key, u);
+    } else if (u.teacherReviewed === true && prev.teacherReviewed !== true) {
+      byKey.set(key, u);
+    } else if (submissionSortMs(u) > submissionSortMs(prev)) {
+      byKey.set(key, u);
+    }
+  }
+  return [...byKey.values()];
+}
+
 export function taskEffectiveStatus(task, localUploads, remoteSubmissions = []) {
   if (task.status === 'verified' || task.status === 'ok') return 'verified';
-  const combined = [...(localUploads || []), ...(remoteSubmissions || [])];
-  const hasUpload = combined.some(u => {
-    if (u.subjectId !== task.subjectId) return false;
-    const tgt = String(u.target || '');
-    if (task.id && tgt.includes(task.id)) return true;
-    if (task.title && tgt.includes(task.title)) return true;
-    const uDate = String(u.date || u.uploadedAt || '').slice(0, 10);
-    if (task.unitCode && uDate && task.date && uDate >= task.date && tgt.includes(task.unitCode)) {
-      return true;
+  const combined = mergeSubmissionsUnique(localUploads, remoteSubmissions);
+  const matching = combined
+    .filter(u => {
+      if (u.subjectId !== task.subjectId) return false;
+      const tgt = String(u.target || '');
+      if (task.id && tgt.includes(task.id)) return true;
+      if (task.title && tgt.includes(task.title)) return true;
+      const uDate = String(u.date || u.uploadedAt || '').slice(0, 10);
+      if (task.unitCode && uDate && task.date && uDate >= task.date && tgt.includes(task.unitCode)) {
+        return true;
+      }
+      return false;
+    })
+    .sort((a, b) => submissionSortMs(b) - submissionSortMs(a));
+
+  const latest = matching[0];
+  if (!latest) return task.status || 'pending';
+
+  const st = String(latest.status || '').toLowerCase();
+  const reviewed = latest.teacherReviewed === true;
+  if (reviewed && (st === 'verified' || st === 'ok')) return 'verified';
+  if (st === 'retry') return 'retry';
+  if (st === 'uploaded' || st === 'grading' || st === 'pending_review' || st === 'pending' || !reviewed) {
+    return 'grading';
+  }
+  return task.status || 'pending';
+}
+
+export function getPocketEvaluation(sheet, localUploads, remoteSubmissions = []) {
+  if (!sheet) {
+    return {
+      state: 'pending',
+      latestSub: null,
+      feedback: '',
+      conceptCorrection: '',
+      scoreText: '',
+      wrongQuestions: [],
+      gradedAt: '',
+      uploadedAt: '',
+      fileCount: 0
+    };
+  }
+
+  const combined = mergeSubmissionsUnique(localUploads, remoteSubmissions);
+  const cleanTitle = String(sheet.title || '').replace(/^週[一二三四五]第\d+節・/, '').trim();
+  const idEscaped = sheet.id ? String(sheet.id).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+  const idRegex = idEscaped ? new RegExp(`\\b${idEscaped}\\b`, 'i') : null;
+
+  const matching = combined
+    .filter(u => {
+      if (sheet.id && u.pocketId && String(u.pocketId).toUpperCase() === String(sheet.id).toUpperCase()) {
+        return true;
+      }
+      const tgt = String(u.target || '');
+      if (idRegex && idRegex.test(tgt)) return true;
+      if (sheet.id && tgt.includes(sheet.id)) return true;
+      if (u.subjectId === sheet.subjectId && cleanTitle && tgt.includes(cleanTitle)) return true;
+      return false;
+    })
+    .sort((a, b) => submissionSortMs(b) - submissionSortMs(a));
+
+  const latestSub = matching[0] || null;
+  const sheetTimeMs = submissionSortMs({ gradedAt: sheet.gradedAt });
+  const subTimeMs = latestSub ? submissionSortMs(latestSub) : 0;
+
+  let state = 'pending';
+  let useSheetOverSub = false;
+
+  if (
+    latestSub &&
+    sheetTimeMs > subTimeMs &&
+    (sheet.status === 'verified' || sheet.status === 'ok' || sheet.status === 'retry')
+  ) {
+    useSheetOverSub = true;
+    state = sheet.status === 'retry' ? 'retry' : 'verified';
+  } else if (latestSub) {
+    const st = String(latestSub.status || '').toLowerCase();
+    const reviewed = latestSub.teacherReviewed === true;
+    if (reviewed && (st === 'verified' || st === 'ok')) {
+      state = 'verified';
+    } else if (st === 'retry') {
+      state = 'retry';
+    } else {
+      state = 'grading';
     }
-    return false;
-  });
-  return hasUpload ? 'verified' : task.status;
+  } else {
+    const st = String(sheet.status || '').toLowerCase();
+    if (st === 'verified' || st === 'ok') state = 'verified';
+    else if (st === 'retry') state = 'retry';
+    else if (st === 'uploaded' || st === 'grading' || st === 'pending_review') state = 'grading';
+    else state = 'pending';
+  }
+
+  const primary = useSheetOverSub ? sheet : latestSub || sheet;
+  const fallback = useSheetOverSub ? latestSub || {} : sheet;
+  const feedback = String(primary.feedback || fallback.feedback || '').trim();
+  const conceptCorrection = String(primary.conceptCorrection || fallback.conceptCorrection || '').trim();
+  const gradedAt = String(primary.gradedAt || fallback.gradedAt || '').trim();
+  const uploadedAt = String((latestSub && latestSub.uploadedAt) || sheet.uploadedAt || '').trim();
+  const fileCount = latestSub && Array.isArray(latestSub.files) ? latestSub.files.length : 0;
+
+  let scoreText = String(primary.scoreText || fallback.scoreText || '').trim();
+  if (!scoreText) {
+    const m = `${feedback} ${conceptCorrection}`.match(/\b(\d{1,2}\s*\/\s*\d{1,2})\b/);
+    if (m) scoreText = m[1].replace(/\s+/g, '');
+  }
+
+  let wrongQuestions =
+    Array.isArray(primary.wrongQuestions) && primary.wrongQuestions.length
+      ? [...primary.wrongQuestions]
+      : Array.isArray(fallback.wrongQuestions) && fallback.wrongQuestions.length
+        ? [...fallback.wrongQuestions]
+        : [];
+  if (!wrongQuestions.length && (conceptCorrection || feedback)) {
+    const found = new Set();
+    const src = `${conceptCorrection}\n${feedback}`;
+    for (const m of src.matchAll(/\bQ\s*(\d{1,2})\b/gi)) {
+      found.add(`Q${m[1]}`);
+    }
+    for (const m of src.matchAll(/第\s*(\d{1,2})\s*題/g)) {
+      found.add(`Q${m[1]}`);
+    }
+    wrongQuestions = [...found].slice(0, 8);
+  }
+
+  return {
+    state,
+    latestSub,
+    feedback,
+    conceptCorrection,
+    scoreText,
+    wrongQuestions,
+    gradedAt,
+    uploadedAt,
+    fileCount
+  };
+}
+
+export function pocketEffectiveStatus(sheet, localUploads, remoteSubmissions = []) {
+  return getPocketEvaluation(sheet, localUploads, remoteSubmissions).state;
 }
 
 export function buildSevenDayTrack(data, rollingTasks, localUploads) {

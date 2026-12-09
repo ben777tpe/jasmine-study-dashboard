@@ -3001,6 +3001,27 @@ body.techo-theme .panel-title {
   background: #3B6B44;
   border-color: #3B6B44;
   color: #FFFFFF;
+  animation: check-pop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+}
+
+.techo-check-circle.is-retry {
+  background: #FDE8E4;
+  border-color: #C84B31;
+  color: #C84B31;
+}
+
+.techo-check-circle.is-grading {
+  background: #FEF3C7;
+  border-color: #D4A037;
+  color: #92600A;
+  font-size: 13px;
+  letter-spacing: -1px;
+}
+
+@keyframes check-pop {
+  0% { transform: scale(0.72); opacity: 0.4; }
+  65% { transform: scale(1.14); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
 }
 
 .techo-task-content {
@@ -3664,15 +3685,76 @@ body.techo-theme .techo-tabs .module-tab .tab-count {
 }
 
 
-/* v12.2 — Pocket Challenge Cards on Daily Schedule */
+/* v12.2–v12.4 — Pocket Challenge 4-State Cards (Green Checkmark + Agent Write-back) */
+.pocket-head-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.pocket-progress-strip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pocket-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.pocket-dot.is-verified {
+  border: 1.6px solid #3B6B44;
+  background: #3B6B44;
+  color: #FFFFFF;
+}
+
+.pocket-dot.is-retry {
+  border: 1.6px solid #C84B31;
+  background: #FDE8E4;
+  color: #C84B31;
+}
+
+.pocket-dot.is-grading {
+  border: 1.5px solid #D4A037;
+  background: #FEF3C7;
+  color: #92600A;
+  letter-spacing: -1px;
+}
+
+.pocket-dot.is-pending {
+  border: 1.5px dashed #B8B2A6;
+  background: transparent;
+}
+
+.pocket-done-count {
+  font-size: 14px;
+  font-weight: 700;
+  color: #222824;
+  margin-left: 4px;
+}
+
+.pocket-done-count strong {
+  color: #3B6B44;
+}
+
 .pocket-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
   gap: 14px;
-  padding: 18px 22px 20px;
+  padding: 18px 22px 16px;
 }
 
 .pocket-card {
+  position: relative;
   background: #FCFBF8;
   border: 1.5px solid #222824;
   border-radius: 10px;
@@ -3683,9 +3765,38 @@ body.techo-theme .techo-tabs .module-tab .tab-count {
   gap: 10px;
 }
 
-.pocket-card.is-done {
+.pocket-card.is-done,
+.pocket-card.is-verified {
   background: #EFF7EF;
   border-color: #3B6B44;
+}
+
+.pocket-card.is-retry {
+  background: #FFFDFB;
+  border: 1.6px solid #C84B31;
+}
+
+.pocket-card.is-grading {
+  background: #FFFDF7;
+  border: 1.6px dashed #D4A037;
+}
+
+.pocket-card-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pocket-check-circle {
+  margin-top: 2px;
+}
+
+.pocket-card-body {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .pocket-card-top {
@@ -3709,13 +3820,217 @@ body.techo-theme .techo-tabs .module-tab .tab-count {
   line-height: 1.45;
 }
 
+.pocket-verified-summary {
+  background: rgba(59, 107, 68, 0.08);
+  border: 1px solid rgba(59, 107, 68, 0.24);
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 13px;
+  line-height: 1.48;
+  color: #214528;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.pocket-score-pill {
+  background: #3B6B44;
+  color: #FFFFFF;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 4px;
+}
+
+.pocket-time-meta {
+  font-size: 11.5px;
+  color: #4A6A50;
+}
+
+.pocket-sticky-note {
+  position: relative;
+  background: #FDEAE4;
+  border-radius: 6px;
+  padding: 12px 11px 10px;
+  margin: 4px 0 2px;
+  transform: rotate(-0.6deg);
+  box-shadow: 0 2px 5px rgba(184, 67, 46, 0.12);
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #4A251D;
+}
+
+.pocket-sticky-tape {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56px;
+  height: 12px;
+  background: repeating-linear-gradient(-45deg, #F8D5CC 0 5px, #FFFFFF 5px 10px);
+  opacity: 0.92;
+}
+
+.pocket-sticky-head {
+  font-weight: 800;
+  color: #B8432E;
+  margin-bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pocket-retry-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.4px dashed #C84B31;
+  background: #FFFFFF;
+  color: #C84B31;
+  font-size: 11px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.pocket-sticky-body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.pocket-q-chip {
+  display: inline-block;
+  border: 1.2px solid #C84B31;
+  background: #FFFFFF;
+  color: #B8432E;
+  font-weight: 800;
+  font-size: 11.5px;
+  padding: 0 5px;
+  border-radius: 4px;
+}
+
+.pocket-grading-box {
+  background: #FEF9E7;
+  border: 1px dashed #D4A037;
+  border-radius: 7px;
+  padding: 7px 10px;
+  font-size: 12.5px;
+  line-height: 1.48;
+  color: #7A5008;
+}
+
 .pocket-actions {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding-top: 6px;
+  padding-top: 8px;
   border-top: 1px dashed #D5CFC4;
+}
+
+.pocket-action-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.pocket-badge-verified {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: #DFF0E2;
+  color: #24522D;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.pocket-badge-retry {
+  display: inline-flex;
+  align-items: center;
+  background: #FDEAE4;
+  color: #B8432E;
+  padding: 4px 9px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.pocket-badge-grading {
+  display: inline-flex;
+  align-items: center;
+  background: #FEF3C7;
+  color: #92600A;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12.5px;
+  font-weight: 800;
+}
+
+.btn-retry-upload {
+  background: #B8432E !important;
+  color: #FFFFFF !important;
+  border-color: #B8432E !important;
+  font-weight: 700;
+}
+
+.btn-retry-upload:hover {
+  background: #9B3623 !important;
+}
+
+.pocket-review-link {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #2A5B34;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 5px;
+}
+
+.pocket-review-link:hover {
+  background: rgba(59, 107, 68, 0.1);
+}
+
+.pocket-review-link.is-retry {
+  color: #B8432E;
+}
+
+.pocket-review-link.is-retry:hover {
+  background: rgba(184, 67, 46, 0.1);
+}
+
+.pocket-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px 16px;
+  font-size: 12.5px;
+  color: #5C665E;
+}
+
+.pocket-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pocket-legend .pocket-dot {
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
 }
 
 

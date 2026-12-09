@@ -37,6 +37,62 @@ def safe_folder_name(text: str) -> str:
     return cleaned[:50] or "未命名作業"
 
 
+def extract_pocket_id(manifest: dict) -> str:
+    explicit = str(manifest.get("pocketId") or "").strip().upper()
+    if explicit:
+        return explicit
+    blob = f"{manifest.get('target', '')} {manifest.get('note', '')}"
+    m = re.search(r"\b(PK-\d{4}-[A-Z]+)\b", blob, flags=re.IGNORECASE)
+    return m.group(1).upper() if m else ""
+
+
+def load_pocket_answer_key(pocket_id: str) -> tuple[str, str, dict | None]:
+    """Return (date_str, json_path_str, answer_key_dict) for a PK-* pocket quiz if present."""
+    if not pocket_id:
+        return "", "", None
+    pocket_dir = REPO_DIR / "data" / "pocket_quizzes"
+    index_fp = pocket_dir / "index.json"
+    candidate_dates: list[str] = []
+    if index_fp.exists():
+        try:
+            idx = json.loads(index_fp.read_text(encoding="utf-8"))
+            for sh in idx.get("sheets", []):
+                if str(sh.get("id", "")).upper() == pocket_id and sh.get("date"):
+                    candidate_dates.append(str(sh["date"]))
+        except Exception:
+            pass
+
+    json_files = [pocket_dir / f"{d}.json" for d in candidate_dates if (pocket_dir / f"{d}.json").exists()]
+    if not json_files and pocket_dir.exists():
+        json_files = [p for p in sorted(pocket_dir.glob("20*.json"), reverse=True)]
+
+    for fp in json_files:
+        try:
+            bundle = json.loads(fp.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for sh in bundle.get("sheets", []):
+            if str(sh.get("id", "")).upper() == pocket_id:
+                key_summary = {
+                    "id": sh.get("id"),
+                    "date": sh.get("date", bundle.get("date", "")),
+                    "subject": sh.get("subject", ""),
+                    "title": sh.get("title", ""),
+                    "questions": [
+                        {
+                            "no": q.get("no"),
+                            "answer": q.get("answer"),
+                            "mustCircle": q.get("mustCircle", ""),
+                            "explanation": q.get("explanation", ""),
+                        }
+                        for q in sh.get("questions", [])
+                    ],
+                    "microWrite": sh.get("microWrite") or {},
+                }
+                return str(key_summary["date"]), str(fp.resolve()), key_summary
+    return "", "", None
+
+
 def archive_to_google_drive(manifest: dict, mp: Path, repo_root: Path, drive_school_dir: Path | None) -> str | None:
     if drive_school_dir is None or not drive_school_dir.exists():
         return None
@@ -64,9 +120,16 @@ def archive_to_google_drive(manifest: dict, mp: Path, repo_root: Path, drive_sch
         f"# {subj_name}｜{manifest.get('target', '')}",
         f"- **上傳日期**：{date_str}（`{manifest.get('uploadedAt', '')}`）",
         f"- **類別**：{manifest.get('type', '')}",
+        f"- **批改狀態**：{manifest.get('status', 'uploaded')}（teacherReviewed={manifest.get('teacherReviewed', False)}）",
+    ]
+    if manifest.get("scoreText"):
+        md_lines.append(f"- **得分**：{manifest['scoreText']}")
+    if manifest.get("wrongQuestions"):
+        md_lines.append(f"- **錯題題號**：{', '.join(manifest['wrongQuestions'])}")
+    md_lines.extend([
         f"- **學生備註**：{manifest.get('note') or '無'}",
         f"- **老師評語**：{manifest.get('feedback') or '待批改'}",
-    ]
+    ])
     if manifest.get("conceptCorrection"):
         md_lines.extend(["", "## 老師觀念訂正 ＆ 接下來加強重點", manifest["conceptCorrection"]])
     (dest_dir / "批改紀錄.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
@@ -114,22 +177,36 @@ def main() -> None:
                 continue
 
             abs_files = [str((rdir / rel).resolve()) for rel in manifest.get("files", [])]
-            pending_items.append(
-                {
-                    "repoDir": str(rdir.resolve()),
-                    "manifestPath": str(mp.resolve()),
-                    "driveArchiveDir": drive_path or "",
-                    "id": manifest.get("id"),
-                    "date": manifest.get("date"),
-                    "subjectId": manifest.get("subjectId"),
-                    "subjectName": manifest.get("subjectName"),
-                    "type": manifest.get("type"),
-                    "isCustomExtra": bool(manifest.get("isCustomExtra")),
-                    "target": manifest.get("target"),
-                    "note": manifest.get("note", ""),
-                    "files": abs_files,
-                }
-            )
+            pocket_id = extract_pocket_id(manifest)
+            pk_date, pk_json_path, pk_answer_key = load_pocket_answer_key(pocket_id)
+
+            item = {
+                "repoDir": str(rdir.resolve()),
+                "manifestPath": str(mp.resolve()),
+                "driveArchiveDir": drive_path or "",
+                "id": manifest.get("id"),
+                "date": manifest.get("date"),
+                "subjectId": manifest.get("subjectId"),
+                "subjectName": manifest.get("subjectName"),
+                "type": manifest.get("type"),
+                "isCustomExtra": bool(manifest.get("isCustomExtra")),
+                "target": manifest.get("target"),
+                "note": manifest.get("note", ""),
+                "status": manifest.get("status", "uploaded"),
+                "files": abs_files,
+            }
+            if pocket_id:
+                item["pocketQuizId"] = pocket_id
+                item["pocketQuizDate"] = pk_date
+                item["pocketQuizJsonPath"] = pk_json_path
+                item["pocketAnswerKey"] = pk_answer_key
+                item["writeBackContract"] = (
+                    "批改後寫回 manifestPath："
+                    "status='verified'|'retry', teacherReviewed=true, gradedAt=<ISO8601>, "
+                    "scoreText='8/8', wrongQuestions=['Q3'], feedback='...', conceptCorrection='...'；"
+                    "再執行 `python3 scripts/sync_from_obsidian.py --push` 自動同步至 data/pocket_quizzes/index.json 與網頁。"
+                )
+            pending_items.append(item)
 
     if not pending_items:
         print(f"NO_NEW_SUBMISSIONS (drive_archived_total={archived_count})")

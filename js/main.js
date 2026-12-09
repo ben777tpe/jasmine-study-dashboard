@@ -3,14 +3,17 @@ import {
   LOCAL_UPLOADS_KEY,
   escapeHtml,
   getTodayStr,
+  getGhConfig,
   getLocalUploads,
   computeRollingTasks,
   taskEffectiveStatus,
+  getPocketEvaluation,
+  renderDualReviewHtml,
   computeExamReadiness,
   daysBetween,
   showToast
-} from './utils.js?v=12.1';
-import { renderScheduleModule } from './modules/schedule.js?v=12.3';
+} from './utils.js?v=12.4';
+import { renderScheduleModule } from './modules/schedule.js?v=12.4';
 import { renderQuizPrepModule } from './modules/quiz-prep.js?v=12.3';
 import { renderWeaknessesModule } from './modules/weaknesses.js?v=12.3';
 import { renderSubjectsModule } from './modules/subjects.js?v=12.3';
@@ -20,7 +23,7 @@ import {
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=12.2';
+} from './modules/upload.js?v=12.4';
 
 const VALID_MODULES = ['schedule', 'quiz', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';
@@ -42,6 +45,7 @@ const state = {
   uploadModalOpen: false,
   settingsModalOpen: false,
   changelogModalOpen: false,
+  pocketReviewSheetId: null,
   uploadErrorMsg: '',
   settingsCheckMsg: '',
   settingsCheckOk: false,
@@ -69,33 +73,66 @@ function setModule(modName) {
 }
 
 /**
- * 直接向 GitHub API 讀取今日最新上傳清單（繞過 GitHub Pages 45～60 秒靜態部署延遲），
- * 讓手機一拍完上傳，電腦版網頁幾秒內就自動同步變成「✓ OK」！
+ * 直接向 GitHub API 讀取今日最新上傳清單（支援公開庫與已設定 token 的私人提交庫），
+ * 繞過 GitHub Pages 45～60 秒靜態部署延遲，讓手機上傳後即時呈現「⏳ AI 批改中」並在 Agent 回寫後自動打勾！
  */
-async function fetchLiveTodaySubmissions(existingSubs = []) {
-  const todayStr = getTodayStr();
+async function fetchRepoDaySubmissions(apiBase, todayStr, token = '') {
+  const headers = { Accept: 'application/vnd.github+json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
   try {
-    const res = await fetch(`${PUBLIC_REPO_API}/contents/submissions/${todayStr}?t=${Date.now()}`, {
-      headers: { Accept: 'application/vnd.github+json' },
+    const res = await fetch(`${apiBase}/contents/submissions/${todayStr}?t=${Date.now()}`, {
+      headers,
       cache: 'no-store'
     });
-    if (!res.ok) return existingSubs;
+    if (!res.ok) return [];
     const files = await res.json();
-    if (!Array.isArray(files)) return existingSubs;
+    if (!Array.isArray(files)) return [];
 
-    const jsonFiles = files.filter(f => f.name && f.name.endsWith('.json') && f.download_url);
-    if (!jsonFiles.length) return existingSubs;
+    const jsonFiles = files.filter(f => f.name && f.name.endsWith('.json') && (f.download_url || f.url));
+    if (!jsonFiles.length) return [];
 
     const fetched = await Promise.all(
       jsonFiles.map(async jf => {
         try {
-          const r = await fetch(`${jf.download_url}?t=${Date.now()}`, { cache: 'no-store' });
-          return r.ok ? await r.json() : null;
+          if (token && jf.url) {
+            const r = await fetch(jf.url, { headers, cache: 'no-store' });
+            if (!r.ok) return null;
+            const payload = await r.json();
+            if (payload && payload.content) {
+              const raw = atob(String(payload.content).replace(/\n/g, ''));
+              const bytes = Uint8Array.from(raw, c => c.charCodeAt(0));
+              return JSON.parse(new TextDecoder().decode(bytes));
+            }
+          }
+          if (jf.download_url) {
+            const r = await fetch(`${jf.download_url}?t=${Date.now()}`, { cache: 'no-store' });
+            return r.ok ? await r.json() : null;
+          }
+          return null;
         } catch (_) {
           return null;
         }
       })
     );
+    return fetched.filter(Boolean);
+  } catch (_) {
+    return [];
+  }
+}
+
+async function fetchLiveTodaySubmissions(existingSubs = []) {
+  const todayStr = getTodayStr();
+  try {
+    const cfg = getGhConfig();
+    const sources = [fetchRepoDaySubmissions(PUBLIC_REPO_API, todayStr, '')];
+    if (cfg && cfg.token && cfg.owner && cfg.repo) {
+      const cfgApi = `https://api.github.com/repos/${cfg.owner}/${cfg.repo}`;
+      if (cfgApi !== PUBLIC_REPO_API) {
+        sources.push(fetchRepoDaySubmissions(cfgApi, todayStr, cfg.token));
+      }
+    }
+    const lists = await Promise.all(sources);
+    const fetched = lists.flat();
 
     const byId = new Map();
     for (const item of existingSubs) {
@@ -104,8 +141,15 @@ async function fetchLiveTodaySubmissions(existingSubs = []) {
     for (const item of fetched) {
       if (item && item.id) {
         const prev = byId.get(item.id);
-        // Prefer graded feedback / conceptCorrection if already present
-        if (prev && (prev.feedback || prev.conceptCorrection) && !item.conceptCorrection) {
+        const prevReviewed = Boolean(prev && prev.teacherReviewed === true);
+        const itemReviewed = Boolean(item.teacherReviewed === true);
+        const prevGraded = String(prev?.gradedAt || '');
+        const itemGraded = String(item.gradedAt || '');
+        if (prevReviewed && !itemReviewed) {
+          byId.set(item.id, prev);
+        } else if (prevReviewed && itemReviewed && prevGraded > itemGraded) {
+          byId.set(item.id, prev);
+        } else if (prev && (prev.feedback || prev.conceptCorrection) && !item.feedback && !item.conceptCorrection) {
           byId.set(item.id, prev);
         } else {
           byId.set(item.id, item);
@@ -113,7 +157,7 @@ async function fetchLiveTodaySubmissions(existingSubs = []) {
       }
     }
     return [...byId.values()].sort((a, b) =>
-      String(b.uploadedAt || '').localeCompare(String(a.uploadedAt || ''))
+      String(b.gradedAt || b.uploadedAt || '').localeCompare(String(a.gradedAt || a.uploadedAt || ''))
     );
   } catch (_) {
     return existingSubs;
@@ -197,8 +241,11 @@ function computeSignature(d) {
   if (!d) return '';
   const metaSig = `${d.meta?.updatedAt || ''}:${(d.units || []).length}:${(d.weaknesses || []).length}:${(d.weeklyQuizzes || []).length}`;
   const taskSig = (d.dailyTasks || []).map(t => `${t.id}:${t.title}:${t.status}:${t.feedback || ''}:${t.conceptCorrection || ''}`).join('|');
-  const subSig = (d.submissions || []).map(s => `${s.id}:${s.status}:${s.feedback || ''}:${s.conceptCorrection || ''}`).join('|');
-  return `${metaSig}##${taskSig}##${subSig}`;
+  const subSig = (d.submissions || []).map(s => `${s.id}:${s.status}:${s.teacherReviewed ? 1 : 0}:${s.gradedAt || ''}:${s.feedback || ''}:${s.conceptCorrection || ''}`).join('|');
+  const pocketSig = (d.pocketQuizzes?.sheets || [])
+    .map(s => `${s.id}:${s.status || ''}:${s.gradedAt || ''}:${s.scoreText || ''}:${s.feedback || ''}:${s.conceptCorrection || ''}`)
+    .join('|');
+  return `${metaSig}##${taskSig}##${subSig}##${pocketSig}`;
 }
 
 async function syncCloudNow(manual = false) {
@@ -211,10 +258,10 @@ async function syncCloudNow(manual = false) {
     data = fresh;
     lastSyncSignature = newSig;
 
-    // Clean up local uploads that are already persisted in remote submissions
-    const remoteIds = new Set((fresh.submissions || []).map(s => s.id));
-    if (remoteIds.size) {
-      const remainingLocal = getLocalUploads().filter(u => !remoteIds.has(u.id));
+    // Clean up local uploads that are already persisted in remote submissions (with same or newer review state)
+    const remoteById = new Map((fresh.submissions || []).map(s => [s.id, s]));
+    if (remoteById.size) {
+      const remainingLocal = getLocalUploads().filter(u => !remoteById.has(u.id));
       localStorage.setItem(LOCAL_UPLOADS_KEY, JSON.stringify(remainingLocal));
     }
 
@@ -229,7 +276,7 @@ async function syncCloudNow(manual = false) {
 function startLiveGradingWatch(subId) {
   state.watchingSubId = subId;
   render();
-  // Poll a few times over the next minute to pick up AI feedback once GitHub Actions finishes
+  // Poll a few times over the next minute to pick up AI feedback once grading Agent finishes
   let count = 0;
   clearInterval(window.__liveSyncTimerFast);
   window.__liveSyncTimerFast = setInterval(async () => {
@@ -262,8 +309,59 @@ function openUploadModal(subjectId = 'science', type = 'homework', target = '') 
   state.uploadPreset = { quickKey, subjectId, type, target, note: '' };
   state.selectedFiles = [];
   state.uploadErrorMsg = '';
+  state.pocketReviewSheetId = null;
   state.uploadModalOpen = true;
   render();
+}
+
+function renderPocketReviewModal() {
+  if (!state.pocketReviewSheetId || !data) return '';
+  const sheet = (data.pocketQuizzes?.sheets || []).find(s => s.id === state.pocketReviewSheetId);
+  if (!sheet) return '';
+  const ev = getPocketEvaluation(sheet, getLocalUploads(), data.submissions || []);
+  const cleanTitle = sheet.title.replace(/^週[一二三四五]第\d+節・/, '');
+  const isVerified = ev.state === 'verified';
+  const isRetry = ev.state === 'retry';
+  const badgeHtml = isVerified
+    ? `<span class="pocket-badge-verified">✓ 批改通過${ev.scoreText ? ` · ${escapeHtml(ev.scoreText)}` : ''}</span>`
+    : isRetry
+      ? `<span class="pocket-badge-retry">需重算${ev.scoreText ? ` · ${escapeHtml(ev.scoreText)}` : ''}</span>`
+      : `<span class="pocket-badge-grading">⏳ AI 批改中</span>`;
+
+  return `
+    <div class="modal-backdrop" id="pocketReviewBackdrop">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-label="隨身單批改詳情" style="max-width:640px;">
+        <div class="modal-head">
+          <div class="modal-title">${escapeHtml(sheet.subject)}｜${escapeHtml(sheet.id)} 批改詳情</div>
+          <button type="button" class="btn btn-subtle btn-sm" id="btnClosePocketReview">關閉</button>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div style="font-size:16px;font-weight:800;color:#181E1A;">${escapeHtml(cleanTitle)}</div>
+          ${badgeHtml}
+        </div>
+        ${
+          ev.wrongQuestions.length
+            ? `<div style="margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:13px;font-weight:700;color:#B8432E;">待訂正題號：</span>
+                ${ev.wrongQuestions.map(q => `<span class="pocket-q-chip mono">${escapeHtml(q)}</span>`).join('')}
+              </div>`
+            : ''
+        }
+        ${renderDualReviewHtml(ev.feedback, ev.conceptCorrection)}
+        <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:8px;">
+          ${
+            isRetry
+              ? `<button type="button" class="btn btn-sm btn-retry-upload" id="btnModalRetryUpload"
+                  data-upload-preset="${escapeHtml(sheet.subjectId)}|exam|${escapeHtml(sheet.id)} ${escapeHtml(sheet.title)}">
+                  ${ICONS.camera} 上傳重算
+                </button>`
+              : ''
+          }
+          <button type="button" class="btn btn-subtle btn-sm" id="btnClosePocketReviewFoot">關閉</button>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function renderChangelogModal() {
@@ -276,6 +374,14 @@ function renderChangelogModal() {
           <button type="button" class="btn btn-subtle btn-sm" id="btnCloseChangelog">關閉</button>
         </div>
         <div class="changelog-list">
+          <div class="changelog-entry">
+            <div class="changelog-ver"><span class="code-badge mono">v12.4</span> 2026/12/08 — 課堂隨身挑戰單四態視覺（綠色圓形打勾 ✓）與 Agent 批改回寫全鏈路打通</div>
+            <ul>
+              <li><strong>綠色圓形打勾 ＆ 四態狀態卡</strong>：隨身挑戰單改為與每日課表一致的左側圓形狀態（<code>verified</code> 亮起綠色圓形白色 <code>✓</code>＋批改摘要與「查看批改 ›」、<code>retry</code> 顯示紅框＋珊瑚便利貼與錯題題號標籤＋紅色「上傳重算」、<code>grading</code> 顯示黃色虛線框＋「⏳ AI 批改中」與「檢查結果」、<code>pending</code> 為空心圓），標題列同步顯示進度圓點與「今日 X / N 完成」。</li>
+              <li><strong>修正「上傳即顯示 OK」誤判</strong>：<code>upload.js</code> 上傳改寫入 <code>status: "uploaded"</code>、<code>teacherReviewed: false</code> 與 <code>pocketId</code>；<code>utils.js</code> 新增 <code>getPocketEvaluation()</code> 並修正 <code>statusBadgeHtml()</code>／<code>taskEffectiveStatus()</code>，嚴格要求 <code>teacherReviewed === true</code> 且 <code>status === "verified"</code> 才計入完成並亮起綠勾。</li>
+              <li><strong>Agent 收件批改 ➔ 回寫網頁鏈路打通</strong>：同步升級 <code>scripts/list_unreviewed_submissions.py</code>（自動帶出 <code>PK-*</code> 標準答案與 <code>mustCircle</code>）、<code>scripts/grade_submission.py</code>（注入隨身單標準答案並回寫 <code>data/pocket_quizzes/index.json</code>）與 <code>scripts/sync_from_obsidian.py</code>（同步 <code>submissions/</code> 最新批改狀態、評語、分數與錯題回寫至 <code>data/pocket_quizzes/index.json</code>）。</li>
+            </ul>
+          </div>
           <div class="changelog-entry">
             <div class="changelog-ver"><span class="code-badge mono">v12.3</span> 2026/12/08 — 內生 SVG 全分頁內嵌、自動過濾已結案弱點、每日換色手帳列印單與頂部隨身單入口</div>
             <ul>
@@ -371,7 +477,7 @@ function renderChangelogModal() {
 function render() {
   document.body.classList.toggle(
     'modal-open',
-    state.uploadModalOpen || state.settingsModalOpen || state.changelogModalOpen
+    state.uploadModalOpen || state.settingsModalOpen || state.changelogModalOpen || Boolean(state.pocketReviewSheetId)
   );
 
   const todayStr = getTodayStr();
@@ -413,7 +519,7 @@ function render() {
             <span>目標：班排前 5（加權約 90 分）</span>
             ${updatedShort ? `<span class="meta-dot">·</span><span class="mono">${escapeHtml(updatedShort)} 更新</span>` : ''}
             <span class="meta-dot">·</span>
-            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.3 改版說明</button>
+            <button type="button" class="changelog-link mono" id="btnOpenChangelog">v12.4 改版說明</button>
           </div>
         </div>
         <div class="header-actions">
@@ -464,6 +570,7 @@ function render() {
     ${renderUploadModal(data, state)}
     ${renderSettingsModal(state)}
     ${renderChangelogModal()}
+    ${renderPocketReviewModal()}
   `;
 
   bindEvents();
@@ -471,6 +578,29 @@ function render() {
 
 function bindEvents() {
   document.getElementById('btnTopSync')?.addEventListener('click', () => syncCloudNow(true));
+
+  document.querySelectorAll('[data-check-grading]').forEach(btn => {
+    btn.addEventListener('click', () => syncCloudNow(true));
+  });
+
+  document.querySelectorAll('[data-view-pocket-review]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      state.pocketReviewSheetId = btn.dataset.viewPocketReview;
+      render();
+    });
+  });
+
+  if (state.pocketReviewSheetId) {
+    const closeReview = () => {
+      state.pocketReviewSheetId = null;
+      render();
+    };
+    document.getElementById('btnClosePocketReview')?.addEventListener('click', closeReview);
+    document.getElementById('btnClosePocketReviewFoot')?.addEventListener('click', closeReview);
+    document.getElementById('pocketReviewBackdrop')?.addEventListener('click', ev => {
+      if (ev.target.id === 'pocketReviewBackdrop') closeReview();
+    });
+  }
 
   document.getElementById('btnOpenChangelog')?.addEventListener('click', () => {
     state.changelogModalOpen = true;
@@ -683,7 +813,13 @@ document.addEventListener('visibilitychange', () => {
 
 window.addEventListener('keydown', ev => {
   if (ev.key === 'Escape') {
-    if (state.uploadModalOpen) {
+    if (state.pocketReviewSheetId) {
+      state.pocketReviewSheetId = null;
+      render();
+    } else if (state.changelogModalOpen) {
+      state.changelogModalOpen = false;
+      render();
+    } else if (state.uploadModalOpen) {
       state.uploadModalOpen = false;
       render();
     } else if (state.settingsModalOpen) {
