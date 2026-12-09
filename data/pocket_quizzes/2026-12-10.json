@@ -19,12 +19,12 @@
       "subjectId": "english",
       "subject": "英語",
       "color": "#1E5B88",
-      "unitCode": "B3U5 綜合練習",
-      "title": "未來式句型、動詞片語與花費動詞練習",
-      "quizTarget": "備戰 12/16(三) 英語 B3U5 週考",
+      "unitCode": "B3U5・課外閱讀",
+      "title": "未來式、花費動詞、分詞句型與過去完成式綜合練習",
+      "quizTarget": "備戰 12/16(三) 英語 B3U5 週考・課外閱讀句型練習",
       "targetWeaknessIds": ["W06", "W06B", "W06C"],
       "estimatedMinutes": 10,
-      "ruleBanner": "作答前先看清主詞、時態與介系詞搭配，下方 4 題拼字記得檢查每個字母。",
+      "ruleBanner": "作答前先看清主詞、時態與主動／被動關係，下方 4 題拼字記得檢查每個字母。",
       "deductionRule": "完成本卷 8 題選擇與 4 題拼字後，拍照上傳批改。",
       "questions": [
         {
@@ -38,15 +38,6 @@
         },
         {
           "no": 2,
-          "tag": "未來式句型",
-          "stem": "A: ______ Leo going to buy the concert ticket online tonight?  B: No, he ______. He wants to save money.",
-          "options": ["(A) Will; won't", "(B) Is; isn't", "(C) Is; won't", "(D) Does; doesn't"],
-          "answer": "B",
-          "mustCircle": ["going to", "No, he"],
-          "explanation": "句中有 going to，問句與簡答都要用 be 動詞（Is ... going to ➔ No, he isn't.）。"
-        },
-        {
-          "no": 3,
           "tag": "動詞片語",
           "stem": "Our class will leave ______ Hualien at 7 a.m. tomorrow, and everyone must pack their bags ______ their own.",
           "options": ["(A) to; by", "(B) for; on", "(C) to; on", "(D) for; in"],
@@ -55,25 +46,7 @@
           "explanation": "「動身前往某地」用 leave for + 目的地；「獨自」用 on one's own。"
         },
         {
-          "no": 4,
-          "tag": "動詞片語",
-          "stem": "The high-speed train leaves Taipei ______ Kaohsiung at 8:30, so let's get to the station before 8:10.",
-          "options": ["(A) for", "(B) to", "(C) in", "(D) at"],
-          "answer": "A",
-          "mustCircle": ["leaves Taipei", "Kaohsiung"],
-          "explanation": "leave A for B 表示「離開 A 地前往 B 地」，目的地 Kaohsiung 前用介系詞 for。"
-        },
-        {
-          "no": 5,
-          "tag": "對話與片語",
-          "stem": "Don't rush—we still have plenty of time. Just ______ your time, and remember to pay ______ cash at that noodle stand.",
-          "options": ["(A) spend; by", "(B) cost; with", "(C) take; in", "(D) pay; in"],
-          "answer": "C",
-          "mustCircle": ["your time", "cash"],
-          "explanation": "慢慢來＝take one's time；付現金＝pay in cash。"
-        },
-        {
-          "no": 6,
+          "no": 3,
           "tag": "花費動詞",
           "stem": "It ______ Jenny forty minutes to finish her science report yesterday, and she also ______ NT$150 on snacks.",
           "options": ["(A) spent; paid", "(B) cost; took", "(C) paid; spent", "(D) took; spent"],
@@ -82,7 +55,7 @@
           "explanation": "虛主詞 It + take (過去式 took) + 人 + 時間 + to V；人 + spend (過去式 spent) + 錢 + on + 名詞。"
         },
         {
-          "no": 7,
+          "no": 4,
           "tag": "時間副詞子句",
           "stem": "Before Dad ______ home from work this evening, Mom ______ hot soup for us.",
           "options": [
@@ -96,27 +69,69 @@
           "explanation": "Before 引導時間副詞子句用現在簡單式代未來式，主詞 Dad 三單加 -s（comes）；主要子句用未來式 will cook。"
         },
         {
-          "no": 8,
-          "tag": "文法挑錯",
-          "stem": "Which sentence is WRONG?（請選出文法有誤的句子）",
+          "no": 5,
+          "tag": "with 分詞句型",
+          "stem": "The 2026 World Baseball Classic started at the Tokyo Dome, with 20 teams ______ into four groups and only two teams ______ from each pool.",
           "options": [
-            "(A) There will be a basketball game at our school next Friday.",
-            "(B) The new jacket costed my brother NT$2,000 yesterday.",
-            "(C) How much did you pay for those handmade postcards?",
-            "(D) Taking the MRT to the museum takes about twenty minutes."
+            "(A) dividing; advancing",
+            "(B) divided; advancing",
+            "(C) divided; advanced",
+            "(D) dividing; advanced"
           ],
           "answer": "B",
-          "mustCircle": ["WRONG", "costed"],
-          "explanation": "cost 三態同形（cost-cost-cost），沒有 costed。"
+          "mustCircle": ["with 20 teams", "into four groups", "two teams", "from each pool"],
+          "explanation": "with + O + OC 句型中，20 支隊伍是「被分成」四組（被動用 p.p. divided）；兩支隊伍「晉級」為主動關係（用 V-ing advancing）。"
+        },
+        {
+          "no": 6,
+          "tag": "閱讀片語",
+          "stem": "Both the close baseball game and the suspenseful movie Parasite kept everyone ______ from start to finish.",
+          "options": [
+            "(A) on the edge of their seats",
+            "(B) in trouble",
+            "(C) from the beginning",
+            "(D) on their own"
+          ],
+          "answer": "A",
+          "mustCircle": ["close baseball game", "suspenseful movie", "kept everyone"],
+          "explanation": "on the edge of one's seat 形容「非常興奮、緊張刺激、扣人心弦」。"
+        },
+        {
+          "no": 7,
+          "tag": "動名詞片語",
+          "stem": "The stone was so shiny that James couldn't help ______ it, and now Irene might try to stop the king ______ the royal lady.",
+          "options": [
+            "(A) to take; to marry",
+            "(B) taking; from marrying",
+            "(C) taking; to marry",
+            "(D) to take; from marrying"
+          ],
+          "answer": "B",
+          "mustCircle": ["couldn't help", "stop the king"],
+          "explanation": "cannot help + V-ing 表示「忍不住做了某事」；stop A from + V-ing 表示「阻止 A 做某事」。"
+        },
+        {
+          "no": 8,
+          "tag": "過去完成式",
+          "stem": "When Helen's mother met Dr. Roylott in India, her first husband ______ for one year.",
+          "options": [
+            "(A) died",
+            "(B) has been dead",
+            "(C) had been dead",
+            "(D) was dying"
+          ],
+          "answer": "C",
+          "mustCircle": ["When", "met", "for one year"],
+          "explanation": "描述比過去事件（met）更早發生並持續一段時間（for one year）的狀態，須用過去完成式 had + p.p.（had been dead）。"
         }
       ],
       "microWrite": {
         "title": "單字拼寫練習（4 題）",
         "items": [
           { "label": "① 練習（prac-___）：", "answer": "practice" },
-          { "label": "② 有趣的（in-ter-___）：", "answer": "interesting" },
-          { "label": "③ 小心的（care-___）：", "answer": "careful" },
-          { "label": "④ 游泳的 V-ing（swim-___）：", "answer": "swimming" }
+          { "label": "② 競賽（com-pe-ti-___）：", "answer": "competition" },
+          { "label": "③ 信心（con-fi-___）：", "answer": "confidence" },
+          { "label": "④ 立刻；馬上（im-me-di-___）：", "answer": "immediately" }
         ]
       }
     },
