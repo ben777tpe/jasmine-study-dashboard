@@ -50,7 +50,7 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週三第1節・國文隨身單：愛蓮說注釋句型與昨日三錯題複測（8題＋默寫）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1209-ENG",
@@ -60,7 +60,7 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週三第5節・英語隨身單：B3U5對話片語、四大花費動詞與4大錯題快篩（8題＋拼字）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1209-MAT",
@@ -70,7 +70,7 @@
       "subjectId": "math",
       "subject": "數學",
       "title": "週三第6節・數學隨身單：4-1因式分解防漏根三鐵律與讀題特訓（8題＋列式）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1209-SCI",
@@ -80,7 +80,7 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週三第8節・理化隨身單：5-2熱流方向、純水T-t圖、三行算式與顯微鏡熱身（8題＋列式）",
-      "status": "pending"
+      "status": "retry"
     }
   ]
 }

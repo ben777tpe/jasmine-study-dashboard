@@ -2,16 +2,16 @@
   "studentName": "Jasmine",
   "termTitle": "八上第三次段考（期末考）",
   "examDate": "2027-01-18",
-  "lastUpdated": "2026-12-08",
-  "lastContactBookDate": "2026-12-04",
+  "lastUpdated": "2026-12-09",
+  "lastContactBookDate": "2026-12-09",
   "lastPortalSyncDate": "2026-12-05",
   "lastWebIntelSyncDate": "2026-12-05",
   "liveSyncSheetId": "1i98jJXUBXndUK_IrOFx0dDFhuCgrB-ztUy6XcuJLnhE",
-  "masterAgentSchedule": "每日 17:20 ＆ 21:30 自動同步聯絡簿、批改考卷與更新弱點",
+  "masterAgentSchedule": "每日 17:30 ＆ 21:30 自動同步聯絡簿、批改考卷與更新弱點",
   "verificationPolicy": "所有進度與弱點皆為唯讀鎖定（🔒），須拍照上傳考卷或講義作答經 AI 批改驗收通過後方可解鎖。",
   "baselineAvg": 82.39,
   "frontTargetAvg": 84.78,
   "topBenchmarkAvg": 87.17,
   "top3TargetAvg": 90.0,
-  "updatedAt": "2026-12-07 23:40"
+  "updatedAt": "2026-12-09 18:42"
 }
