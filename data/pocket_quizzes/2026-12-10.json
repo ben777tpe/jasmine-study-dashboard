@@ -20,11 +20,11 @@
       "subject": "英語",
       "color": "#1E5B88",
       "unitCode": "B3U5・課外閱讀",
-      "title": "未來式、花費動詞、分詞句型與過去完成式綜合練習",
-      "quizTarget": "備戰 12/16(三) 英語 B3U5 週考・課外閱讀句型練習",
+      "title": "未來式、花費動詞、課外閱讀字彙與句型綜合練習",
+      "quizTarget": "備戰 12/16(三) 英語 B3U5 週考・課外閱讀字彙與句型練習",
       "targetWeaknessIds": ["W06", "W06B", "W06C"],
       "estimatedMinutes": 10,
-      "ruleBanner": "作答前先看清主詞、時態與主動／被動關係，下方 4 題拼字記得檢查每個字母。",
+      "ruleBanner": "作答前先看清主詞、時態與上下文語意，下方 4 題拼字記得檢查每個字母。",
       "deductionRule": "完成本卷 8 題選擇與 4 題拼字後，拍照上傳批改。",
       "questions": [
         {
@@ -56,22 +56,8 @@
         },
         {
           "no": 4,
-          "tag": "時間副詞子句",
-          "stem": "Before Dad ______ home from work this evening, Mom ______ hot soup for us.",
-          "options": [
-            "(A) comes; will cook",
-            "(B) will come; cooks",
-            "(C) come; will cook",
-            "(D) came; will cook"
-          ],
-          "answer": "A",
-          "mustCircle": ["Before", "Dad", "this evening"],
-          "explanation": "Before 引導時間副詞子句用現在簡單式代未來式，主詞 Dad 三單加 -s（comes）；主要子句用未來式 will cook。"
-        },
-        {
-          "no": 5,
           "tag": "with 分詞句型",
-          "stem": "The 2026 World Baseball Classic started at the Tokyo Dome, with 20 teams ______ into four groups and only two teams ______ from each pool.",
+          "stem": "The 2026 World Baseball Classic is a global tournament, with 20 teams ______ into four pools before the single-elimination rounds and only two teams ______ from each pool.",
           "options": [
             "(A) dividing; advancing",
             "(B) divided; advancing",
@@ -79,36 +65,50 @@
             "(D) dividing; advanced"
           ],
           "answer": "B",
-          "mustCircle": ["with 20 teams", "into four groups", "two teams", "from each pool"],
-          "explanation": "with + O + OC 句型中，20 支隊伍是「被分成」四組（被動用 p.p. divided）；兩支隊伍「晉級」為主動關係（用 V-ing advancing）。"
+          "mustCircle": ["with 20 teams", "into four pools", "two teams", "from each pool"],
+          "explanation": "with + O + OC 句型中，20 支隊伍「被分成」四組（被動用 p.p. divided）；兩支隊伍「晉級」為主動關係（用 V-ing advancing）。"
+        },
+        {
+          "no": 5,
+          "tag": "閱讀字彙與片語",
+          "stem": "The celebrated director Bong Joon Ho does not ______ serious social issues; instead, his film Parasite poses incisive questions about the growing ______.",
+          "options": [
+            "(A) shy away from; wealth gap",
+            "(B) go on; plastic surgery",
+            "(C) figure out; alimony",
+            "(D) take care of; strikeout"
+          ],
+          "answer": "A",
+          "mustCircle": ["celebrated director", "social issues", "incisive questions"],
+          "explanation": "shy away from 表示「迴避」；wealth gap 表示「貧富差距」。celebrated＝著名的，incisive＝銳利的。"
         },
         {
           "no": 6,
-          "tag": "閱讀片語",
-          "stem": "Both the close baseball game and the suspenseful movie Parasite kept everyone ______ from start to finish.",
+          "tag": "字彙與同義字",
+          "stem": "In the movie, the son ______ a college credential to get a tutoring job, and the director's sharp screenwriting makes every detail ______ and believable.",
           "options": [
-            "(A) on the edge of their seats",
-            "(B) in trouble",
-            "(C) from the beginning",
-            "(D) on their own"
+            "(A) boasts; clueless",
+            "(B) counterfeits; accurate",
+            "(C) hovers; criminal",
+            "(D) nods; thrilled"
           ],
-          "answer": "A",
-          "mustCircle": ["close baseball game", "suspenseful movie", "kept everyone"],
-          "explanation": "on the edge of one's seat 形容「非常興奮、緊張刺激、扣人心弦」。"
+          "answer": "B",
+          "mustCircle": ["college credential", "every detail", "believable"],
+          "explanation": "counterfeit 表示「偽造」（credential＝學歷證明）；accurate（同義字 precise）表示「精確的、準確的」。"
         },
         {
           "no": 7,
-          "tag": "動名詞片語",
-          "stem": "The stone was so shiny that James couldn't help ______ it, and now Irene might try to stop the king ______ the royal lady.",
+          "tag": "片語與動名詞",
+          "stem": "The Roylott family had lived in that old house ______, and when James saw the shiny stone, he couldn't help ______ it.",
           "options": [
-            "(A) to take; to marry",
-            "(B) taking; from marrying",
-            "(C) taking; to marry",
-            "(D) to take; from marrying"
+            "(A) in surprise; to take",
+            "(B) for centuries; taking",
+            "(C) for centuries; to take",
+            "(D) in trouble; taking"
           ],
           "answer": "B",
-          "mustCircle": ["couldn't help", "stop the king"],
-          "explanation": "cannot help + V-ing 表示「忍不住做了某事」；stop A from + V-ing 表示「阻止 A 做某事」。"
+          "mustCircle": ["had lived", "couldn't help"],
+          "explanation": "for centuries 表示「長達數世紀」；cannot help + V-ing 表示「忍不住做了某事」。"
         },
         {
           "no": 8,
@@ -128,10 +128,10 @@
       "microWrite": {
         "title": "單字拼寫練習（4 題）",
         "items": [
-          { "label": "① 練習（prac-___）：", "answer": "practice" },
-          { "label": "② 競賽（com-pe-ti-___）：", "answer": "competition" },
-          { "label": "③ 信心（con-fi-___）：", "answer": "confidence" },
-          { "label": "④ 立刻；馬上（im-me-di-___）：", "answer": "immediately" }
+          { "label": "① 立刻；馬上（im-me-di-___）：", "answer": "immediately" },
+          { "label": "② 情況；環境（cir-cum-___，複數）：", "answer": "circumstances" },
+          { "label": "③ 精確的；準確的（pre-___）：", "answer": "precise" },
+          { "label": "④ 錦標賽（tour-na-___）：", "answer": "tournament" }
         ]
       }
     },
