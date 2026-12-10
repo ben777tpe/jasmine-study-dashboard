@@ -107,13 +107,16 @@ export function getSubjectColor(data, subjectId) {
 }
 
 export function statusBadgeHtml(status) {
-  if (status === 'verified' || status === 'ok') {
+  if (
+    status === 'verified' ||
+    status === 'ok' ||
+    status === 'uploaded' ||
+    status === 'grading' ||
+    status === 'pending_review'
+  ) {
     return '<span class="status-label status-verified">✓ OK</span>';
   }
   if (status === 'retry') return '<span class="status-label status-retry">需重算</span>';
-  if (status === 'grading' || status === 'uploaded' || status === 'pending_review') {
-    return '<span class="status-label status-uploaded">⏳ AI 批改中</span>';
-  }
   return '<span class="status-label status-pending">待驗收</span>';
 }
 
@@ -290,13 +293,8 @@ export function taskEffectiveStatus(task, localUploads, remoteSubmissions = []) 
   if (!latest) return task.status || 'pending';
 
   const st = String(latest.status || '').toLowerCase();
-  const reviewed = latest.teacherReviewed === true;
-  if (reviewed && (st === 'verified' || st === 'ok')) return 'verified';
   if (st === 'retry') return 'retry';
-  if (st === 'uploaded' || st === 'grading' || st === 'pending_review' || st === 'pending' || !reviewed) {
-    return 'grading';
-  }
-  return task.status || 'pending';
+  return 'verified';
 }
 
 export function getPocketEvaluation(sheet, localUploads, remoteSubmissions = []) {
@@ -348,25 +346,35 @@ export function getPocketEvaluation(sheet, localUploads, remoteSubmissions = [])
     state = sheet.status === 'retry' ? 'retry' : 'verified';
   } else if (latestSub) {
     const st = String(latestSub.status || '').toLowerCase();
-    const reviewed = latestSub.teacherReviewed === true;
-    if (reviewed && (st === 'verified' || st === 'ok')) {
-      state = 'verified';
-    } else if (st === 'retry') {
+    if (st === 'retry') {
       state = 'retry';
     } else {
-      state = 'grading';
+      state = 'verified';
     }
   } else {
     const st = String(sheet.status || '').toLowerCase();
-    if (st === 'verified' || st === 'ok') state = 'verified';
-    else if (st === 'retry') state = 'retry';
-    else if (st === 'uploaded' || st === 'grading' || st === 'pending_review') state = 'grading';
-    else state = 'pending';
+    if (st === 'retry') state = 'retry';
+    else if (
+      st === 'verified' ||
+      st === 'ok' ||
+      st === 'uploaded' ||
+      st === 'grading' ||
+      st === 'pending_review'
+    ) {
+      state = 'verified';
+    } else {
+      state = 'pending';
+    }
   }
 
   const primary = useSheetOverSub ? sheet : latestSub || sheet;
   const fallback = useSheetOverSub ? latestSub || {} : sheet;
-  const feedback = String(primary.feedback || fallback.feedback || '').trim();
+  const rawFeedback = String(primary.feedback || fallback.feedback || '').trim();
+  const feedback =
+    rawFeedback ||
+    (state === 'verified' && latestSub && latestSub.teacherReviewed !== true
+      ? '已上傳作答（待批改評語）'
+      : '');
   const conceptCorrection = String(primary.conceptCorrection || fallback.conceptCorrection || '').trim();
   const gradedAt = String(primary.gradedAt || fallback.gradedAt || '').trim();
   const uploadedAt = String((latestSub && latestSub.uploadedAt) || sheet.uploadedAt || '').trim();
