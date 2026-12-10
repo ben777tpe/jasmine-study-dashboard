@@ -95,7 +95,12 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週四第1節・英語隨身單：B3U5 文法與課外閱讀綜合練習（8題＋拼字）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-10T13:15:00Z",
+      "submissionId": "SUB-20261210110846-9ln-english",
+      "scoreText": "8/8",
+      "feedback": "8/8 一次全對滿分！昨天才提醒過的 be going to 簡答對齊 is（Q1）跟 leave for（Q2）今天穩穩答對，連課外閱讀的 with 分詞句型（divided / advancing）、on the edge of their seats、couldn't help V-ing / stop from V-ing 與過去完成式（had been dead）都一次過關！",
+      "conceptCorrection": "選擇題零失誤！唯一小提醒：底部 4 題單字拼寫沒拍進鏡頭裡，週末複習前記得確認拼字別漏字母喔。"
     },
     {
       "id": "PK-1210-CHI",
@@ -105,7 +110,12 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週四第2節・國文隨身單：成語P.175–179、世說79–80與句型練習（8題＋默寫）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-10T13:15:00Z",
+      "submissionId": "SUB-20261210111731-pfp-chinese",
+      "scoreText": "8/8",
+      "feedback": "8/8 連續兩天一次全對滿分！成語字形與應用（巧奪天工、醍醐灌頂）、《世說新語》王子猷雪夜訪戴的主語與灑脫性格、表態句辨析、「之」作動詞「往、到」（送孟浩然之廣陵）、字音（曲線ㄑㄩ／奔喪ㄙㄤ）跟〈愛蓮說〉託物言志全部答對，12/14 國文大範圍週考超穩！",
+      "conceptCorrection": "8 題選擇全對零失誤！底部 4 題 L7 注釋默寫沒拍入鏡頭，12/14 週考前再自己默寫檢查一次原字就好。"
     },
     {
       "id": "PK-1210-MAT",
@@ -115,7 +125,12 @@
       "subjectId": "math",
       "subject": "數學",
       "title": "週四・數學隨身單：4-1 因式分解解一元二次方程式（8題＋列式）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-10T13:15:00Z",
+      "submissionId": "SUB-20261210111148-57x-math",
+      "scoreText": "8/8",
+      "feedback": "8/8 一次全對滿分！看到你的備註了，算式寫在另一本沒關係，這 8 題所有大陷阱——求「另一根」（Q1、Q2）、高次項歸零（Q3）、數線距離剔除負解再求 B 座標（Q4）、提公因式不漏根（Q5）、右邊先歸 0（Q6）、檢查二次項係數 ≠ 0（Q7）跟最後算 2x−1（Q8）——全部一次答對，4-1 已經完全到位！",
+      "conceptCorrection": "8 題全對零失誤！接下來 4-2 配方法與公式解，記得把公式解背熟。"
     },
     {
       "id": "PK-1210-SCI",
@@ -125,7 +140,12 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週四第8節・理化隨身單：5-2 熱量計算、熱平衡與比熱（8題＋列式）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-10T13:15:00Z",
+      "submissionId": "SUB-20261210130709-cc8-science",
+      "scoreText": "8/8",
+      "feedback": "8/8 一次全對滿分（已幫你從誤選的 PK-1208-SCI 歸正為今日 PK-1210-SCI）！昨天還滑手的「每分鐘除時間」（Q1 寫出 30000÷5=6000）跟「25%、30% 熱散失熱平衡」（Q3、Q4 都乖乖列出完整算式一次算對 50°C 與 60°C），連純水 T-t 圖、比熱不變跟顯微鏡高倍鏡（變大、變少、變暗）都全對！明天 12/11 理化 5-2 週考放膽上場拿高分！",
+      "conceptCorrection": "8 題全對且關鍵計算都有寫算式，零失誤過關！明天考場就照今天的節奏：先換 g、問每分鐘記得除、熱散失一定寫出完整算式。"
     }
   ]
 }
