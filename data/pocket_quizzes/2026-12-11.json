@@ -1,0 +1,387 @@
+{
+  "date": "2026-12-11",
+  "weekday": "五",
+  "theme": {
+    "name": "薰衣草紫",
+    "main": "#6D28D9",
+    "soft": "#F5F3FF",
+    "tint": "#EDE9FE",
+    "border": "#8B5CF6"
+  },
+  "note": "對齊週五課表（英語、理化、國文），直擊 12/11 英語 U5 大卷與理化 5-2 週考，並暖身下週一 12/14 國文大範圍週考。",
+  "sheets": [
+    {
+      "id": "PK-1211-ENG",
+      "date": "2026-12-11",
+      "weekday": "五",
+      "period": "英語課／U5 大卷考前",
+      "classLabel": "英語課專用",
+      "subjectId": "english",
+      "subject": "英語",
+      "color": "#1E5B88",
+      "unitCode": "B3U5 總複習",
+      "title": "B3U5 未來式、花費動詞、泰國市集閱讀與文法綜合練習",
+      "quizTarget": "備戰 12/11(五) 英語 U5 大卷與 12/16(三) B3U5 週考",
+      "targetWeaknessIds": ["W06", "W06B", "W06C"],
+      "estimatedMinutes": 10,
+      "ruleBanner": "作答前先圈出時態線索、主詞與動詞搭配；下方 4 題拼字寫完記得連同底部一起拍進畫面。",
+      "deductionRule": "完成本卷 8 題選擇與 4 題拼字後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "未來式句型",
+          "stem": "A: ______ your sister going to join the school choir next semester?  B: Yes, she ______. She loves singing.",
+          "options": ["(A) Will; will", "(B) Is; is", "(C) Is; will", "(D) Does; does"],
+          "answer": "B",
+          "mustCircle": ["your sister", "going to", "Yes, she"],
+          "explanation": "be going to 問句與簡答須前後一致使用 be 動詞（Is your sister going to... ➔ Yes, she is.），不可混用 will。"
+        },
+        {
+          "no": 2,
+          "tag": "存在句型",
+          "stem": "______ a night market near the river this Saturday evening, and many tourists plan to visit it.",
+          "options": ["(A) There will have", "(B) There is going to have", "(C) There will be", "(D) It will have"],
+          "answer": "C",
+          "mustCircle": ["a night market", "this Saturday evening"],
+          "explanation": "表示「將會有某物／某活動」須用 There will be 或 There is/are going to be，不可寫成 There will have。"
+        },
+        {
+          "no": 3,
+          "tag": "花費動詞",
+          "stem": "This pair of handmade leather shoes ______ my uncle NT$3,200, and he ______ for it by credit card.",
+          "options": ["(A) cost; paid", "(B) spent; paid", "(C) took; spent", "(D) paid; cost"],
+          "answer": "A",
+          "mustCircle": ["This pair of handmade leather shoes", "NT$3,200", "he", "for it"],
+          "explanation": "事物當主詞表示「花費金錢」用 cost（過去式同形 cost）；人當主詞且搭配介系詞 for 表示「付錢買某物」用 pay（過去式 paid）。"
+        },
+        {
+          "no": 4,
+          "tag": "花費動詞",
+          "stem": "How long will it ______ you to ride a bike from the MRT station to the riverside park?",
+          "options": ["(A) spend", "(B) cost", "(C) pay", "(D) take"],
+          "answer": "D",
+          "mustCircle": ["How long", "it", "to ride a bike"],
+          "explanation": "虛主詞 it 搭配不定詞 to V 表示「花費時間」須用 take（How long will it take + 人 + to V?）。"
+        },
+        {
+          "no": 5,
+          "tag": "時間副詞子句",
+          "stem": "As soon as the train ______ the railway market, the vendors ______ their umbrellas back over the tracks.",
+          "options": [
+            "(A) will leave; pull",
+            "(B) leaves; will pull",
+            "(C) left; will pull",
+            "(D) leave; pull"
+          ],
+          "answer": "B",
+          "mustCircle": ["As soon as", "the train", "the vendors"],
+          "explanation": "As soon as（一……就……）引導時間副詞子句，須用現在簡單式代未來式（主詞 the train 單數配 leaves），主要子句用未來式 will pull。"
+        },
+        {
+          "no": 6,
+          "tag": "閱讀片語",
+          "stem": "At the floating market, visitors can buy fresh mangoes right from the boats, and most snacks there don't ______.",
+          "options": [
+            "(A) cost an arm and a leg",
+            "(B) leave for the station",
+            "(C) get into trouble",
+            "(D) stay up late"
+          ],
+          "answer": "A",
+          "mustCircle": ["floating market", "snacks", "don't"],
+          "explanation": "cost an arm and a leg 表示「非常昂貴、所費不貲」，搭配否定 don't 意指水上市場的小吃價格親民。"
+        },
+        {
+          "no": 7,
+          "tag": "片語與介系詞",
+          "stem": "The museum is going to open ______ ten minutes, so let's wait in line and buy our tickets ______.",
+          "options": [
+            "(A) on; on our own",
+            "(B) in; right away",
+            "(C) at; in cash",
+            "(D) for; by time"
+          ],
+          "answer": "B",
+          "mustCircle": ["is going to open", "ten minutes", "buy our tickets"],
+          "explanation": "「in + 一段時間」搭配未來式表示「在……之後」；right away 表示「立刻、馬上」。"
+        },
+        {
+          "no": 8,
+          "tag": "文法挑錯",
+          "stem": "Which sentence is CORRECT?（請選出文法「完全正確」的句子）",
+          "options": [
+            "(A) Mia spent two hours to practice the piano before dinner.",
+            "(B) Our family is going to leave to Taichung early tomorrow morning.",
+            "(C) If it rains tomorrow, we will stay home and play board games.",
+            "(D) How much money did the movie tickets spent you?"
+          ],
+          "answer": "C",
+          "mustCircle": ["CORRECT"],
+          "explanation": "(C) If 條件子句用現在簡單式 rains 代未來式，主要子句用 will stay，完全正確。(A) spend 後接 V-ing（practicing）；(B) 前往某地用 leave for；(D) 物當主詞花錢須用 cost。"
+        }
+      ],
+      "microWrite": {
+        "title": "單字拼寫練習（4 題）",
+        "items": [
+          { "label": "① 練習（prac-___）：", "answer": "practice" },
+          { "label": "② 有趣的（in-ter-___）：", "answer": "interesting" },
+          { "label": "③ 特別的（spe-___）：", "answer": "special" },
+          { "label": "④ 行李（lug-___）：", "answer": "luggage" }
+        ]
+      }
+    },
+    {
+      "id": "PK-1211-SCI",
+      "date": "2026-12-11",
+      "weekday": "五",
+      "period": "理化課／5-2 週考考前",
+      "classLabel": "理化課專用",
+      "subjectId": "science",
+      "subject": "理化",
+      "color": "#1D634C",
+      "unitCode": "5-2 熱量與比熱",
+      "title": "5-2 考前總複習：熱量計算、熱平衡散失、比熱應用與細胞構造",
+      "quizTarget": "備戰 12/11(五) 理化 5-2 週考",
+      "targetWeaknessIds": ["W02"],
+      "estimatedMinutes": 12,
+      "ruleBanner": "考前最後檢核：kg 先換 g、分清「升高了」與「升高到」、熱散失題寫出完整三行算式再選答案。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題計算過程後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "熱量計算",
+          "stem": "某穩定熱源每分鐘穩定供熱 2,500 cal，持續加熱 500 g、初溫 15°C 的純水 6 分鐘（無熱散失）。請問加熱 6 分鐘後，這杯水的「末溫」為多少 °C？",
+          "options": ["(A) 30°C", "(B) 40°C", "(C) 45°C", "(D) 55°C"],
+          "answer": "C",
+          "mustCircle": ["每分鐘 2,500 cal", "500 g、初溫 15°C", "6 分鐘", "末溫"],
+          "explanation": "① 6 分鐘總吸熱 H = 2,500 × 6 = 15,000 cal；② 溫升 ΔT = 15,000 ÷ (500 × 1) = 30°C；③ 末溫 = 初溫 15°C + 30°C = 45°C。"
+        },
+        {
+          "no": 2,
+          "tag": "熱量計算",
+          "stem": "以穩定熱源均勻加熱 2.5 kg 的純水，經過 8 分鐘後水溫從 22°C「升高到」38°C（無熱散失）。請問此熱源「每分鐘」提供多少卡（cal）熱量？",
+          "options": ["(A) 5 cal/分", "(B) 5,000 cal/分", "(C) 10,000 cal/分", "(D) 40,000 cal/分"],
+          "answer": "B",
+          "mustCircle": ["2.5 kg", "8 分鐘", "22°C 升高到 38°C", "每分鐘"],
+          "explanation": "① 2.5 kg = 2,500 g；② 溫升 ΔT = 38 − 22 = 16°C；③ 總熱量 H = 2,500 × 1 × 16 = 40,000 cal；④ 除以 8 分鐘得 5,000 cal/分。"
+        },
+        {
+          "no": 3,
+          "tag": "熱平衡",
+          "stem": "將 500 g、85°C 的熱水與 300 g、25°C 的冷水混合，若混合過程中有 40% 的熱量散失到空氣中，請問達成熱平衡時的末溫 T 為多少 °C？",
+          "options": ["(A) 45°C", "(B) 50°C", "(C) 55°C", "(D) 62.5°C"],
+          "answer": "C",
+          "mustCircle": ["500 g、85°C", "300 g、25°C", "40% 的熱量散失"],
+          "explanation": "散失 40% 代表留存 60%（0.6）：500×1×(85−T)×0.6 = 300×1×(T−25) ➔ 300(85−T) = 300(T−25) ➔ 2T = 110 ➔ T = 55°C。"
+        },
+        {
+          "no": 4,
+          "tag": "熱平衡",
+          "stem": "將 200 g、70°C 的熱水與 300 g、20°C 的冷水混合，測得最後達成熱平衡時的末溫為 36°C。請問混合過程中共有多少卡（cal）熱量「散失到外界」？",
+          "options": ["(A) 1,200 cal", "(B) 2,000 cal", "(C) 4,800 cal", "(D) 6,800 cal"],
+          "answer": "B",
+          "mustCircle": ["200 g、70°C", "300 g、20°C", "末溫為 36°C", "散失到外界"],
+          "explanation": "熱水放熱 H放 = 200×1×(70−36) = 6,800 cal；冷水吸熱 H吸 = 300×1×(36−20) = 4,800 cal；散失熱量 = H放 − H吸 = 6,800 − 4,800 = 2,000 cal。"
+        },
+        {
+          "no": 5,
+          "tag": "比熱計算",
+          "stem": "以同一穩定熱源分別加熱質量皆為 100 g 的純水（比熱 1.0 cal/g·°C）與某未知液體甲，加熱相同時間後，純水溫升 12°C，液體甲溫升 20°C（無熱散失）。請問液體甲的比熱為多少 cal/g·°C？",
+          "options": ["(A) 0.4", "(B) 0.6", "(C) 1.2", "(D) 1.67"],
+          "answer": "B",
+          "mustCircle": ["同一穩定熱源", "質量皆為 100 g", "相同時間", "比熱"],
+          "explanation": "同熱源同時間吸熱相等（H水 = H甲）：100 × 1.0 × 12 = 100 × s甲 × 20 ➔ s甲 = 12 ÷ 20 = 0.6 cal/g·°C。"
+        },
+        {
+          "no": 6,
+          "tag": "比熱生活應用",
+          "stem": "關於比熱與自然現象的關係，下列敘述何者「正確」？",
+          "options": [
+            "(A) 沿海地區日夜溫差比內陸小，是因為海水的比熱比陸地砂石小",
+            "(B) 白天陽光照射時，陸地升溫比海水快，因此海邊白天多吹由海面吹向陸地的海風",
+            "(C) 比熱越大的物質，吸收相同熱量時溫度上升得越快",
+            "(D) 砂鍋與水壺在加熱過程中，兩者的比熱會隨著溫度升高而成正比增加"
+          ],
+          "answer": "B",
+          "mustCircle": ["比熱", "正確"],
+          "explanation": "水的比熱大，難升溫也難降溫。白天陸地比熱小、升溫快，熱空氣上升，冷空氣由海面補進陸地形成海風。"
+        },
+        {
+          "no": 7,
+          "tag": "觀念辨析",
+          "stem": "關於「溫度」與「熱量」的觀念辨析，下列敘述何者「正確」？",
+          "options": [
+            "(A) 溫度越高的物體，內部所含有的熱量一定越多",
+            "(B) 兩物體接觸後若不再發生熱傳遞，代表兩者的「溫度」已相等",
+            "(C) 質量越大的物體，只要沒有加熱就完全不具有熱能",
+            "(D) 熱量永遠由質量較大的物體流向質量較小的物體"
+          ],
+          "answer": "B",
+          "mustCircle": ["溫度", "熱量", "正確"],
+          "explanation": "熱量是能量轉移的過程量，物體不會「含有熱量」；熱流方向只取決於溫度高低，達熱平衡時兩者溫度相等。"
+        },
+        {
+          "no": 8,
+          "tag": "細胞構造",
+          "stem": "比較植物細胞（如洋蔥表皮細胞）與動物細胞（如口腔皮膜細胞）的構造，下列哪一項組合是「兩者皆具備」的基本構造？",
+          "options": [
+            "(A) 細胞壁、細胞膜、細胞核",
+            "(B) 葉綠體、粒線體、細胞質",
+            "(C) 細胞膜、細胞質、細胞核、粒線體",
+            "(D) 細胞壁、大型液胞、葉綠體"
+          ],
+          "answer": "C",
+          "mustCircle": ["植物細胞", "動物細胞", "兩者皆具備"],
+          "explanation": "動植物細胞共同具備細胞膜、細胞質、細胞核與進行呼吸作用的粒線體；細胞壁與葉綠體為植物細胞特有（且洋蔥表皮細胞不含葉綠體）。"
+        }
+      ],
+      "microWrite": {
+        "title": "計算過程書寫（寫出第 2 題與第 3 題完整算式）",
+        "items": [
+          { "label": "① 第 2 題每分鐘熱量完整算式：", "answer": "2,500 × 1 × (38 − 22) = 40,000 cal ➔ 40,000 ÷ 8 = 5,000 cal/分" },
+          { "label": "② 第 3 題 40% 散失熱平衡算式：", "answer": "500×1×(85−T)×0.6 = 300×1×(T−25) ➔ 300(85−T)=300(T−25) ➔ T = 55°C" }
+        ]
+      }
+    },
+    {
+      "id": "PK-1211-CHI",
+      "date": "2026-12-11",
+      "weekday": "五",
+      "period": "國文課專用",
+      "classLabel": "國文課專用",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "color": "#B8432E",
+      "unitCode": "B3L1–L7・成語・世說・L8暖身",
+      "title": "成語字形運用、世說新語、句型詞類與 L8〈鳥〉暖身練習",
+      "quizTarget": "備戰 12/14(一) 國文週考（B3L1–L7、成語 P.170–179、世說 76–80）＋ L8 預習",
+      "targetWeaknessIds": ["W03", "W04", "W05"],
+      "estimatedMinutes": 10,
+      "ruleBanner": "文言閱讀先確認人物與主語，字音字形與課文注釋請逐字核對；下方 4 題注釋寫完記得連同底部一起入鏡。",
+      "deductionRule": "完成本卷 8 題選擇與 4 題注釋默寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "成語字形",
+          "stem": "下列各句「　」中的成語，何者用字「完全正確」？",
+          "options": [
+            "(A) 他練琴總是「一暴十寒」，難怪進步緩慢",
+            "(B) 面對複雜的實驗步驟，我們必須「按步就班」地操作",
+            "(C) 寒假還沒開始，大家就已「迫不急待」地討論旅遊行程",
+            "(D) 因為最後一刻疏忽，整個團隊的努力差點「功虧一匱」"
+          ],
+          "answer": "A",
+          "mustCircle": ["完全正確"],
+          "explanation": "(A) 一暴十寒用字正確；(B) 應為按「部」就班；(C) 應為迫不「及」待；(D) 應為功虧一「簣」。"
+        },
+        {
+          "no": 2,
+          "tag": "成語運用",
+          "stem": "下列各句「　」中成語的使用，何者「最恰當」？",
+          "options": [
+            "(A) 這道新推出的招牌甜點香氣撲鼻，吃起來真是「味同嚼蠟」，讓顧客讚不絕口",
+            "(B) 他平時「未雨綢繆」，考前兩週便按進度整理完所有重點，應考時格外從容",
+            "(C) 剛開幕的書店人氣極旺、人潮絡繹不絕，真是「門可羅雀」",
+            "(D) 兩位多年不見的好友重逢後促膝長談，現場氣氛顯得「劍拔弩張」"
+          ],
+          "answer": "B",
+          "mustCircle": ["最恰當"],
+          "explanation": "(B) 未雨綢繆比喻事先做好準備，符合語境。(A) 味同嚼蠟形容毫無滋味；(C) 門可羅雀形容十分冷清；(D) 劍拔弩張形容情勢緊張對立。"
+        },
+        {
+          "no": 3,
+          "tag": "世說新語",
+          "stem": "《世說新語》：「管寧、華歆共園中鋤菜，見地有片金，管揮鋤與瓦石不異，華捉而擲去之。又嘗同席讀書，有乘軒冕過門者，寧讀如故，歆廢書出看。寧割席分坐，曰：『子非吾友也。』」請問文中「割席分坐」的主角與其用意分別為何？",
+          "options": [
+            "(A) 華歆；嫌棄管寧讀書太專心不懂變通",
+            "(B) 管寧；因兩人志趣與品格操守不同而決定絕交",
+            "(C) 管寧；為了騰出更多空間一起讀書",
+            "(D) 華歆；因為發現金片而想獨吞財物"
+          ],
+          "answer": "B",
+          "mustCircle": ["管寧、華歆", "割席分坐", "子非吾友也"],
+          "explanation": "管寧見金不動心、遇權貴仍專心讀書，認為華歆貪慕名利、志趣不合，故割席分坐表示絕交（「管寧割席」典故）。"
+        },
+        {
+          "no": 4,
+          "tag": "句型辨析",
+          "stem": "下列課文句子與其「四大句型」的配對，何者「完全正確」？",
+          "options": [
+            "(A) 牡丹，花之富貴者也 ── 表態句",
+            "(B) 予獨愛蓮之出淤泥而不染 ── 敘事句",
+            "(C) 環堵蕭然，不蔽風日 ── 有無句",
+            "(D) 陶後鮮有聞 ── 判斷句"
+          ],
+          "answer": "B",
+          "mustCircle": ["四大句型", "完全正確"],
+          "explanation": "(B)「愛」為及物動詞，屬於敘事句。(A) 為判斷句；(C)「環堵蕭然」描寫狀態為表態句；(D)「有」字句屬有無句。"
+        },
+        {
+          "no": 5,
+          "tag": "虛詞辨析",
+          "stem": "下列各句「而」字的用法，何者表示「轉折」（相當於「卻、但是」）？",
+          "options": [
+            "(A) 出淤泥「而」不染",
+            "(B) 學「而」時習之，不亦說乎",
+            "(C) 擇其善者「而」從之",
+            "(D) 溫故「而」知新"
+          ],
+          "answer": "A",
+          "mustCircle": ["而", "轉折", "卻、但是"],
+          "explanation": "(A)「出淤泥而不染」指從淤泥中長出「卻」不沾染汙穢，表轉折；(B)(C)(D) 皆為順承連接。"
+        },
+        {
+          "no": 6,
+          "tag": "字音辨析",
+          "stem": "下列各組「　」中的字音，何者前後「相同」？",
+          "options": [
+            "(A) 「鮮」為人知 ／ 屢見不「鮮」",
+            "(B) 不可「褻」玩 ／ 傾「瀉」而出",
+            "(C) 濯清「漣」而不妖 ／ 垂「涎」三尺",
+            "(D) 「予」獨愛蓮 ／ 給「予」鼓勵"
+          ],
+          "answer": "B",
+          "mustCircle": ["字音", "相同"],
+          "explanation": "(B) 褻、瀉皆讀 ㄒㄧㄝˋ。(A) ㄒㄧㄢˇ／ㄒㄧㄢ；(C) ㄌㄧㄢˊ／ㄒㄧㄢˊ；(D) ㄩˊ／ㄩˇ。"
+        },
+        {
+          "no": 7,
+          "tag": "課文文意",
+          "stem": "關於〈五柳先生傳〉的內容與寫作特色，下列敘述何者「正確」？",
+          "options": [
+            "(A) 「好讀書，不求甚解」意指五柳先生讀書馬虎敷衍、不求理解",
+            "(B) 「環堵蕭然，不蔽風日；短褐穿結，簞瓢屢空」凸顯他安貧樂道的境遇",
+            "(C) 「造飲輒盡，期在必醉」表現出他沉溺酒色、荒廢生活的頹廢態度",
+            "(D) 本文是陶淵明替一位不知姓名的隱士朋友所寫的真實傳記"
+          ],
+          "answer": "B",
+          "mustCircle": ["五柳先生傳", "正確"],
+          "explanation": "(B) 正確描寫家境清貧卻晏如自得。(A) 指不拘泥字句鑽牛角尖；(C) 展現率真灑脫；(D) 實為陶淵明託名自傳。"
+        },
+        {
+          "no": 8,
+          "tag": "課文賞析",
+          "stem": "梁實秋〈鳥〉一文細膩刻畫鳥的靈動姿態與清脆鳴聲，文中主要運用了哪兩種摹寫修辭，並流露出何種情感？",
+          "options": [
+            "(A) 嗅覺與味覺摹寫；對田園農事的厭倦",
+            "(B) 視覺與聽覺摹寫；對鳥的喜愛與對自由生命的讚美",
+            "(C) 觸覺與味覺摹寫；對籠中鳥的嫉妒與憤怒",
+            "(D) 視覺與嗅覺摹寫；純粹記錄鳥類的生物學分類"
+          ],
+          "answer": "B",
+          "mustCircle": ["梁實秋〈鳥〉", "姿態與清脆鳴聲", "摹寫修辭"],
+          "explanation": "梁實秋〈鳥〉大量運用視覺（姿態輕靈）與聽覺（鳥鳴清脆）摹寫，流露出對鳥的由衷喜愛與對自由生命的禮讚。"
+        }
+      ],
+      "microWrite": {
+        "title": "L4 ＆ L7 課文注釋默寫（4 題）",
+        "items": [
+          { "label": "① 不「蔓」不枝（L7）：", "answer": "生出藤蔓" },
+          { "label": "② 「宜」乎眾矣（L7）：", "answer": "應當、當然" },
+          { "label": "③ 「造」飲輒盡（L4）：", "answer": "往、到" },
+          { "label": "④ 「晏如」也（L4）：", "answer": "安然自得的樣子" }
+        ]
+      }
+    }
+  ]
+}
