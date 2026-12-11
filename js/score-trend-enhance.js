@@ -221,8 +221,24 @@ async function enhanceHeroMeter() {
   if (!card || card.dataset.trendEnhanced === '1') return;
   card.dataset.trendEnhanced = '1';
 
-  const history = await loadScoreHistory();
+  const rawHistory = await loadScoreHistory();
+  const history = rawHistory ? { ...rawHistory, entries: (rawHistory.entries || []).map(e => ({ ...e })) } : null;
   const entries = history?.entries || [];
+
+  // Lock latest trend node to the exact live predictedAvg rendered on the ruler so both views never diverge
+  const liveScoreEl = card.querySelector('.meter-hero-cell.is-mid .meter-hero-val');
+  const liveScoreMatch = liveScoreEl ? String(liveScoreEl.textContent || '').match(/\d+(?:\.\d+)?/) : null;
+  if (liveScoreMatch && entries.length) {
+    const liveVal = Number(Number(liveScoreMatch[0]).toFixed(1));
+    const lastEntry = entries[entries.length - 1];
+    if (Number.isFinite(liveVal) && Number(lastEntry.predictedAvg) !== liveVal) {
+      lastEntry.predictedAvg = liveVal;
+      if (entries.length >= 2) {
+        lastEntry.delta = Number((liveVal - Number(entries[entries.length - 2].predictedAvg)).toFixed(1));
+      }
+    }
+  }
+
   const latest = entries.length ? entries[entries.length - 1] : null;
   const latestDelta = latest ? Number(latest.delta || 0) : 0;
   const badgeHtml = latest
@@ -279,20 +295,31 @@ async function enhanceHeroMeter() {
 
 function enhanceChangelogModal() {
   const list = document.querySelector('#changelogBackdrop .changelog-list');
-  if (!list || list.dataset.v125Added === '1') return;
-  list.dataset.v125Added = '1';
+  if (!list || list.dataset.v126Added === '1') return;
+  list.dataset.v126Added = '1';
 
-  const entry = document.createElement('div');
-  entry.className = 'changelog-entry';
-  entry.innerHTML = `
+  const entry125 = document.createElement('div');
+  entry125.className = 'changelog-entry';
+  entry125.innerHTML = `
     <div class="changelog-ver"><span class="code-badge mono">v12.5</span> 2026/12/12 — 整體水位「90 目標差距／每日漲跌走勢」切換 Toggle 與 Hover 變化原因</div>
     <ul>
-      <li><strong>每日預測分數歷史歸檔</strong>：新增 <code>data/score_history.json</code>，自 12/05 起逐日記錄三段推估平均、單日漲跌（<code>delta</code>）與具體變化原因（含週考實得、隨身單驗收與待補觀念扣分）。</li>
+      <li><strong>每日預測分數歷史歸檔</strong>：新增 <code>data/score_history.json</code>，逐日記錄三段推估平均、單日漲跌（<code>delta</code>）與具體變化原因。</li>
       <li><strong>雙視角切換 Toggle</strong>：「七科水位」頂部主卡新增 <code>90 目標差距</code> ／ <code>每日漲跌走勢</code> 切換開關，保留原有 90 分目標刻度尺，切換後即呈現互動式每日折線圖與目標／頂標／二段參考線。</li>
-      <li><strong>Hover 變化原因提示</strong>：滑鼠移至（或手機點擊）折線圖上任一日期圓點，立即浮出當日推估分數、單日漲跌與逐條變化原因，一眼看懂分數漲跌來源。</li>
+      <li><strong>Hover 變化原因提示</strong>：滑鼠移至（或手機點擊）折線圖上任一日期圓點，立即浮出當日推估分數、單日漲跌與逐條變化原因。</li>
     </ul>
   `;
-  list.insertBefore(entry, list.firstChild);
+  list.insertBefore(entry125, list.firstChild);
+
+  const entry126 = document.createElement('div');
+  entry126.className = 'changelog-entry';
+  entry126.innerHTML = `
+    <div class="changelog-ver"><span class="code-badge mono">v12.6</span> 2026/12/12 — 統一推估計分引擎（方案 C：加分大方、扣分嚴格）與雙視角 100% 同步</div>
+    <ul>
+      <li><strong>統一即時公式（方案 C）</strong>：升級 <code>js/utils.js</code> 的 <code>computeExamReadiness()</code>，納入「隨身單過關動能」與「週考高於二段正向加分」（12/11 理化週考 92 分正式計入），同時嚴格保留所有逾期未交任務與待重算隨身單扣分（不隨時間經過自動免除）。</li>
+      <li><strong>雙視角分數 100% 一致</strong>：以同一公式重算 <code>data/score_history.json</code> 每日軌跡，並於前端即時鎖定折線圖最新點位與「90 目標差距」刻度尺分數，杜絕兩邊數字落差。</li>
+    </ul>
+  `;
+  list.insertBefore(entry126, list.firstChild);
 }
 
 function runEnhancements() {
