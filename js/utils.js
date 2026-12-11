@@ -738,12 +738,14 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
     };
   });
 
-  // Transparent predicted Exam 3 score per subject:
-  // Baseline = Exam 2 score. Progress moves toward target via unit mastery (55%) + verified submissions/resolved work (45%).
+  // Transparent predicted Exam 3 score per subject (Plan C: generous positive gains + strict non-expiring penalties)
   let totalWeight = 0;
   let weightedEstSum = 0;
   let weightedBaseSum = 0;
   let weightedTargetSum = 0;
+
+  const pocketSheets = Array.isArray(data.pocketQuizzes?.sheets) ? data.pocketQuizzes.sheets : [];
+  const stratGaps = Array.isArray(data.strategy?.subjectGaps) ? data.strategy.subjectGaps : [];
 
   const subjectMeters = subjectCards.map(s => {
     const w = Number(s.weight || 1);
@@ -752,13 +754,33 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
     const gap = Math.max(0, target - exam2);
     const subjSubs = allSubs.filter(sub => sub.subjectId === s.id);
     const subjTasks = (rollingTasks || []).filter(t => t.subjectId === s.id);
+    const subjPockets = pocketSheets.filter(sh => sh.subjectId === s.id && (!sh.date || sh.date <= todayStr));
+    const verifiedPockets = subjPockets.filter(
+      sh => getPocketEvaluation(sh, localUploads, remoteSubs).state === 'verified'
+    );
+    const retryPockets = subjPockets.filter(
+      sh => getPocketEvaluation(sh, localUploads, remoteSubs).state === 'retry'
+    );
+    const verifiedSubs = subjSubs.filter(sub => !sub.status || sub.status === 'verified');
+    const totalVerifiedWork = verifiedSubs.length + verifiedPockets.length;
 
-    // 1. Positive momentum: unit completion + verified uploads
-    const activeMomentum = Math.min(1, subjSubs.length * 0.35 + (s.doneUnits > 0 ? 0.3 : 0));
-    const progressFactor = Math.min(1, (s.pct / 100) * 0.6 + activeMomentum * 0.4);
+    // 1. Generous positive momentum (Plan C): unit mastery + verified submissions & pocket quizzes + weekly quiz upside
+    const activeMomentum = Math.min(1, totalVerifiedWork * 0.25 + (s.doneUnits > 0 ? 0.3 : 0));
+    const progressFactor = Math.min(1, (s.pct / 100) * 0.45 + activeMomentum * 0.55);
     const rawGain = gap * progressFactor;
 
-    // 2. Negative penalties (overdue tasks, upcoming quiz within 10 days with no uploads, recent quiz drop, unfixed graded errors)
+    const stratEntry = stratGaps.find(g => g.subjectId === s.id);
+    const latestWeeklyAvg = typeof stratEntry?.weeklyAvg === 'number' ? stratEntry.weeklyAvg : s.weeklyAvg;
+
+    let quizBonus = 0;
+    if (typeof s.recentQuizScore === 'number' && s.recentQuizScore > exam2) {
+      quizBonus = Math.min(8.0, Number(((s.recentQuizScore - exam2) * 0.45).toFixed(1)));
+    } else if (typeof latestWeeklyAvg === 'number' && latestWeeklyAvg > exam2 && totalVerifiedWork > 0) {
+      quizBonus = Math.min(6.5, Number(((latestWeeklyAvg - exam2) * 0.4).toFixed(1)));
+    }
+    const totalGain = rawGain + quizBonus;
+
+    // 2. Strict non-expiring penalties (overdue tasks, retry pocket quizzes, upcoming quiz with no work, quiz drop, unfixed errors)
     let penalty = 0;
     const penaltyReasons = [];
 
@@ -766,14 +788,20 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
       t => t.date < todayStr && taskEffectiveStatus(t, localUploads, remoteSubs) !== 'verified'
     );
     if (overdueTasks.length > 0) {
-      const p = Math.min(3.5, overdueTasks.length * 1.5);
+      const p = Math.min(4.0, overdueTasks.length * 1.5);
       penalty += p;
       penaltyReasons.push(`有 ${overdueTasks.length} 項逾期未上傳 (-${p.toFixed(1)})`);
     }
 
+    if (retryPockets.length > 0) {
+      const p = Math.min(3.0, retryPockets.length * 1.5);
+      penalty += p;
+      penaltyReasons.push(`有 ${retryPockets.length} 張隨身單待重算訂正 (-${p.toFixed(1)})`);
+    }
+
     if (s.nextQuiz) {
       const qDays = daysBetween(todayStr, s.nextQuiz.date);
-      if (qDays >= 0 && qDays <= 10 && subjSubs.length === 0) {
+      if (qDays >= 0 && qDays <= 10 && totalVerifiedWork === 0) {
         const p = qDays <= 5 ? 3.0 : 2.0;
         penalty += p;
         penaltyReasons.push(`${s.nextQuiz.date.slice(5).replace('-', '/')} 週考剩 ${qDays} 天，尚無上傳作答 (-${p.toFixed(1)})`);
@@ -792,15 +820,16 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
       }
     }
 
-    const unfixedSubs = subjSubs.filter(sub => hasErrorToFix(sub.conceptCorrection));
+    const unfixedSubs = subjSubs.filter(
+      sub => sub.status === 'retry' || hasErrorToFix(sub.conceptCorrection)
+    );
     if (unfixedSubs.length > 0) {
       const p = Math.min(2.0, unfixedSubs.length * 1.0);
       penalty += p;
       penaltyReasons.push(`前次作答留有待補觀念 (-${p.toFixed(1)})`);
     }
 
-    // If no uploads & no overdue yet, avoid inflating positive gain from static initial concept flags when penalty applies
-    const effectiveGain = subjSubs.length === 0 && penalty > 0 ? 0 : rawGain;
+    const effectiveGain = totalVerifiedWork === 0 && penalty > 0 ? 0 : totalGain;
     const estimatedScore = Number(Math.max(40, Math.min(100, exam2 + effectiveGain - penalty)).toFixed(1));
     const gainSoFar = Number((estimatedScore - exam2).toFixed(1));
     const remainingGap = Number(Math.max(0, target - estimatedScore).toFixed(1));

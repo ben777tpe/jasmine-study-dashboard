@@ -7,7 +7,7 @@ import {
   computeExamReadiness,
   unitPct,
   renderDualReviewHtml
-} from '../utils.js?v=11.1';
+} from '../utils.js?v=12.6';
 
 function scoreToPct(score) {
   return Math.max(4, Math.min(100, ((Number(score) - 60) / 40) * 100));
