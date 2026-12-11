@@ -1,0 +1,198 @@
+/* =====================================================================
+ * v12.5 Overall Score Meter Toggle & Daily Trend Line Chart + Tooltip
+ * ===================================================================== */
+.meter-hero-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px dashed var(--divider);
+}
+.meter-hero-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.meter-hero-kicker {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--ink);
+  letter-spacing: 0.02em;
+}
+.meter-view-toggle {
+  display: inline-flex;
+  background: var(--bg-subtle, #F1F5F9);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+  gap: 3px;
+}
+.meter-toggle-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-muted);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 6px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+.meter-toggle-btn:hover {
+  color: var(--ink);
+}
+.meter-toggle-btn.is-active {
+  background: var(--primary);
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(29, 99, 76, 0.24);
+}
+.trend-delta-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+.trend-delta-pill.is-up {
+  background: #E6F4EE;
+  color: #1D634C;
+}
+.trend-delta-pill.is-down {
+  background: #FDECEC;
+  color: #B8432E;
+}
+.trend-delta-pill.is-flat {
+  background: #F1F5F9;
+  color: #475569;
+}
+.trend-chart-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.trend-summary-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.trend-summary-left {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.trend-latest-label {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.trend-latest-val {
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--primary);
+  line-height: 1;
+}
+.trend-summary-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+.trend-legend-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: -5px;
+}
+.trend-legend-dot.is-up { background: #1D634C; }
+.trend-legend-dot.is-down { background: #B8432E; }
+.trend-hover-hint {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #F8FAFC;
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+.trend-chart-stage {
+  position: relative;
+  width: 100%;
+  background: #FCFDFC;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 6px 4px;
+}
+.trend-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.trend-hit-node {
+  cursor: pointer;
+  outline: none;
+}
+.trend-hit-node:hover .trend-dot,
+.trend-hit-node:focus .trend-dot {
+  r: 7.5;
+}
+.trend-tooltip {
+  position: absolute;
+  z-index: 30;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  padding: 11px 13px;
+  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+  pointer-events: none;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.trend-tip-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 5px;
+}
+.trend-tip-score {
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--primary);
+}
+.trend-tip-summary {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+.trend-tip-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.trend-tip-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 12.2px;
+}
+.trend-tip-reason.is-up .trend-tip-icon { color: #1D634C; font-weight: 800; }
+.trend-tip-reason.is-down .trend-tip-icon { color: #B8432E; font-weight: 800; }
+.trend-tip-reason.is-neutral .trend-tip-icon { color: #64748B; font-weight: 800; }
+@media (max-width: 640px) {
+  .meter-hero-head { flex-direction: column; align-items: flex-start; }
+  .trend-hover-hint { display: none; }
+}
