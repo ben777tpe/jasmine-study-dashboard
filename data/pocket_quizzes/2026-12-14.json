@@ -1,0 +1,732 @@
+{
+  "date": "2026-12-14",
+  "weekday": "一",
+  "theme": {
+    "name": "森語翠綠",
+    "main": "#0F766E",
+    "soft": "#F0FDFA",
+    "tint": "#CCFBF1",
+    "border": "#14B8A6"
+  },
+  "note": "對齊週一課表與第 16 週週考節奏：直擊今日 12/14(一) 國文週考，並推進 12/16(三) 英語 B3U5、12/17(四) 數學 4-2 與 12/18(五) 理化 5-2~5-3 週考。",
+  "sheets": [
+    {
+      "id": "PK-1214-ENG",
+      "date": "2026-12-14",
+      "weekday": "一",
+      "period": "第一節（08:00–08:45）",
+      "classLabel": "英語課專用",
+      "subjectId": "english",
+      "subject": "英語",
+      "color": "#1E5B88",
+      "unitCode": "B3U5 ＆ 課外字彙",
+      "title": "B3U5 未來式、花費動詞、條件子句與課外閱讀字彙練習",
+      "quizTarget": "備戰 12/16(三) 英語 B3U5 週考與課外閱讀字彙",
+      "targetWeaknessIds": [
+        "W06",
+        "W06B",
+        "W06C"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "作答前先圈出時間詞、主詞與語境線索；下方 4 題拼字寫完記得連同底部一起拍進畫面。",
+      "deductionRule": "完成本卷 8 題選擇與 4 題拼字後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "未來式與簡答",
+          "stem": "A: ______ the students going to take the high-speed rail to Kaohsiung next Friday?  B: No, they ______. They will take a bus instead.",
+          "options": [
+            "(A) Will; won't",
+            "(B) Are; aren't",
+            "(C) Are; won't",
+            "(D) Do; don't"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "the students",
+            "going to",
+            "No, they"
+          ],
+          "explanation": "be going to 問句與簡答須前後一致使用 be 動詞（Are the students going to... ➔ No, they aren't.）。"
+        },
+        {
+          "no": 2,
+          "tag": "花費動詞",
+          "stem": "Kevin ______ almost two hours ______ for his science quiz last night, and his new review book ______ him NT$280.",
+          "options": [
+            "(A) spent; studying; cost",
+            "(B) took; to study; spent",
+            "(C) spent; to study; paid",
+            "(D) cost; studying; took"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "Kevin",
+            "two hours",
+            "last night",
+            "review book",
+            "NT$280"
+          ],
+          "explanation": "人當主詞花時間做某事用 spend + 時間 + V-ing（過去式 spent）；事物當主詞花錢用 cost（過去式同形 cost）。"
+        },
+        {
+          "no": 3,
+          "tag": "條件副詞子句",
+          "stem": "If the weather ______ sunny this Sunday, our class ______ a picnic near the lake.",
+          "options": [
+            "(A) will be; has",
+            "(B) is; will have",
+            "(C) was; will have",
+            "(D) is; have"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "If",
+            "the weather",
+            "this Sunday"
+          ],
+          "explanation": "If 引導條件副詞子句時，須以現在簡單式（is）代替未來式，主要子句使用未來式（will have）。"
+        },
+        {
+          "no": 4,
+          "tag": "課外字彙",
+          "stem": "Japan has long been a baseball ______, and its fierce ______ with South Korea always draws millions of fans to the stadium.",
+          "options": [
+            "(A) supporter; strikeout",
+            "(B) powerhouse; rivalry",
+            "(C) alimony; criminal",
+            "(D) cinematography; boast"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "baseball",
+            "fierce",
+            "millions of fans"
+          ],
+          "explanation": "powerhouse 指「強權、強隊」，rivalry 指「競爭關係、宿敵對決」，符合棒球強隊與日韓大戰語境。"
+        },
+        {
+          "no": 5,
+          "tag": "課外字彙",
+          "stem": "The movie director was ______ when the film won Best Picture, especially because critics praised its unique ______ and sharp camera angles.",
+          "options": [
+            "(A) clueless; alimony",
+            "(B) thrilled; cinematography",
+            "(C) criminal; supporter",
+            "(D) geometric; rivalry"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "won Best Picture",
+            "critics praised",
+            "camera angles"
+          ],
+          "explanation": "thrilled 意為「非常興奮激動的」，cinematography 意為「電影攝影技術」，與運鏡角度完全對應。"
+        },
+        {
+          "no": 6,
+          "tag": "課外字彙",
+          "stem": "Because the new student was completely ______ about the school rules, he didn't know whom to ______ with the lost keys.",
+          "options": [
+            "(A) clueless; associate",
+            "(B) thrilled; boast",
+            "(C) geometric; strikeout",
+            "(D) powerhouse; support"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "new student",
+            "school rules",
+            "didn't know"
+          ],
+          "explanation": "clueless 意為「一無所知、毫無頭緒的」；associate A with B 意為「把 A 與 B 聯想在一起」。"
+        },
+        {
+          "no": 7,
+          "tag": "片語與搭配",
+          "stem": "The stadium ______ over 40,000 seats, and fans can buy snacks there ______ without waiting in long lines.",
+          "options": [
+            "(A) boasts; in cash",
+            "(B) associates; by foot",
+            "(C) leaves for; on cash",
+            "(D) pays for; in time"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "stadium",
+            "over 40,000 seats",
+            "buy snacks"
+          ],
+          "explanation": "boast 可作及物動詞表示「擁有（引以為傲的特色或規模）」；以現金付款用 in cash。"
+        },
+        {
+          "no": 8,
+          "tag": "分詞片語",
+          "stem": "The detective looked closely at the man ______ in the dark coat and noticed a strange mark ______ on his hand.",
+          "options": [
+            "(A) dressed; painted",
+            "(B) dressing; painting",
+            "(C) dressed; painting",
+            "(D) dressing; painted"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "the man",
+            "in the dark coat",
+            "a strange mark",
+            "on his hand"
+          ],
+          "explanation": "「穿著……」固定用過去分詞片語 dressed in... 修飾 the man；「畫在手上的記號」表被動用過去分詞 painted。"
+        }
+      ],
+      "microWrite": {
+        "title": "單字拼寫練習（4 題）",
+        "items": [
+          {
+            "label": "① 有趣的（in-ter-___）：",
+            "answer": "interesting"
+          },
+          {
+            "label": "② 四分之一／一刻鐘（quar-___）：",
+            "answer": "quarter"
+          },
+          {
+            "label": "③ 向前（for-___）：",
+            "answer": "forward"
+          },
+          {
+            "label": "④ 開始（be-gin-___）：",
+            "answer": "beginning"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1214-MAT",
+      "date": "2026-12-14",
+      "weekday": "一",
+      "period": "第二節（08:55–09:40）",
+      "classLabel": "數學課專用",
+      "subjectId": "math",
+      "subject": "數學",
+      "color": "#4F46E5",
+      "unitCode": "4-2 配方法與公式解",
+      "title": "4-2 配方法、判別式與一元二次方程式公式解練習",
+      "quizTarget": "備戰 12/17(四) 數學 4-2 週考",
+      "targetWeaknessIds": [
+        "W07",
+        "W07B"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "開平方記得寫「±」兩解；代公式解前先在旁邊寫出 a、b、c（連同負號），不心算跳步。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題計算過程後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "配方法",
+          "stem": "若將多項式 x² − 6x + k 配成完全平方式，則常數 k 的值應為多少？",
+          "options": [
+            "(A) 3",
+            "(B) 6",
+            "(C) 9",
+            "(D) 36"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "x² − 6x + k",
+            "完全平方式"
+          ],
+          "explanation": "一次項係數 −6 除以 2 再平方：(−6 ÷ 2)² = (−3)² = 9，即 (x − 3)²。"
+        },
+        {
+          "no": 2,
+          "tag": "配方法解方程",
+          "stem": "利用配方法解一元二次方程式 x² + 8x − 9 = 0，下列何者為其兩根？",
+          "options": [
+            "(A) 1, −9",
+            "(B) −1, 9",
+            "(C) 3, −3",
+            "(D) 4, −4"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "x² + 8x − 9 = 0",
+            "兩根"
+          ],
+          "explanation": "x² + 8x = 9 ➔ x² + 8x + 16 = 25 ➔ (x + 4)² = 25 ➔ x + 4 = ±5 ➔ x = 1 或 −9。"
+        },
+        {
+          "no": 3,
+          "tag": "配方法化簡",
+          "stem": "將一元二次方程式 2x² − 12x + 10 = 0 化為 (x + p)² = q 的形式，則 p + q 的值為多少？",
+          "options": [
+            "(A) −1",
+            "(B) 1",
+            "(C) 4",
+            "(D) 7"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "2x² − 12x + 10 = 0",
+            "(x + p)² = q",
+            "p + q"
+          ],
+          "explanation": "兩邊先同除以 2 得 x² − 6x + 5 = 0 ➔ x² − 6x + 9 = 4 ➔ (x − 3)² = 4，故 p = −3、q = 4，p + q = 1。"
+        },
+        {
+          "no": 4,
+          "tag": "公式解",
+          "stem": "解一元二次方程式 x² − 4x − 1 = 0，其解 x 為何？",
+          "options": [
+            "(A) 2 ± √3",
+            "(B) 2 ± √5",
+            "(C) 4 ± √5",
+            "(D) −2 ± √5"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "x² − 4x − 1 = 0"
+          ],
+          "explanation": "a=1, b=−4, c=−1，代入公式解 x = [4 ± √(16 + 4)] / 2 = (4 ± 2√5) / 2 = 2 ± √5。"
+        },
+        {
+          "no": 5,
+          "tag": "判別式",
+          "stem": "判斷一元二次方程式 3x² − 2x + 5 = 0 的解的情形，下列何者正確？",
+          "options": [
+            "(A) 有兩個相異實數解",
+            "(B) 有兩個相等實數解（重根）",
+            "(C) 無實數解",
+            "(D) 只有一個正整數解"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "3x² − 2x + 5 = 0",
+            "解的情形"
+          ],
+          "explanation": "判別式 b² − 4ac = (−2)² − 4×3×5 = 4 − 60 = −56 < 0，故無實數解。"
+        },
+        {
+          "no": 6,
+          "tag": "判別式求參數",
+          "stem": "若一元二次方程式 x² − 6x + (k + 2) = 0 有重根，則 k 的值為何？",
+          "options": [
+            "(A) 5",
+            "(B) 7",
+            "(C) 9",
+            "(D) 11"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "重根",
+            "k + 2"
+          ],
+          "explanation": "重根代表判別式 b² − 4ac = 0 ➔ (−6)² − 4×1×(k + 2) = 0 ➔ 36 = 4(k + 2) ➔ k + 2 = 9 ➔ k = 7。"
+        },
+        {
+          "no": 7,
+          "tag": "直接開平方法",
+          "stem": "解一元二次方程式 (x − 5)² = 12，則 x 的值為何？",
+          "options": [
+            "(A) 5 ± 2√3",
+            "(B) −5 ± 2√3",
+            "(C) 5 ± 3√2",
+            "(D) 5 + 2√3（僅一解）"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "(x − 5)² = 12"
+          ],
+          "explanation": "兩邊開平方得 x − 5 = ±√12 = ±2√3 ➔ x = 5 ± 2√3（切記包含正負兩解）。"
+        },
+        {
+          "no": 8,
+          "tag": "公式解應用",
+          "stem": "解一元二次方程式 2x² + 5x − 3 = 0，其兩根為何？",
+          "options": [
+            "(A) 1/2, −3",
+            "(B) −1/2, 3",
+            "(C) 3/2, −1",
+            "(D) −3/2, 1"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "2x² + 5x − 3 = 0"
+          ],
+          "explanation": "a=2, b=5, c=−3，判別式 = 25 − 4×2×(−3) = 49，x = (−5 ± 7) / 4 ➔ x = 1/2 或 −3。"
+        }
+      ],
+      "microWrite": {
+        "title": "計算過程書寫（寫出第 3 題與第 6 題完整算式）",
+        "items": [
+          {
+            "label": "① 第 3 題配方化簡算式：",
+            "answer": "2x²−12x+10=0 ➔ x²−6x+5=0 ➔ (x−3)²=4 ➔ p=−3, q=4, p+q=1"
+          },
+          {
+            "label": "② 第 6 題判別式列式：",
+            "answer": "b²−4ac = (−6)²−4(1)(k+2) = 0 ➔ 36−4k−8=0 ➔ k=7"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1214-CHI",
+      "date": "2026-12-14",
+      "weekday": "一",
+      "period": "週考考前／第八節（16:15–17:00）",
+      "classLabel": "國文課專用",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "color": "#B8432E",
+      "unitCode": "B3L1–L7・成語・世說",
+      "title": "B3L1–L7 課文注釋、成語字音字形、世說新語與四大句型總複習",
+      "quizTarget": "備戰 12/14(一) 國文週考（B3L1–L7、成語 P.170–179、世說 76–80）",
+      "targetWeaknessIds": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "文言閱讀先確認人物與主語，字音字形與課文注釋請逐字核對；下方 4 題注釋寫完記得連同底部一起入鏡。",
+      "deductionRule": "完成本卷 8 題選擇與 4 題注釋默寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "字音辨析",
+          "stem": "下列各組「　」中的字音，何者前後「完全相同」？",
+          "options": [
+            "(A) 「曲」線優美 ／ 是非「曲」直",
+            "(B) 奔「喪」返鄉 ／ 垂頭「喪」氣",
+            "(C) 短「褐」穿結 ／ 望穿秋「水」",
+            "(D) 「鮮」為人知 ／ 寡廉「鮮」恥"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "字音",
+            "完全相同"
+          ],
+          "explanation": "(D) 兩者皆讀 ㄒㄧㄢˇ（少）。(A) ㄑㄩ／ㄑㄩˇ；(B) ㄙㄤ／ㄙㄤˋ；(C) ㄏㄜˋ／ㄕㄨㄟˇ。"
+        },
+        {
+          "no": 2,
+          "tag": "字形辨析",
+          "stem": "下列各句的用字，何者「完全正確」？",
+          "options": [
+            "(A) 學習沒有捷徑，唯有掌握絕竅並勤加練習才能進步",
+            "(B) 他總對師長的諄諄教誨念茲在茲，時刻自我警惕",
+            "(C) 面對突如其來的變故，他顯得焦燥不安、束手無策",
+            "(D) 老鷹在高空盤璇許久，伺機俯衝而下捕捉獵物"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "完全正確"
+          ],
+          "explanation": "(B) 念茲在茲用字正確。(A) 應為「訣」竅；(C) 應為焦「躁」不安；(D) 應為盤「旋」。"
+        },
+        {
+          "no": 3,
+          "tag": "成語運用",
+          "stem": "下列各句「　」中的成語，何者使用「最恰當」？",
+          "options": [
+            "(A) 這位建築師的設計「巧奪天工」，把自然採光與木造結構完美融合",
+            "(B) 他寫文章總是「言簡意賅」，洋洋灑灑寫了十頁卻看不出重點",
+            "(C) 校慶園遊會熱鬧非凡，每個攤位前都「乏人問津」，擠得水洩不通",
+            "(D) 兩隊實力相當，比賽從頭到尾呈現「一面倒」的拉鋸戰"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "最恰當"
+          ],
+          "explanation": "(A) 巧奪天工形容人工技藝精巧勝過天然，符合建築設計語境。(B) 言簡意賅指簡明扼要；(C) 乏人問津指無人理會；(D) 一面倒指差距懸殊。"
+        },
+        {
+          "no": 4,
+          "tag": "世說新語",
+          "stem": "《世說新語》中，謝太傅寒雪日內集，問「白雪紛紛何所似」，謝朗答「撒鹽空中差可擬」，謝道韞答「未若柳絮因風起」，公大笑樂。關於這則故事，下列敘述何者「正確」？",
+          "options": [
+            "(A) 「詠絮之才」後來用來稱讚才華洋溢的女子",
+            "(B) 謝太傅大笑是因為覺得謝道韞的比喻太過牽強",
+            "(C) 謝朗以「柳絮」比喻大雪，獲得眾人一致讚賞",
+            "(D) 「未若」的意思是「從來沒有看過」"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "謝道韞",
+            "柳絮因風起",
+            "正確"
+          ],
+          "explanation": "謝道韞以柳絮乘風起舞喻雪，輕盈靈動，「詠絮之才」遂成稱頌才女的典故；「未若」意為「不如」。"
+        },
+        {
+          "no": 5,
+          "tag": "四大句型",
+          "stem": "下列各句與其「四大句型」的配對，何者「錯誤」？",
+          "options": [
+            "(A) 菊，花之隱逸者也 ── 判斷句",
+            "(B) 香遠益清，亭亭淨植 ── 表態句",
+            "(C) 宅邊有五柳樹 ── 有無句",
+            "(D) 閒靜少言，不慕榮利 ── 判斷句"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "四大句型",
+            "錯誤"
+          ],
+          "explanation": "(D)「閒靜少言」描寫性格狀態，屬於表態句（「不慕榮利」為敘事句），並非判斷句。"
+        },
+        {
+          "no": 6,
+          "tag": "虛詞辨析",
+          "stem": "下列各句「之」字的用法，何者與「予獨愛蓮『之』出淤泥而不染」相同（皆為無義助詞）？",
+          "options": [
+            "(A) 送孟浩然「之」廣陵",
+            "(B) 水陸草木「之」花",
+            "(C) 學而時習「之」",
+            "(D) 心「之」所向，則或千或百果然鶴也"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "之",
+            "無義助詞"
+          ],
+          "explanation": "(D)「心之所向」與「蓮之出淤泥」的「之」皆置於主謂之間，為無義助詞。(A) 動詞「往、到」；(B) 介詞「的」；(C) 代詞「它」。"
+        },
+        {
+          "no": 7,
+          "tag": "課文文意",
+          "stem": "關於周敦頤〈愛蓮說〉的寫作手法，下列敘述何者「正確」？",
+          "options": [
+            "(A) 以菊花象徵富貴之人、以牡丹象徵隱逸君子",
+            "(B) 「可遠觀而不可褻玩焉」形容蓮花高潔莊重、令人敬重",
+            "(C) 「牡丹之愛，宜乎眾矣」流露出作者對世人追求富貴的由衷讚美",
+            "(D) 全文以「託物言志」手法書寫，並直接痛罵追逐名利的官場文化"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "愛蓮說",
+            "正確"
+          ],
+          "explanation": "(B) 正確。(A) 菊為隱逸、牡丹為富貴；(C) 實為委婉諷刺世俗趨炎附勢；(D) 語氣含蓄委婉而非直接痛罵。"
+        },
+        {
+          "no": 8,
+          "tag": "課文注釋",
+          "stem": "下列各組課文詞語的解釋，何者「完全正確」？",
+          "options": [
+            "(A) 「簞瓢屢空」：竹器與瓜瓢經常裝滿食物",
+            "(B) 「短褐穿結」：粗布短衣破舊補綴",
+            "(C) 「濯清漣而不妖」：在混濁的泥水中浸泡而不變形",
+            "(D) 「亭亭淨植」：在涼亭中安靜地種植花草"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "完全正確"
+          ],
+          "explanation": "(B) 正確。(A) 形容生活貧困、食具常空；(C) 濯＝洗滌、清漣＝清澈的水波；(D) 亭亭＝聳立的樣子、植＝立。"
+        }
+      ],
+      "microWrite": {
+        "title": "B3L1–L7 課文注釋默寫（4 題）",
+        "items": [
+          {
+            "label": "① 「蕃」（L7）：",
+            "answer": "多"
+          },
+          {
+            "label": "② 「褻」（L7）：",
+            "answer": "親近而不莊重"
+          },
+          {
+            "label": "③ 「環堵蕭然」（L4）：",
+            "answer": "簡陋的居室空蕩冷清"
+          },
+          {
+            "label": "④ 「不求甚解」（L4）：",
+            "answer": "讀書只求領會要旨，不刻意在字句上鑽牛角尖"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1214-SCI",
+      "date": "2026-12-14",
+      "weekday": "一",
+      "period": "自習／理化複習專用",
+      "classLabel": "理化課專用",
+      "subjectId": "science",
+      "subject": "理化",
+      "color": "#1D634C",
+      "unitCode": "5-2~5-3 熱量、比熱與狀態變化",
+      "title": "5-2~5-3 熱的本質、異物質熱平衡、比熱計算與細胞生理練習",
+      "quizTarget": "備戰 12/18(五) 理化 5-2~5-3 週考",
+      "targetWeaknessIds": [
+        "W02"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "作答前先圈出物理量、物質種類與單位（kg 換 g）；計算題請寫出完整算式並核對乘法。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題計算過程後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "熱的本質",
+          "stem": "關於「溫度」與「熱」的基本物理觀念，下列敘述何者「正確」？",
+          "options": [
+            "(A) 熱是一種會從高溫物體流向低溫物體的無色流動物質",
+            "(B) 物體吸收熱量後，其溫度不一定會上升",
+            "(C) 質量越大的物體，內部所含有的熱量一定越多",
+            "(D) 兩物體接觸達成熱平衡時，代表兩者所吸收的熱量相等"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "溫度",
+            "熱",
+            "正確"
+          ],
+          "explanation": "熱是「能量」不是物質（A 錯）；物體不會「含有熱量」（C 錯）；熱平衡代表「溫度相等」（D 錯）。當物質進行熔化或沸騰等狀態變化時，吸熱但溫度維持不變，故 (B) 正確。"
+        },
+        {
+          "no": 2,
+          "tag": "狀態變化",
+          "stem": "在一大氣壓下，持續以穩定熱源對 0°C 的冰塊加熱，直到全部沸騰變成水蒸氣的過程中，下列敘述何者「正確」？",
+          "options": [
+            "(A) 冰塊熔化過程中，需要吸熱且溫度不斷上升",
+            "(B) 水沸騰時，持續吸熱但水溫維持在 100°C 不變",
+            "(C) 冰塊熔化時不需吸收熱量，所以溫度才保持在 0°C",
+            "(D) 整個加熱過程中，只要有吸收熱量，溫度就必然上升"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "0°C 的冰塊",
+            "沸騰",
+            "正確"
+          ],
+          "explanation": "純物質在熔點（0°C）熔化與沸點（100°C）沸騰時，所吸收的熱量用於改變物質狀態（潛熱），溫度維持不變。"
+        },
+        {
+          "no": 3,
+          "tag": "異物質熱平衡",
+          "stem": "將 200 g、80°C 的純水（比熱 1.0 cal/g·°C）與 200 g、20°C 的某種食用油（比熱 0.5 cal/g·°C）混合（不互溶、無熱散失且無狀態變化），達成熱平衡時的末溫 T 為多少 °C？",
+          "options": [
+            "(A) 40°C",
+            "(B) 50°C",
+            "(C) 60°C",
+            "(D) 65°C"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "200 g、80°C 的純水",
+            "200 g、20°C 的某種食用油",
+            "比熱 0.5"
+          ],
+          "explanation": "H放 = H吸 ➔ 200×1.0×(80 − T) = 200×0.5×(T − 20) ➔ 80 − T = 0.5T − 10 ➔ 1.5T = 90 ➔ T = 60°C（末溫偏向比熱大的水）。"
+        },
+        {
+          "no": 4,
+          "tag": "異物質熱平衡",
+          "stem": "將 100 g、100°C 的鐵塊（比熱 0.11 cal/g·°C）投入 100 g、20°C 的純水（比熱 1.0 cal/g·°C）中，假設無熱量散失，則達成熱平衡時的末溫會落在哪個區間？",
+          "options": [
+            "(A) 等於 60°C",
+            "(B) 介於 20°C 與 60°C 之間",
+            "(C) 介於 60°C 與 100°C 之間",
+            "(D) 低於 20°C"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "100 g、100°C 的鐵塊",
+            "比熱 0.11",
+            "100 g、20°C 的純水",
+            "末溫"
+          ],
+          "explanation": "同質量下，水的比熱遠大於鐵（1.0 >> 0.11），水難升溫、鐵易降溫，故末溫會大幅偏向比熱大的冷水（20°C）一側，介於 20°C 與 60°C 之間（實際約 27.9°C）。"
+        },
+        {
+          "no": 5,
+          "tag": "熱平衡散失",
+          "stem": "將 400 g、90°C 的熱水與 200 g、30°C 的冷水混合，若混合過程中有 25% 的熱量散失到空氣中，請問達成熱平衡時的末溫 T 為多少 °C？",
+          "options": [
+            "(A) 54°C",
+            "(B) 60°C",
+            "(C) 66°C",
+            "(D) 70°C"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "400 g、90°C",
+            "200 g、30°C",
+            "25% 的熱量散失"
+          ],
+          "explanation": "散失 25% 代表留存 75%（0.75）：400×1×(90 − T)×0.75 = 200×1×(T − 30) ➔ 300(90 − T) = 200(T − 30) ➔ 270 − 3T = 2T − 60 ➔ 5T = 330 ➔ T = 66°C。"
+        },
+        {
+          "no": 6,
+          "tag": "熱量計算",
+          "stem": "以穩定熱源加熱 3 kg 的純水，經過 6 分鐘後水溫從 20°C 升高到 36°C（無熱散失）。請問此熱源「每分鐘」提供多少卡（cal）熱量？",
+          "options": [
+            "(A) 8 cal/分",
+            "(B) 8,000 cal/分",
+            "(C) 16,000 cal/分",
+            "(D) 48,000 cal/分"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "3 kg",
+            "6 分鐘",
+            "20°C 升高到 36°C",
+            "每分鐘"
+          ],
+          "explanation": "3 kg = 3,000 g；ΔT = 36 − 20 = 16°C；總熱量 H = 3,000×1×16 = 48,000 cal；每分鐘 = 48,000 ÷ 6 = 8,000 cal/分。"
+        },
+        {
+          "no": 7,
+          "tag": "比熱計算",
+          "stem": "已知銅的比熱為 0.09 cal/g·°C。若要將一塊質量 500 g 的銅塊從 20°C 加熱到 120°C（無熱散失），共需吸收多少卡（cal）熱量？",
+          "options": [
+            "(A) 450 cal",
+            "(B) 4,500 cal",
+            "(C) 5,400 cal",
+            "(D) 50,000 cal"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "比熱為 0.09",
+            "500 g",
+            "20°C 加熱到 120°C"
+          ],
+          "explanation": "H = m × s × ΔT = 500 × 0.09 × (120 − 20) = 45 × 100 = 4,500 cal。"
+        },
+        {
+          "no": 8,
+          "tag": "細胞滲透作用",
+          "stem": "將人體紅血球與植物表皮細胞同時放入「清水（低張溶液）」中，靜置一段時間後觀察，下列現象何者「正確」？",
+          "options": [
+            "(A) 兩者皆會因吸水膨脹而破裂",
+            "(B) 紅血球會吸水脹破，植物細胞因有細胞壁保護而不易破裂",
+            "(C) 紅血球會脫水萎縮，植物細胞會吸水脹破",
+            "(D) 兩者皆會因失水而發生細胞膜與細胞壁分離"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "紅血球",
+            "植物表皮細胞",
+            "清水"
+          ],
+          "explanation": "在清水中水分會進入細胞；動物紅血球無細胞壁會吸水脹破，植物細胞有細胞壁支撐故僅膨脹而不易破裂。"
+        }
+      ],
+      "microWrite": {
+        "title": "計算過程書寫（寫出第 3 題與第 5 題完整算式）",
+        "items": [
+          {
+            "label": "① 第 3 題異物質熱平衡算式：",
+            "answer": "200×1.0×(80−T) = 200×0.5×(T−20) ➔ 80−T = 0.5T−10 ➔ T = 60°C"
+          },
+          {
+            "label": "② 第 5 題 25% 散失熱平衡算式：",
+            "answer": "400×1×(90−T)×0.75 = 200×1×(T−30) ➔ 300(90−T)=200(T−30) ➔ T = 66°C"
+          }
+        ]
+      }
+    }
+  ]
+}
