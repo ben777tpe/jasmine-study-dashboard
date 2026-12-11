@@ -1,5 +1,10 @@
 {
-  "availableDates": ["2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11"],
+  "availableDates": [
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11"
+  ],
   "latestDate": "2026-12-11",
   "sheets": [
     {
@@ -147,7 +152,12 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週五・英語隨身單：B3U5 未來式、花費動詞與泰國市集閱讀總複習（8題＋拼字）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-11T21:50:00Z",
+      "submissionId": "SUB-20261211142712-vu8-english",
+      "scoreText": "8/8（拼字 3/4）",
+      "feedback": "選擇題 8/8 滿分過關，底部拼字也完整入鏡！唯獨 interesting 少拼了 e（寫成 intersting），12/12 默寫特別留意。",
+      "conceptCorrection": "in-ter-e-st-ing（interesting）中間的 e 別漏掉。"
     },
     {
       "id": "PK-1211-SCI",
@@ -157,7 +167,12 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週五・理化隨身單：5-2 熱量計算、熱平衡散失、比熱應用與細胞構造（8題＋列式）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-11T21:50:00Z",
+      "submissionId": "SUB-20261211143734-119-science",
+      "scoreText": "8/8",
+      "feedback": "8/8 全對過關！Q1–Q3 算式完整（含 40% 熱散失 ×0.6），比熱與細胞構造皆穩健答對。",
+      "conceptCorrection": "Q4 驗算 16×300 應為 4800（非 5400），計算時慢一秒核對乘法；下次拍照再帶到最底手寫框。"
     },
     {
       "id": "PK-1211-CHI",
@@ -167,7 +182,12 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週五・國文隨身單：成語字形運用、世說新語、句型詞類與 L8〈鳥〉暖身（8題＋默寫）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-11T21:50:00Z",
+      "submissionId": "SUB-20261211143029-sdu-chinese",
+      "scoreText": "8/8（默寫 4/4）",
+      "feedback": "連續三天 8/8 滿分＋底部 4 題注釋默寫全過關！成語、管寧割席、四大句型與〈鳥〉摹寫皆零失誤。",
+      "conceptCorrection": "課本把「不蔓不枝」合併注釋；若單考「蔓」作動詞，記為「生出藤蔓／蔓延」。"
     }
   ]
 }
