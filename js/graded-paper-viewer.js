@@ -460,7 +460,6 @@ async function enhanceHeaderSchoolButton() {
   btn.innerHTML = `功課批改 <span class="btn-school-graded-count">${count}</span>`;
   btn.addEventListener('click', () => openSchoolArchiveModal(null));
 
-  // Place between 「上傳考卷」 and 「設定」
   const buttons = Array.from(headerActions.querySelectorAll('button'));
   const uploadBtn = buttons.find(b => /上傳/.test(b.textContent || '') || /upload/i.test(b.id || ''));
   const settingsBtn = buttons.find(b => /設定/.test(b.textContent || '') || /setting/i.test(b.id || ''));
@@ -514,26 +513,63 @@ async function enhancePocketCards() {
 }
 
 function enhanceChangelog() {
-  const list = document.querySelector('#changelogBackdrop .changelog-list');
-  if (!list || list.dataset.v128Added === '1') return;
-  list.dataset.v128Added = '1';
+  // 1. Update header version link from v12.4 -> v12.8
+  const openBtn = document.getElementById('btnOpenChangelog');
+  if (openBtn && openBtn.textContent.trim() !== 'v12.8 改版說明') {
+    openBtn.textContent = 'v12.8 改版說明';
+  }
 
-  const entry = document.createElement('div');
-  entry.className = 'changelog-entry';
-  entry.innerHTML = `
-    <div class="changelog-ver"><span class="code-badge mono">v12.8</span> 2026/12/12 — 老師紅筆批改考卷視覺化 ＆ 頂部「功課批改」入口</div>
-    <ul>
-      <li><strong>老師紅筆批改考卷視圖</strong>：全對的卷面自動打上大大的紅筆勾（✓）與印章；有錯題時以紅筆畫叉標記錯因，並在每題下方以紅筆批註「正確方向」，完整保護考卷隱私不曝光實拍照片，並支援一鍵列印。</li>
-      <li><strong>隨身卷按鈕切換</strong>：已批改完成的課堂隨身卷，按鈕改為醒目的 <code>🖍️ 查看批改結果</code>，點開即可逐題檢視紅筆批改卷。</li>
-      <li><strong>頂部新增「功課批改」按鈕</strong>：位於「上傳考卷」與「設定」之間，獨立收納學校週考、家教考卷與講義／練習卷的紅筆批改紀錄，支援依類型篩選與點開細看。</li>
-    </ul>
-  `;
-  list.insertBefore(entry, list.firstChild);
+  // 2. Ensure v12.7 & v12.8 entries appear at the top of the changelog modal
+  const list = document.querySelector('#changelogBackdrop .changelog-list');
+  if (!list) return;
+
+  if (!list.querySelector('[data-cl-ver="v12.7"]')) {
+    const entry127 = document.createElement('div');
+    entry127.className = 'changelog-entry';
+    entry127.dataset.clVer = 'v12.7';
+    entry127.innerHTML = `
+      <div class="changelog-ver"><span class="code-badge mono">v12.7</span> 2026/12/12 — 七科水位／弱點評估預設科目左右同步</div>
+      <ul>
+        <li><strong>左右面板預設對齊</strong>：七科水位頁左側排名第一科與右側預設展開的弱點明細保持一致，不再出現左邊第一條是歷史、右邊預設跳理化的落差。</li>
+        <li><strong>六日全科隨身卷規範上線</strong>：週末維持每天 3～4 科、兩天走完 7 科，弱項兩天都有且題目零重複，出題前同步核對每日聯絡簿進度與高頻段考陷阱。</li>
+      </ul>
+    `;
+    list.insertBefore(entry127, list.firstChild);
+  }
+
+  if (!list.querySelector('[data-cl-ver="v12.8"]')) {
+    const entry128 = document.createElement('div');
+    entry128.className = 'changelog-entry';
+    entry128.dataset.clVer = 'v12.8';
+    entry128.innerHTML = `
+      <div class="changelog-ver"><span class="code-badge mono">v12.8</span> 2026/12/12 — 老師紅筆批改考卷視圖 ＆ 頂部「功課批改」入口</div>
+      <ul>
+        <li><strong>老師紅筆批改考卷視圖</strong>：全對卷面自動打上大大的紅筆勾（✓）與印章；有錯題時以紅筆畫叉標記錯因，並在每題下方以紅筆批註「正確方向」，不曝光實拍原圖以保護校名與個資，支援一鍵列印。</li>
+        <li><strong>隨身卷按鈕切換</strong>：已批改完成的課堂隨身卷，將「上傳作答」切換為醒目的 <code>🖍️ 查看批改結果</code>，點開即可逐題檢視紅筆批改卷。</li>
+        <li><strong>頂部新增「功課批改」按鈕</strong>：位於「上傳考卷」與「設定」中間，獨立收納學校週考、家教考卷與講義／練習卷的批改紀錄，支援依類型篩選與點開細看。</li>
+      </ul>
+    `;
+    list.insertBefore(entry128, list.firstChild);
+  } else {
+    // Keep v12.8 pinned at the very top even if v12.6 inserts after us
+    const e128 = list.querySelector('[data-cl-ver="v12.8"]');
+    const e127 = list.querySelector('[data-cl-ver="v12.7"]');
+    if (e127 && list.firstChild !== e128 && list.firstChild !== e127) {
+      list.insertBefore(e127, list.firstChild);
+    }
+    if (e128 && list.firstChild !== e128) {
+      list.insertBefore(e128, list.firstChild);
+    }
+  }
 }
 
 document.addEventListener(
   'click',
   ev => {
+    if (ev.target?.closest?.('#btnOpenChangelog')) {
+      setTimeout(enhanceChangelog, 0);
+      setTimeout(enhanceChangelog, 80);
+    }
     const target = ev.target?.closest?.('[data-open-graded-pocket], [data-view-pocket-review]');
     if (!target) return;
     const pocketId = target.dataset.openGradedPocket || target.dataset.viewPocketReview;
@@ -565,11 +601,8 @@ function scheduleGpEnhance() {
 
 function bootGradedViewer() {
   scheduleGpEnhance();
-  const app = document.getElementById('app');
-  if (app) {
-    const obs = new MutationObserver(() => scheduleGpEnhance());
-    obs.observe(app, { childList: true, subtree: true });
-  }
+  const obs = new MutationObserver(() => scheduleGpEnhance());
+  obs.observe(document.body, { childList: true, subtree: true });
 }
 
 if (document.readyState === 'loading') {
