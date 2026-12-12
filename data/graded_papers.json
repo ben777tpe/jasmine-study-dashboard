@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 13:58",
+  "updatedAt": "2026-12-12 14:04",
   "pocketPapers": {
     "PK-1212-CHI": {
       "id": "PK-1212-CHI",
@@ -328,6 +328,23 @@
     }
   },
   "schoolPapers": [
+    {
+      "id": "TUT-1212-MAT-T04B",
+      "date": "2026-12-12",
+      "category": "tutor_exam",
+      "categoryLabel": "家教考卷",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "T04B 數學家教 KB1141 / KC1141 第 11 回（4-1 錯題紅筆訂正驗收）",
+      "scoreText": "訂正 100% 過關",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "訂正全對過關！",
+      "correctSummary": "KC1141（Q2 補算 x−2=-5、Q8 標註不可同除因可能為 0、背面計算題全對）與 KB1141（Q4 提公因式得兩負根、Q8 係數對齊 m−n=-9、填充 3 展開移項得 3 與 0、填充 5 訂正為 4/3、計算 2 劃掉二次項歸零解 m=-2 留下 m=1）全部訂正精準到位！",
+      "teacherSummary": "紅筆算式寫得非常清楚，而且 Q8 還自己寫出「不能同除 because 有可能是 0」，代表不是抄答案，是真的懂了！4-1 四大易錯習慣已全數收尾。",
+      "generalDirection": "把這份紮實的步驟延續到下週 12/17 數學 4-2 配方法與公式解（特別留意完全平方式中間項 ± 兩解與判別式符號）。",
+      "wrongItems": []
+    },
     {
       "id": "SCH-1212-CHI-L7",
       "date": "2026-12-12",
