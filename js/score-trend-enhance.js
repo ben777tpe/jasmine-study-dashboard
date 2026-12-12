@@ -2,6 +2,43 @@ const PUBLIC_RAW_BASE = 'https://raw.githubusercontent.com/ben777tpe/jasmine-stu
 
 let cachedHistory = null;
 let currentMeterView = 'ruler'; // 'ruler' | 'trend'
+let userHasPickedSubject = false;
+let initialSubjectSynced = false;
+
+document.addEventListener(
+  'click',
+  ev => {
+    if (ev.isTrusted && ev.target && ev.target.closest('[data-select-subject]')) {
+      userHasPickedSubject = true;
+    }
+  },
+  true
+);
+
+function syncInitialDefaultSubject() {
+  if (initialSubjectSynced || userHasPickedSubject) return;
+  const firstBtn = document.querySelector('[data-select-subject]');
+  if (!firstBtn) return;
+  initialSubjectSynced = true;
+  const isAlreadyActive =
+    firstBtn.classList.contains('is-active') ||
+    firstBtn.classList.contains('active') ||
+    firstBtn.getAttribute('aria-pressed') === 'true' ||
+    firstBtn.getAttribute('aria-selected') === 'true';
+  if (!isAlreadyActive) {
+    queueMicrotask(() => {
+      if (userHasPickedSubject) return;
+      const targetBtn = document.querySelector('[data-select-subject]');
+      if (
+        targetBtn &&
+        !targetBtn.classList.contains('is-active') &&
+        !targetBtn.classList.contains('active')
+      ) {
+        targetBtn.click();
+      }
+    });
+  }
+}
 
 function escapeHtml(str) {
   return String(str ?? '')
@@ -295,8 +332,8 @@ async function enhanceHeroMeter() {
 
 function enhanceChangelogModal() {
   const list = document.querySelector('#changelogBackdrop .changelog-list');
-  if (!list || list.dataset.v126Added === '1') return;
-  list.dataset.v126Added = '1';
+  if (!list || list.dataset.v127Added === '1') return;
+  list.dataset.v127Added = '1';
 
   const entry125 = document.createElement('div');
   entry125.className = 'changelog-entry';
@@ -320,9 +357,20 @@ function enhanceChangelogModal() {
     </ul>
   `;
   list.insertBefore(entry126, list.firstChild);
+
+  const entry127 = document.createElement('div');
+  entry127.className = 'changelog-entry';
+  entry127.innerHTML = `
+    <div class="changelog-ver"><span class="code-badge mono">v12.7</span> 2026/12/12 — 七科預測頁左右預設科目同步對齊</div>
+    <ul>
+      <li><strong>修正左右預設科目不一致</strong>：首次進入「七科預測」頁時，右側明細面板自動對齊左側排行第一條科目（不再寫死預設理化），確保左右兩邊預設選取永遠一致。</li>
+    </ul>
+  `;
+  list.insertBefore(entry127, list.firstChild);
 }
 
 function runEnhancements() {
+  syncInitialDefaultSubject();
   enhanceHeroMeter();
   enhanceChangelogModal();
 }
