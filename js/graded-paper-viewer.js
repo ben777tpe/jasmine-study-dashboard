@@ -1,5 +1,5 @@
 const RAW_BASE = 'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main';
-const APP_VERSION = 'v12.14';
+const APP_VERSION = 'v12.15';
 
 let gradedDataCache = null;
 let pocketBundleCache = new Map();
@@ -283,7 +283,6 @@ async function openPocketGradedModal(pocketId, forcePending = false) {
   const idxSheet = (pocketIndex.sheets || []).find(s => String(s.id).toUpperCase() === String(pocketId).toUpperCase());
   let paper = forcePending ? null : gradedData.pocketPapers?.[pocketId];
 
-  // Never auto-award 100 for ungraded/pending uploads; show 批改中 until graded
   if (!paper && idxSheet) {
     const isActuallyGraded = !forcePending && (idxSheet.status === 'verified' || idxSheet.status === 'retry');
     if (isActuallyGraded) {
@@ -500,8 +499,35 @@ async function enhanceHeaderSchoolButton() {
   }
 }
 
+function applyCircleState(circleEl, mode) {
+  if (!circleEl) return;
+  circleEl.classList.remove('is-done', 'is-verified', 'is-retry', 'is-grading', 'is-pending');
+  if (mode === 'verified') {
+    circleEl.classList.add('is-done', 'is-verified');
+    circleEl.textContent = '✓';
+    circleEl.style.background = '#2E6B3E';
+    circleEl.style.borderColor = '#2E6B3E';
+    circleEl.style.color = '#FFFFFF';
+    circleEl.style.fontWeight = '900';
+  } else if (mode === 'retry') {
+    circleEl.classList.add('is-retry');
+    circleEl.textContent = '!';
+    circleEl.style.background = '#FFF5F3';
+    circleEl.style.borderColor = '#C4231E';
+    circleEl.style.color = '#C4231E';
+    circleEl.style.fontWeight = '900';
+  } else if (mode === 'grading') {
+    circleEl.classList.add('is-grading');
+    circleEl.textContent = '⋯';
+    circleEl.style.background = '#FFFBEB';
+    circleEl.style.borderColor = '#D97706';
+    circleEl.style.color = '#B45309';
+    circleEl.style.fontWeight = '900';
+  }
+}
+
 async function enhancePocketCards() {
-  const cards = document.querySelectorAll('.pocket-card[data-pocket-id]');
+  const cards = Array.from(document.querySelectorAll('.pocket-card[data-pocket-id]'));
   if (!cards.length) return;
 
   const [gradedData, pocketIndex] = await Promise.all([loadGradedData(), loadPocketIndex()]);
@@ -509,73 +535,152 @@ async function enhancePocketCards() {
     (pocketIndex.sheets || []).map(s => [String(s.id).toUpperCase(), s])
   );
 
+  let verifiedCount = 0;
+  const cardStates = [];
+
   cards.forEach(card => {
     const pocketId = card.dataset.pocketId;
     const actionRight = card.querySelector('.pocket-action-right');
-    if (!actionRight) return;
-
+    const circleEl = card.querySelector('.pocket-check-circle');
     const isGradingNow =
       card.classList.contains('is-grading') || Boolean(card.querySelector('.pocket-grading-box'));
     const idxSheet = idxMap.get(String(pocketId).toUpperCase());
-    const hasGradedRecord = Boolean(gradedData.pocketPapers?.[pocketId]);
+    const gradedPaper = gradedData.pocketPapers?.[pocketId];
+    const hasGradedRecord = Boolean(gradedPaper);
 
-    // 1. Freshly uploaded & awaiting grading -> explicitly show 「⏳ 批改中」
+    // 1. Freshly uploaded & awaiting grading -> 「⏳ 批改中」
     if (isGradingNow && !hasGradedRecord) {
-      if (card.dataset.gpState === 'grading') return;
-      card.dataset.gpState = 'grading';
-
-      const oldGradedBtn = actionRight.querySelector('.btn-pocket-graded');
-      if (oldGradedBtn) oldGradedBtn.remove();
-      const oldLink = actionRight.querySelector('[data-view-pocket-review]');
-      if (oldLink) oldLink.remove();
-      const uploadBtn = actionRight.querySelector('[data-upload-preset]');
-      if (uploadBtn) uploadBtn.remove();
-
-      if (!actionRight.querySelector('.btn-pocket-grading')) {
-        const gradingBtn = document.createElement('button');
-        gradingBtn.type = 'button';
-        gradingBtn.className = 'btn btn-subtle btn-sm btn-pocket-grading';
-        gradingBtn.dataset.openPendingPocket = pocketId;
-        gradingBtn.innerHTML = '⏳ 批改中';
-        actionRight.insertBefore(gradingBtn, actionRight.firstChild);
+      cardStates.push('grading');
+      applyCircleState(circleEl, 'grading');
+      if (actionRight && card.dataset.gpState !== 'grading') {
+        card.dataset.gpState = 'grading';
+        actionRight.querySelector('.btn-pocket-graded')?.remove();
+        actionRight.querySelector('[data-view-pocket-review]')?.remove();
+        actionRight.querySelector('[data-upload-preset]')?.remove();
+        if (!actionRight.querySelector('.btn-pocket-grading')) {
+          const gradingBtn = document.createElement('button');
+          gradingBtn.type = 'button';
+          gradingBtn.className = 'btn btn-subtle btn-sm btn-pocket-grading';
+          gradingBtn.dataset.openPendingPocket = pocketId;
+          gradingBtn.innerHTML = '⏳ 批改中';
+          actionRight.insertBefore(gradingBtn, actionRight.firstChild);
+        }
       }
       return;
     }
 
-    // 2. Officially graded -> show 「🖍️ 查看批改結果」
+    // 2. Officially graded
     const isActuallyGraded =
       hasGradedRecord ||
       idxSheet?.status === 'verified' ||
       idxSheet?.status === 'retry';
 
-    if (!isActuallyGraded || card.dataset.gpState === 'graded') return;
-    card.dataset.gpState = 'graded';
+    if (!isActuallyGraded) {
+      cardStates.push('pending');
+      return;
+    }
 
-    const oldGradingBtn = actionRight.querySelector('.btn-pocket-grading');
-    if (oldGradingBtn) oldGradingBtn.remove();
-    const oldLink = actionRight.querySelector('[data-view-pocket-review]');
-    if (oldLink) oldLink.remove();
-
-    const uploadBtn = actionRight.querySelector('[data-upload-preset]');
     const isFullyVerified =
-      (hasGradedRecord && gradedData.pocketPapers[pocketId].allCorrect) ||
-      idxSheet?.status === 'verified';
-    if (isFullyVerified && uploadBtn) {
-      uploadBtn.remove();
+      (hasGradedRecord && Boolean(gradedPaper.allCorrect)) ||
+      (!hasGradedRecord && idxSheet?.status === 'verified');
+
+    if (isFullyVerified) {
+      verifiedCount += 1;
+      cardStates.push('verified');
+      card.classList.remove('is-pending', 'is-grading', 'is-retry');
+      card.classList.add('is-verified', 'is-done');
+      applyCircleState(circleEl, 'verified');
+    } else {
+      cardStates.push('retry');
+      card.classList.remove('is-pending', 'is-grading', 'is-verified', 'is-done');
+      card.classList.add('is-retry');
+      applyCircleState(circleEl, 'retry');
     }
 
-    if (!actionRight.querySelector('.btn-pocket-graded')) {
-      const viewBtn = document.createElement('button');
-      viewBtn.type = 'button';
-      viewBtn.className = 'btn btn-sm btn-pocket-graded';
-      viewBtn.dataset.openGradedPocket = pocketId;
-      viewBtn.innerHTML = '🖍️ 查看批改結果';
-      actionRight.insertBefore(viewBtn, actionRight.firstChild);
+    if (actionRight && card.dataset.gpState !== (isFullyVerified ? 'verified' : 'retry')) {
+      card.dataset.gpState = isFullyVerified ? 'verified' : 'retry';
+      actionRight.querySelector('.btn-pocket-grading')?.remove();
+      actionRight.querySelector('[data-view-pocket-review]')?.remove();
+
+      const uploadBtn = actionRight.querySelector('[data-upload-preset]');
+      if (isFullyVerified && uploadBtn) {
+        uploadBtn.remove();
+      }
+
+      if (!actionRight.querySelector('.btn-pocket-graded')) {
+        const viewBtn = document.createElement('button');
+        viewBtn.type = 'button';
+        viewBtn.className = 'btn btn-sm btn-pocket-graded';
+        viewBtn.dataset.openGradedPocket = pocketId;
+        viewBtn.innerHTML = '🖍️ 查看批改結果';
+        actionRight.insertBefore(viewBtn, actionRight.firstChild);
+      }
     }
+  });
+
+  // Sync top summary dots and "今日 X / N 完成" counter in the same panel
+  const panel = cards[0].closest('.pocket-panel, .panel, section, .card');
+  if (panel) {
+    const headerDots = Array.from(panel.querySelectorAll('.pocket-dot')).filter(
+      d => !d.closest('.pocket-legend-item')
+    );
+    headerDots.forEach((dot, idx) => {
+      const st = cardStates[idx];
+      if (!st) return;
+      dot.classList.remove('is-verified', 'is-retry', 'is-grading', 'is-pending');
+      dot.classList.add(`is-${st}`);
+      if (st === 'verified') dot.textContent = '✓';
+      else if (st === 'retry') dot.textContent = '!';
+      else if (st === 'grading') dot.textContent = '⋯';
+      else dot.textContent = '';
+    });
+
+    const summaryNodes = panel.querySelectorAll('span, div');
+    for (const el of summaryNodes) {
+      if (el.children.length <= 1 && /今日\s*\d+\s*\/\s*\d+\s*完成/.test(el.textContent || '')) {
+        const total = cards.length;
+        const targetHtml = `今日 <strong style="color:#2E6B3E;">${verifiedCount}</strong> / ${total} 完成`;
+        if (el.dataset.gpCountSynced !== `${verifiedCount}/${total}`) {
+          el.dataset.gpCountSynced = `${verifiedCount}/${total}`;
+          el.innerHTML = targetHtml;
+        }
+        break;
+      }
+    }
+  }
+}
+
+async function syncCompletedSchoolTasks() {
+  const gradedData = await loadGradedData();
+  const doneIds = new Set();
+  for (const p of gradedData.schoolPapers || []) {
+    if (p.allCorrect) {
+      const m = String(p.id || '').match(/T\d+[A-Z]?/i) || String(p.title || '').match(/T\d+[A-Z]?/i);
+      if (m) doneIds.add(m[0].toUpperCase());
+    }
+  }
+  if (!doneIds.size) return;
+
+  document.querySelectorAll('[data-task-id]').forEach(el => {
+    const tid = String(el.dataset.taskId || '').toUpperCase();
+    if (!doneIds.has(tid) || el.dataset.gpTaskSynced === '1') return;
+    el.dataset.gpTaskSynced = '1';
+    el.classList.add('is-done', 'is-verified');
+    const circle = el.querySelector('.techo-check-circle');
+    applyCircleState(circle, 'verified');
   });
 }
 
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v12.15',
+    date: '2026/12/12',
+    title: '批改通過自動點亮綠色圈勾與完成計數',
+    items: [
+      '<strong>綠色圈勾同步</strong>：隨身卷經老師批改確認全對過關後，卡片左側圓圈與右上進度點會自動點亮綠色 <code>✓</code> 並同步更新「今日 X / 4 完成」；待補拍或需訂正的卷面則顯示紅色 <code>!</code>。',
+      '<strong>家教／學校任務完成連動</strong>：已完成批改過關的排程任務（如數學 T04B）同步打上綠色完成勾。'
+    ]
+  },
   {
     ver: 'v12.14',
     date: '2026/12/12',
@@ -706,6 +811,7 @@ function scheduleGpEnhance() {
     gpScheduled = false;
     enhanceHeaderSchoolButton();
     enhancePocketCards();
+    syncCompletedSchoolTasks();
     enhanceChangelog();
   });
 }
