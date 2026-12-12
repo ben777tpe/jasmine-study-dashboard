@@ -1,6 +1,24 @@
 {
-  "updatedAt": "2026-12-12 14:04",
+  "updatedAt": "2026-12-12 14:10",
   "pocketPapers": {
+    "PK-1212-SCI": {
+      "id": "PK-1212-SCI",
+      "date": "2026-12-12",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "5-3 狀態變化曲線、水反常膨脹、檢水變色與 5-2 比熱綜合練習",
+      "scoreText": "選擇 8/8（待補拍底部整理）",
+      "scoreNum": null,
+      "allCorrect": false,
+      "stampText": "選擇全對・差底部整理",
+      "correctSummary": "Q1–Q8 選擇題全部一次答對！Q6 異物質熱平衡有寫出完整列式 100×0.22×(90−x)=100×1×(x−20) 推得 1990=61x，Q7 也寫出 40×200=8000，觀念與計算都非常穩。",
+      "teacherSummary": "8 題選擇全數命中！不過這次照片在 Q8 下方就截掉了，沒有拍到底部「兩題重點整理」區塊，補寫並拍完整上傳後再正式給滿分過關。",
+      "generalDirection": "以後拍照上傳前記得確認整張隨身單從頭到尾（含最底部的重點整理／默寫欄）都有拍進去喔！",
+      "wrongItems": [],
+      "microWriteMarks": [
+        { "label": "底部兩題重點整理", "correct": false, "note": "照片未拍到最底欄，請確認已完成並補拍完整畫面給老師驗收" }
+      ]
+    },
     "PK-1212-CHI": {
       "id": "PK-1212-CHI",
       "date": "2026-12-12",
@@ -336,10 +354,10 @@
       "subjectId": "math",
       "subject": "數學",
       "title": "T04B 數學家教 KB1141 / KC1141 第 11 回（4-1 錯題紅筆訂正驗收）",
-      "scoreText": "訂正 100% 過關",
-      "scoreNum": 100,
+      "scoreText": "訂正過關",
+      "scoreNum": null,
       "allCorrect": true,
-      "stampText": "訂正全對過關！",
+      "stampText": "錯題訂正過關！",
       "correctSummary": "KC1141（Q2 補算 x−2=-5、Q8 標註不可同除因可能為 0、背面計算題全對）與 KB1141（Q4 提公因式得兩負根、Q8 係數對齊 m−n=-9、填充 3 展開移項得 3 與 0、填充 5 訂正為 4/3、計算 2 劃掉二次項歸零解 m=-2 留下 m=1）全部訂正精準到位！",
       "teacherSummary": "紅筆算式寫得非常清楚，而且 Q8 還自己寫出「不能同除 because 有可能是 0」，代表不是抄答案，是真的懂了！4-1 四大易錯習慣已全數收尾。",
       "generalDirection": "把這份紮實的步驟延續到下週 12/17 數學 4-2 配方法與公式解（特別留意完全平方式中間項 ± 兩解與判別式符號）。",

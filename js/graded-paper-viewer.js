@@ -1,5 +1,5 @@
 const RAW_BASE = 'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main';
-const APP_VERSION = 'v12.12';
+const APP_VERSION = 'v12.13';
 
 let gradedDataCache = null;
 let pocketBundleCache = new Map();
@@ -139,7 +139,7 @@ function renderWrongItemsHtml(wrongItems = []) {
 
 function renderPocketQuestionsWithMarks(sheetData, paperRecord) {
   const questions = sheetData?.questions || [];
-  if (!questions.length) return '';
+  if (!questions.length || paperRecord.pendingReview) return '';
   const wrongMap = new Map();
   for (const w of paperRecord.wrongItems || []) {
     const m = String(w.no || '').match(/(\d+)/);
@@ -184,14 +184,23 @@ function renderPocketQuestionsWithMarks(sheetData, paperRecord) {
 }
 
 function renderTeacherPaperHtml(paper, sheetData = null) {
-  const isAllCorrect = Boolean(paper.allCorrect);
-  const displayScore =
-    typeof paper.scoreNum === 'number'
+  const isPending = Boolean(paper.pendingReview);
+  const isAllCorrect = !isPending && Boolean(paper.allCorrect);
+  const displayScore = isPending
+    ? '待批改'
+    : typeof paper.scoreNum === 'number'
       ? `${paper.scoreNum}`
-      : paper.scoreText || (isAllCorrect ? '100' : '批改');
+      : paper.scoreText || (isAllCorrect ? '全對' : '批改');
 
-  const topHeroHtml = isAllCorrect
+  const topHeroHtml = isPending
     ? `
+      <div class="gp-teacher-comment-box">
+        <div class="gp-teacher-comment-head">⏳ 已收到上傳・等待老師批改中</div>
+        <div class="gp-teacher-comment-body">${esc(paper.teacherSummary || '作答照片已上傳，老師尚未完成人工逐題批改前不會自動給分，批改完成後會在這裡顯示紅筆分數與詳解。')}</div>
+      </div>
+    `
+    : isAllCorrect
+      ? `
       <div class="gp-big-check-banner">
         ${redCheckSvg('gp-big-check-svg')}
         <div>
@@ -200,7 +209,7 @@ function renderTeacherPaperHtml(paper, sheetData = null) {
         </div>
       </div>
     `
-    : `
+      : `
       <div class="gp-teacher-comment-box">
         <div class="gp-teacher-comment-head">🖍️ 老師紅筆總評 · ${esc(paper.stampText || '請看紅筆訂正方向')}</div>
         <div class="gp-teacher-comment-body">${esc(paper.teacherSummary || '')}</div>
@@ -218,7 +227,7 @@ function renderTeacherPaperHtml(paper, sheetData = null) {
     `;
 
   const microMarksHtml =
-    Array.isArray(paper.microWriteMarks) && paper.microWriteMarks.length
+    !isPending && Array.isArray(paper.microWriteMarks) && paper.microWriteMarks.length
       ? `
         <div class="gp-section-label">✍️ 底部手寫／默寫批改</div>
         <div class="gp-q-list" style="margin-bottom:14px;">
@@ -251,17 +260,17 @@ function renderTeacherPaperHtml(paper, sheetData = null) {
         </div>
         <div class="gp-score-box">
           <div class="gp-score-num">${esc(displayScore)}</div>
-          ${scoreUnderlineSvg()}
+          ${isPending ? '' : scoreUnderlineSvg()}
           <div class="gp-score-sub mono">${esc(paper.scoreText || '')}</div>
         </div>
       </div>
 
       ${topHeroHtml}
-      ${renderWrongItemsHtml(paper.wrongItems || [])}
+      ${isPending ? '' : renderWrongItemsHtml(paper.wrongItems || [])}
       ${microMarksHtml}
       ${sheetData ? renderPocketQuestionsWithMarks(sheetData, paper) : ''}
       ${
-        paper.generalDirection
+        !isPending && paper.generalDirection
           ? `<div class="gp-general-tip"><strong>📌 下次考前這樣做就不會錯：</strong>${esc(paper.generalDirection)}</div>`
           : ''
       }
@@ -274,29 +283,46 @@ async function openPocketGradedModal(pocketId) {
   const idxSheet = (pocketIndex.sheets || []).find(s => String(s.id).toUpperCase() === String(pocketId).toUpperCase());
   let paper = gradedData.pocketPapers?.[pocketId];
 
+  // Never auto-award 100 for ungraded/pending uploads; only build fallback when explicitly verified or retry
   if (!paper && idxSheet) {
-    const wrongQs = Array.isArray(idxSheet.wrongQuestions) ? idxSheet.wrongQuestions : [];
-    const hasWrong = idxSheet.status === 'retry' || wrongQs.length > 0;
-    paper = {
-      id: idxSheet.id,
-      date: idxSheet.date,
-      subjectId: idxSheet.subjectId,
-      subject: idxSheet.subject,
-      title: String(idxSheet.title || '').replace(/^週[一二三四五六日](?:第\d+節)?・/, ''),
-      scoreText: idxSheet.scoreText || (hasWrong ? '待訂正' : '8/8'),
-      scoreNum: hasWrong ? null : 100,
-      allCorrect: !hasWrong,
-      stampText: hasWrong ? '紅筆訂正' : '全對過關！',
-      teacherSummary: idxSheet.feedback || '批改完成！',
-      generalDirection: idxSheet.conceptCorrection || '',
-      wrongItems: wrongQs.map(q => ({
-        no: q,
-        label: '待訂正題目',
-        studentMistake: '此題作答有誤',
-        correctAnswer: '',
-        direction: idxSheet.conceptCorrection || '請對照詳解重新核對解題步驟。'
-      }))
-    };
+    const isActuallyGraded = idxSheet.status === 'verified' || idxSheet.status === 'retry';
+    if (isActuallyGraded) {
+      const wrongQs = Array.isArray(idxSheet.wrongQuestions) ? idxSheet.wrongQuestions : [];
+      const hasWrong = idxSheet.status === 'retry' || wrongQs.length > 0;
+      paper = {
+        id: idxSheet.id,
+        date: idxSheet.date,
+        subjectId: idxSheet.subjectId,
+        subject: idxSheet.subject,
+        title: String(idxSheet.title || '').replace(/^週[一二三四五六日](?:第\d+節)?・/, ''),
+        scoreText: idxSheet.scoreText || (hasWrong ? '待訂正' : '已驗收'),
+        scoreNum: null,
+        allCorrect: !hasWrong,
+        stampText: hasWrong ? '紅筆訂正' : '全對過關！',
+        teacherSummary: idxSheet.feedback || '批改完成！',
+        generalDirection: idxSheet.conceptCorrection || '',
+        wrongItems: wrongQs.map(q => ({
+          no: q,
+          label: '待訂正題目',
+          studentMistake: '此題作答有誤',
+          correctAnswer: '',
+          direction: idxSheet.conceptCorrection || '請對照詳解重新核對解題步驟。'
+        }))
+      };
+    } else {
+      paper = {
+        id: idxSheet.id,
+        date: idxSheet.date,
+        subjectId: idxSheet.subjectId,
+        subject: idxSheet.subject,
+        title: String(idxSheet.title || '').replace(/^週[一二三四五六日](?:第\d+節)?・/, ''),
+        scoreText: '尚未批改',
+        scoreNum: null,
+        allCorrect: false,
+        pendingReview: true,
+        teacherSummary: '這份隨身卷剛上傳，老師尚未人工批改，不會自動給分；批改完成後就會在這裡顯示逐題紅筆結果。'
+      };
+    }
   }
 
   if (!paper) return;
@@ -478,17 +504,22 @@ async function enhancePocketCards() {
   const cards = document.querySelectorAll('.pocket-card[data-pocket-id]');
   if (!cards.length) return;
 
-  const gradedData = await loadGradedData();
+  const [gradedData, pocketIndex] = await Promise.all([loadGradedData(), loadPocketIndex()]);
+  const idxMap = new Map(
+    (pocketIndex.sheets || []).map(s => [String(s.id).toUpperCase(), s])
+  );
 
   cards.forEach(card => {
     if (card.dataset.gpEnhanced === '1') return;
     const pocketId = card.dataset.pocketId;
-    const isGradedCard =
-      card.classList.contains('is-verified') ||
-      card.classList.contains('is-retry') ||
-      Boolean(gradedData.pocketPapers?.[pocketId]);
+    const idxSheet = idxMap.get(String(pocketId).toUpperCase());
+    const hasGradedRecord = Boolean(gradedData.pocketPapers?.[pocketId]);
+    const isActuallyGraded =
+      hasGradedRecord ||
+      idxSheet?.status === 'verified' ||
+      idxSheet?.status === 'retry';
 
-    if (!isGradedCard) return;
+    if (!isActuallyGraded) return;
     card.dataset.gpEnhanced = '1';
 
     const actionRight = card.querySelector('.pocket-action-right');
@@ -498,7 +529,10 @@ async function enhancePocketCards() {
     if (oldLink) oldLink.remove();
 
     const uploadBtn = actionRight.querySelector('[data-upload-preset]');
-    if (card.classList.contains('is-verified') && uploadBtn) {
+    const isFullyVerified =
+      (hasGradedRecord && gradedData.pocketPapers[pocketId].allCorrect) ||
+      idxSheet?.status === 'verified';
+    if (isFullyVerified && uploadBtn) {
       uploadBtn.remove();
     }
 
@@ -514,6 +548,14 @@ async function enhancePocketCards() {
 }
 
 const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v12.13',
+    date: '2026/12/12',
+    title: '嚴格批改門檻：剛上傳未批改不再自動給 100 分',
+    items: [
+      '<strong>防誤判滿分機制</strong>：剛上傳作答但老師尚未人工批改的隨身卷，一律維持「待批改」狀態，絕不再自動顯示 100 分或全對大紅勾；未拍完整或待補寫的卷面亦不直接給滿分。'
+    ]
+  },
   {
     ver: 'v12.12',
     date: '2026/12/12',
@@ -568,7 +610,6 @@ function enhanceChangelog() {
   const list = document.querySelector('#changelogBackdrop .changelog-list');
   if (!list) return;
 
-  // Insert in reverse order so v12.12 stays at the very top above v12.6/v12.5/v12.4
   for (let i = CHANGELOG_ENTRIES.length - 1; i >= 0; i--) {
     const item = CHANGELOG_ENTRIES[i];
     let el = list.querySelector(`[data-cl-ver="${item.ver}"]`);
