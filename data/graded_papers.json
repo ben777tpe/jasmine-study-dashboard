@@ -1,0 +1,558 @@
+{
+  "updatedAt": "2026-12-12 10:40",
+  "pocketPapers": {
+    "PK-1211-CHI": {
+      "id": "PK-1211-CHI",
+      "date": "2026-12-11",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "成語字形運用、世說新語、句型詞類與 L8〈鳥〉暖身",
+      "scoreText": "8/8（默寫 4/4）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "全對！連三天滿分",
+      "teacherSummary": "整面 8 題選擇＋底部 4 題注釋默寫全數答對！成語、管寧割席、四大句型與〈鳥〉摹寫零失誤，表現超穩。",
+      "generalDirection": "小提醒：課本把「不蔓不枝」合併注釋；若單考「蔓」作動詞，記為「生出藤蔓／蔓延」最保險。",
+      "wrongItems": [],
+      "microWriteMarks": [
+        { "label": "底部 4 題 L4／L7 原字注釋默寫", "correct": true, "note": "4/4 全對，字跡工整精準！" }
+      ]
+    },
+    "PK-1211-SCI": {
+      "id": "PK-1211-SCI",
+      "date": "2026-12-11",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "5-2 熱量計算、熱平衡散失、比熱應用與細胞構造",
+      "scoreText": "8/8",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "全對過關！",
+      "teacherSummary": "選擇題 8/8 全部答對！Q1–Q3 熱量與 40% 熱散失（×0.6）算式完整，比熱觀念與細胞構造都穩穩拿下。",
+      "generalDirection": "紅筆小叮嚀：Q4 旁邊驗算寫到 16×300 時，正確應為 4800（不是 5400），以後乘法慢一秒核對；下次拍照記得把最底手寫框一起拍進來。",
+      "wrongItems": [],
+      "microWriteMarks": []
+    },
+    "PK-1211-ENG": {
+      "id": "PK-1211-ENG",
+      "date": "2026-12-11",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "B3U5 未來式、花費動詞與泰國市集閱讀總複習",
+      "scoreText": "8/8（拼字 3/4）",
+      "scoreNum": 94,
+      "allCorrect": false,
+      "stampText": "選擇全對・拼字差 1 字",
+      "teacherSummary": "選擇題 8/8 全對！未來式、花費動詞、時間副詞子句與閱讀片語都沒被騙到，底部拼字 4 字對了 3 字，只差一個弱讀音節母音。",
+      "generalDirection": "拼長單字時先用音節切開再寫，把不明顯的母音或 r 特別圈起來檢查。",
+      "wrongItems": [
+        {
+          "no": "拼字 #4",
+          "label": "底部易錯單字默寫：interesting",
+          "studentMistake": "寫成 intersting（漏掉了中間的 e）",
+          "correctAnswer": "interesting",
+          "direction": "拆四音節記：in-ter-e-st-ing，記住「ter 後面還要多一個 e」才接 sting，寫完多念一次音節就不會漏！"
+        }
+      ],
+      "microWriteMarks": [
+        { "label": "practice / special / luggage", "correct": true, "note": "3 字拼寫完全正確" },
+        { "label": "interesting", "correct": false, "note": "寫成 intersting ➔ 正確方向：拆成 in-ter-e-st-ing 補回中間的 e" }
+      ]
+    },
+    "PK-1210-ENG": {
+      "id": "PK-1210-ENG",
+      "date": "2026-12-10",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "B3U5 未來式簡答、花費動詞與片語總檢",
+      "scoreText": "8/8",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次全對！",
+      "teacherSummary": "整面 8/8 一次滿分！昨天錯過的 be going to 簡答對齊與 leave for 全部修正到位。",
+      "generalDirection": "維持「先圈時間詞＋框主詞」的好習慣，12/16 U5 週考穩拿高分。",
+      "wrongItems": []
+    },
+    "PK-1210-CHI": {
+      "id": "PK-1210-CHI",
+      "date": "2026-12-10",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "B3L1–L7 句型、虛詞、成語與世說新語",
+      "scoreText": "8/8",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次全對！",
+      "teacherSummary": "整面 8/8 一次滿分！四大句型、之字詞性與文言主語判斷都非常精準。",
+      "generalDirection": "考前保持遮字默寫注釋，照課本原字寫不換白話詞。",
+      "wrongItems": []
+    },
+    "PK-1210-MAT": {
+      "id": "PK-1210-MAT",
+      "date": "2026-12-10",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "4-1 因式分解解一元二次方程式總複習",
+      "scoreText": "8/8",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次全對！",
+      "teacherSummary": "整面 8/8 一次滿分！移項提公因式防漏根與求參數後代回找另一根全都穩穩過關。",
+      "generalDirection": "進入 4-2 配方法與公式解，同樣先圈最後問句、開根號不忘寫 ±。",
+      "wrongItems": []
+    },
+    "PK-1210-SCI": {
+      "id": "PK-1210-SCI",
+      "date": "2026-12-10",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "5-2 熱散失三行算式與純水比熱圖表",
+      "scoreText": "8/8",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次全對！",
+      "teacherSummary": "整面 8/8 一次滿分！25%／30% 熱散失三行算式寫得非常俐落，完全沒有忘記除以總分鐘。",
+      "generalDirection": "接下來 5-3 加熱曲線記得水平線是狀態變化、溫度不變。",
+      "wrongItems": []
+    },
+    "PK-1209-CHI": {
+      "id": "PK-1209-CHI",
+      "date": "2026-12-09",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "B3L1–L7 變形複測：注釋、字音與世說主語",
+      "scoreText": "8/8",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次全對！",
+      "teacherSummary": "8/8 一次滿分！前一天抓出的「益＝更加、短褐 ㄏㄜˋ、世說省略主語」全部變形複測清零。",
+      "generalDirection": "文言對話先圈「誰說、誰做」這招很有效，繼續保持。",
+      "wrongItems": []
+    },
+    "PK-1209-MAT": {
+      "id": "PK-1209-MAT",
+      "date": "2026-12-09",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "4-1 一元二次方程式防漏根與參數題",
+      "scoreText": "初作 7/8 ➔ 訂正 8/8",
+      "scoreNum": 88,
+      "allCorrect": false,
+      "stampText": "訂正過關",
+      "teacherSummary": "三鐵律與係數不為 0 全部一次做對，僅初作 Q7 算完參數就急著選答案，訂正後已 8/8 過關。",
+      "generalDirection": "考前第一動作：動筆前先用紅筆圈出題目「最後問什麼」（是問 k 還是問另一根？）。",
+      "wrongItems": [
+        {
+          "no": "Q7",
+          "label": "已知一根求參數 k 與另一根",
+          "studentMistake": "算出 k = 3 就直接秒選 (C)，忘了題目最後問的是「另一個解」",
+          "correctAnswer": "-5",
+          "direction": "算出參數 k = 3 只是第一步！一定要代回原方程式 x² + 3x − 10 = 0 十字交乘 (x+5)(x-2)=0，寫出另一個解 x = -5 再對選項。"
+        }
+      ]
+    },
+    "PK-1209-SCI": {
+      "id": "PK-1209-SCI",
+      "date": "2026-12-09",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "5-2 熱量計算、純水 T-t 圖與熱平衡散失",
+      "scoreText": "初作 6/8 ➔ 訂正 8/8",
+      "scoreNum": 75,
+      "allCorrect": false,
+      "stampText": "訂正過關",
+      "teacherSummary": "熱流方向、純水 T-t 圖、同熱源 1:1 與顯微鏡成像全對！初錯 Q4 與 Q6 兩題計算步驟，補完三行算式後 8/8 過關。",
+      "generalDirection": "計算題絕不跳步：① 問「每分鐘」必除總分鐘；② 有散失百分比必寫完整三行算式。",
+      "wrongItems": [
+        {
+          "no": "Q4",
+          "label": "穩定熱源每分鐘供熱計算",
+          "studentMistake": "算出 4 分鐘總熱量 30,000 cal 後直接選答案，忘記除以 4 分鐘",
+          "correctAnswer": "7,500 cal/分",
+          "direction": "看到題幹有「每分鐘」三個字先打星號！算出總熱量 H = 30,000 cal 後，強制多寫一行「÷ 4 分鐘 = 7,500 cal/分」。"
+        },
+        {
+          "no": "Q6",
+          "label": "含 20% 熱散失之冷熱水混合末溫",
+          "studentMistake": "心算跳步未乘 0.8，誤選 65°C",
+          "correctAnswer": "60°C",
+          "direction": "散失 20% 代表只有 80% 被冷水吸收，必寫三行式：0.8 × 300 × (90 − T) = 240 × (T − 30)，約分消掉 240 得 90 − T = T − 30 ➔ T = 60°C。"
+        }
+      ]
+    },
+    "PK-1209-ENG": {
+      "id": "PK-1209-ENG",
+      "date": "2026-12-09",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "B3U5 花費動詞、未來式簡答與課文片語",
+      "scoreText": "初作 6/8 ➔ 訂正 8/8",
+      "scoreNum": 75,
+      "allCorrect": false,
+      "stampText": "訂正過關",
+      "teacherSummary": "三大花費動詞（spend+V-ing、How much、pay...for）全部一次做對！初錯 Q4 簡答對齊與 Q5 片語介系詞，紅筆訂正後 8/8 過關。",
+      "generalDirection": "記住兩條口訣：① 誰問就誰答（be going to 對 be 動詞）；② 動身去哪裡固定用 leave for。",
+      "wrongItems": [
+        {
+          "no": "Q4",
+          "label": "be going to 未來式簡答對齊",
+          "studentMistake": "前句用 are going to，簡答誤換成 will",
+          "correctAnswer": "is",
+          "direction": "看前句動詞家族：be going to 屬 be 動詞家族，簡答就要對齊 be 動詞（Kevin is），絕不可中途換成助動詞 will。"
+        },
+        {
+          "no": "Q5",
+          "label": "「動身前往某地」片語介系詞",
+          "studentMistake": "寫成 leave to + 目的地",
+          "correctAnswer": "leave for",
+          "direction": "「離開某地前往目的地」固定搭配介系詞 for（leave for Bangkok），把 leave for 當成一個完整單字背。"
+        }
+      ]
+    },
+    "PK-1208-ENG": {
+      "id": "PK-1208-ENG",
+      "date": "2026-12-08",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "B3U5 未來式文法與易漏 r 拼字首測",
+      "scoreText": "8/8（拼字 4/4）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "全對過關！",
+      "teacherSummary": "選擇 8/8 ＋ 底部 4 字拼字（quarter / forward / secretary / beginning）全部一次答對！",
+      "generalDirection": "拆音節圈出弱讀 r 的方法很有效，繼續用在其他長單字上。",
+      "wrongItems": []
+    },
+    "PK-1208-SCI": {
+      "id": "PK-1208-SCI",
+      "date": "2026-12-08",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "5-2 熱平衡含散失與比熱基礎",
+      "scoreText": "8/8",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "全對過關！",
+      "teacherSummary": "8/8 全對過關，含 20% 散失的熱平衡算式也一次解對！",
+      "generalDirection": "保持先換單位再列三行算式的習慣。",
+      "wrongItems": []
+    },
+    "PK-1208-CHI": {
+      "id": "PK-1208-CHI",
+      "date": "2026-12-08",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "B3L1–L7 語法、字音與世說新語首測",
+      "scoreText": "5/8（隔日複測已全對）",
+      "scoreNum": 63,
+      "allCorrect": false,
+      "stampText": "3 處觀念標記",
+      "teacherSummary": "判斷句與之字助詞都對了，抓出 3 處微盲點（隔天 12/09 變形複測已全數 8/8 清零）。",
+      "generalDirection": "文言文先補回省略主語，字音與一字多義照課本原注精準記。",
+      "wrongItems": [
+        {
+          "no": "Q3",
+          "label": "〈愛蓮說〉「香遠益清」詞義",
+          "studentMistake": "誤把「益」看成名詞好處",
+          "correctAnswer": "更加（副詞）",
+          "direction": "「香遠益清」＝香氣傳得越遠，「更加」清芬，這裡的益是副詞「更加」（同「精益求精」）。"
+        },
+        {
+          "no": "Q4",
+          "label": "〈五柳先生傳〉「短褐」讀音",
+          "studentMistake": "誤讀成二聲 ㄏㄜˊ",
+          "correctAnswer": "ㄏㄜˋ（四聲）",
+          "direction": "「短褐穿結」指粗布短衣，褐讀四聲 ㄏㄜˋ（與褐色同音），特別圈出聲調記住。"
+        },
+        {
+          "no": "Q6",
+          "label": "《世說新語》陳太丘與友期行省略主語",
+          "studentMistake": "「去後乃至」與「相委而去」的主詞看反",
+          "correctAnswer": "去後乃至＝友人；相委而去＝太丘",
+          "direction": "讀文言對話必用鉛筆在動詞前補寫人名：（太丘）去後（友人）乃至；（君）相委而去。"
+        }
+      ]
+    },
+    "PK-1208-HIS": {
+      "id": "PK-1208-HIS",
+      "date": "2026-12-08",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "B3U5 晚清變革與長文史料首測",
+      "scoreText": "3/8（待 12/19 週考週補強）",
+      "scoreNum": 38,
+      "allCorrect": false,
+      "stampText": "長文史料加強",
+      "teacherSummary": "課堂筆記很熟，但遇到長文史料與多場改革條約混合時容易搞混前後順序，已排入 12/19 週考週集中實戰。",
+      "generalDirection": "寫長文史料題先圈「年代、地點、關鍵政策字」，直接對應「戰爭 ➔ 條約 ➔ 改革」時間軸再刪選項。",
+      "wrongItems": [
+        {
+          "no": "Q2",
+          "label": "廢除科舉制度的改革階段",
+          "studentMistake": "誤選戊戌變法",
+          "correctAnswer": "1905 年庚子後新政",
+          "direction": "高頻必考陷阱！戊戌變法只留存「京師大學堂」；真正廢除科舉是 1905 年「庚子後新政」。"
+        },
+        {
+          "no": "Q6",
+          "label": "清末立憲派轉向支持革命的關鍵導火線",
+          "studentMistake": "混淆自強運動與立憲運動事件",
+          "correctAnswer": "皇族內閣",
+          "direction": "記住因果鏈：日俄戰爭日本勝 ➔ 清廷推動立憲 ➔ 公布「皇族內閣」（滿人佔多數）大失民心 ➔ 立憲派轉向革命。"
+        },
+        {
+          "no": "Q8",
+          "label": "晚清四次改革前後順序",
+          "studentMistake": "順序排反",
+          "correctAnswer": "自強 ➔ 戊戌 ➔ 庚子後新政 ➔ 立憲",
+          "direction": "先背口訣「器物（自強）➔ 制度短命（戊戌）➔ 廢科舉（庚子後新政）➔ 皇族內閣（立憲）」。"
+        }
+      ]
+    }
+  },
+  "schoolPapers": [
+    {
+      "id": "SCH-1211-SCI",
+      "date": "2026-12-11",
+      "category": "school_exam",
+      "categoryLabel": "學校週考",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "理化 5-2 熱量與比熱 學校正式週考",
+      "scoreText": "92 / 100（23 / 25 題）",
+      "scoreNum": 92,
+      "allCorrect": false,
+      "stampText": "92 分！計算圖表全對",
+      "correctSummary": "Q1–10、Q12–13、Q15–25 全部答對！所有熱量計算、kg/g 與仟卡換算、T-t 圖斜率與熱平衡代數 100% 滿分，直接命中三段 92 分目標。",
+      "teacherSummary": "非常漂亮的突破！計算與圖表題已經完全站穩，整張卷子只扣在 2 題觀念細節題，把這兩條觀念收進筆記就無敵了。",
+      "generalDirection": "下週 12/18 考 5-2~5-3，這兩條觀念會直接銜接 5-3 三態變化，考前必再看一遍。",
+      "wrongItems": [
+        {
+          "no": "Q11",
+          "label": "熱的本質與狀態變化溫度",
+          "studentMistake": "誤選 (D)，把熱當成會流動的物質／忽略相變吸熱溫度不變",
+          "correctAnswer": "(A)",
+          "direction": "記死兩句核心觀念：① 熱是「能量」不是物質；② 物體熔化、沸騰等狀態變化時，雖然持續吸熱，但溫度保持不變（加熱曲線呈水平線）。"
+        },
+        {
+          "no": "Q14",
+          "label": "異物質熱平衡末溫偏向判斷",
+          "studentMistake": "同質量 60°C 水與 20°C 酒精混合，誤選 (D) 偏向中點或酒精側",
+          "correctAnswer": "(B) 介於 40°C～60°C",
+          "direction": "末溫永遠偏向「熱容量 m×s 大」的那一方！同質量時，水的比熱（1.0）大於酒精（約 0.6），水難降溫，所以平衡末溫一定偏向高溫的水那側（40°C～60°C）。"
+        }
+      ]
+    },
+    {
+      "id": "TUT-1209-MAT-KA11",
+      "date": "2026-12-09",
+      "category": "tutor_exam",
+      "categoryLabel": "家教考卷",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "數學家教 KA1141 第 11 回（正面選擇 1–10 訂正驗收）",
+      "scoreText": "10 / 10 全對",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "全對！算式超完整",
+      "correctSummary": "正面選擇第 1–10 題全部答對，包含兩題高難度星號題 Q3 與 Q10 算式都寫得清清楚楚！",
+      "teacherSummary": "紅筆訂正算式非常紮實！Q3 高次項係數歸零求 m−n=8、Q6 換元法、Q10 數線距離列式剔除負解全部一次到位。",
+      "generalDirection": "這套「先列完整式 ➔ 解出兩根 ➔ 代回檢驗剔除不合理解」的流程，進入 4-3 應用題也能直接套用。",
+      "wrongItems": []
+    },
+    {
+      "id": "TUT-1208-MAT-KBKC11",
+      "date": "2026-12-08",
+      "category": "tutor_exam",
+      "categoryLabel": "家教考卷",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "數學家教 KB1141 / KC1141 第 11 回（4-1 一元二次方程式）",
+      "scoreText": "抓出 4 大核心盲點",
+      "scoreNum": 78,
+      "allCorrect": false,
+      "stampText": "重點訂正完成",
+      "correctSummary": "基礎十字交乘與提公因式計算流暢，失分集中在移項規範、係數對齊與最後問句審題。",
+      "teacherSummary": "這兩張家教卷非常有價值，一口氣把 4-1 最常失分的 4 種陷阱全部提前抓出來，隔天 KA1141 就順利滿分了。",
+      "generalDirection": "解一元二次方程式必守三鐵律：① 等號右邊非 0 先展開移項；② 絕不同除含 x 因式；③ 算完必看二次項係數 ≠ 0 與最後問什麼。",
+      "wrongItems": [
+        {
+          "no": "KB 二-3",
+          "label": "等號右邊非 0 未展開移項（a(a−5)=14）",
+          "studentMistake": "直接對左邊猜根，漏掉展開移項步驟",
+          "correctAnswer": "a = 7 或 -2（代入得 3 或 0）",
+          "direction": "看到等號右邊不是 0，第一動作一律乘開並移項成 a² − 5a − 14 = 0，再做十字交乘 (a−7)(a+2)=0。"
+        },
+        {
+          "no": "KB 三-2",
+          "label": "一元二次方程式「二次項係數 ≠ 0」檢驗",
+          "studentMistake": "解出 m = -2 或 1 後兩個都留，忘了檢查二次項歸零",
+          "correctAnswer": "m = 1（剔除 m = -2）",
+          "direction": "題目只要寫「一元二次方程式」，最後一步必代回檢查 x² 前面的係數不可為 0，會讓二次項消失的解一定要劃掉！"
+        },
+        {
+          "no": "KC 一-2",
+          "label": "題目最後問 x − 2 而非 x",
+          "studentMistake": "算出 x 就直接選答案",
+          "correctAnswer": "先算 x 再減 2",
+          "direction": "看題最後一句先畫底線圈出「求 x − 2」，算完 x 強制多寫一行代入再填答。"
+        }
+      ]
+    },
+    {
+      "id": "SCH-1208-SCI-P220",
+      "date": "2026-12-08",
+      "category": "school_hw",
+      "categoryLabel": "補習班講義",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "理化寰宇講義 5-2 演練 28（p.220–222）",
+      "scoreText": "13 / 14 題",
+      "scoreNum": 93,
+      "allCorrect": false,
+      "stampText": "93 分・只錯 1 題",
+      "correctSummary": "14 題對了 13 題，基本熱量公式 H = m·s·ΔT 與溫度計讀數掌握得非常好。",
+      "teacherSummary": "只差 Q5 一題觀念陷阱，記牢「決定熱流方向的唯一條件是溫度高低」就能 100% 過關。",
+      "generalDirection": "比熱或質量大不代表溫度高，判斷熱往哪裡流一律只看「溫度」兩個字。",
+      "wrongItems": [
+        {
+          "no": "Q5",
+          "label": "熱流方向的決定條件",
+          "studentMistake": "誤以為含熱量多／質量大的物體會傳熱給質量小的物體",
+          "correctAnswer": "熱一律由「高溫」流向「低溫」",
+          "direction": "不管質量多大、比熱多大，決定熱流方向的唯一標準只有「溫度高低」：高溫 ➔ 低溫，直到兩者溫度相等為止。"
+        }
+      ]
+    },
+    {
+      "id": "SCH-1208-ENG-P170",
+      "date": "2026-12-08",
+      "category": "school_hw",
+      "categoryLabel": "學校講義",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "英講 B3L5 四大花費動詞 p.170–173（含 Challenge）",
+      "scoreText": "14 / 18（已全訂正）",
+      "scoreNum": 78,
+      "allCorrect": false,
+      "stampText": "4 題訂正完成",
+      "correctSummary": "14 題一次答對，四大花費動詞主詞判斷大致上手，4 題細節誤區已紅筆訂正並於後續隨身單全對過關。",
+      "teacherSummary": "把「人（spend/pay）vs 物或 It（cost/take）」主詞先框出來，就能避開 90% 的花費動詞陷阱。",
+      "generalDirection": "看到 spend 立刻接 V-ing／on；看到 pay 立刻配 for；問多少錢固定用 How much。",
+      "wrongItems": [
+        {
+          "no": "p.170–173 錯題",
+          "label": "spend + V-ing、pay...for 與 How much 搭配",
+          "studentMistake": "spend 後誤接 to V、pay 漏寫介系詞 for、問價格用成 How many",
+          "correctAnswer": "spend + 時間/金錢 + V-ing；pay + 錢 + for + 物；How much",
+          "direction": "作答前先框主詞再套公式：① 人 spend (time/money) + V-ing；② 人 pay (money) + for + 物；③ 問價錢一律用 How much（不可數）。"
+        }
+      ]
+    },
+    {
+      "id": "SCH-1207-CHI-T03",
+      "date": "2026-12-07",
+      "category": "school_hw",
+      "categoryLabel": "學校作業",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "國文 L1–L6 舊課 6 條注釋默寫 ＋ 世說新語 76–78 則",
+      "scoreText": "注釋 6/6 ＋ 世說 15/15 全對",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "滿分全對！",
+      "correctSummary": "6 條曾扣分注釋（致、任、遺、斯徒輩、煞是、極其言）一字不差默寫全對，「黔婁」也寫對；世說 76–78 則 15 題選擇全數命中！",
+      "teacherSummary": "字跡工整、原字精準度滿分！第 76 則「恨諸人不見」也能清楚分辨「諸＝眾、各位」與「之於」的差別。",
+      "generalDirection": "保持遮字默寫法，12/14 國文週考注釋與世說這兩塊可以穩拿滿分。",
+      "wrongItems": []
+    },
+    {
+      "id": "SCH-1206-SCI-EX01",
+      "date": "2026-12-06",
+      "category": "school_hw",
+      "categoryLabel": "專屬練習卷",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "理化第 01 回練習卷 EX-01（5-2 熱量、比熱與熱散失）",
+      "scoreText": "抓出 3 大計算核心（12/11 週考已衝上 92 分）",
+      "scoreNum": 72,
+      "allCorrect": false,
+      "stampText": "關鍵排雷成功",
+      "correctSummary": "基礎溫度計與公式代入正確，提前抓出比熱定義、每分鐘除時間與散失百分比三大盲點。",
+      "teacherSummary": "這張卷子抓出的三個失分點，後來逐一練熟後直接讓你 12/11 學校週考計算題 100% 全對拿到 92 分！",
+      "generalDirection": "三句口訣考前必複習：① 同物質比熱不變；② 同熱源吸熱 H 必 1:1；③ 散失 25% 列 H放 × 0.75 = H吸。",
+      "wrongItems": [
+        {
+          "no": "Q8–Q12",
+          "label": "比熱特性與同熱源吸熱 1:1",
+          "studentMistake": "誤以為水倒掉一半比熱會變半、沙子與海水吸熱不同",
+          "correctAnswer": "比熱只看物質種類不變；同熱源同時間吸熱 1:1",
+          "direction": "先分清兩個量：① 同熱源加熱相同時間 ➔ 吸熱 H 永遠 1:1；② 溫升 ΔT 才和比熱成反比（沙子比熱小所以升溫快）。"
+        },
+        {
+          "no": "Q20",
+          "label": "求「每分鐘」提供熱量",
+          "studentMistake": "算出 5 分鐘總熱量 2500 卡後未除以 5",
+          "correctAnswer": "500 卡/分",
+          "direction": "看到「每分鐘」必做最後一步除法：總熱量 2500 ÷ 5 分鐘 = 500 卡/分。"
+        },
+        {
+          "no": "Q24–Q25",
+          "label": "散失 25% 熱平衡列式",
+          "studentMistake": "不清楚 25% 要乘在哪一邊",
+          "correctAnswer": "H放 × 0.75 = H吸（得 50°C，散失 2,000 卡）",
+          "direction": "熱水放出的熱先被環境偷走 25%，剩下 75% 才給冷水，所以 0.75 永遠乘在「放熱（高溫）」那一邊。"
+        }
+      ]
+    },
+    {
+      "id": "SCH-1206-ENG-P163",
+      "date": "2026-12-06",
+      "category": "school_hw",
+      "categoryLabel": "學校講義",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "英講 B3L5 補寫驗收（p.163 片語 ＋ p.166–169 未來式）",
+      "scoreText": "95% 正確（2 處紅筆微調）",
+      "scoreNum": 95,
+      "allCorrect": false,
+      "stampText": "2 處小細節修正",
+      "correctSummary": "未來式空格與片語結構幾乎全對，僅兩處時態與稱呼大小寫微調。",
+      "teacherSummary": "整體完成度很高！寫英文填空最後留 10 秒檢查「時態」跟「句首／稱呼大小寫」就完美了。",
+      "generalDirection": "翻譯與填空完成後必做兩秒檢查：動詞時態（過去／三單）＋專有稱呼大寫。",
+      "wrongItems": [
+        {
+          "no": "p.163 #8",
+          "label": "過去式動詞變化 paid",
+          "studentMistake": "主詞 Dave 填成原形 pay",
+          "correctAnswer": "paid",
+          "direction": "中文寫「支付『了』」代表過去式，且主詞 Dave 是第三人稱單數絕不可能用原形 pay ➔ 改過去式 paid。"
+        },
+        {
+          "no": "p.166 #3",
+          "label": "無所有格時稱呼大寫",
+          "studentMistake": "寫成小寫 mom",
+          "correctAnswer": "Mom",
+          "direction": "前面沒有加 my／your 等所有格時，直接當名字稱呼爸爸媽媽（Mom / Dad）字首要大寫。"
+        }
+      ]
+    },
+    {
+      "id": "SCH-1205-CHI-L7",
+      "date": "2026-12-05",
+      "category": "school_hw",
+      "categoryLabel": "學校作業",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "國文 L7〈愛蓮說〉講義收尾 ＋ 10 個必考注釋默寫",
+      "scoreText": "10 / 10 全對",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "滿分全對！",
+      "correctSummary": "蕃、染、妖、蔓、枝、益、植、褻、鮮、宜 10 個必考原字注釋全部默寫通過！",
+      "teacherSummary": "整面 10 條注釋照課本原字寫得乾乾淨淨，完全沒換成模糊白話詞，非常讚！",
+      "generalDirection": "考前再快速掃過「褻（親近而不莊重）」與「益（更加）」兩條高頻字即可。",
+      "wrongItems": []
+    }
+  ]
+}

@@ -1,0 +1,635 @@
+/* ==========================================================================
+   v12.8 — Teacher Red-Pen Graded Paper Viewer & School/Tutor Graded Archive
+   ========================================================================== */
+
+/* 1. Top Header Button: 學校功課批改成果 */
+.btn-school-graded {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #FFF6F4 !important;
+  color: #A81F1A !important;
+  border: 2px solid #B82924 !important;
+  font-weight: 800 !important;
+  box-shadow: 2px 2px 0 rgba(184, 41, 36, 0.25);
+  transition: transform 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn-school-graded:hover {
+  background: #FCE6E2 !important;
+  transform: translateY(-1px);
+  box-shadow: 2.5px 3px 0 rgba(184, 41, 36, 0.35);
+}
+
+.btn-school-graded-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #C4231E;
+  color: #FFFFFF;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* 2. Pocket Card Upgraded Button: 查看批改結果 */
+.btn-pocket-graded {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #FFF5F3 !important;
+  color: #B4231D !important;
+  border: 1.6px solid #C4231E !important;
+  font-weight: 800 !important;
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.12s ease, transform 0.12s ease;
+}
+
+.btn-pocket-graded:hover {
+  background: #FDE4DF !important;
+  transform: translateY(-1px);
+}
+
+/* 3. Modal Backdrop & Shell */
+.gp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9800;
+  background: rgba(24, 30, 26, 0.56);
+  backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  overflow-y: auto;
+}
+
+.gp-modal {
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  background: #FAF7F0;
+  border: 2px solid #222824;
+  border-radius: 14px;
+  box-shadow: 0 18px 46px rgba(18, 22, 19, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: gp-pop 0.18s ease-out both;
+}
+
+@keyframes gp-pop {
+  from { opacity: 0; transform: translateY(8px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.gp-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #FFFFFF;
+  border-bottom: 1.5px solid #222824;
+  flex-shrink: 0;
+}
+
+.gp-modal-head-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.gp-modal-title {
+  font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+  font-size: 19px;
+  font-weight: 900;
+  color: #181E1A;
+}
+
+.gp-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.gp-modal-body {
+  padding: 18px 20px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* 4. School / Tutor Archive Filter & List */
+.gp-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.gp-filter-pill {
+  appearance: none;
+  border: 1.5px solid #222824;
+  background: #FFFFFF;
+  color: #222824;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 5px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.gp-filter-pill:hover {
+  background: #F3EFE6;
+}
+
+.gp-filter-pill.is-active {
+  background: #C4231E;
+  border-color: #C4231E;
+  color: #FFFFFF;
+}
+
+.gp-archive-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 12px;
+}
+
+.gp-archive-card {
+  position: relative;
+  text-align: left;
+  appearance: none;
+  font-family: inherit;
+  background: #FFFDF9;
+  border: 1.6px solid #222824;
+  border-radius: 11px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.gp-archive-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 3px 0 #222824;
+  background: #FFFFFF;
+}
+
+.gp-archive-card.is-all-correct {
+  border-color: #C4231E;
+  background: linear-gradient(135deg, #FFFDF9 72%, #FFF0ED 100%);
+}
+
+.gp-archive-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.gp-archive-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.gp-cat-badge {
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: #EFECE4;
+  color: #2C332E;
+  border: 1px solid #C8C2B6;
+}
+
+.gp-cat-badge.is-exam {
+  background: #FCE6E2;
+  color: #A81F1A;
+  border-color: #E2A39D;
+}
+
+.gp-cat-badge.is-tutor {
+  background: #E8F0FC;
+  color: #1F4A8A;
+  border-color: #AFC7EB;
+}
+
+.gp-archive-score {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  font-weight: 900;
+  color: #C4231E;
+}
+
+.gp-archive-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: #181E1A;
+  line-height: 1.4;
+}
+
+.gp-archive-summary {
+  font-size: 13.5px;
+  color: #49524C;
+  line-height: 1.5;
+}
+
+.gp-archive-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2px;
+  padding-top: 8px;
+  border-top: 1px dashed #D8D2C6;
+  font-size: 12.5px;
+}
+
+.gp-mini-red-status {
+  font-weight: 800;
+  color: #C4231E;
+}
+
+.gp-open-hint {
+  font-weight: 800;
+  color: #222824;
+}
+
+/* 5. Authentic Teacher Red-Pen Exam Paper Sheet */
+.gp-paper {
+  position: relative;
+  background: #FFFDF8;
+  background-image: radial-gradient(rgba(180, 170, 152, 0.22) 1px, transparent 1px);
+  background-size: 18px 18px;
+  border: 1.8px solid #222824;
+  border-radius: 10px;
+  padding: 24px 26px 26px;
+  box-shadow: 3px 4px 0 rgba(34, 40, 36, 0.14);
+  overflow: hidden;
+}
+
+.gp-paper-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 2px solid #222824;
+}
+
+.gp-paper-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.gp-paper-title {
+  font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+  font-size: 21px;
+  font-weight: 900;
+  color: #181E1A;
+  line-height: 1.35;
+}
+
+/* Red-Pen Teacher Score Corner */
+.gp-score-box {
+  position: relative;
+  min-width: 118px;
+  text-align: center;
+  padding: 6px 12px 8px;
+  transform: rotate(-3deg);
+  flex-shrink: 0;
+}
+
+.gp-score-num {
+  font-family: 'Zen Maru Gothic', 'JetBrains Mono', cursive, sans-serif;
+  font-size: 36px;
+  font-weight: 900;
+  color: #D11F1A;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  text-shadow: 0 1px 0 rgba(209, 31, 26, 0.12);
+}
+
+.gp-score-underline {
+  display: block;
+  width: 100%;
+  height: 12px;
+  margin-top: -2px;
+}
+
+.gp-score-sub {
+  font-size: 12px;
+  font-weight: 800;
+  color: #B4231D;
+  margin-top: 2px;
+}
+
+/* BIG RED CHECKMARK BANNER FOR ALL-CORRECT PAPER */
+.gp-big-check-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 241, 238, 0.72);
+  border: 2px dashed #D11F1A;
+  border-radius: 12px;
+  padding: 16px 20px;
+  margin-bottom: 18px;
+}
+
+.gp-big-check-svg {
+  width: 108px;
+  height: 108px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 3px 6px rgba(209, 31, 26, 0.22));
+  transform: rotate(-6deg);
+}
+
+.gp-big-check-stamp {
+  display: inline-block;
+  border: 2.5px solid #D11F1A;
+  color: #D11F1A;
+  font-family: 'Zen Maru Gothic', 'Noto Sans TC', sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+  padding: 3px 12px;
+  border-radius: 6px;
+  transform: rotate(-2.5deg);
+  margin-bottom: 8px;
+  background: rgba(255, 255, 255, 0.85);
+}
+
+.gp-big-check-text {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #2B1A18;
+  font-weight: 600;
+}
+
+/* Watermark Big Red Checkmark on All-Correct Paper */
+.gp-paper-watermark-check {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  width: 180px;
+  height: 180px;
+  opacity: 0.085;
+  pointer-events: none;
+  transform: rotate(-8deg);
+}
+
+/* Red-Pen Teacher Summary Strip (when has wrong items) */
+.gp-teacher-comment-box {
+  background: #FFF6F4;
+  border-left: 4px solid #D11F1A;
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+}
+
+.gp-teacher-comment-head {
+  font-size: 13.5px;
+  font-weight: 900;
+  color: #B81D18;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gp-teacher-comment-body {
+  font-size: 15px;
+  line-height: 1.6;
+  color: #361C19;
+}
+
+.gp-correct-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #F2FAF3;
+  border: 1.4px solid #9ECBA3;
+  border-radius: 9px;
+  padding: 10px 14px;
+  margin-bottom: 16px;
+  font-size: 14.5px;
+  color: #1D4525;
+  line-height: 1.55;
+}
+
+.gp-correct-strip-tick {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #D11F1A;
+  color: #FFFFFF;
+  font-size: 16px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Red-Pen Wrong Question Callout Cards */
+.gp-section-label {
+  font-size: 14px;
+  font-weight: 900;
+  color: #B81D18;
+  letter-spacing: 0.4px;
+  margin: 14px 0 10px;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.gp-wrong-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.gp-wrong-item {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.8px solid #D11F1A;
+  border-radius: 10px;
+  padding: 14px 16px 14px 54px;
+  box-shadow: 2px 2px 0 rgba(209, 31, 26, 0.14);
+}
+
+.gp-red-x-mark {
+  position: absolute;
+  left: 12px;
+  top: 12px;
+  width: 32px;
+  height: 32px;
+}
+
+.gp-wrong-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.gp-wrong-qno {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 900;
+  font-size: 15.5px;
+  color: #B81D18;
+}
+
+.gp-wrong-ans-pill {
+  font-family: 'JetBrains Mono', 'Noto Sans TC', monospace;
+  font-size: 12.5px;
+  font-weight: 800;
+  background: #FCE6E2;
+  color: #A81F1A;
+  border: 1.2px solid #D11F1A;
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+.gp-wrong-mistake {
+  font-size: 14px;
+  color: #6B2A25;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.gp-red-direction {
+  background: #FFF3F1;
+  border: 1.4px dashed #D11F1A;
+  border-radius: 8px;
+  padding: 9px 12px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #A31713;
+  font-weight: 700;
+}
+
+/* Full Pocket Quiz Questions List with Red-Pen Ticks & Crosses */
+.gp-q-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.gp-q-row {
+  position: relative;
+  background: #FFFFFF;
+  border: 1.3px solid #D8D2C6;
+  border-radius: 9px;
+  padding: 11px 14px 11px 46px;
+}
+
+.gp-q-row.is-wrong {
+  border: 1.8px solid #D11F1A;
+  background: #FFF9F8;
+}
+
+.gp-q-mark-icon {
+  position: absolute;
+  left: 11px;
+  top: 10px;
+  width: 26px;
+  height: 26px;
+}
+
+.gp-q-stem {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #181E1A;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.gp-q-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13.5px;
+  color: #454E47;
+}
+
+.gp-q-opt-correct {
+  color: #B81D18;
+  font-weight: 800;
+  text-decoration: underline;
+  text-decoration-color: rgba(209, 31, 26, 0.55);
+  text-underline-offset: 3px;
+}
+
+.gp-general-tip {
+  margin-top: 16px;
+  background: #FFFDF2;
+  border: 1.5px solid #D9B44A;
+  border-radius: 9px;
+  padding: 11px 15px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #4D3B09;
+}
+
+@media (max-width: 680px) {
+  .gp-paper {
+    padding: 16px 14px 18px;
+  }
+  .gp-big-check-banner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .gp-archive-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  body > *:not(#gpModalRoot) {
+    display: none !important;
+  }
+  .gp-backdrop {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+  .gp-modal {
+    max-width: 100%;
+    max-height: none;
+    border: none;
+    box-shadow: none;
+  }
+  .gp-modal-head {
+    display: none !important;
+  }
+  .gp-paper {
+    box-shadow: none;
+    border: 1.5px solid #222;
+  }
+}
