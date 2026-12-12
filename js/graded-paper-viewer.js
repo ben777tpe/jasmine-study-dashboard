@@ -380,10 +380,10 @@ async function openSchoolArchiveModal(selectedPaperId = null) {
 
   root.innerHTML = `
     <div class="gp-backdrop" id="gpBackdrop">
-      <div class="gp-modal" role="dialog" aria-modal="true" aria-label="學校與家教功課批改成果">
+      <div class="gp-modal" role="dialog" aria-modal="true" aria-label="功課批改">
         <div class="gp-modal-head">
           <div class="gp-modal-head-left">
-            <span class="gp-modal-title">🖍️ 學校／家教功課批改成果</span>
+            <span class="gp-modal-title">功課批改（學校／家教）</span>
           </div>
           <div class="gp-head-actions">
             <button type="button" class="btn btn-subtle btn-sm" id="btnGpClose">關閉</button>
@@ -457,10 +457,21 @@ async function enhanceHeaderSchoolButton() {
   btn.type = 'button';
   btn.id = 'btnSchoolGradedArchive';
   btn.className = 'btn btn-subtle btn-school-graded';
-  btn.innerHTML = `🖍️ 學校功課批改成果 <span class="btn-school-graded-count">${count}</span>`;
+  btn.innerHTML = `功課批改 <span class="btn-school-graded-count">${count}</span>`;
   btn.addEventListener('click', () => openSchoolArchiveModal(null));
 
-  headerActions.insertBefore(btn, headerActions.firstChild);
+  // Place between 「上傳考卷」 and 「設定」
+  const buttons = Array.from(headerActions.querySelectorAll('button'));
+  const uploadBtn = buttons.find(b => /上傳/.test(b.textContent || '') || /upload/i.test(b.id || ''));
+  const settingsBtn = buttons.find(b => /設定/.test(b.textContent || '') || /setting/i.test(b.id || ''));
+
+  if (uploadBtn) {
+    uploadBtn.insertAdjacentElement('afterend', btn);
+  } else if (settingsBtn) {
+    headerActions.insertBefore(btn, settingsBtn);
+  } else {
+    headerActions.appendChild(btn);
+  }
 }
 
 async function enhancePocketCards() {
@@ -510,11 +521,11 @@ function enhanceChangelog() {
   const entry = document.createElement('div');
   entry.className = 'changelog-entry';
   entry.innerHTML = `
-    <div class="changelog-ver"><span class="code-badge mono">v12.8</span> 2026/12/12 — 老師紅筆批改考卷視覺化 ＆ 頂部「學校功課批改成果」入口</div>
+    <div class="changelog-ver"><span class="code-badge mono">v12.8</span> 2026/12/12 — 老師紅筆批改考卷視覺化 ＆ 頂部「功課批改」入口</div>
     <ul>
       <li><strong>老師紅筆批改考卷視圖</strong>：全對的卷面自動打上大大的紅筆勾（✓）與印章；有錯題時以紅筆畫叉標記錯因，並在每題下方以紅筆批註「正確方向」，完整保護考卷隱私不曝光實拍照片，並支援一鍵列印。</li>
       <li><strong>隨身卷按鈕切換</strong>：已批改完成的課堂隨身卷，按鈕改為醒目的 <code>🖍️ 查看批改結果</code>，點開即可逐題檢視紅筆批改卷。</li>
-      <li><strong>頂部新增「學校功課批改成果」按鈕</strong>：獨立收納學校週考、家教考卷與講義／練習卷的紅筆批改紀錄，支援依類型篩選與點開細看。</li>
+      <li><strong>頂部新增「功課批改」按鈕</strong>：位於「上傳考卷」與「設定」之間，獨立收納學校週考、家教考卷與講義／練習卷的紅筆批改紀錄，支援依類型篩選與點開細看。</li>
     </ul>
   `;
   list.insertBefore(entry, list.firstChild);
