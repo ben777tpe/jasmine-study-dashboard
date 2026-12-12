@@ -1,4 +1,5 @@
 const RAW_BASE = 'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main';
+const APP_VERSION = 'v12.12';
 
 let gradedDataCache = null;
 let pocketBundleCache = new Map();
@@ -512,53 +513,76 @@ async function enhancePocketCards() {
   });
 }
 
+const CHANGELOG_ENTRIES = [
+  {
+    ver: 'v12.12',
+    date: '2026/12/12',
+    title: '站內版號與 Commit 編號完全對齊',
+    items: [
+      '<strong>版號一致化</strong>：頂部改版說明按鈕與彈窗紀錄全面與 GitHub Commit 版號對齊（<code>v12.12</code>），並補齊 <code>v12.7</code>～<code>v12.12</code> 完整改版履歷。'
+    ]
+  },
+  {
+    ver: 'v12.11',
+    date: '2026/12/12',
+    title: '頂部「功課批改」按鈕樣式與位置微調',
+    items: [
+      '<strong>精簡名稱與統一風格</strong>：將頂部按鈕縮短為 <code>功課批改</code>、改為與其他頂部按鈕一致的柔和灰底樣式，並移至「上傳考卷」與「設定」中間。'
+    ]
+  },
+  {
+    ver: 'v12.10',
+    date: '2026/12/12',
+    title: '批改視窗隱私保護定案（不曝光實拍原圖）',
+    items: [
+      '<strong>保護校名與個資</strong>：移除原圖照片區塊，改以純淨去識別化的老師紅筆批改頁呈現錯題原因、正解與正確方向。'
+    ]
+  },
+  {
+    ver: 'v12.8',
+    date: '2026/12/12',
+    title: '老師紅筆批改考卷視圖 ＆ 頂部「功課批改」入口',
+    items: [
+      '<strong>老師紅筆批改考卷視圖</strong>：全對卷面自動打上大大的紅筆勾（✓）與印章；有錯題時以紅筆畫叉標記錯因，並在每題下方批註「正確方向」，支援一鍵列印。',
+      '<strong>隨身卷按鈕切換</strong>：已批改完成的課堂隨身卷，按鈕切換為 <code>🖍️ 查看批改結果</code>，點開即可逐題檢視紅筆批改卷。',
+      '<strong>獨立學校／家教批改清單</strong>：頂部入口收納學校週考、家教考卷與講義／練習卷的批改紀錄，支援依類型篩選與點開細看。'
+    ]
+  },
+  {
+    ver: 'v12.7',
+    date: '2026/12/12',
+    title: '七科水位／弱點評估預設科目左右同步',
+    items: [
+      '<strong>左右面板預設對齊</strong>：七科水位頁左側排名第一科與右側預設展開的弱點明細保持一致。',
+      '<strong>六日全科隨身卷規範上線</strong>：週末維持每天 3～4 科、兩天走完 7 科，弱項兩天都有且題目零重複，出題前核對每日聯絡簿進度與高頻段考陷阱。'
+    ]
+  }
+];
+
 function enhanceChangelog() {
-  // 1. Update header version link from v12.4 -> v12.8
   const openBtn = document.getElementById('btnOpenChangelog');
-  if (openBtn && openBtn.textContent.trim() !== 'v12.8 改版說明') {
-    openBtn.textContent = 'v12.8 改版說明';
+  if (openBtn && openBtn.textContent.trim() !== `${APP_VERSION} 改版說明`) {
+    openBtn.textContent = `${APP_VERSION} 改版說明`;
   }
 
-  // 2. Ensure v12.7 & v12.8 entries appear at the top of the changelog modal
   const list = document.querySelector('#changelogBackdrop .changelog-list');
   if (!list) return;
 
-  if (!list.querySelector('[data-cl-ver="v12.7"]')) {
-    const entry127 = document.createElement('div');
-    entry127.className = 'changelog-entry';
-    entry127.dataset.clVer = 'v12.7';
-    entry127.innerHTML = `
-      <div class="changelog-ver"><span class="code-badge mono">v12.7</span> 2026/12/12 — 七科水位／弱點評估預設科目左右同步</div>
-      <ul>
-        <li><strong>左右面板預設對齊</strong>：七科水位頁左側排名第一科與右側預設展開的弱點明細保持一致，不再出現左邊第一條是歷史、右邊預設跳理化的落差。</li>
-        <li><strong>六日全科隨身卷規範上線</strong>：週末維持每天 3～4 科、兩天走完 7 科，弱項兩天都有且題目零重複，出題前同步核對每日聯絡簿進度與高頻段考陷阱。</li>
-      </ul>
-    `;
-    list.insertBefore(entry127, list.firstChild);
-  }
-
-  if (!list.querySelector('[data-cl-ver="v12.8"]')) {
-    const entry128 = document.createElement('div');
-    entry128.className = 'changelog-entry';
-    entry128.dataset.clVer = 'v12.8';
-    entry128.innerHTML = `
-      <div class="changelog-ver"><span class="code-badge mono">v12.8</span> 2026/12/12 — 老師紅筆批改考卷視圖 ＆ 頂部「功課批改」入口</div>
-      <ul>
-        <li><strong>老師紅筆批改考卷視圖</strong>：全對卷面自動打上大大的紅筆勾（✓）與印章；有錯題時以紅筆畫叉標記錯因，並在每題下方以紅筆批註「正確方向」，不曝光實拍原圖以保護校名與個資，支援一鍵列印。</li>
-        <li><strong>隨身卷按鈕切換</strong>：已批改完成的課堂隨身卷，將「上傳作答」切換為醒目的 <code>🖍️ 查看批改結果</code>，點開即可逐題檢視紅筆批改卷。</li>
-        <li><strong>頂部新增「功課批改」按鈕</strong>：位於「上傳考卷」與「設定」中間，獨立收納學校週考、家教考卷與講義／練習卷的批改紀錄，支援依類型篩選與點開細看。</li>
-      </ul>
-    `;
-    list.insertBefore(entry128, list.firstChild);
-  } else {
-    // Keep v12.8 pinned at the very top even if v12.6 inserts after us
-    const e128 = list.querySelector('[data-cl-ver="v12.8"]');
-    const e127 = list.querySelector('[data-cl-ver="v12.7"]');
-    if (e127 && list.firstChild !== e128 && list.firstChild !== e127) {
-      list.insertBefore(e127, list.firstChild);
+  // Insert in reverse order so v12.12 stays at the very top above v12.6/v12.5/v12.4
+  for (let i = CHANGELOG_ENTRIES.length - 1; i >= 0; i--) {
+    const item = CHANGELOG_ENTRIES[i];
+    let el = list.querySelector(`[data-cl-ver="${item.ver}"]`);
+    if (!el) {
+      el = document.createElement('div');
+      el.className = 'changelog-entry';
+      el.dataset.clVer = item.ver;
+      el.innerHTML = `
+        <div class="changelog-ver"><span class="code-badge mono">${esc(item.ver)}</span> ${esc(item.date)} — ${esc(item.title)}</div>
+        <ul>${item.items.map(li => `<li>${li}</li>`).join('')}</ul>
+      `;
     }
-    if (e128 && list.firstChild !== e128) {
-      list.insertBefore(e128, list.firstChild);
+    if (list.firstChild !== el) {
+      list.insertBefore(el, list.firstChild);
     }
   }
 }
