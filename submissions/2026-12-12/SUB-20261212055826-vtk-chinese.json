@@ -1,0 +1,18 @@
+{
+  "id": "SUB-20261212055826-vtk-chinese",
+  "uploadedAt": "2026-12-12T05:58:26.405Z",
+  "date": "2026-12-12",
+  "subjectId": "chinese",
+  "subjectName": "國文",
+  "type": "exam",
+  "isCustomExtra": false,
+  "target": "PK-1212-CHI 週六・國文隨身單：愛蓮說寓意、L8〈鳥〉修辭字音與世說新語（8題＋默寫）",
+  "pocketId": "PK-1212-CHI",
+  "note": "",
+  "files": [
+    "submissions/2026-12-12/SUB-20261212055826-vtk-chinese_1.jpg"
+  ],
+  "repo": "ben777tpe/jasmine-study-dashboard",
+  "status": "uploaded",
+  "teacherReviewed": false
+}
