@@ -1,5 +1,5 @@
 const RAW_BASE = 'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main';
-const APP_VERSION = 'v12.13';
+const APP_VERSION = 'v12.14';
 
 let gradedDataCache = null;
 let pocketBundleCache = new Map();
@@ -187,7 +187,7 @@ function renderTeacherPaperHtml(paper, sheetData = null) {
   const isPending = Boolean(paper.pendingReview);
   const isAllCorrect = !isPending && Boolean(paper.allCorrect);
   const displayScore = isPending
-    ? '待批改'
+    ? '批改中'
     : typeof paper.scoreNum === 'number'
       ? `${paper.scoreNum}`
       : paper.scoreText || (isAllCorrect ? '全對' : '批改');
@@ -195,8 +195,8 @@ function renderTeacherPaperHtml(paper, sheetData = null) {
   const topHeroHtml = isPending
     ? `
       <div class="gp-teacher-comment-box">
-        <div class="gp-teacher-comment-head">⏳ 已收到上傳・等待老師批改中</div>
-        <div class="gp-teacher-comment-body">${esc(paper.teacherSummary || '作答照片已上傳，老師尚未完成人工逐題批改前不會自動給分，批改完成後會在這裡顯示紅筆分數與詳解。')}</div>
+        <div class="gp-teacher-comment-head">⏳ 批改中・等待老師人工批改</div>
+        <div class="gp-teacher-comment-body">${esc(paper.teacherSummary || '作答照片已上傳，目前狀態為「批改中」，老師尚未完成逐題批改前不會自動給分，批改完成後會在這裡顯示紅筆分數與詳解。')}</div>
       </div>
     `
     : isAllCorrect
@@ -278,14 +278,14 @@ function renderTeacherPaperHtml(paper, sheetData = null) {
   `;
 }
 
-async function openPocketGradedModal(pocketId) {
+async function openPocketGradedModal(pocketId, forcePending = false) {
   const [gradedData, pocketIndex] = await Promise.all([loadGradedData(), loadPocketIndex()]);
   const idxSheet = (pocketIndex.sheets || []).find(s => String(s.id).toUpperCase() === String(pocketId).toUpperCase());
-  let paper = gradedData.pocketPapers?.[pocketId];
+  let paper = forcePending ? null : gradedData.pocketPapers?.[pocketId];
 
-  // Never auto-award 100 for ungraded/pending uploads; only build fallback when explicitly verified or retry
+  // Never auto-award 100 for ungraded/pending uploads; show 批改中 until graded
   if (!paper && idxSheet) {
-    const isActuallyGraded = idxSheet.status === 'verified' || idxSheet.status === 'retry';
+    const isActuallyGraded = !forcePending && (idxSheet.status === 'verified' || idxSheet.status === 'retry');
     if (isActuallyGraded) {
       const wrongQs = Array.isArray(idxSheet.wrongQuestions) ? idxSheet.wrongQuestions : [];
       const hasWrong = idxSheet.status === 'retry' || wrongQs.length > 0;
@@ -316,11 +316,11 @@ async function openPocketGradedModal(pocketId) {
         subjectId: idxSheet.subjectId,
         subject: idxSheet.subject,
         title: String(idxSheet.title || '').replace(/^週[一二三四五六日](?:第\d+節)?・/, ''),
-        scoreText: '尚未批改',
+        scoreText: '等待老師批改',
         scoreNum: null,
         allCorrect: false,
         pendingReview: true,
-        teacherSummary: '這份隨身卷剛上傳，老師尚未人工批改，不會自動給分；批改完成後就會在這裡顯示逐題紅筆結果。'
+        teacherSummary: '這份隨身卷剛上傳，目前狀態為「批改中」，老師人工批改完成後才會顯示分數與紅筆結果。'
       };
     }
   }
@@ -338,10 +338,10 @@ async function openPocketGradedModal(pocketId) {
       <div class="gp-modal" role="dialog" aria-modal="true" aria-label="隨身卷老師批改結果">
         <div class="gp-modal-head">
           <div class="gp-modal-head-left">
-            <span class="gp-modal-title">🖍️ 隨身卷批改結果｜${esc(paper.subject)} ${esc(paper.id)}</span>
+            <span class="gp-modal-title">${paper.pendingReview ? '⏳ 批改中' : '🖍️ 隨身卷批改結果'}｜${esc(paper.subject)} ${esc(paper.id)}</span>
           </div>
           <div class="gp-head-actions">
-            <button type="button" class="btn btn-subtle btn-sm" id="btnGpPrint">🖨️ 列印批改卷</button>
+            ${paper.pendingReview ? '' : '<button type="button" class="btn btn-subtle btn-sm" id="btnGpPrint">🖨️ 列印批改卷</button>'}
             <button type="button" class="btn btn-subtle btn-sm" id="btnGpClose">關閉</button>
           </div>
         </div>
@@ -510,21 +510,49 @@ async function enhancePocketCards() {
   );
 
   cards.forEach(card => {
-    if (card.dataset.gpEnhanced === '1') return;
     const pocketId = card.dataset.pocketId;
+    const actionRight = card.querySelector('.pocket-action-right');
+    if (!actionRight) return;
+
+    const isGradingNow =
+      card.classList.contains('is-grading') || Boolean(card.querySelector('.pocket-grading-box'));
     const idxSheet = idxMap.get(String(pocketId).toUpperCase());
     const hasGradedRecord = Boolean(gradedData.pocketPapers?.[pocketId]);
+
+    // 1. Freshly uploaded & awaiting grading -> explicitly show 「⏳ 批改中」
+    if (isGradingNow && !hasGradedRecord) {
+      if (card.dataset.gpState === 'grading') return;
+      card.dataset.gpState = 'grading';
+
+      const oldGradedBtn = actionRight.querySelector('.btn-pocket-graded');
+      if (oldGradedBtn) oldGradedBtn.remove();
+      const oldLink = actionRight.querySelector('[data-view-pocket-review]');
+      if (oldLink) oldLink.remove();
+      const uploadBtn = actionRight.querySelector('[data-upload-preset]');
+      if (uploadBtn) uploadBtn.remove();
+
+      if (!actionRight.querySelector('.btn-pocket-grading')) {
+        const gradingBtn = document.createElement('button');
+        gradingBtn.type = 'button';
+        gradingBtn.className = 'btn btn-subtle btn-sm btn-pocket-grading';
+        gradingBtn.dataset.openPendingPocket = pocketId;
+        gradingBtn.innerHTML = '⏳ 批改中';
+        actionRight.insertBefore(gradingBtn, actionRight.firstChild);
+      }
+      return;
+    }
+
+    // 2. Officially graded -> show 「🖍️ 查看批改結果」
     const isActuallyGraded =
       hasGradedRecord ||
       idxSheet?.status === 'verified' ||
       idxSheet?.status === 'retry';
 
-    if (!isActuallyGraded) return;
-    card.dataset.gpEnhanced = '1';
+    if (!isActuallyGraded || card.dataset.gpState === 'graded') return;
+    card.dataset.gpState = 'graded';
 
-    const actionRight = card.querySelector('.pocket-action-right');
-    if (!actionRight) return;
-
+    const oldGradingBtn = actionRight.querySelector('.btn-pocket-grading');
+    if (oldGradingBtn) oldGradingBtn.remove();
     const oldLink = actionRight.querySelector('[data-view-pocket-review]');
     if (oldLink) oldLink.remove();
 
@@ -549,11 +577,19 @@ async function enhancePocketCards() {
 
 const CHANGELOG_ENTRIES = [
   {
+    ver: 'v12.14',
+    date: '2026/12/12',
+    title: '隨身卷上傳後自動切換為「批改中」狀態',
+    items: [
+      '<strong>上傳即顯示「⏳ 批改中」</strong>：隨身卷剛上傳作答後，按鈕立即切換為 <code>⏳ 批改中</code>，點開也明確顯示批改中與等待老師批改提示，待老師人工批改回寫後才切換為批改結果與分數。'
+    ]
+  },
+  {
     ver: 'v12.13',
     date: '2026/12/12',
     title: '嚴格批改門檻：剛上傳未批改不再自動給 100 分',
     items: [
-      '<strong>防誤判滿分機制</strong>：剛上傳作答但老師尚未人工批改的隨身卷，一律維持「待批改」狀態，絕不再自動顯示 100 分或全對大紅勾；未拍完整或待補寫的卷面亦不直接給滿分。'
+      '<strong>防誤判滿分機制</strong>：剛上傳作答但老師尚未人工批改的隨身卷，一律維持「批改中」狀態，絕不再自動顯示 100 分或全對大紅勾；未拍完整或待補寫的卷面亦不直接給滿分。'
     ]
   },
   {
@@ -635,13 +671,23 @@ document.addEventListener(
       setTimeout(enhanceChangelog, 0);
       setTimeout(enhanceChangelog, 80);
     }
+    const pendingTarget = ev.target?.closest?.('[data-open-pending-pocket]');
+    if (pendingTarget) {
+      const pocketId = pendingTarget.dataset.openPendingPocket;
+      if (pocketId) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        openPocketGradedModal(pocketId, true);
+      }
+      return;
+    }
     const target = ev.target?.closest?.('[data-open-graded-pocket], [data-view-pocket-review]');
     if (!target) return;
     const pocketId = target.dataset.openGradedPocket || target.dataset.viewPocketReview;
     if (!pocketId) return;
     ev.preventDefault();
     ev.stopImmediatePropagation();
-    openPocketGradedModal(pocketId);
+    openPocketGradedModal(pocketId, false);
   },
   true
 );
