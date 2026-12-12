@@ -1,0 +1,18 @@
+{
+  "id": "SUB-20261212060636-up6-science",
+  "uploadedAt": "2026-12-12T06:06:36.830Z",
+  "date": "2026-12-12",
+  "subjectId": "science",
+  "subjectName": "理化",
+  "type": "exam",
+  "isCustomExtra": false,
+  "target": "PK-1212-SCI 週六・理化隨身單：5-3 狀態變化、水反常膨脹與檢水變色（8題＋重點）",
+  "pocketId": "PK-1212-SCI",
+  "note": "",
+  "files": [
+    "submissions/2026-12-12/SUB-20261212060636-up6-science_1.jpg"
+  ],
+  "repo": "ben777tpe/jasmine-study-dashboard",
+  "status": "uploaded",
+  "teacherReviewed": false
+}
