@@ -4,9 +4,11 @@
     "2026-12-09",
     "2026-12-10",
     "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
     "2026-12-14"
   ],
-  "latestDate": "2026-12-14",
+  "latestDate": "2026-12-12",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -123,7 +125,7 @@
       "id": "PK-1210-MAT",
       "date": "2026-12-10",
       "weekday": "四",
-      "period": "週考考前／第六節（14:25–15:10）",
+      "period": "數學課／4-1 週考考前",
       "subjectId": "math",
       "subject": "數學",
       "title": "週四・數學隨身單：4-1 因式分解解一元二次方程式（8題＋列式）",
@@ -189,6 +191,86 @@
       "scoreText": "8/8（默寫 4/4）",
       "feedback": "連續三天 8/8 滿分＋底部 4 題注釋默寫全過關！成語、管寧割席、四大句型與〈鳥〉摹寫皆零失誤。",
       "conceptCorrection": "課本把「不蔓不枝」合併注釋；若單考「蔓」作動詞，記為「生出藤蔓／蔓延」。"
+    },
+    {
+      "id": "PK-1212-CHI",
+      "date": "2026-12-12",
+      "weekday": "六",
+      "period": "週末場次一（國文）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週六・國文隨身單：愛蓮說寓意、L8〈鳥〉修辭字音與世說新語（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1212-SCI",
+      "date": "2026-12-12",
+      "weekday": "六",
+      "period": "週末場次二（理化）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週六・理化隨身單：5-3 狀態變化、水反常膨脹與檢水變色（8題＋重點）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1212-ENG",
+      "date": "2026-12-12",
+      "weekday": "六",
+      "period": "週末場次三（英語）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週六・英語隨身單：B3U5 評量、單字書 U36 與 U6 交通暖身（8題＋拼字）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1212-GEO",
+      "date": "2026-12-12",
+      "weekday": "六",
+      "period": "週末場次四（地理）",
+      "subjectId": "geography",
+      "subject": "地理",
+      "title": "週六・地理隨身單：東北亞地形、日本海豪雪、洋流與氣候圖判讀（8題＋口訣）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1213-SCI",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "period": "週末場次一（理化 Day 2）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週日・理化隨身單：5-4 熱傳播、保溫瓶構造與 6-1 純物質暖身（8題＋重點）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1213-MAT",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "period": "週末場次二（數學）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週日・數學隨身單：4-1 習慣檢核、4-2 配方法正負兩解與判別式（8題＋列式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1213-HIS",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "period": "週末場次三（歷史）",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "週日・歷史隨身單：晚清戰爭條約、四次改革與史料判讀（8題＋因果軸）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1213-CIV",
+      "date": "2026-12-13",
+      "weekday": "日",
+      "period": "週末場次四（公民）",
+      "subjectId": "civics",
+      "subject": "公民",
+      "title": "週日・公民隨身單：均權制度、縣轄市陷阱、地方自治與 U6 暖身（8題＋默寫）",
+      "status": "pending"
     },
     {
       "id": "PK-1214-ENG",
