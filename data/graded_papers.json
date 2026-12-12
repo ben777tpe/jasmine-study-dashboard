@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 14:25",
+  "updatedAt": "2026-12-12 15:35",
   "pocketPapers": {
     "PK-1212-ENG": {
       "id": "PK-1212-ENG",
@@ -7,34 +7,35 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "B3U5 文法評量、常春藤搭配詞與 B3U6 交通問路暖身練習",
-      "scoreText": "選擇 8/8（拼字 2/4）",
-      "scoreNum": 88,
-      "allCorrect": false,
-      "stampText": "選擇全對・拼字漏 2 個 e",
-      "correctSummary": "選擇題 Q1–Q8 全部一次答對！There is going to be 簡答、花費動詞改寫、as soon as 時態、participate in / rely on、on foot / by bus、get to vs get home 與文法挑錯零失誤；底部拼字 secretary 與 swimming 完全正確！",
-      "teacherSummary": "選擇題手感超穩 8/8 全對！但底部 4 題拼字抓出一個很明確的習慣：寫長單字時容易把不發音或弱讀的「e」漏掉（interesting 與 careful 各漏了一個 e），把這兩字紅筆訂正寫三遍就記死囉。",
-      "generalDirection": "拼單字固定先拆字根／音節再落筆：in-ter-est-ing（t 後、r 後各有一個 e）；care + ful（字尾加 -ful 不必去 e）。",
-      "wrongItems": [
+      "scoreText": "選擇 8/8・拼字 4/4（訂正過關）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "訂正過關・全對 ✓",
+      "correctSummary": "選擇題 Q1–Q8 全部一次答對！底部易錯單字拼寫 4 題已用紅筆完成訂正：interesting 與 careful 均補齊漏掉的 e，搭配原本全對的 secretary 與 swimming，全卷正式過關！",
+      "teacherSummary": "紅筆訂正非常確實！interesting（in-ter-est-ing）與 careful（care + ful）兩個漏 e 的單字都完整補對，選擇題 8/8 也穩穩拿下，今天英語隨身單正式亮綠燈過關。",
+      "generalDirection": "之後寫長單字繼續保持「先拆音節／字根再落筆」的習慣，就不怕再漏不發音的母音囉。",
+      "wrongItems": [],
+      "microWriteMarks": [
         {
-          "no": "拼字 #1",
-          "label": "易錯單字拼寫：interesting",
-          "studentMistake": "寫成 intresting（漏掉了 t 後面的 e）",
-          "correctAnswer": "interesting",
-          "direction": "拆成 in-ter-est-ing：先寫完「interest」（裡面有兩個 e：t 後一個、r 後一個），最後再加 -ing，就不會再漏掉任何一個 e！"
+          "label": "① 有趣的：interesting",
+          "correct": true,
+          "note": "紅筆已訂正為 interesting，過關！"
         },
         {
-          "no": "拼字 #4",
-          "label": "易錯單字拼寫：careful",
-          "studentMistake": "寫成 carful（漏掉了 r 後面的 e）",
-          "correctAnswer": "careful",
-          "direction": "拆字根記：care（關心／小心）＋ ful（充滿）＝ careful，加字尾 -ful 時原本的 e 要保留，不能寫成「車子 car + ful」喔！"
+          "label": "② 秘書：secretary",
+          "correct": true,
+          "note": "一次拼寫完全正確！"
+        },
+        {
+          "label": "③ 游泳：swimming",
+          "correct": true,
+          "note": "雙寫 m 完全正確！"
+        },
+        {
+          "label": "④ 小心的：careful",
+          "correct": true,
+          "note": "紅筆已訂正為 careful，過關！"
         }
-      ],
-      "microWriteMarks": [
-        { "label": "① 有趣的：interesting", "correct": false, "note": "寫成 intresting ➔ 漏了 t 後面的 e，正解：in-ter-est-ing" },
-        { "label": "② 秘書：secretary", "correct": true, "note": "拼寫完全正確！" },
-        { "label": "③ 游泳：swimming", "correct": true, "note": "雙寫 m 完全正確！" },
-        { "label": "④ 小心的：careful", "correct": false, "note": "寫成 carful ➔ 漏了 r 後面的 e，正解：care + ful = careful" }
       ]
     },
     "PK-1212-SCI": {
@@ -43,25 +44,25 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "5-3 狀態變化曲線、水反常膨脹、檢水變色與 5-2 比熱綜合練習",
-      "scoreText": "選擇 8/8（速寫 1.5/2）",
-      "scoreNum": 95,
-      "allCorrect": false,
-      "stampText": "選擇全對・速寫補 1 項",
-      "correctSummary": "選擇題 Q1–Q8 全對（8/8）！Q6 異物質熱平衡有寫出完整列式 100×0.22×(90−x)=100×1×(x−20) 推得 1990=61x，Q7 也寫出 40×200=8000；底部速寫第 ② 題「密度大、體積小」完全正確！",
-      "teacherSummary": "重拍非常清楚！選擇 8/8 與速寫第 ② 題都穩穩拿下，只差速寫第 ① 題題目問「兩種試劑與遇水變色」，目前只寫到氯化亞鈷試紙的顏色變化（blue → pink），少了試劑名稱和「無水硫酸銅：白 → 藍」。",
-      "generalDirection": "檢水兩大試劑要成對背熟：① 無水硫酸銅粉末（白 → 藍）；② 氯化亞鈷試紙（藍 → 粉紅），考試寫填空記得把名稱跟顏色一起寫完整。",
-      "wrongItems": [
-        {
-          "no": "速寫 #1",
-          "label": "檢驗水分的「兩種試劑」與遇水變色",
-          "studentMistake": "只寫了 blue → pink (red)，漏掉試劑名稱以及第二種試劑「無水硫酸銅」",
-          "correctAnswer": "無水硫酸銅（白→藍）、氯化亞鈷試紙（藍→粉紅）",
-          "direction": "看到題目問「兩種試劑」就檢查自己有沒有寫出兩組：1. 無水硫酸銅：白 → 藍；2. 氯化亞鈷試紙：藍 → 粉紅。"
-        }
-      ],
+      "scoreText": "選擇 8/8・速寫 2/2（訂正過關）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "訂正過關・全對 ✓",
+      "correctSummary": "選擇題 Q1–Q8 全對（8/8），Q6 熱平衡與 Q7 比熱列式完整；底部速寫第 ① 題已用紅筆補齊兩大檢水試劑與變色（無水硫酸銅 white → blue、氯化亞鈷試紙 blue → pink），第 ② 題「密度大、體積小」正確，全卷正式過關！",
+      "teacherSummary": "兩組檢水試劑與變色方向都用紅筆補齊了，觀念完全到位！唯一小提醒：段考填空寫正式全名記得寫「白色無水硫酸銅粉末（白→藍）」與「藍色氯化亞鈷試紙（藍→粉紅）」，今天理化隨身單正式亮綠燈過關。",
+      "generalDirection": "檢水兩大試劑已經記牢，搭配前面 5-2 比熱與 5-3 曲線，下週五 12/18 理化週考很有衝 95+ 的底氣。",
+      "wrongItems": [],
       "microWriteMarks": [
-        { "label": "① 檢驗水分的兩種試劑與遇水變色", "correct": false, "note": "僅寫 blue → pink (red)，補上「無水硫酸銅（白→藍）」與「氯化亞鈷試紙（藍→粉紅）」就完整了！" },
-        { "label": "② 水溫 0°C → 4°C 體積與密度變化", "correct": true, "note": "寫「密度大、體積小」，完全正確！" }
+        {
+          "label": "① 檢驗水分的兩種試劑與遇水變色",
+          "correct": true,
+          "note": "紅筆已補齊無水硫酸銅（white→blue）與氯化亞鈷（blue→pink），過關！"
+        },
+        {
+          "label": "② 水溫 0°C → 4°C 體積與密度變化",
+          "correct": true,
+          "note": "寫「密度大、體積小」，完全正確！"
+        }
       ]
     },
     "PK-1212-CHI": {
@@ -78,7 +79,11 @@
       "generalDirection": "小提醒：這次拍照沒有拍到最底部「課文原字注釋默寫（4 題）」區塊，記得把「濯＝洗滌、鮮＝少、登時＝立刻、穠纖合度＝形容體態胖瘦適中、勻稱得宜」寫完對過，下次拍照把整張拍完整喔。",
       "wrongItems": [],
       "microWriteMarks": [
-        { "label": "底部 4 題課文原字注釋默寫", "correct": true, "note": "照片未拍到最底欄，請自行核對：濯（洗滌）、鮮（少）、登時（立刻）、穠纖合度（形容體態胖瘦適中、勻稱得宜）" }
+        {
+          "label": "底部 4 題課文原字注釋默寫",
+          "correct": true,
+          "note": "照片未拍到最底欄，請自行核對：濯（洗滌）、鮮（少）、登時（立刻）、穠纖合度（形容體態胖瘦適中、勻稱得宜）"
+        }
       ]
     },
     "PK-1211-CHI": {
@@ -95,7 +100,11 @@
       "generalDirection": "小提醒：課本把「不蔓不枝」合併注釋；若單考「蔓」作動詞，記為「生出藤蔓／蔓延」最保險。",
       "wrongItems": [],
       "microWriteMarks": [
-        { "label": "底部 4 題 L4／L7 原字注釋默寫", "correct": true, "note": "4/4 全對，字跡工整精準！" }
+        {
+          "label": "底部 4 題 L4／L7 原字注釋默寫",
+          "correct": true,
+          "note": "4/4 全對，字跡工整精準！"
+        }
       ]
     },
     "PK-1211-SCI": {
@@ -135,8 +144,16 @@
         }
       ],
       "microWriteMarks": [
-        { "label": "practice / special / luggage", "correct": true, "note": "3 字拼寫完全正確" },
-        { "label": "interesting", "correct": false, "note": "寫成 intersting ➔ 正確方向：拆成 in-ter-e-st-ing 補回中間的 e" }
+        {
+          "label": "practice / special / luggage",
+          "correct": true,
+          "note": "3 字拼寫完全正確"
+        },
+        {
+          "label": "interesting",
+          "correct": false,
+          "note": "寫成 intersting ➔ 正確方向：拆成 in-ter-e-st-ing 補回中間的 e"
+        }
       ]
     },
     "PK-1210-ENG": {
