@@ -1,5 +1,5 @@
 /* ==========================================================================
-   v12.8 — Teacher Red-Pen Graded Paper Viewer & School/Tutor Graded Archive
+   v12.9 — Teacher Red-Pen Graded Paper Viewer + Nano Banana Photo Stage
    ========================================================================== */
 
 /* 1. Top Header Button: 學校功課批改成果 */
@@ -73,7 +73,7 @@
 
 .gp-modal {
   width: 100%;
-  max-width: 860px;
+  max-width: 880px;
   max-height: 92vh;
   background: #FAF7F0;
   border: 2px solid #222824;
@@ -127,7 +127,223 @@
   flex: 1;
 }
 
-/* 4. School / Tutor Archive Filter & List */
+/* 4. Nano Banana Annotated Photo Stage (v12.9) */
+.gp-photo-stage {
+  background: #FFFFFF;
+  border: 1.8px solid #222824;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+  box-shadow: 2px 3px 0 rgba(34, 40, 36, 0.12);
+}
+
+.gp-photo-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.gp-photo-modes {
+  display: inline-flex;
+  background: #F2EFE8;
+  border: 1.4px solid #222824;
+  border-radius: 9px;
+  padding: 3px;
+  gap: 4px;
+}
+
+.gp-photo-mode-btn {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #363D38;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.gp-photo-mode-btn:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.gp-photo-mode-btn.is-active {
+  background: #C4231E;
+  color: #FFFFFF;
+}
+
+.gp-photo-hint {
+  font-size: 12px;
+  font-weight: 700;
+  color: #6B736E;
+}
+
+.gp-page-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.gp-page-tab {
+  appearance: none;
+  border: 1.4px solid #C8C2B6;
+  background: #FAF8F3;
+  color: #2C332E;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.gp-page-tab.is-wrong {
+  border-color: #E2A39D;
+  color: #A81F1A;
+}
+
+.gp-page-tab.is-active {
+  background: #222824;
+  border-color: #222824;
+  color: #FFFFFF;
+}
+
+.gp-photo-banner {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 11px;
+  border-radius: 7px;
+  margin-bottom: 10px;
+  background: #F4F2EC;
+  color: #3A423C;
+  line-height: 1.5;
+}
+
+.gp-photo-banner.is-graded {
+  background: #FFF3F1;
+  color: #A81F1A;
+  border: 1px solid #F0C4BE;
+}
+
+.gp-photo-banner.is-warn {
+  background: #FFFBE8;
+  color: #6E500A;
+  border: 1px solid #E5CE7B;
+}
+
+.gp-photo-frame {
+  background: #F4F1EA;
+  border: 1.3px dashed #C7C1B5;
+  border-radius: 9px;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.gp-photo-img {
+  max-width: 100%;
+  max-height: 540px;
+  width: auto;
+  height: auto;
+  border-radius: 6px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.14);
+  cursor: zoom-in;
+  display: block;
+}
+
+.gp-photo-loading {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #646D67;
+  padding: 36px 16px;
+}
+
+.gp-photo-empty {
+  text-align: center;
+  padding: 28px 20px;
+  color: #4A524C;
+  max-width: 520px;
+  line-height: 1.6;
+}
+
+.gp-photo-empty strong {
+  display: block;
+  font-size: 14.5px;
+  color: #1F2521;
+  margin-bottom: 6px;
+}
+
+.gp-photo-empty p {
+  margin: 0;
+  font-size: 13px;
+}
+
+.gp-photo-chip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 11.5px;
+  font-weight: 800;
+  background: #FFF3F1;
+  color: #A81F1A;
+  border: 1px solid #E8B5AE;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* Fullscreen Lightbox */
+.gp-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 9950;
+  background: rgba(14, 18, 16, 0.88);
+  display: flex;
+  flex-direction: column;
+}
+
+.gp-lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 20px;
+  background: rgba(24, 28, 25, 0.92);
+  color: #FFFFFF;
+}
+
+.gp-lightbox-cap {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gp-lightbox-stage {
+  flex: 1;
+  overflow: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.gp-lightbox-stage img {
+  max-width: 96vw;
+  max-height: 86vh;
+  border-radius: 8px;
+  box-shadow: 0 14px 48px rgba(0, 0, 0, 0.55);
+}
+
+/* 5. School / Tutor Archive Filter & List */
 .gp-filter-bar {
   display: flex;
   align-items: center;
@@ -269,7 +485,7 @@
   color: #222824;
 }
 
-/* 5. Authentic Teacher Red-Pen Exam Paper Sheet */
+/* 6. Authentic Teacher Red-Pen Exam Paper Sheet */
 .gp-paper {
   position: relative;
   background: #FFFDF8;
@@ -308,7 +524,6 @@
   line-height: 1.35;
 }
 
-/* Red-Pen Teacher Score Corner */
 .gp-score-box {
   position: relative;
   min-width: 118px;
@@ -342,7 +557,6 @@
   margin-top: 2px;
 }
 
-/* BIG RED CHECKMARK BANNER FOR ALL-CORRECT PAPER */
 .gp-big-check-banner {
   position: relative;
   display: flex;
@@ -384,7 +598,6 @@
   font-weight: 600;
 }
 
-/* Watermark Big Red Checkmark on All-Correct Paper */
 .gp-paper-watermark-check {
   position: absolute;
   right: 18px;
@@ -396,7 +609,6 @@
   transform: rotate(-8deg);
 }
 
-/* Red-Pen Teacher Summary Strip (when has wrong items) */
 .gp-teacher-comment-box {
   background: #FFF6F4;
   border-left: 4px solid #D11F1A;
@@ -449,7 +661,6 @@
   flex-shrink: 0;
 }
 
-/* Red-Pen Wrong Question Callout Cards */
 .gp-section-label {
   font-size: 14px;
   font-weight: 900;
@@ -532,7 +743,6 @@
   font-weight: 700;
 }
 
-/* Full Pocket Quiz Questions List with Red-Pen Ticks & Crosses */
 .gp-q-list {
   display: flex;
   flex-direction: column;
@@ -608,6 +818,9 @@
   .gp-archive-grid {
     grid-template-columns: 1fr;
   }
+  .gp-photo-img {
+    max-height: 380px;
+  }
 }
 
 @media print {
@@ -625,7 +838,9 @@
     border: none;
     box-shadow: none;
   }
-  .gp-modal-head {
+  .gp-modal-head,
+  .gp-photo-toolbar,
+  .gp-page-tabs {
     display: none !important;
   }
   .gp-paper {
