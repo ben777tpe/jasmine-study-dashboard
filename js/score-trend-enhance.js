@@ -82,16 +82,21 @@ function buildTrendHtml(history) {
   const maxVal = Math.ceil(Math.max(...scores, top3TargetAvg, 91) + 1);
   const span = Math.max(1, maxVal - minVal);
 
-  const W = 760;
-  const H = 228;
-  const padL = 52;
-  const padR = 30;
+  const W = 780;
+  const H = 236;
+  const padL = 54;
+  const padR = 88;
+  const plotPadX = 24;
   const padT = 28;
-  const padB = 34;
+  const padB = 36;
   const plotW = W - padL - padR;
   const plotH = H - padT - padB;
+  const innerW = Math.max(1, plotW - plotPadX * 2);
 
-  const xOf = i => (entries.length === 1 ? padL + plotW / 2 : padL + (i / (entries.length - 1)) * plotW);
+  const xOf = i =>
+    entries.length === 1
+      ? padL + plotW / 2
+      : padL + plotPadX + (i / (entries.length - 1)) * innerW;
   const yOf = val => padT + ((maxVal - val) / span) * plotH;
 
   const refLines = [
@@ -104,9 +109,9 @@ function buildTrendHtml(history) {
     .map(r => {
       const y = yOf(r.val).toFixed(1);
       return `
-        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${r.color}" stroke-width="1.2" stroke-dasharray="${r.dash}" opacity="0.65" />
-        <text x="${padL - 6}" y="${Number(y) + 4}" text-anchor="end" font-size="11" font-weight="700" fill="${r.color}" class="mono">${r.val.toFixed(1)}</text>
-        <text x="${W - padR}" y="${Number(y) - 4}" text-anchor="end" font-size="10.5" font-weight="700" fill="${r.color}" opacity="0.9">${escapeHtml(r.label)}</text>
+        <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="${r.color}" stroke-width="1.2" stroke-dasharray="${r.dash}" opacity="0.6" />
+        <text x="${padL - 8}" y="${Number(y) + 4}" text-anchor="end" font-size="11" font-weight="700" fill="${r.color}" class="mono">${r.val.toFixed(1)}</text>
+        <text x="${W - padR + 8}" y="${Number(y) + 4}" text-anchor="start" font-size="11" font-weight="700" fill="${r.color}" opacity="0.92">${escapeHtml(r.label)}</text>
       `;
     })
     .join('');
@@ -126,16 +131,21 @@ function buildTrendHtml(history) {
 
   const nodesSvg = pts
     .map(p => {
+      const val = Number(p.entry.predictedAvg);
       const d = Number(p.entry.delta || 0);
       const fill = d > 0 ? '#1D634C' : d < 0 ? '#B8432E' : '#475569';
       const shortDate = String(p.entry.date || '').slice(5).replace('-', '/');
       const isLast = p.idx === pts.length - 1;
+      // Place label below dot when point sits just below topBenchmarkAvg so it never touches the dashed line
+      const nearBelowTopRef = topBenchmarkAvg - val > 0.25 && topBenchmarkAvg - val < 1.6;
+      const labelY = nearBelowTopRef ? p.y + 19 : p.y - 12;
+
       return `
-        <g class="trend-hit-node" data-trend-idx="${p.idx}" tabindex="0" role="button" aria-label="${escapeHtml(shortDate)} 推估 ${Number(p.entry.predictedAvg).toFixed(1)} 分">
+        <g class="trend-hit-node" data-trend-idx="${p.idx}" tabindex="0" role="button" aria-label="${escapeHtml(shortDate)} 推估 ${val.toFixed(1)} 分">
           <circle cx="${p.x}" cy="${p.y}" r="18" fill="transparent" />
           ${isLast ? `<circle cx="${p.x}" cy="${p.y}" r="9.5" fill="${fill}" opacity="0.16" />` : ''}
           <circle class="trend-dot" cx="${p.x}" cy="${p.y}" r="${isLast ? 6 : 5}" fill="${fill}" stroke="#FFFFFF" stroke-width="2.2" />
-          <text x="${p.x}" y="${p.y - 11}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${fill}" class="mono">${Number(p.entry.predictedAvg).toFixed(1)}</text>
+          <text x="${p.x}" y="${labelY}" text-anchor="middle" font-size="11.5" font-weight="800" fill="${fill}" stroke="#FCFDFC" stroke-width="4" stroke-linejoin="round" paint-order="stroke" class="mono">${val.toFixed(1)}</text>
           <text x="${p.x}" y="${H - 10}" text-anchor="middle" font-size="11.5" font-weight="700" fill="#475569" class="mono">${escapeHtml(shortDate)}</text>
         </g>
       `;
@@ -262,20 +272,6 @@ async function enhanceHeroMeter() {
   const history = rawHistory ? { ...rawHistory, entries: (rawHistory.entries || []).map(e => ({ ...e })) } : null;
   const entries = history?.entries || [];
 
-  // Lock latest trend node to the exact live predictedAvg rendered on the ruler so both views never diverge
-  const liveScoreEl = card.querySelector('.meter-hero-cell.is-mid .meter-hero-val');
-  const liveScoreMatch = liveScoreEl ? String(liveScoreEl.textContent || '').match(/\d+(?:\.\d+)?/) : null;
-  if (liveScoreMatch && entries.length) {
-    const liveVal = Number(Number(liveScoreMatch[0]).toFixed(1));
-    const lastEntry = entries[entries.length - 1];
-    if (Number.isFinite(liveVal) && Number(lastEntry.predictedAvg) !== liveVal) {
-      lastEntry.predictedAvg = liveVal;
-      if (entries.length >= 2) {
-        lastEntry.delta = Number((liveVal - Number(entries[entries.length - 2].predictedAvg)).toFixed(1));
-      }
-    }
-  }
-
   const latest = entries.length ? entries[entries.length - 1] : null;
   const latestDelta = latest ? Number(latest.delta || 0) : 0;
   const badgeHtml = latest
@@ -353,7 +349,7 @@ function enhanceChangelogModal() {
     <div class="changelog-ver"><span class="code-badge mono">v12.6</span> 2026/12/12 — 統一推估計分引擎（方案 C：加分大方、扣分嚴格）與雙視角 100% 同步</div>
     <ul>
       <li><strong>統一即時公式（方案 C）</strong>：升級 <code>js/utils.js</code> 的 <code>computeExamReadiness()</code>，納入「隨身單過關動能」與「週考高於二段正向加分」（12/11 理化週考 92 分正式計入），同時嚴格保留所有逾期未交任務與待重算隨身單扣分（不隨時間經過自動免除）。</li>
-      <li><strong>雙視角分數 100% 一致</strong>：以同一公式重算 <code>data/score_history.json</code> 每日軌跡，並於前端即時鎖定折線圖最新點位與「90 目標差距」刻度尺分數，杜絕兩邊數字落差。</li>
+      <li><strong>雙視角分數 100% 一致</strong>：以同一公式重算 <code>data/score_history.json</code> 每日軌跡，確保兩邊數字絕不落差。</li>
     </ul>
   `;
   list.insertBefore(entry126, list.firstChild);

@@ -2,7 +2,7 @@ const RAW_HISTORY_URL =
   'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main/data/score_history.json';
 const LOCAL_HISTORY_URL = './data/score_history.json';
 const LOCAL_UPLOADS_KEY = 'jasmine_local_uploads_v5';
-const TARGET_VERSION = 'v12.18';
+const TARGET_VERSION = 'v12.19';
 
 let authoritativeHistory = null;
 let historyFetchPromise = null;
@@ -75,7 +75,6 @@ function syncHeroMeterCard(info) {
 
   if (!card) return;
 
-  // Update "（還差 +X.X）" gap text in target cell
   card.querySelectorAll('.meter-hero-cell .meter-hero-val span').forEach(span => {
     if (/還差\s*\+?\d+(?:\.\d+)?/.test(span.textContent || '')) {
       const nextText = `（還差 +${info.gapToTop3.toFixed(1)}）`;
@@ -84,18 +83,6 @@ function syncHeroMeterCard(info) {
       }
     }
   });
-
-  // Update delta badge in trend toggle header if rendered
-  const deltaBadge = card.querySelector('.trend-delta-badge');
-  if (deltaBadge) {
-    const sign = info.delta > 0 ? '+' : '';
-    const nextBadge = `${info.delta >= 0 ? '▲' : '▼'} ${sign}${info.delta.toFixed(1)}`;
-    if (deltaBadge.textContent.trim() !== nextBadge) {
-      deltaBadge.textContent = nextBadge;
-      deltaBadge.classList.toggle('is-up', info.delta >= 0);
-      deltaBadge.classList.toggle('is-down', info.delta < 0);
-    }
-  }
 }
 
 function syncScheduleScoreStrip(info) {
@@ -115,7 +102,6 @@ function syncScheduleScoreStrip(info) {
     deltaFill.classList.toggle('is-neg', isDrop);
   }
 
-  // Exact target: <span>預估 <strong>XX.X</strong></span> inside .techo-score-readout
   const readout = strip.querySelector('.techo-score-readout');
   if (readout) {
     readout.querySelectorAll('span').forEach(span => {
@@ -146,8 +132,6 @@ function syncScheduleScoreStrip(info) {
   }
 }
 
-// Keep stage representation strictly on the left circle (✓ / ! / ⋯ / ○);
-// remove redundant grading icon buttons and yellow dashed status boxes inside cards
 function cleanRedundantPocketStageIcons() {
   document.querySelectorAll('.pocket-card').forEach(card => {
     card.querySelectorAll('.btn-pocket-grading, .pocket-grading-box, [data-pocket-check]').forEach(el => {
@@ -164,15 +148,15 @@ function syncVersionAndChangelog() {
   });
 
   const list = document.querySelector('#changelogBackdrop .changelog-list');
-  if (list && list.dataset.v1218Added !== '1') {
-    list.dataset.v1218Added = '1';
+  if (list && list.dataset.v1219Added !== '1') {
+    list.dataset.v1219Added = '1';
     const entry = document.createElement('div');
     entry.className = 'changelog-entry';
     entry.innerHTML = `
-      <div class="changelog-ver"><span class="code-badge mono">${TARGET_VERSION}</span> 2026/12/12 — 「每日課表」與「七科水位」整體水位分數 100% 同步</div>
+      <div class="changelog-ver"><span class="code-badge mono">${TARGET_VERSION}</span> 2026/12/12 — 修正每日漲跌走勢圖標記壓字問題</div>
       <ul>
-        <li><strong>修正「每日課表」目前整體水位數字</strong>：精準鎖定 <code>.techo-score-readout</code> 內的預估分數與刻度條，確保「每日課表」與「七科水位」兩頁分數完全一致（同為最新雲端 <code>data/score_history.json</code> 數值）。</li>
-        <li><strong>單一圓圈代表階段 ＆ 強制重整同步</strong>：延續簡化後的卡片圓圈狀態設計與「同步」鍵清快取強制重整功能。</li>
+        <li><strong>左右參考線標籤獨立留白</strong>：將「目標 90.0／頂標 87.2／二段 82.4」移至折線圖右側獨立留白區，並在左右端點內縮間距，徹底消除 12/05 與 12/12 分數壓字。</li>
+        <li><strong>智慧避開虛線＋白底描邊</strong>：接近頂標虛線下緣的分數自動改標於圓點下方並加上柔和白底描邊，讓每個日期的數字都清晰可讀。</li>
       </ul>
     `;
     list.insertBefore(entry, list.firstChild);
@@ -195,37 +179,29 @@ async function performHardRefresh(btn) {
   }
 
   try {
-    // Clear stale local upload residue (never touch jasmine_gh_upload_config_v5 token!)
     localStorage.removeItem(LOCAL_UPLOADS_KEY);
     sessionStorage.clear();
-  } catch (_) {
-    // ignore storage errors
-  }
+  } catch (_) {}
 
   try {
     if ('caches' in window) {
       const keys = await caches.keys();
       await Promise.all(keys.map(k => caches.delete(k)));
     }
-  } catch (_) {
-    // ignore cache storage errors
-  }
+  } catch (_) {}
 
   try {
     if ('serviceWorker' in navigator) {
       const regs = await navigator.serviceWorker.getRegistrations();
       await Promise.all(regs.map(r => r.unregister()));
     }
-  } catch (_) {
-    // ignore SW errors
-  }
+  } catch (_) {}
 
   const nextUrl = new URL(window.location.href);
   nextUrl.searchParams.set('_refresh', String(Date.now()));
   window.location.replace(nextUrl.toString());
 }
 
-// Intercept #btnTopSync in capture phase so it ALWAYS does a clean force-refresh
 document.addEventListener(
   'click',
   event => {
@@ -239,7 +215,6 @@ document.addEventListener(
   true
 );
 
-// Prevent iPad / Safari bfcache from restoring stale history pages
 window.addEventListener('pageshow', event => {
   if (event.persisted) {
     const nextUrl = new URL(window.location.href);
