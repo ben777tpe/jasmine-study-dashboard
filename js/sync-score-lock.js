@@ -2,7 +2,54 @@ const RAW_HISTORY_URL =
   'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main/data/score_history.json';
 const LOCAL_HISTORY_URL = './data/score_history.json';
 const LOCAL_UPLOADS_KEY = 'jasmine_local_uploads_v5';
-const TARGET_VERSION = 'v12.19';
+const TARGET_VERSION = 'v12.20';
+
+const EXTRA_CHANGELOG_ENTRIES = [
+  {
+    ver: 'v12.20',
+    date: '2026/12/12',
+    title: '頁首版本按鈕與站內改版說明完整同步（v12.16–v12.20）',
+    items: [
+      '<strong>修正頁首版本按鈕停在 v12.15</strong>：解除與舊版腳本的文字覆寫衝突，讓頁首按鈕正確顯示 <code>v12.20 改版說明</code>。',
+      '<strong>補齊站內完整改版紀錄</strong>：於改版說明彈窗完整列出 <code>v12.16</code>～<code>v12.20</code> 每一次修正項目，不再漏版。'
+    ]
+  },
+  {
+    ver: 'v12.19',
+    date: '2026/12/12',
+    title: '修正每日漲跌走勢圖標記壓字問題',
+    items: [
+      '<strong>右側參考線標籤移至圖外留白區</strong>：將「目標 90.0／頂標 87.2／二段 82.4」移到折線圖右側獨立留白區，並將左右端點內縮間距，徹底消除 12/05 與 12/12 壓字。',
+      '<strong>避開頂標虛線＋白底描邊</strong>：落點緊貼頂標虛線下方的分數自動改標於圓點下方並加白底描邊，虛線不再切過數字。'
+    ]
+  },
+  {
+    ver: 'v12.18',
+    date: '2026/12/12',
+    title: '「每日課表」與「七科水位」整體水位分數 100% 同步',
+    items: [
+      '<strong>修正每日課表預估分數未同步</strong>：精準鎖定 <code>.techo-score-readout</code> 內的預估分數與刻度條，確保「每日課表」與「七科水位」兩頁顯示完全一致（86.6）。'
+    ]
+  },
+  {
+    ver: 'v12.17',
+    date: '2026/12/12',
+    title: '簡化隨身單狀態圖示（單一圓圈代表階段）與防快取標頭',
+    items: [
+      '<strong>移除卡片內多餘階段 icon</strong>：拿掉 iPad 卡片裡多餘的 <code>⏳ 批改中</code> 按鈕、黃色虛線提示框與重複檢查 icon，統一僅以左側圓圈（<code>✓</code>／<code>!</code>／<code>⋯</code>／<code>○</code>）與右上進度點代表階段。',
+      '<strong>加入頁面防快取標頭</strong>：於 <code>index.html</code> 補上 <code>no-cache</code> 標頭減少瀏覽器咬住舊頁面的機率。'
+    ]
+  },
+  {
+    ver: 'v12.16',
+    date: '2026/12/12',
+    title: '「同步」按鈕強制重整 ＆ 跨裝置分數鎖定',
+    items: [
+      '<strong>「同步」按鈕強制清快取重整</strong>：點選上方 <code>同步</code> 後自動清除本機過期上傳暫存（保留 GitHub 上傳 Token 設定）、Cache Storage 與歷史快取，並以時間戳強制重載最新頁面。',
+      '<strong>跨裝置分數 100% 一致</strong>：電腦與 iPad 統一讀取雲端 <code>data/score_history.json</code> 最新推估分數，消除不同裝置因瀏覽器暫存造成的分數落差。'
+    ]
+  }
+];
 
 let authoritativeHistory = null;
 let historyFetchPromise = null;
@@ -141,23 +188,41 @@ function cleanRedundantPocketStageIcons() {
 }
 
 function syncVersionAndChangelog() {
-  document.querySelectorAll('#btnChangelog, #btnVersion, .version-pill, [data-open-changelog]').forEach(el => {
-    if (/v12\.\d+/.test(el.textContent || '') && !el.textContent.includes(TARGET_VERSION)) {
-      el.textContent = el.textContent.replace(/v12\.\d+/, TARGET_VERSION);
+  // Replace header button visually without triggering graded-paper-viewer.js text mutation loop
+  const origBtn = document.getElementById('btnOpenChangelog');
+  if (origBtn) {
+    origBtn.style.display = 'none';
+    let liveBtn = document.getElementById('btnOpenChangelogLive');
+    if (!liveBtn) {
+      liveBtn = document.createElement('button');
+      liveBtn.type = 'button';
+      liveBtn.id = 'btnOpenChangelogLive';
+      liveBtn.className = origBtn.className || 'btn btn-subtle';
+      liveBtn.title = origBtn.title || '查看版本改版說明';
+      liveBtn.addEventListener('click', () => origBtn.click());
+      origBtn.parentNode?.insertBefore(liveBtn, origBtn.nextSibling);
     }
-  });
+    const targetLabel = `${TARGET_VERSION} 改版說明`;
+    if (liveBtn.textContent.trim() !== targetLabel) {
+      liveBtn.textContent = targetLabel;
+    }
+  }
 
   const list = document.querySelector('#changelogBackdrop .changelog-list');
-  if (list && list.dataset.v1219Added !== '1') {
-    list.dataset.v1219Added = '1';
+  if (!list) return;
+
+  // Insert v12.16 -> v12.20 at the top in order (newest first) without duplicates
+  for (let i = EXTRA_CHANGELOG_ENTRIES.length - 1; i >= 0; i--) {
+    const item = EXTRA_CHANGELOG_ENTRIES[i];
+    const flag = `sslAdded_${item.ver.replace(/\./g, '_')}`;
+    if (list.dataset[flag] === '1') continue;
+    list.dataset[flag] = '1';
+
     const entry = document.createElement('div');
     entry.className = 'changelog-entry';
     entry.innerHTML = `
-      <div class="changelog-ver"><span class="code-badge mono">${TARGET_VERSION}</span> 2026/12/12 — 修正每日漲跌走勢圖標記壓字問題</div>
-      <ul>
-        <li><strong>左右參考線標籤獨立留白</strong>：將「目標 90.0／頂標 87.2／二段 82.4」移至折線圖右側獨立留白區，並在左右端點內縮間距，徹底消除 12/05 與 12/12 分數壓字。</li>
-        <li><strong>智慧避開虛線＋白底描邊</strong>：接近頂標虛線下緣的分數自動改標於圓點下方並加上柔和白底描邊，讓每個日期的數字都清晰可讀。</li>
-      </ul>
+      <div class="changelog-ver"><span class="code-badge mono">${item.ver}</span> ${item.date} — ${item.title}</div>
+      <ul>${item.items.map(t => `<li>${t}</li>`).join('')}</ul>
     `;
     list.insertBefore(entry, list.firstChild);
   }
