@@ -2,7 +2,7 @@ const RAW_HISTORY_URL =
   'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main/data/score_history.json';
 const LOCAL_HISTORY_URL = './data/score_history.json';
 const LOCAL_UPLOADS_KEY = 'jasmine_local_uploads_v5';
-const TARGET_VERSION = 'v12.16';
+const TARGET_VERSION = 'v12.17';
 
 let authoritativeHistory = null;
 let historyFetchPromise = null;
@@ -96,15 +96,6 @@ function syncHeroMeterCard(info) {
       deltaBadge.classList.toggle('is-down', info.delta < 0);
     }
   }
-
-  // If score-trend-enhance.js already locked the chart to an older value, sync its last label too
-  const svgTexts = card.querySelectorAll('.trend-svg text');
-  svgTexts.forEach(t => {
-    const txt = (t.textContent || '').trim();
-    if (/^8[0-9]\.\d$/.test(txt) && t.getAttribute('data-latest-point') === '1') {
-      t.textContent = info.predictedStr;
-    }
-  });
 }
 
 function syncScheduleScoreStrip(info) {
@@ -126,7 +117,6 @@ function syncScheduleScoreStrip(info) {
     deltaFill.parentElement?.parentElement;
   if (!strip) return;
 
-  // Update any predicted score readout inside the schedule score strip
   const nodes = strip.querySelectorAll('strong, span, div');
   for (const el of nodes) {
     if (el.children.length > 0) continue;
@@ -144,23 +134,34 @@ function syncScheduleScoreStrip(info) {
   }
 }
 
+// Keep stage representation strictly on the left circle (✓ / ! / ⋯ / ○);
+// remove redundant grading icon buttons and yellow dashed status boxes inside cards
+function cleanRedundantPocketStageIcons() {
+  document.querySelectorAll('.pocket-card').forEach(card => {
+    card.querySelectorAll('.btn-pocket-grading, .pocket-grading-box, [data-pocket-check]').forEach(el => {
+      el.remove();
+    });
+  });
+}
+
 function syncVersionAndChangelog() {
-  const verBtn = document.querySelector('#btnChangelog, .version-pill, [data-open-changelog]');
-  if (verBtn && /v12\.\d+/.test(verBtn.textContent || '')) {
-    const updated = verBtn.textContent.replace(/v12\.\d+/, TARGET_VERSION);
-    if (verBtn.textContent !== updated) verBtn.textContent = updated;
-  }
+  document.querySelectorAll('#btnChangelog, #btnVersion, .version-pill, [data-open-changelog]').forEach(el => {
+    if (/v12\.\d+/.test(el.textContent || '') && !el.textContent.includes(TARGET_VERSION)) {
+      el.textContent = el.textContent.replace(/v12\.\d+/, TARGET_VERSION);
+    }
+  });
 
   const list = document.querySelector('#changelogBackdrop .changelog-list');
-  if (list && list.dataset.v1216Added !== '1') {
-    list.dataset.v1216Added = '1';
+  if (list && list.dataset.v1217Added !== '1') {
+    list.dataset.v1217Added = '1';
     const entry = document.createElement('div');
     entry.className = 'changelog-entry';
     entry.innerHTML = `
-      <div class="changelog-ver"><span class="code-badge mono">${TARGET_VERSION}</span> 2026/12/12 — 強制重新整理同步按鈕 ＆ 跨裝置分數 100% 鎖定</div>
+      <div class="changelog-ver"><span class="code-badge mono">${TARGET_VERSION}</span> 2026/12/12 — 簡化隨身單狀態圖示、強制重整同步 ＆ 跨裝置分數鎖定</div>
       <ul>
+        <li><strong>單一圓圈代表階段</strong>：移除隨身單卡片內多餘的 <code>⏳ 批改中</code> 按鈕與黃色提示框，統一僅以左側圓圈（<code>✓</code>／<code>!</code>／<code>⋯</code>／<code>○</code>）與上方進度點呈現狀態，讓電腦與 iPad 畫面同樣乾淨一致。</li>
         <li><strong>「同步」按鈕強制重整</strong>：點選上方 <code>同步</code> 後自動清除過期快取與本機暫存上傳紀錄（保留 GitHub 上傳設定），並以防快取參數強制重新載入最新雲端資料，不再吃到舊的瀏覽紀錄。</li>
-        <li><strong>跨裝置分數完全一致</strong>：電腦與 iPad 統一鎖定以雲端 <code>data/score_history.json</code> 最新推估分數為準，消除不同裝置因瀏覽器暫存造成的分數落差。</li>
+        <li><strong>跨裝置分數 100% 鎖定</strong>：電腦與 iPad 統一讀取雲端 <code>data/score_history.json</code> 最新推估分數，消除不同裝置因瀏覽器暫存造成的分數落差。</li>
       </ul>
     `;
     list.insertBefore(entry, list.firstChild);
@@ -243,6 +244,7 @@ function scheduleSyncLock() {
   requestAnimationFrame(async () => {
     syncRafScheduled = false;
     upgradeSyncButtonTooltip();
+    cleanRedundantPocketStageIcons();
     syncVersionAndChangelog();
 
     const history = await fetchAuthoritativeScoreHistory(false);
