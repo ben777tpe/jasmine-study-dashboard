@@ -2,16 +2,24 @@ const RAW_HISTORY_URL =
   'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main/data/score_history.json';
 const LOCAL_HISTORY_URL = './data/score_history.json';
 const LOCAL_UPLOADS_KEY = 'jasmine_local_uploads_v5';
-const TARGET_VERSION = 'v12.20';
+const TARGET_VERSION = 'v12.21';
 
 const EXTRA_CHANGELOG_ENTRIES = [
+  {
+    ver: 'v12.21',
+    date: '2026/12/12',
+    title: '修正改版說明彈窗排序，確保最新版本永遠置頂',
+    items: [
+      '<strong>強制依版本號由新到舊排序</strong>：監聽整份頁面彈窗掛載，並自動依版本號（<code>v12.21</code> ➔ <code>v12.15</code> ➔ …）重新排序，徹底解決舊腳本後插導致 <code>v12.15</code> 蓋到最上面的問題。'
+    ]
+  },
   {
     ver: 'v12.20',
     date: '2026/12/12',
     title: '頁首版本按鈕與站內改版說明完整同步（v12.16–v12.20）',
     items: [
-      '<strong>修正頁首版本按鈕停在 v12.15</strong>：解除與舊版腳本的文字覆寫衝突，讓頁首按鈕正確顯示 <code>v12.20 改版說明</code>。',
-      '<strong>補齊站內完整改版紀錄</strong>：於改版說明彈窗完整列出 <code>v12.16</code>～<code>v12.20</code> 每一次修正項目，不再漏版。'
+      '<strong>修正頁首版本按鈕停在 v12.15</strong>：解除與舊版腳本的文字覆寫衝突，讓頁首按鈕正確顯示最新版本號。',
+      '<strong>補齊站內完整改版紀錄</strong>：於改版說明彈窗完整列出 <code>v12.16</code> 起每一次修正項目，不再漏版。'
     ]
   },
   {
@@ -70,9 +78,7 @@ async function fetchAuthoritativeScoreHistory(forceFresh = false) {
             return json;
           }
         }
-      } catch (_) {
-        // try next source
-      }
+      } catch (_) {}
     }
     return null;
   })();
@@ -187,8 +193,14 @@ function cleanRedundantPocketStageIcons() {
   });
 }
 
+function parseChangelogVersionScore(el) {
+  const txt = el.querySelector('.changelog-ver')?.textContent || el.textContent || '';
+  const m = txt.match(/v(\d+)\.(\d+)/i);
+  if (!m) return -1;
+  return Number(m[1]) * 1000 + Number(m[2]);
+}
+
 function syncVersionAndChangelog() {
-  // Replace header button visually without triggering graded-paper-viewer.js text mutation loop
   const origBtn = document.getElementById('btnOpenChangelog');
   if (origBtn) {
     origBtn.style.display = 'none';
@@ -199,7 +211,10 @@ function syncVersionAndChangelog() {
       liveBtn.id = 'btnOpenChangelogLive';
       liveBtn.className = origBtn.className || 'btn btn-subtle';
       liveBtn.title = origBtn.title || '查看版本改版說明';
-      liveBtn.addEventListener('click', () => origBtn.click());
+      liveBtn.addEventListener('click', () => {
+        origBtn.click();
+        setTimeout(() => syncVersionAndChangelog(), 60);
+      });
       origBtn.parentNode?.insertBefore(liveBtn, origBtn.nextSibling);
     }
     const targetLabel = `${TARGET_VERSION} 改版說明`;
@@ -211,7 +226,7 @@ function syncVersionAndChangelog() {
   const list = document.querySelector('#changelogBackdrop .changelog-list');
   if (!list) return;
 
-  // Insert v12.16 -> v12.20 at the top in order (newest first) without duplicates
+  // Insert v12.16 -> v12.21 if missing
   for (let i = EXTRA_CHANGELOG_ENTRIES.length - 1; i >= 0; i--) {
     const item = EXTRA_CHANGELOG_ENTRIES[i];
     const flag = `sslAdded_${item.ver.replace(/\./g, '_')}`;
@@ -220,11 +235,26 @@ function syncVersionAndChangelog() {
 
     const entry = document.createElement('div');
     entry.className = 'changelog-entry';
+    entry.dataset.sslVer = item.ver;
     entry.innerHTML = `
       <div class="changelog-ver"><span class="code-badge mono">${item.ver}</span> ${item.date} — ${item.title}</div>
       <ul>${item.items.map(t => `<li>${t}</li>`).join('')}</ul>
     `;
     list.insertBefore(entry, list.firstChild);
+  }
+
+  // Strictly enforce descending version order (v12.21 -> v12.20 -> ... -> v12.15 -> ...)
+  const children = Array.from(list.children).filter(el => el.classList.contains('changelog-entry'));
+  const sorted = [...children].sort((a, b) => parseChangelogVersionScore(b) - parseChangelogVersionScore(a));
+  let needsReorder = false;
+  for (let i = 0; i < children.length; i++) {
+    if (children[i] !== sorted[i]) {
+      needsReorder = true;
+      break;
+    }
+  }
+  if (needsReorder) {
+    sorted.forEach(node => list.appendChild(node));
   }
 }
 
@@ -309,9 +339,11 @@ function scheduleSyncLock() {
 
 function initSyncScoreLock() {
   fetchAuthoritativeScoreHistory(true).then(() => scheduleSyncLock());
-  const app = document.getElementById('app') || document.body;
-  const observer = new MutationObserver(() => scheduleSyncLock());
-  observer.observe(app, { childList: true, subtree: true });
+  const root = document.body || document.getElementById('app');
+  if (root) {
+    const observer = new MutationObserver(() => scheduleSyncLock());
+    observer.observe(root, { childList: true, subtree: true });
+  }
   scheduleSyncLock();
 }
 
