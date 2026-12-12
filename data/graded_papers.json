@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-12 10:55",
+  "updatedAt": "2026-12-12 11:41",
   "pocketPapers": {
     "PK-1211-CHI": {
       "id": "PK-1211-CHI",
@@ -13,12 +13,6 @@
       "stampText": "全對！連三天滿分",
       "teacherSummary": "整面 8 題選擇＋底部 4 題注釋默寫全數答對！成語、管寧割席、四大句型與〈鳥〉摹寫零失誤，表現超穩。",
       "generalDirection": "小提醒：課本把「不蔓不枝」合併注釋；若單考「蔓」作動詞，記為「生出藤蔓／蔓延」最保險。",
-      "originalImages": [
-        "submissions/2026-12-11/SUB-20261211143029-sdu-chinese_1.jpg"
-      ],
-      "gradedImages": [
-        "submissions/2026-12-11/SUB-20261211143029-sdu-chinese_1_graded.png"
-      ],
       "wrongItems": [],
       "microWriteMarks": [
         { "label": "底部 4 題 L4／L7 原字注釋默寫", "correct": true, "note": "4/4 全對，字跡工整精準！" }
@@ -36,12 +30,6 @@
       "stampText": "全對過關！",
       "teacherSummary": "選擇題 8/8 全部答對！Q1–Q3 熱量與 40% 熱散失（×0.6）算式完整，比熱觀念與細胞構造都穩穩拿下。",
       "generalDirection": "紅筆小叮嚀：Q4 旁邊驗算寫到 16×300 時，正確應為 4800（不是 5400），以後乘法慢一秒核對；下次拍照記得把最底手寫框一起拍進來。",
-      "originalImages": [
-        "submissions/2026-12-11/SUB-20261211143734-119-science_1.jpg"
-      ],
-      "gradedImages": [
-        "submissions/2026-12-11/SUB-20261211143734-119-science_1_graded.png"
-      ],
       "wrongItems": [],
       "microWriteMarks": []
     },
@@ -57,12 +45,6 @@
       "stampText": "選擇全對・拼字差 1 字",
       "teacherSummary": "選擇題 8/8 全對！未來式、花費動詞、時間副詞子句與閱讀片語都沒被騙到，底部拼字 4 字對了 3 字，只差一個弱讀音節母音。",
       "generalDirection": "拼長單字時先用音節切開再寫，把不明顯的母音或 r 特別圈起來檢查。",
-      "originalImages": [
-        "submissions/2026-12-11/SUB-20261211142712-vu8-english_1.jpg"
-      ],
-      "gradedImages": [
-        "submissions/2026-12-11/SUB-20261211142712-vu8-english_1_graded.png"
-      ],
       "wrongItems": [
         {
           "no": "拼字 #4",
@@ -344,36 +326,6 @@
       "correctSummary": "Q1–10、Q12–13、Q15–25 全部答對！所有熱量計算、kg/g 與仟卡換算、T-t 圖斜率與熱平衡代數 100% 滿分，直接命中三段 92 分目標。",
       "teacherSummary": "非常漂亮的突破！計算與圖表題已經完全站穩，整張卷子只扣在 2 題觀念細節題，把這兩條觀念收進筆記就無敵了。",
       "generalDirection": "下週 12/18 考 5-2~5-3，這兩條觀念會直接銜接 5-3 三態變化，考前必再看一遍。",
-      "originalImages": [
-        "submissions/2026-12-11/SUB-20261211143933-uav-science_1.jpg",
-        "submissions/2026-12-11/SUB-20261211143933-uav-science_2.jpg",
-        "submissions/2026-12-11/SUB-20261211143933-uav-science_3.jpg"
-      ],
-      "gradedImages": [
-        "submissions/2026-12-11/SUB-20261211143933-uav-science_1_graded.png",
-        "submissions/2026-12-11/SUB-20261211143933-uav-science_2_graded.png",
-        "submissions/2026-12-11/SUB-20261211143933-uav-science_3_graded.png"
-      ],
-      "pageAnnotations": [
-        {
-          "label": "第 1 頁（Q1–Q10 全對）",
-          "allCorrect": true,
-          "wrongNos": [],
-          "note": "Q1–Q10 全對，整面打大大紅筆勾 ✓！"
-        },
-        {
-          "label": "第 2 頁（Q11、Q14 紅筆訂正）",
-          "allCorrect": false,
-          "wrongNos": ["Q11", "Q14"],
-          "note": "Q11、Q14 紅筆圈錯並註明正確觀念方向"
-        },
-        {
-          "label": "第 3 頁（Q20–Q25 全對）",
-          "allCorrect": true,
-          "wrongNos": [],
-          "note": "Q20–Q25 計算與壓軸全對，整面打大大紅筆勾 ✓！"
-        }
-      ],
       "wrongItems": [
         {
           "no": "Q11",
