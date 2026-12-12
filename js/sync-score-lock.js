@@ -2,7 +2,7 @@ const RAW_HISTORY_URL =
   'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main/data/score_history.json';
 const LOCAL_HISTORY_URL = './data/score_history.json';
 const LOCAL_UPLOADS_KEY = 'jasmine_local_uploads_v5';
-const TARGET_VERSION = 'v12.17';
+const TARGET_VERSION = 'v12.18';
 
 let authoritativeHistory = null;
 let historyFetchPromise = null;
@@ -99,8 +99,8 @@ function syncHeroMeterCard(info) {
 }
 
 function syncScheduleScoreStrip(info) {
-  const deltaFill = document.querySelector('.techo-ruler-delta-fill');
-  if (!deltaFill) return;
+  const strip = document.querySelector('.techo-score-strip');
+  if (!strip) return;
 
   const basePct = clampPct(info.baselineAvg);
   const estPct = clampPct(info.predictedAvg);
@@ -108,29 +108,41 @@ function syncScheduleScoreStrip(info) {
   const fillWidth = Math.max(2, Math.abs(estPct - basePct));
   const isDrop = info.predictedAvg < info.baselineAvg;
 
-  deltaFill.style.left = `${fillLeft}%`;
-  deltaFill.style.width = `${fillWidth}%`;
-  deltaFill.classList.toggle('is-neg', isDrop);
+  const deltaFill = strip.querySelector('.techo-ruler-delta-fill');
+  if (deltaFill) {
+    deltaFill.style.left = `${fillLeft}%`;
+    deltaFill.style.width = `${fillWidth}%`;
+    deltaFill.classList.toggle('is-neg', isDrop);
+  }
 
-  const strip =
-    deltaFill.closest('.techo-score-strip, .score-alert-strip, .techo-strip, .card, section') ||
-    deltaFill.parentElement?.parentElement;
-  if (!strip) return;
-
-  const nodes = strip.querySelectorAll('strong, span, div');
-  for (const el of nodes) {
-    if (el.children.length > 0) continue;
-    const raw = el.textContent || '';
-    if (/(?:預估|推估|目前均分|目前)\s*\d{2}(?:\.\d)?/.test(raw)) {
-      const updated = raw.replace(
-        /((?:預估|推估|目前均分|目前)\s*)\d{2}(?:\.\d)?/,
-        `$1${info.predictedStr}`
-      );
-      if (updated !== raw) el.textContent = updated;
-    } else if (/還差\s*\+?\d+(?:\.\d+)?/.test(raw)) {
-      const updated = raw.replace(/還差\s*\+?\d+(?:\.\d+)?/, `還差 +${info.gapToTop3.toFixed(1)}`);
-      if (updated !== raw) el.textContent = updated;
-    }
+  // Exact target: <span>預估 <strong>XX.X</strong></span> inside .techo-score-readout
+  const readout = strip.querySelector('.techo-score-readout');
+  if (readout) {
+    readout.querySelectorAll('span').forEach(span => {
+      const txt = span.textContent || '';
+      if (/預估|推估/.test(txt)) {
+        const strong = span.querySelector('strong');
+        if (strong) {
+          if (strong.textContent.trim() !== info.predictedStr) {
+            strong.textContent = info.predictedStr;
+          }
+        } else {
+          const updated = txt.replace(/((?:預估|推估)\s*)\d{2}(?:\.\d)?/, `$1${info.predictedStr}`);
+          if (updated !== txt) span.textContent = updated;
+        }
+        span.classList.toggle('text-coral', isDrop);
+        span.classList.toggle('text-matcha', !isDrop);
+      } else if (/還差/.test(txt)) {
+        const strong = span.querySelector('strong');
+        if (strong) {
+          const gapText = `+${info.gapToTop3.toFixed(1)}`;
+          if (strong.textContent.trim() !== gapText) strong.textContent = gapText;
+        } else {
+          const updated = txt.replace(/還差\s*\+?\d+(?:\.\d+)?/, `還差 +${info.gapToTop3.toFixed(1)}`);
+          if (updated !== txt) span.textContent = updated;
+        }
+      }
+    });
   }
 }
 
@@ -152,16 +164,15 @@ function syncVersionAndChangelog() {
   });
 
   const list = document.querySelector('#changelogBackdrop .changelog-list');
-  if (list && list.dataset.v1217Added !== '1') {
-    list.dataset.v1217Added = '1';
+  if (list && list.dataset.v1218Added !== '1') {
+    list.dataset.v1218Added = '1';
     const entry = document.createElement('div');
     entry.className = 'changelog-entry';
     entry.innerHTML = `
-      <div class="changelog-ver"><span class="code-badge mono">${TARGET_VERSION}</span> 2026/12/12 — 簡化隨身單狀態圖示、強制重整同步 ＆ 跨裝置分數鎖定</div>
+      <div class="changelog-ver"><span class="code-badge mono">${TARGET_VERSION}</span> 2026/12/12 — 「每日課表」與「七科水位」整體水位分數 100% 同步</div>
       <ul>
-        <li><strong>單一圓圈代表階段</strong>：移除隨身單卡片內多餘的 <code>⏳ 批改中</code> 按鈕與黃色提示框，統一僅以左側圓圈（<code>✓</code>／<code>!</code>／<code>⋯</code>／<code>○</code>）與上方進度點呈現狀態，讓電腦與 iPad 畫面同樣乾淨一致。</li>
-        <li><strong>「同步」按鈕強制重整</strong>：點選上方 <code>同步</code> 後自動清除過期快取與本機暫存上傳紀錄（保留 GitHub 上傳設定），並以防快取參數強制重新載入最新雲端資料，不再吃到舊的瀏覽紀錄。</li>
-        <li><strong>跨裝置分數 100% 鎖定</strong>：電腦與 iPad 統一讀取雲端 <code>data/score_history.json</code> 最新推估分數，消除不同裝置因瀏覽器暫存造成的分數落差。</li>
+        <li><strong>修正「每日課表」目前整體水位數字</strong>：精準鎖定 <code>.techo-score-readout</code> 內的預估分數與刻度條，確保「每日課表」與「七科水位」兩頁分數完全一致（同為最新雲端 <code>data/score_history.json</code> 數值）。</li>
+        <li><strong>單一圓圈代表階段 ＆ 強制重整同步</strong>：延續簡化後的卡片圓圈狀態設計與「同步」鍵清快取強制重整功能。</li>
       </ul>
     `;
     list.insertBefore(entry, list.firstChild);
