@@ -8,7 +8,7 @@
     "2026-12-13",
     "2026-12-14"
   ],
-  "latestDate": "2026-12-12",
+  "latestDate": "2026-12-13",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -200,7 +200,13 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週六・國文隨身單：愛蓮說寓意、L8〈鳥〉修辭字音與世說新語（8題＋默寫）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-12T15:35:00+08:00",
+      "submissionId": "SUB-20261212043540-yqe-chinese",
+      "scoreText": "8/8",
+      "feedback": "選擇題 8/8 連續 4 次滿分！老師收到你留言的回饋了，之後國文手寫注釋一律只出課本已經教過的範圍，不會再出沒教過的解釋。",
+      "conceptCorrection": "已採納學生回饋：後續國文隨身單手寫注釋嚴格鎖定學校課本已教過之課文原字注釋（此次未拍到最底欄，請自行核對已學過的濯、鮮、登時）。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1212-SCI",
@@ -210,7 +216,13 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週六・理化隨身單：5-3 狀態變化、水反常膨脹與檢水變色（8題＋重點）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-12T15:35:00+08:00",
+      "submissionId": "SUB-20261212070318-pug-science",
+      "scoreText": "8/8",
+      "feedback": "兩組檢水試劑與變色方向都用紅筆補齊了，觀念完全到位！今天理化隨身單正式亮綠燈過關。",
+      "conceptCorrection": "段考填空寫正式全名記得寫「白色無水硫酸銅粉末（白→藍）」與「藍色氯化亞鈷試紙（藍→粉紅）」。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1212-ENG",
@@ -220,7 +232,13 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週六・英語隨身單：B3U5 評量、單字書 U36 與 U6 交通暖身（8題＋拼字）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-13T17:56:00+08:00",
+      "submissionId": "SUB-20261213095347-49c-english",
+      "scoreText": "8/8",
+      "feedback": "這份是 12/12 的英語隨身單（PK-1212-ENG）已完成紅筆訂正版本，8 題選擇全對、底下 4 個拼字（interesting、secretary、swimming、careful）紅筆訂正也完全正確，確認過關！",
+      "conceptCorrection": "8/8 訂正確認通過；明日 12/14 考單字書 U36 與 12/16 B3U5 週考記得再掃一遍不發音字母 e（interesting / careful）。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1212-GEO",
@@ -230,7 +248,13 @@
       "subjectId": "geography",
       "subject": "地理",
       "title": "週六・地理隨身單：東北亞地形、日本海豪雪、洋流與氣候圖判讀（8題＋口訣）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-13T17:52:00+08:00",
+      "submissionId": "SUB-20261212143133-qxz-geography",
+      "scoreText": "8/8",
+      "feedback": "太棒了！地理 B3U5 東北亞自然環境 8 題選擇一次全對，從冬季日本海西側迎風坡豪雪、黑潮與親潮交會、櫻／楓前線方向、太白山脈偏東，到最冷月均溫 -3°C 判讀溫帶季風氣候全部穩穩拿下！下次拍照記得把最下面兩格「地理判圖口訣速寫」也一起填完拍進來，手感會更牢。",
+      "conceptCorrection": "8/8 全對過關（氣候圖先看最冷月均溫 <0°C 屬溫帶、冬季西北季風吹過日本海在西側迎風坡降大雪、太白山脈偏東河川西流入黃海）。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1213-SCI",
@@ -250,7 +274,15 @@
       "subjectId": "math",
       "subject": "數學",
       "title": "週日・數學隨身單：4-1 習慣檢核、4-2 配方法正負兩解與判別式（8題＋列式）",
-      "status": "pending"
+      "status": "retry",
+      "gradedAt": "2026-12-13T18:11:00+08:00",
+      "submissionId": "SUB-20261213095411-9d7-math",
+      "scoreText": "7/8",
+      "feedback": "這張還是還沒訂正 Q7 的同一份卷子喔！Q1～Q6 跟 Q8 都超穩，記得用紅筆把 Q7 的約分步驟補寫清楚：(-6 ± 2√7)/2 前後兩項要同時除以 2，答案是 (B) -3 ± √7，順便把最下面兩格算式寫完再拍一次就過關了！",
+      "conceptCorrection": "Q7 公式解約分必前後兩項同時除分母：(-6 ± 2√7)/2 = -3 ± √7。",
+      "wrongQuestions": [
+        "Q7"
+      ]
     },
     {
       "id": "PK-1213-HIS",
@@ -260,7 +292,16 @@
       "subjectId": "history",
       "subject": "歷史",
       "title": "週日・歷史隨身單：晚清戰爭條約、四次改革與史料判讀（8題＋因果軸）",
-      "status": "pending"
+      "status": "retry",
+      "gradedAt": "2026-12-13T18:11:00+08:00",
+      "submissionId": "SUB-20261213095553-2z6-history",
+      "scoreText": "6/8",
+      "feedback": "比上次 12/08 的 3/8 進步超大，一口氣衝到 6/8！廣州一口通商、英法聯軍、馬關條約口岸設廠、京師大學堂、義和團跟 U6《萬國公報》全部一次對！剩下 2 題因果記牢就會全對：① Q3（選了 D，正解 B）：「三十年建船廠買大炮卻在海戰慘敗」指的就是甲午戰爭，大家發現光學器物不夠，才推動政治制度的「戊戌變法」；② Q7（選了 A，正解 B）：1911 年讓立憲派徹底失望轉向革命的關鍵是「皇族內閣」（戊戌政變是更早的 1898 年）。紅筆改完 Q3、Q7 並寫完底部兩格因果軸速寫重拍就過關囉！",
+      "conceptCorrection": "① 自強運動（器物）失敗於甲午戰爭➔促成戊戌變法（制度）；② 壓垮立憲派信心轉向革命的關鍵事件是「皇族內閣」（非戊戌政變）。",
+      "wrongQuestions": [
+        "Q3",
+        "Q7"
+      ]
     },
     {
       "id": "PK-1213-CIV",
@@ -270,7 +311,13 @@
       "subjectId": "civics",
       "subject": "公民",
       "title": "週日・公民隨身單：均權制度、縣轄市陷阱、地方自治與 U6 暖身（8題＋默寫）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-13T18:11:00+08:00",
+      "submissionId": "SUB-20261213095753-80a-civics",
+      "scoreText": "8/8",
+      "feedback": "Q8 已經紅筆訂正為 (B)，選擇題 8/8 全部過關！底下第 ② 題「基隆市、新竹市、嘉義市」也寫得完全正確。小小提醒一下：底下第 ① 題你不小心照抄了題目字（「中央與地方權限爭議解決機關」），記得在旁邊順手補寫正確答案「立法院」跟「地方制度法」喔！",
+      "conceptCorrection": "8/8 訂正過關；底部 ① 格答案為「立法院」與「地方制度法」。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1214-ENG",
