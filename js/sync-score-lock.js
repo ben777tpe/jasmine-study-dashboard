@@ -78,7 +78,7 @@ async function fetchAuthoritativeScoreHistory(forceFresh = false) {
 
   historyFetchPromise = (async () => {
     const bust = `t=${Date.now()}&r=${Math.random().toString(36).slice(2, 7)}`;
-    for (const base of [RAW_HISTORY_URL, LOCAL_HISTORY_URL]) {
+    for (const base of [LOCAL_HISTORY_URL, RAW_HISTORY_URL]) {
       try {
         const res = await fetch(`${base}?${bust}`, { cache: 'no-store' });
         if (res.ok) {

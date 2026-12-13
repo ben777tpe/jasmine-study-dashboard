@@ -53,8 +53,8 @@ async function loadScoreHistory() {
   if (cachedHistory) return cachedHistory;
   const bust = Date.now();
   for (const url of [
-    `${PUBLIC_RAW_BASE}/data/score_history.json?t=${bust}`,
-    `./data/score_history.json?t=${bust}`
+    `./data/score_history.json?t=${bust}`,
+    `${PUBLIC_RAW_BASE}/data/score_history.json?t=${bust}`
   ]) {
     try {
       const res = await fetch(url, { cache: 'no-store' });
