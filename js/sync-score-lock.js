@@ -2,9 +2,19 @@ const RAW_HISTORY_URL =
   'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main/data/score_history.json';
 const LOCAL_HISTORY_URL = './data/score_history.json';
 const LOCAL_UPLOADS_KEY = 'jasmine_local_uploads_v5';
-const TARGET_VERSION = 'v12.21';
+const TARGET_VERSION = 'v12.22';
 
 const EXTRA_CHANGELOG_ENTRIES = [
+  {
+    ver: 'v12.22',
+    date: '2026/12/13',
+    title: '修正每日課表舊任務重複卡住今日進度，同步 12/07–12/12 已完成項目',
+    items: [
+      '<strong>每日課表依原定日期固定顯示</strong>：修改排程邏輯，舊日期的未驗收項目不再強制覆蓋或擠掉「今天要寫的進度」，徹底解決不同天看到相同舊任務（如理化 5-2 比熱 T-t 圖）重複出現的問題。',
+      '<strong>新增近期未補傳收合抽屜</strong>：近 5 天尚未補傳的項目改收合於今日課表下方獨立區塊，不干擾今日新進度且隨時可補傳。',
+      '<strong>同步補齊 12/07–12/12 已驗收狀態</strong>：將已上傳通過及已考完週考的 7 項任務（T03B、T04、T04B、T05、T06、T07、T08）更新為已完成。'
+    ]
+  },
   {
     ver: 'v12.21',
     date: '2026/12/12',

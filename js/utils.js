@@ -209,38 +209,25 @@ export function computeRollingTasks(rawTasks, allLogs) {
   }));
 
   const normalPending = pendingList.filter(t => !urgentIds.has(t.id));
-  normalPending.sort((a, b) => {
-    const aRetry = a.status === 'retry' ? 0 : 1;
-    const bRetry = b.status === 'retry' ? 0 : 1;
-    if (aRetry !== bRetry) return aRetry - bRetry;
-    return String(a.date).localeCompare(String(b.date));
-  });
+  normalPending.sort((a, b) => String(a.date).localeCompare(String(b.date)));
 
-  const dayCountMap = { [todayStr]: urgentTasks.length };
-  const maxCapForDate = dStr => (isWeekendStr(dStr) ? 3 : 2);
-
-  let cursorDate = todayStr;
+  // Keep every task anchored to its own scheduled date so stale/unverified
+  // past tasks never hijack or duplicate onto today's study plan.
   const scheduledNormal = normalPending.map(t => {
-    let targetDate = t.date > cursorDate ? t.date : cursorDate;
-    while ((dayCountMap[targetDate] || 0) >= maxCapForDate(targetDate)) {
-      targetDate = addDaysStr(targetDate, 1);
-    }
-    dayCountMap[targetDate] = (dayCountMap[targetDate] || 0) + 1;
-    cursorDate = targetDate;
-
-    const wasOverdue = t.date < todayStr;
+    const isPast = Boolean(t.date && t.date < todayStr);
     let note = '';
     if (t.status === 'retry') {
-      note = '錯題還沒重算對，優先補完';
-    } else if (wasOverdue) {
-      note = `原排 ${t.date.slice(5)} 未驗收，順延到今天`;
+      note = '錯題還沒重算對，請補傳重算';
+    } else if (isPast) {
+      note = `原排 ${t.date.slice(5)} 尚未上傳驗收`;
     }
 
     return {
       ...t,
-      effectiveDate: targetDate,
-      effectiveWeekday: getWeekdayLabel(targetDate),
+      effectiveDate: t.date || todayStr,
+      effectiveWeekday: t.weekday || getWeekdayLabel(t.date || todayStr),
       quizUrgent: false,
+      isOverdueUnverified: isPast,
       scheduleNote: note
     };
   });

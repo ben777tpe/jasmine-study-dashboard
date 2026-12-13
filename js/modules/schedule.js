@@ -17,7 +17,7 @@ import {
   hasErrorToFix,
   renderDualReviewHtml,
   computeExamReadiness
-} from '../utils.js?v=12.4';
+} from '../utils.js?v=12.22';
 
 function computeQuickScoreOverview(data, rolling, localUploads) {
   const todayStr = getTodayStr();
@@ -662,6 +662,53 @@ export function renderScheduleModule(data, state) {
     `
     : '';
 
+  const recentOverdueTasks = isSelectedToday
+    ? rolling
+        .filter(t => {
+          if (!t.date || t.date >= todayStr) return false;
+          const age = daysBetween(t.date, todayStr);
+          if (age < 1 || age > 5) return false;
+          return taskEffectiveStatus(t, localUploads, remoteSubs) !== 'verified';
+        })
+        .sort((a, b) => String(b.date).localeCompare(String(a.date)))
+    : [];
+
+  const overdueDrawerHtml = recentOverdueTasks.length
+    ? `
+      <details class="inline-svg-drawer" style="margin:0 18px 16px;">
+        <summary>近期尚未補傳的進度（${recentOverdueTasks.length} 項，點此展開補交）</summary>
+        <div class="inline-svg-drawer-body" style="display:flex;flex-direction:column;gap:10px;">
+          ${recentOverdueTasks
+            .map(t => {
+              const effStatus = taskEffectiveStatus(t, localUploads, remoteSubs);
+              const isRetry = effStatus === 'retry';
+              const mlClass = getMildlinerClass(t.subjectId);
+              return `
+                <div class="techo-task-row" style="border:1px solid var(--border-light);border-radius:10px;padding:10px 12px;background:#fff;">
+                  <div class="techo-task-main">
+                    <div class="techo-task-content">
+                      <div class="techo-task-meta">
+                        <span class="techo-ml-tag ${mlClass}">${escapeHtml(t.subject)} · 原排 ${escapeHtml(t.date.slice(5).replace('-', '/'))}</span>
+                      </div>
+                      <div class="techo-task-title" style="font-size:15px;">${escapeHtml(t.title)}</div>
+                      <div class="techo-task-desc" style="font-size:13px;">${formatInlineMd(t.pages)}</div>
+                    </div>
+                    <div class="row-actions">
+                      <button type="button" class="btn ${isRetry ? 'btn-retry-upload' : 'btn-subtle'} btn-sm techo-upload-btn"
+                        data-upload-preset="${escapeHtml(t.subjectId)}|homework|${escapeHtml(t.id)} ${escapeHtml(t.unitCode || '')} ${escapeHtml(t.title)}">
+                        ${ICONS.camera} ${isRetry ? '上傳重算' : '補傳作答'}
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            })
+            .join('')}
+        </div>
+      </details>
+    `
+    : '';
+
   return `
     <div class="module-stack">
       ${scoreStripHtml}
@@ -687,6 +734,7 @@ export function renderScheduleModule(data, state) {
           <span class="techo-quota-badge">${isWeekend ? '週末配額' : '平日配額'} ${selectedDayTasks.length} 項</span>
         </div>
         <div class="techo-task-list">${selectedDayRowsHtml}${pastLogsHtml}</div>
+        ${overdueDrawerHtml}
       </section>
 
       ${pocketSectionHtml}

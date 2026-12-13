@@ -12,8 +12,8 @@ import {
   computeExamReadiness,
   daysBetween,
   showToast
-} from './utils.js?v=12.4';
-import { renderScheduleModule } from './modules/schedule.js?v=12.4';
+} from './utils.js?v=12.22';
+import { renderScheduleModule } from './modules/schedule.js?v=12.22';
 import { renderQuizPrepModule } from './modules/quiz-prep.js?v=12.3';
 import { renderWeaknessesModule } from './modules/weaknesses.js?v=12.3';
 import { renderSubjectsModule } from './modules/subjects.js?v=12.3';
