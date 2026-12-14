@@ -1,0 +1,710 @@
+{
+  "date": "2026-12-15",
+  "weekday": "二",
+  "theme": {
+    "name": "抹茶森綠",
+    "main": "#1D634C",
+    "soft": "#F2F9F6",
+    "tint": "#DCF0E8",
+    "border": "#A8D5C4"
+  },
+  "note": "對齊週二課表與本週 12/15 英文花費動詞與閱讀填空小考、12/16 英語 B3U5、12/17 數學 4-2、12/18 理化 5-2~5-3 與 12/22 歷史 B3U5 週考。",
+  "sheets": [
+    {
+      "id": "PK-1215-ENG",
+      "date": "2026-12-15",
+      "weekday": "二",
+      "period": "早自習／第八節（16:15–17:00）",
+      "subjectId": "english",
+      "subject": "英語",
+      "classLabel": "英語考前衝刺",
+      "color": "#1E5B88",
+      "unitCode": "B3U5 閱讀填空＆花費動詞",
+      "title": "B3U5 曼谷市集閱讀填空、四大花費動詞與未來式總複習",
+      "quizTarget": "直擊今日 12/15 B3U5 閱讀填空＆花系列小考 ＋ 明日 12/16(三) B3U5 週考",
+      "targetWeaknessIds": [
+        "W06",
+        "W06B",
+        "W06C"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "作答前先圈主詞（人 spend/pay vs 事物或 It cost/take）與句尾時間詞；注意 cost 過去式不加 -ed、There will be 絕不寫 have。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題易錯單字拼寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "花費動詞：spend",
+          "stem": "Emma ______ two hours ______ souvenirs at the floating market yesterday afternoon.",
+          "options": [
+            "(A) spent; to buy",
+            "(B) spent; buying",
+            "(C) took; buying",
+            "(D) paid; to buy"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "Emma（人）",
+            "two hours",
+            "yesterday afternoon"
+          ],
+          "explanation": "主詞是人且花費時間，用 spend；spend + 時間 + V-ing，yesterday 用過去式 spent。"
+        },
+        {
+          "no": 2,
+          "tag": "花費動詞：cost 過去式",
+          "stem": "The handmade leather bag ______ Jason NT$2,500 last weekend, so he decided to pay ______ cash.",
+          "options": [
+            "(A) costed; by",
+            "(B) spent; in",
+            "(C) cost; in",
+            "(D) paid; with"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "leather bag（物）",
+            "last weekend",
+            "cash"
+          ],
+          "explanation": "主詞是物品花金錢用 cost，cost 三態同形過去式不加 -ed；用現金付款固定搭配 in cash。"
+        },
+        {
+          "no": 3,
+          "tag": "花費動詞：take vs pay",
+          "stem": "It ______ us forty minutes ______ to the railway market by train tomorrow morning.",
+          "options": [
+            "(A) will take; to get",
+            "(B) will spend; getting",
+            "(C) will cost; to get",
+            "(D) will pay; getting"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "It",
+            "forty minutes",
+            "tomorrow morning"
+          ],
+          "explanation": "虛主詞 It 配時間用 take，句型為 It will take + 人 + 時間 + to V。"
+        },
+        {
+          "no": 4,
+          "tag": "閱讀填空片語",
+          "stem": "Don't worry about the time. You can ______ while walking around the night market, and remember not to go there ______ at midnight.",
+          "options": [
+            "(A) take your time; on your own",
+            "(B) leave for; in cash",
+            "(C) cost an arm and a leg; by yourself",
+            "(D) pay for; on foot"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "Don't worry about the time",
+            "at midnight"
+          ],
+          "explanation": "take one's time＝慢慢來；on one's own＝獨自一人，符合語境。"
+        },
+        {
+          "no": 5,
+          "tag": "未來式簡答與存在句",
+          "stem": "A: ______ a night market near our hotel tonight?  B: Yes, ______. Let's visit it after dinner.",
+          "options": [
+            "(A) Will there have; there will",
+            "(B) Is there going to have; there is",
+            "(C) Will there be; there will",
+            "(D) Are there going to be; there are"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "a night market（單數）",
+            "tonight"
+          ],
+          "explanation": "未來存在句用 There will be（絕不可寫 There will have），Will 問一律以 will 簡答。"
+        },
+        {
+          "no": 6,
+          "tag": "時間副詞子句",
+          "stem": "When the train ______ closer to the stalls, the vendors ______ back their umbrellas quickly.",
+          "options": [
+            "(A) will come; pull",
+            "(B) comes; will pull",
+            "(C) come; will pull",
+            "(D) came; will pull"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "When",
+            "the train（三單）"
+          ],
+          "explanation": "When 引導的時間副詞子句以現在簡單式代替未來式，主詞 the train 為三單須加 -s（comes），主要子句用 will pull。"
+        },
+        {
+          "no": 7,
+          "tag": "閱讀填空：動詞搭配",
+          "stem": "Our family will ______ Bangkok early tomorrow morning, and we plan to ______ a boat to see fireflies along the river.",
+          "options": [
+            "(A) leave for; take",
+            "(B) leave to; ride",
+            "(C) arrive; drive",
+            "(D) get; by"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "Bangkok",
+            "a boat"
+          ],
+          "explanation": "前往某地用 leave for + 地點；搭船用動詞片語 take a boat。"
+        },
+        {
+          "no": 8,
+          "tag": "綜合文法挑錯",
+          "stem": "Which sentence is CORRECT?（請選出文法「完全正確」的句子）",
+          "options": [
+            "(A) Will they go fishing tomorrow? No, they aren't.",
+            "(B) How much did you pay for the mango sticky rice?",
+            "(C) Reading this novel costed me three hours last night.",
+            "(D) If it will rain tomorrow, we will stay at the hotel."
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "CORRECT"
+          ],
+          "explanation": "(A) Will 問應用 won't；(C) 花時間不可用 cost 且過去式無 costed；(D) If 條件子句應用現在式 rains；(B) pay + 錢 + for + 物完全正確。"
+        }
+      ],
+      "microWrite": {
+        "title": "B3U5 ＆ 高頻易錯單字拼寫（4 題）",
+        "items": [
+          {
+            "label": "① 支付（pay 的過去式）：",
+            "answer": "paid"
+          },
+          {
+            "label": "② 練習（prac-___）：",
+            "answer": "practice"
+          },
+          {
+            "label": "③ 秘書（sec-re-___）：",
+            "answer": "secretary"
+          },
+          {
+            "label": "④ 紀念品（sou-ve-___）：",
+            "answer": "souvenir"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1215-SCI",
+      "date": "2026-12-15",
+      "weekday": "二",
+      "period": "第三節（09:50–10:35）",
+      "subjectId": "science",
+      "subject": "理化",
+      "classLabel": "理化課專用",
+      "color": "#1D634C",
+      "unitCode": "5-2~5-3 狀態變化與比熱",
+      "title": "5-3 物質三態變化、水異常膨脹、檢水變色與 5-2 錯題複測",
+      "quizTarget": "備戰 12/18(五) 理化 5-2~5-3 週考",
+      "targetWeaknessIds": [
+        "W02"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "先記牢：① 熔化／沸騰水平線段「持續吸熱但溫度不變」；② 華氏溫差換攝氏溫差直接 ×5/9（不減 32）；③ 冷卻曲線越平緩＝比熱越大。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題重點速寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "5-3 熔化與沸騰曲線",
+          "stem": "一大氣壓下，對一塊 −10°C 的冰持續以穩定熱源加熱至 120°C 的水蒸氣，其溫度－時間曲線會出現兩段水平線。關於水平線段的敘述，何者「正確」？",
+          "options": [
+            "(A) 水平線段代表物質停止吸收熱量，故溫度不變",
+            "(B) 0°C 水平線段為固、液共存，持續吸熱以改變物質狀態",
+            "(C) 100°C 水平線段代表水已全部變成水蒸氣",
+            "(D) 兩段水平線段皆為放熱過程"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "水平線段",
+            "正確"
+          ],
+          "explanation": "純物質熔化（0°C 固液共存）與沸騰（100°C 液氣共存）時持續吸熱，熱量用於破壞分子束縛改變狀態，故溫度維持定值。"
+        },
+        {
+          "no": 2,
+          "tag": "5-3 水的異常膨脹",
+          "stem": "嚴寒冬天湖面結冰，但湖底仍維持約 4°C 讓魚蝦得以存活，這與水的哪項特殊性質最相關？",
+          "options": [
+            "(A) 水在 0°C 時體積最小、密度最大",
+            "(B) 水在 4°C 時體積最小、密度最大，0～4°C 具熱縮冷脹特性",
+            "(C) 冰的密度大於 4°C 的液態水，會沉到湖底保溫",
+            "(D) 水的比熱極小，因此湖底溫度變化極快"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "4°C",
+            "湖底"
+          ],
+          "explanation": "水在 4°C 時密度最大（體積最小），沉於湖底；0～4°C 間熱縮冷脹，結冰後密度變小浮於水面。"
+        },
+        {
+          "no": 3,
+          "tag": "5-3 檢水試劑變色",
+          "stem": "實驗室常用兩種試劑檢驗未知液體是否含水，下列關於遇水後「顏色變化」的配對，何者「正確」？",
+          "options": [
+            "(A) 無水硫酸銅：藍 ➔ 白；氯化亞鈷試紙：粉紅 ➔ 藍",
+            "(B) 無水硫酸銅：白 ➔ 藍；氯化亞鈷試紙：藍 ➔ 粉紅",
+            "(C) 無水硫酸銅：粉紅 ➔ 藍；氯化亞鈷試紙：白 ➔ 藍",
+            "(D) 兩者遇水均不會變色，需加熱後才變色"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "遇水後",
+            "顏色變化"
+          ],
+          "explanation": "無水硫酸銅（白）遇水變藍；乾燥氯化亞鈷試紙（藍）遇水變粉紅。"
+        },
+        {
+          "no": 4,
+          "tag": "5-3 白煙與蒸發沸騰",
+          "stem": "將剛從冷凍庫拿出的冰棒拆開包裝，周圍立刻冒出陣陣「白煙」；關於此現象與蒸發、沸騰的比較，下列何者「正確」？",
+          "options": [
+            "(A) 看到的白煙是無色透明的水蒸氣",
+            "(B) 白煙是空氣中的水蒸氣遇冷凝結而成的「小水滴」",
+            "(C) 蒸發只在 100°C 時發生，沸騰在任何溫度皆可發生",
+            "(D) 水壺嘴冒白煙是水蒸氣直接昇華的結果"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "白煙",
+            "正確"
+          ],
+          "explanation": "水蒸氣肉眼看不見，看得到的白煙皆為水蒸氣遇冷凝結的小水滴；蒸發在任何溫度於液面發生，沸騰只在沸點於液體內部與表面同時發生。"
+        },
+        {
+          "no": 5,
+          "tag": "5-2 華氏溫差換算複測",
+          "stem": "取質量 50 g 的某金屬塊，提供 180 cal 的熱量後，溫度由 50°F 上升至 104°F（無熱散失）。請問該金屬塊的比熱為多少 cal/g·°C？",
+          "options": [
+            "(A) 0.06",
+            "(B) 0.12",
+            "(C) 0.20",
+            "(D) 0.36"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "50°F 上升至 104°F",
+            "溫差直接 ×5/9"
+          ],
+          "explanation": "華氏溫差 ΔF = 104 − 50 = 54°F，換成攝氏溫差直接乘 5/9（不減 32）：ΔT = 54 × 5/9 = 30°C；s = 180 ÷ (50 × 30) = 0.12 cal/g·°C。"
+        },
+        {
+          "no": 6,
+          "tag": "5-2 冷卻曲線斜率複測",
+          "stem": "將質量相同的甲、乙、丙三顆金屬球同時從沸水中取出，置於相同室溫下自然冷卻。5 分鐘後測得三球溫度為：甲 78°C、乙 62°C、丙 45°C。請問三者比熱大小關係為何？",
+          "options": [
+            "(A) s甲 > s乙 > s丙",
+            "(B) s丙 > s乙 > s甲",
+            "(C) s甲 = s乙 = s丙",
+            "(D) 條件不足，無法比較"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "自然冷卻",
+            "甲 78°C、乙 62°C、丙 45°C"
+          ],
+          "explanation": "冷卻時降溫越慢（溫度維持越高、曲線越平緩）代表越難降溫、比熱越大，故 s甲 > s乙 > s丙。"
+        },
+        {
+          "no": 7,
+          "tag": "5-3 狀態變化吸放熱",
+          "stem": "下列四種日常生活中常見的現象，哪一組「全部都是吸熱過程」？",
+          "options": [
+            "(A) 冰塊熔化、乾冰昇華、酒精蒸發",
+            "(B) 水蒸氣凝結成露、水結成冰、鐵水凝固",
+            "(C) 冰塊熔化、水蒸氣凝結、清晨起霧",
+            "(D) 乾冰昇華、水結成冰、樟腦丸變小"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "全部都是吸熱"
+          ],
+          "explanation": "固➔液（熔化）、液➔氣（汽化／蒸發）、固➔氣（昇華）皆為吸熱；反之凝結與凝固為放熱。"
+        },
+        {
+          "no": 8,
+          "tag": "5-2 熱平衡與散失",
+          "stem": "將 300 g、80°C 的熱水與 200 g、20°C 的冷水混合，若混合過程中有 20% 的熱量散失到周圍環境，則熱平衡後的末溫 T 約為多少°C？",
+          "options": [
+            "(A) 48°C",
+            "(B) 52.7°C",
+            "(C) 56°C",
+            "(D) 60°C"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "20% 的熱量散失",
+            "乘 0.8"
+          ],
+          "explanation": "列式 300×1×(80−T)×0.8 = 200×1×(T−20) ➔ 240(80−T) = 200(T−20) ➔ 6(80−T) = 5(T−20) ➔ 480−6T = 5T−100 ➔ 11T = 580 ➔ T ≈ 52.7°C。"
+        }
+      ],
+      "microWrite": {
+        "title": "5-3 必考口訣速寫（2 題）",
+        "items": [
+          {
+            "label": "① 兩種檢水試劑遇水變色（寫出原色 ➔ 遇水後）：",
+            "answer": "無水硫酸銅：白 ➔ 藍；氯化亞鈷試紙：藍 ➔ 粉紅"
+          },
+          {
+            "label": "② 第 5 題華氏溫差換算與比熱算式：",
+            "answer": "ΔT = (104−50)×5/9 = 30°C；s = 180 ÷ (50×30) = 0.12"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1215-MAT",
+      "date": "2026-12-15",
+      "weekday": "二",
+      "period": "第七節（15:20–16:05）",
+      "subjectId": "math",
+      "subject": "數學",
+      "classLabel": "數學課專用",
+      "color": "#2C4C9E",
+      "unitCode": "4-2 配方法與公式解",
+      "title": "4-2 係數不為 1 配方、公式解雙項約分與判別式整數範圍",
+      "quizTarget": "備戰 12/17(四) 數學 4-2 週考（銜接數講 p.169–171）",
+      "targetWeaknessIds": [
+        "W07",
+        "W07B"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "三大防錯習慣：① 配方前先把 x² 係數化為 1；② 公式解約分分子兩項「同時」除以分母；③ 判別式寫出 a, b, c 連同負號。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題計算過程後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "4-2 完全平方式 ±",
+          "stem": "若 4x² + kx + 25 是一個完全平方式，則常數 k 的值應為多少？",
+          "options": [
+            "(A) 10",
+            "(B) 20",
+            "(C) ±10",
+            "(D) ±20"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "4x²",
+            "25",
+            "完全平方式"
+          ],
+          "explanation": "(2x ± 5)² = 4x² ± 20x + 25，中間項係數 k 有正負兩解 ±20。"
+        },
+        {
+          "no": 2,
+          "tag": "4-2 係數不為 1 配方",
+          "stem": "利用配方法將一元二次方程式 2x² − 8x − 5 = 0 化為 (x − a)² = b 的形式，則 a + b 的值為何？",
+          "options": [
+            "(A) 13/2",
+            "(B) 17/2",
+            "(C) 9/2",
+            "(D) 11/2"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "2x² 先除以 2",
+            "a + b"
+          ],
+          "explanation": "同除 2 得 x² − 4x = 5/2，左右同加 4 得 (x − 2)² = 13/2，故 a = 2、b = 13/2，a + b = 17/2。"
+        },
+        {
+          "no": 3,
+          "tag": "4-2 公式解雙項約分",
+          "stem": "利用公式解求一元二次方程式 x² − 8x + 4 = 0 的解，下列何者正確？",
+          "options": [
+            "(A) 4 ± 4√3",
+            "(B) 4 ± 2√3",
+            "(C) 8 ± 2√3",
+            "(D) −4 ± 2√3"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "分子兩項同時除以 2"
+          ],
+          "explanation": "x = (8 ± √(64−16))/2 = (8 ± √48)/2 = (8 ± 4√3)/2，前後兩項同時除以 2 得 4 ± 2√3。"
+        },
+        {
+          "no": 4,
+          "tag": "4-2 判別式兩相異根",
+          "stem": "若一元二次方程式 x² − 6x + (k − 1) = 0 有「兩個相異實數解」，則常數 k 的範圍為何？",
+          "options": [
+            "(A) k < 10",
+            "(B) k ≤ 10",
+            "(C) k > 10",
+            "(D) k < 8"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "兩個相異實數解",
+            "k − 1"
+          ],
+          "explanation": "D = (−6)² − 4(1)(k−1) > 0 ➔ 36 − 4k + 4 > 0 ➔ 40 > 4k ➔ k < 10。"
+        },
+        {
+          "no": 5,
+          "tag": "4-2 判別式重根與陷阱",
+          "stem": "若一元二次方程式 (m − 1)x² − 4x + 2 = 0 有「重根」，則常數 m 的值為何？",
+          "options": [
+            "(A) 1",
+            "(B) 2",
+            "(C) 3",
+            "(D) 4"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "一元二次方程式",
+            "m − 1 ≠ 0",
+            "重根"
+          ],
+          "explanation": "D = (−4)² − 4(m−1)(2) = 0 ➔ 16 − 8(m−1) = 0 ➔ m − 1 = 2 ➔ m = 3（檢驗 m−1 = 2 ≠ 0 成立）。"
+        },
+        {
+          "no": 6,
+          "tag": "4-2 判別式無解最小整數",
+          "stem": "若一元二次方程式 3x² − 5x + k = 0「無實數解」，且 k 為整數，則 k 的最小值為何？",
+          "options": [
+            "(A) 2",
+            "(B) 3",
+            "(C) 4",
+            "(D) 5"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "無實數解",
+            "k 為整數",
+            "最小值"
+          ],
+          "explanation": "D = (−5)² − 4(3)k < 0 ➔ 25 < 12k ➔ k > 25/12 ≈ 2.08，故最小整數 k = 3。"
+        },
+        {
+          "no": 7,
+          "tag": "4-2 直接開平方化簡",
+          "stem": "解一元二次方程式 (2x + 3)² = 20，則 x 的值為何？",
+          "options": [
+            "(A) (−3 ± 2√5) / 2",
+            "(B) (3 ± 2√5) / 2",
+            "(C) −3 ± √5",
+            "(D) (−3 ± 4√5) / 2"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "開平方寫 ±",
+            "√20 = 2√5"
+          ],
+          "explanation": "2x + 3 = ±√20 = ±2√5 ➔ 2x = −3 ± 2√5 ➔ x = (−3 ± 2√5)/2。"
+        },
+        {
+          "no": 8,
+          "tag": "4-2 公式解實戰",
+          "stem": "利用公式解求一元二次方程式 3x² + 2x − 4 = 0 的解，下列何者正確？",
+          "options": [
+            "(A) (−1 ± √13) / 3",
+            "(B) (−2 ± √13) / 3",
+            "(C) (1 ± √13) / 3",
+            "(D) (−1 ± 2√13) / 3"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "a=3, b=2, c=-4",
+            "雙項約分"
+          ],
+          "explanation": "x = (−2 ± √(4 − 4×3×(−4))) / 6 = (−2 ± √52) / 6 = (−2 ± 2√13) / 6，分子兩項與分母同除以 2 得 (−1 ± √13) / 3。"
+        }
+      ],
+      "microWrite": {
+        "title": "關鍵算式書寫（寫出第 3 題與第 8 題完整約分步驟）",
+        "items": [
+          {
+            "label": "① 第 3 題公式解與雙項約分：",
+            "answer": "x = (8 ± √48)/2 = (8 ± 4√3)/2 = 4 ± 2√3"
+          },
+          {
+            "label": "② 第 8 題公式解與雙項約分：",
+            "answer": "x = (−2 ± √52)/6 = (−2 ± 2√13)/6 = (−1 ± √13)/3"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1215-HIS",
+      "date": "2026-12-15",
+      "weekday": "二",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "history",
+      "subject": "歷史",
+      "classLabel": "歷史課專用",
+      "color": "#8C4A27",
+      "unitCode": "歷史 B3U5 晚清變革",
+      "title": "B3U5 晚清四戰條約、四次改革比較與長文史料實戰",
+      "quizTarget": "超前備戰 12/22(二) 歷史 B3U5 週考（延續 8/8 手感）",
+      "targetWeaknessIds": [
+        "W10"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "讀史料先圈「年代、地點、關鍵政策詞」，直接對應因果軸：鴉片(五口) ➔ 英法(內地/臺灣) ➔ 自強(器物) ➔ 甲午(設廠) ➔ 戊戌(京師大學堂) ➔ 八國(辛丑) ➔ 庚子後新政(1905廢科舉) ➔ 皇族內閣(立憲轉革命)。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題條約改革速寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "條約開港比較",
+          "stem": "下列哪兩場戰爭後的條約，分別造成「東南沿海五口通商」與「列強深入中國內地及臺灣開港」的轉折？",
+          "options": [
+            "(A) 鴉片戰爭；英法聯軍",
+            "(B) 鴉片戰爭；甲午戰爭",
+            "(C) 英法聯軍；八國聯軍",
+            "(D) 甲午戰爭；八國聯軍"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "東南沿海五口",
+            "內地及臺灣開港"
+          ],
+          "explanation": "鴉片戰爭《南京條約》開東南沿海五口；英法聯軍《天津／北京條約》開放長江沿岸內地、臺灣四口與傳教遊歷權。"
+        },
+        {
+          "no": 2,
+          "tag": "自強運動特色",
+          "stem": "清末「自強運動」歷時約三十年，設立江南機器製造局、福州船政局並派幼童留美。下列關於自強運動的敘述，何者「正確」？",
+          "options": [
+            "(A) 由光緒皇帝與康有為、梁啟超共同主導",
+            "(B) 主要學習西方軍事與工業「器物」，未觸及政治制度改革",
+            "(C) 成功打贏甲午戰爭，奠定北洋艦隊霸主地位",
+            "(D) 期間正式廢除實行千年的科舉制度"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "自強運動",
+            "正確"
+          ],
+          "explanation": "自強運動由恭親王奕訢、曾國藩、李鴻章等推動，主軸為師夷長技以制夷（器物層面），最終在甲午戰爭慘敗宣告失敗。"
+        },
+        {
+          "no": 3,
+          "tag": "馬關條約衝擊",
+          "stem": "《馬關條約》簽訂後，列強紛紛在中國通商口岸興建紗廠與麵粉廠，對中國本土新興工業造成嚴重打擊。這是依據哪一項條款？",
+          "options": [
+            "(A) 協定關稅與領事裁判權",
+            "(B) 允許外國人在通商口岸設廠製造",
+            "(C) 拆毀大沽口至北京沿線砲台",
+            "(D) 劃定北京東交民巷為使館界"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "馬關條約",
+            "興建紗廠",
+            "本土工業"
+          ],
+          "explanation": "1895 年《馬關條約》首開外人在華設廠之例，列強援引最惠國待遇跟進，重創本土輕工業。"
+        },
+        {
+          "no": 4,
+          "tag": "戊戌變法 vs 庚子後新政",
+          "stem": "關於「戊戌變法（1898）」與「庚子後新政（1901–1905）」的比較，下列敘述何者「正確」？",
+          "options": [
+            "(A) 戊戌變法廢除科舉，庚子後新政創設京師大學堂",
+            "(B) 戊戌變法由慈禧太后主導，庚子後新政由康有為主導",
+            "(C) 戊戌變法唯一留存的是京師大學堂；廢除科舉是 1905 年庚子後新政",
+            "(D) 兩次改革皆僅限於購買洋槍大砲，未涉及教育改革"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "戊戌變法",
+            "庚子後新政",
+            "正確"
+          ],
+          "explanation": "高頻必考對照：戊戌變法僅存「京師大學堂」；真正於 1905 年廢除科舉的是慈禧太后推動的「庚子後新政」。"
+        },
+        {
+          "no": 5,
+          "tag": "八國聯軍與辛丑和約",
+          "stem": "某份條約規定「嚴禁中國人民成立反帝組織、賠償白銀四億五千萬兩、各國得於北京使館區及京津鐵路沿線駐兵」。這份條約是？",
+          "options": [
+            "(A) 《南京條約》",
+            "(B) 《北京條約》",
+            "(C) 《馬關條約》",
+            "(D) 《辛丑和約》"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "四億五千萬兩",
+            "使館區駐兵"
+          ],
+          "explanation": "1901 年八國聯軍後簽訂《辛丑和約》，賠款四億五千萬兩並允許外軍駐紮京津要地，國防門戶洞開。"
+        },
+        {
+          "no": 6,
+          "tag": "日俄戰爭與立憲",
+          "stem": "1905 年一場在中國東北爆發的戰爭，結果「立憲小國打敗專制大國」，深深震撼清廷與士紳，直接促成清廷宣布哪項政策？",
+          "options": [
+            "(A) 自強運動",
+            "(B) 預備立憲",
+            "(C) 太平天國起義",
+            "(D) 虎門銷煙"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "1905",
+            "立憲小國打敗專制大國"
+          ],
+          "explanation": "日俄戰爭（1904–1905）立憲的日本擊敗專制的俄國，刺激清廷宣布「預備立憲」。"
+        },
+        {
+          "no": 7,
+          "tag": "皇族內閣轉折",
+          "stem": "1911 年清廷公布第一屆責任內閣名單，13 名閣員中滿人佔 9 人（皇族 7 人），被時人譏為「皇族內閣」。此事產生的最直接影響為何？",
+          "options": [
+            "(A) 引發慈禧太后發動戊戌政變",
+            "(B) 使立憲派對清廷徹底失望，紛紛轉向支持革命",
+            "(C) 促成義和團高舉扶清滅洋旗幟",
+            "(D) 導致英法聯軍火燒圓明園"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "1911",
+            "皇族內閣",
+            "最直接影響"
+          ],
+          "explanation": "皇族內閣暴露清廷假立憲真集權的本質，壓垮立憲派最後一絲期待，使其轉向革命，加速清朝滅亡。"
+        },
+        {
+          "no": 8,
+          "tag": "晚清四次改革排序",
+          "stem": "請將晚清四次重要改革依照「發生時間先後」正確排列：① 庚子後新政 ② 預備立憲 ③ 自強運動 ④ 戊戌變法",
+          "options": [
+            "(A) ③ ➔ ④ ➔ ① ➔ ②",
+            "(B) ③ ➔ ① ➔ ④ ➔ ②",
+            "(C) ④ ➔ ③ ➔ ① ➔ ②",
+            "(D) ③ ➔ ④ ➔ ② ➔ ①"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "發生時間先後"
+          ],
+          "explanation": "時間順序：③ 自強運動（1861）➔ ④ 戊戌變法（1898）➔ ① 庚子後新政（1901）➔ ② 預備立憲（1906）。"
+        }
+      ],
+      "microWrite": {
+        "title": "晚清改革關鍵字速寫（2 題）",
+        "items": [
+          {
+            "label": "① 戊戌變法唯一留存機構 ＆ 1905 廢科舉屬於哪次改革：",
+            "answer": "京師大學堂；庚子後新政"
+          },
+          {
+            "label": "② 壓垮立憲派轉向革命的 1911 年關鍵事件：",
+            "answer": "皇族內閣"
+          }
+        ]
+      }
+    }
+  ]
+}

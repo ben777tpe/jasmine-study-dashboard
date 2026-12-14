@@ -6,7 +6,8 @@
     "2026-12-11",
     "2026-12-12",
     "2026-12-13",
-    "2026-12-14"
+    "2026-12-14",
+    "2026-12-15"
   ],
   "latestDate": "2026-12-13",
   "sheets": [
@@ -360,6 +361,46 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週一・理化隨身單：5-2~5-3 熱的本質、異物質熱平衡、m×s 比熱圖表與 Ch6 純物質複測（8題＋列式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1215-ENG",
+      "date": "2026-12-15",
+      "weekday": "二",
+      "period": "早自習／第八節（16:15–17:00）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週二・英語隨身單：B3U5 曼谷市集閱讀填空、四大花費動詞與未來式（8題＋拼字）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1215-SCI",
+      "date": "2026-12-15",
+      "weekday": "二",
+      "period": "第三節（09:50–10:35）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週二・理化隨身單：5-3 三態變化、水異常膨脹、檢水變色與 5-2 複測（8題＋速寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1215-MAT",
+      "date": "2026-12-15",
+      "weekday": "二",
+      "period": "第七節（15:20–16:05）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週二・數學隨身單：4-2 係數不為 1 配方、公式解雙項約分與判別式（8題＋列式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1215-HIS",
+      "date": "2026-12-15",
+      "weekday": "二",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "週二・歷史隨身單：B3U5 晚清四戰條約、四次改革與長文史料（8題＋速寫）",
       "status": "pending"
     }
   ]
