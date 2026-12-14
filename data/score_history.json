@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 22:36",
+  "updatedAt": "2026-12-14 22:24",
   "baselineAvg": 82.39,
   "frontTargetAvg": 84.78,
   "topBenchmarkAvg": 87.17,
@@ -168,6 +168,27 @@
         {
           "type": "down",
           "text": "PK-1213-SCI Q8 待訂正；T09 與 T09B 上傳到舊照片（理化自修 p.184–185 與 PK-1212-ENG），待補拍正確頁面"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-14",
+      "weekday": "一",
+      "predictedAvg": 88.6,
+      "delta": 0.6,
+      "summary": "週一全 4 科隨身單選擇題 32/32 一次全對！理化與數學昨日錯題複測全數秒殺，推估均分再攀升至 88.6！",
+      "reasons": [
+        {
+          "type": "up",
+          "text": "理化 PK-1214-SCI 8/8 一次滿分：昨日兩大錯題複測 Q7（m×s 重疊）與 Q8（Co vs CO）全數秒殺過關"
+        },
+        {
+          "type": "up",
+          "text": "數學 PK-1214-MAT 8/8 一次滿分：4-2 配方法、判別式與 Q4 雙項約分全穩"
+        },
+        {
+          "type": "up",
+          "text": "國文 PK-1214-CHI 8/8（連續 5 次滿分）、英語 PK-1214-ENG 選擇 8/8 滿分（拼字 3/4，僅提醒 beginning 雙寫 n）"
         }
       ]
     }

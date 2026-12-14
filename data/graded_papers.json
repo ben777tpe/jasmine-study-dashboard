@@ -1,6 +1,74 @@
 {
-  "updatedAt": "2026-12-13 22:36",
+  "updatedAt": "2026-12-14 22:24",
   "pocketPapers": {
+    "PK-1214-SCI": {
+      "id": "PK-1214-SCI",
+      "date": "2026-12-14",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "5-2~5-3 熱的本質、異物質熱平衡、m×s 比熱圖表與 Ch6 純物質複測",
+      "scoreText": "8/8（一次滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次滿分！",
+      "correctSummary": "Q1～Q8 一次全對！昨日兩大複測題 Q7（m×s 重疊）與 Q8（Co vs CO）全數秒殺過關。",
+      "teacherSummary": "太強了！理化 8 題一次全對！特別讚的是昨晚剛加進來的兩題錯題複測——Q7 比較熱容量 m×s（與水重疊選 C）跟 Q8 元素符號大小寫（Co 鈷 vs CO 一氧化碳選 C）全部一次秒殺過關，異物質熱平衡與 25% 散失計算也完全正確！",
+      "generalDirection": "8/8 一次滿分過關！5-2~5-3 計算與 Ch6 暖身觀念已完全到位，維持這個手感迎接 12/18(五) 理化週考。",
+      "wrongItems": []
+    },
+    "PK-1214-ENG": {
+      "id": "PK-1214-ENG",
+      "date": "2026-12-14",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "B3U5 未來式、花費動詞、條件子句與課外閱讀字彙隨身單",
+      "scoreText": "8/8（選擇滿分・拼字 3/4）",
+      "scoreNum": 95,
+      "allCorrect": true,
+      "stampText": "選擇滿分！",
+      "correctSummary": "選擇題 8/8 一次全對！拼字 interesting / quarter / forward 全對，僅提醒 beginning 須雙寫 n。",
+      "teacherSummary": "英語選擇題 8/8 一次全對，從 B3U5 未來式、花費動詞、條件子句到課外高階字彙（powerhouse / rivalry / thrilled / cinematography / clueless / boasts）與分詞片語全部滿分！底部拼字 interesting、quarter、forward 三個原本容易漏字母的字也都全對了，只有第 ④ 題 beginning 不小心少寫一個 n（寫成 begining），考前默念「be-gin-ning 雙寫 n」就 100 分囉！",
+      "generalDirection": "選擇 8/8 過關；順手提醒拼字 ④ beginning 須雙寫 n（be-gin-ning，非 begining）。",
+      "wrongItems": [
+        {
+          "no": "拼字④",
+          "label": "beginning 雙寫子音 n",
+          "studentMistake": "寫成 begining（少一個 n）",
+          "correctAnswer": "beginning",
+          "direction": "拆音節記 be-gin-ning，雙寫 nn 才不會扣拼字分。"
+        }
+      ]
+    },
+    "PK-1214-MAT": {
+      "id": "PK-1214-MAT",
+      "date": "2026-12-14",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "4-2 配方法、判別式與一元二次方程式公式解隨身單",
+      "scoreText": "8/8（一次滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次滿分！",
+      "correctSummary": "Q1～Q8 一次全對！Q4 公式解前後兩項同除以 2 約分完全正確。",
+      "teacherSummary": "數學 4-2 8 題一次全對！配方法、係數不為 1 化簡、判別式重根與無解、直接開平方全部拿滿分，而且 Q4（x² − 4x − 1 = 0 ➔ 2 ± √5）也一次就把「分子前後兩項同時除以 2」做對了，完全治好昨天的約分小失誤！",
+      "generalDirection": "8/8 一次滿分過關！繼續保持 4-2 公式解與判別式穩定手感迎戰 12/17(四) 週考。",
+      "wrongItems": []
+    },
+    "PK-1214-CHI": {
+      "id": "PK-1214-CHI",
+      "date": "2026-12-14",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "B3L1–L7 課文注釋、成語字音字形、世說新語與四大句型隨身單",
+      "scoreText": "8/8（連續 5 次滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "連 5 滿分！",
+      "correctSummary": "Q1～Q8 一次全對，連續第 5 次國文隨身單滿分過關！",
+      "teacherSummary": "國文 8/8 連續第 5 次滿分！字音（鮮 ㄒㄧㄢˇ）、字形（念茲在茲）、成語（巧奪天工）、世說新語詠絮之才、四大句型、「之」字助詞與〈愛蓮說〉文意注釋全部一次全對，穩如泰山！",
+      "generalDirection": "8/8 滿分過關（連 5 次滿分）；下次拍照記得把最底部的 4 題注釋默寫也一起入鏡喔！",
+      "wrongItems": []
+    },
     "PK-1213-SCI": {
       "id": "PK-1213-SCI",
       "date": "2026-12-13",
