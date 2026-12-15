@@ -1,0 +1,713 @@
+{
+  "date": "2026-12-16",
+  "weekday": "三",
+  "theme": {
+    "name": "晴空海藍",
+    "main": "#1E5B88",
+    "soft": "#F2F8FC",
+    "tint": "#DCECF8",
+    "border": "#A9CBE6"
+  },
+  "note": "對齊週三課表：結合 12/18 課外字彙（Frozen 2／家電／會話／福爾摩斯）、明日 12/17 數學 4-2 週考衝刺、12/18 理化 5-2~5-3 週考與國文手寫注釋補強。",
+  "sheets": [
+    {
+      "id": "PK-1216-ENG",
+      "date": "2026-12-16",
+      "weekday": "三",
+      "period": "第五節（13:30–14:15）",
+      "subjectId": "english",
+      "subject": "英語",
+      "classLabel": "英語課專用",
+      "color": "#1E5B88",
+      "unitCode": "課外字彙（Frozen 2＋福爾摩斯）",
+      "title": "12/18 課外字彙搶先測（Frozen 2、家電雜誌、會話片語與福爾摩斯）",
+      "quizTarget": "提前 2 天備戰 12/18(五) 課外英語 30 字彙測驗",
+      "targetWeaknessIds": [
+        "W06",
+        "W06C"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "作答前先抓語境線索與介系詞搭配（reunite with、be inferior to、tend to + V）；下方 4 題拼字寫完記得連同底部一起入鏡。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題拼字後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "Frozen 2 字彙",
+          "stem": "Six years after the first hit movie, the ______ finally came out and allowed fans to ______ Anna and Elsa in an ______ forest.",
+          "options": [
+            "(A) ballad; tackle; inferior",
+            "(B) sequel; reunite with; enchanted",
+            "(C) warranty; oppose; speckled",
+            "(D) appliance; tend to; surly"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "Six years after the first hit movie",
+            "forest"
+          ],
+          "explanation": "sequel＝續集、reunite with＝與……重逢、enchanted＝施了魔法的（enchanted forest 魔法森林）。"
+        },
+        {
+          "no": 2,
+          "tag": "Frozen 2 動詞片語",
+          "stem": "Although the new film tries to ______ mature themes, the ending didn't quite ______ as dramatically as many fans had hoped.",
+          "options": [
+            "(A) tackle; pan out",
+            "(B) oppose; toss and turn",
+            "(C) spring; reunite with",
+            "(D) clang; tend to"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "mature themes",
+            "as dramatically as"
+          ],
+          "explanation": "tackle＝處理／著手解決（議題或難題）；pan out＝結果發展順利、如預期般發展。"
+        },
+        {
+          "no": 3,
+          "tag": "雜誌：家電字彙",
+          "stem": "This vacuum cleaner is a popular home ______ because it has strong ______ power and comes with a three-year ______.",
+          "options": [
+            "(A) ballad; metal; band",
+            "(B) appliance; suction; warranty",
+            "(C) cheetah; clang; sequel",
+            "(D) inverter; ballad; warranty"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "vacuum cleaner",
+            "power",
+            "three-year"
+          ],
+          "explanation": "appliance＝家用電器、suction＝吸力、warranty＝保固（three-year warranty 三年保固）。"
+        },
+        {
+          "no": 4,
+          "tag": "會話片語",
+          "stem": "A: Should we order pizza or sushi tonight?  B: Either is fine with me—______. I don't want to sound ______ and tell everyone what to eat.",
+          "options": [
+            "(A) it's your call; bossy",
+            "(B) toss and turn; surly",
+            "(C) pan out; definite",
+            "(D) tend to; verbally"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "Either is fine",
+            "tell everyone what to eat"
+          ],
+          "explanation": "it's your call＝由你決定（也可說 whatever floats your boat 隨你高興）；bossy＝愛發號施令的。"
+        },
+        {
+          "no": 5,
+          "tag": "同義字與介系詞",
+          "stem": "The manager gave us a ______ answer: this cheaper model is clearly ______ the original one in both quality and speed.",
+          "options": [
+            "(A) surly; opposed",
+            "(B) definite; inferior to",
+            "(C) enchanted; inferior than",
+            "(D) speckled; definite to"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "answer",
+            "cheaper model",
+            "the original one"
+          ],
+          "explanation": "definite＝明確的；inferior（較差的）固定搭配介系詞 to（be inferior to，絕不用 than）。"
+        },
+        {
+          "no": 6,
+          "tag": "福爾摩斯：睡眠與習慣",
+          "stem": "Because Helen is a ______, she ______ wake up at the slightest noise and often ______ all night when she feels stressed.",
+          "options": [
+            "(A) light sleeper; tends to; tosses and turns",
+            "(B) sequel; opposes; pans out",
+            "(C) cheetah; tackles; reunites with",
+            "(D) ballad; springs; clangs"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "slightest noise",
+            "all night"
+          ],
+          "explanation": "light sleeper＝淺眠的人、tend to + V＝往往會、toss and turn＝輾轉反側睡不著。"
+        },
+        {
+          "no": 7,
+          "tag": "福爾摩斯：懸疑語境",
+          "stem": "Suddenly, a ______ scream echoed through the dark hall, followed by the loud ______ of a heavy ______ door shutting.",
+          "options": [
+            "(A) bossy; suction; inverter",
+            "(B) blood-curdling; clang; metal",
+            "(C) definite; ballad; warranty",
+            "(D) enchanted; sequel; appliance"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "scream",
+            "heavy",
+            "door shutting"
+          ],
+          "explanation": "blood-curdling＝令人毛骨悚然的、clang＝金屬鏗鏘撞擊聲、metal＝金屬。"
+        },
+        {
+          "no": 8,
+          "tag": "福爾摩斯：字彙辨析",
+          "stem": "The ______ doctor not only kept a wild ______ in his garden, but also strongly ______ his stepdaughter's wedding and threatened her ______.",
+          "options": [
+            "(A) surly; cheetah; opposed; verbally",
+            "(B) definite; appliance; tackled; eventually",
+            "(C) enchanted; ballad; reunited; verbally",
+            "(D) inferior; band; sprang; eventually"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "wild",
+            "wedding",
+            "threatened"
+          ],
+          "explanation": "surly＝脾氣暴躁的、cheetah＝獵豹、oppose＝反對、verbally＝口頭上地。"
+        }
+      ],
+      "microWrite": {
+        "title": "12/18 測驗核心單字拼寫（4 題）",
+        "items": [
+          {
+            "label": "① 續集（se-___）：",
+            "answer": "sequel"
+          },
+          {
+            "label": "② 施了魔法的（en-chan-___）：",
+            "answer": "enchanted"
+          },
+          {
+            "label": "③ 保固（war-ran-___）：",
+            "answer": "warranty"
+          },
+          {
+            "label": "④ 有斑點的（speck-___）：",
+            "answer": "speckled"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1216-MAT",
+      "date": "2026-12-16",
+      "weekday": "三",
+      "period": "第六節（14:25–15:10）",
+      "subjectId": "math",
+      "subject": "數學",
+      "classLabel": "數學考前衝刺",
+      "color": "#2C4C9E",
+      "unitCode": "4-2 配方法與公式解",
+      "title": "明日 12/17 數學 4-2 週考考前衝刺（配方、雙項約分與判別式陷阱）",
+      "quizTarget": "直擊明日 12/17(四) 數學 4-2 配方法與公式解週考",
+      "targetWeaknessIds": [
+        "W07",
+        "W07B"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "考前四鐵律：① 配方前先把 x² 係數化為 1；② 開平方必寫「±」；③ 公式解分子兩項同時約分；④ 含未知數係數必檢查二次項係數 ≠ 0。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題計算過程後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "4-2 配方法陷阱",
+          "stem": "利用配方法解一元二次方程式 3x² − 18x + 15 = 0，可化為 (x + a)² = b 的形式，則 a − b 的值為何？",
+          "options": [
+            "(A) −7",
+            "(B) −1",
+            "(C) 1",
+            "(D) 7"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "(x + a)²",
+            "a − b"
+          ],
+          "explanation": "同除 3 得 x² − 6x + 5 = 0 ➔ (x − 3)² = 4，對照 (x + a)² = b 得 a = −3、b = 4，故 a − b = −3 − 4 = −7。"
+        },
+        {
+          "no": 2,
+          "tag": "4-2 完全平方式兩解",
+          "stem": "若 9x² − mx + 16 是一個完全平方式，則常數 m 的值為何？",
+          "options": [
+            "(A) 12",
+            "(B) 24",
+            "(C) ±12",
+            "(D) ±24"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "9x²",
+            "16",
+            "完全平方式"
+          ],
+          "explanation": "(3x ± 4)² = 9x² ± 24x + 16，故 m = ±24。"
+        },
+        {
+          "no": 3,
+          "tag": "4-2 公式解雙項約分",
+          "stem": "利用公式解求一元二次方程式 x² + 10x + 13 = 0 的解，下列何者正確？",
+          "options": [
+            "(A) −5 ± 2√3",
+            "(B) −5 ± 4√3",
+            "(C) 5 ± 2√3",
+            "(D) −10 ± 2√3"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "分子兩項同時除以 2"
+          ],
+          "explanation": "x = (−10 ± √(100−52))/2 = (−10 ± √48)/2 = (−10 ± 4√3)/2 = −5 ± 2√3。"
+        },
+        {
+          "no": 4,
+          "tag": "4-2 判別式有實數解",
+          "stem": "若一元二次方程式 x² − 4x + (k − 2) = 0「有實數解」，則常數 k 的最大整數值為何？",
+          "options": [
+            "(A) 5",
+            "(B) 6",
+            "(C) 7",
+            "(D) 8"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "有實數解（包含重根 ≥ 0）",
+            "最大整數"
+          ],
+          "explanation": "有實數解包含兩相異根與重根，故 D ≥ 0 ➔ 16 − 4(k−2) ≥ 0 ➔ 24 ≥ 4k ➔ k ≤ 6，最大整數 k = 6。"
+        },
+        {
+          "no": 5,
+          "tag": "4-2 二次項係數 ≠ 0",
+          "stem": "若一元二次方程式 (k + 2)x² + 4x + (k − 1) = 0 有「重根」，且 k > 0，則 k 的值為何？",
+          "options": [
+            "(A) 1",
+            "(B) 2",
+            "(C) 3",
+            "(D) 4"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "重根",
+            "k > 0"
+          ],
+          "explanation": "D = 16 − 4(k+2)(k−1) = 0 ➔ (k+2)(k−1) = 4 ➔ k² + k − 6 = 0 ➔ (k+3)(k−2) = 0，因 k > 0 故 k = 2。"
+        },
+        {
+          "no": 6,
+          "tag": "4-2 借根配方大數題",
+          "stem": "解一元二次方程式 (x − 2026)² − 9 = 0，請問其兩根的和為多少？",
+          "options": [
+            "(A) 2026",
+            "(B) 4052",
+            "(C) 0",
+            "(D) 9"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "兩根的和"
+          ],
+          "explanation": "x − 2026 = ±3 ➔ 兩根為 2026 + 3 與 2026 − 3，兩根之和 = 2026 × 2 = 4052。"
+        },
+        {
+          "no": 7,
+          "tag": "4-2 公式解實戰",
+          "stem": "解一元二次方程式 2x² − 6x + 1 = 0，其解 x 為何？",
+          "options": [
+            "(A) (3 ± √7) / 2",
+            "(B) (6 ± √7) / 2",
+            "(C) (3 ± 2√7) / 2",
+            "(D) (−3 ± √7) / 2"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "a=2, b=-6, c=1",
+            "同除以 2"
+          ],
+          "explanation": "x = (6 ± √(36−8)) / 4 = (6 ± 2√7) / 4 = (3 ± √7) / 2。"
+        },
+        {
+          "no": 8,
+          "tag": "4-2 判別式無解",
+          "stem": "下列哪一個一元二次方程式「無實數解」？",
+          "options": [
+            "(A) x² − 5x + 6 = 0",
+            "(B) 2x² + 3x − 1 = 0",
+            "(C) 4x² − 4x + 1 = 0",
+            "(D) 2x² − 3x + 2 = 0"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "無實數解（D < 0）"
+          ],
+          "explanation": "(D) D = (−3)² − 4×2×2 = 9 − 16 = −7 < 0，無實數解；(A) D=1>0；(B) D=17>0；(C) D=0 重根。"
+        }
+      ],
+      "microWrite": {
+        "title": "考前關鍵算式（寫出第 4 題與第 7 題完整步驟）",
+        "items": [
+          {
+            "label": "① 第 4 題「有實數解」判別式不等式：",
+            "answer": "D = (−4)² − 4(1)(k−2) ≥ 0 ➔ 16 − 4k + 8 ≥ 0 ➔ k ≤ 6"
+          },
+          {
+            "label": "② 第 7 題公式解與雙項約分：",
+            "answer": "x = (6 ± √28)/4 = (6 ± 2√7)/4 = (3 ± √7)/2"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1216-SCI",
+      "date": "2026-12-16",
+      "weekday": "三",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "science",
+      "subject": "理化",
+      "classLabel": "理化課專用",
+      "color": "#1D634C",
+      "unitCode": "5-2~5-3 週考前衝刺",
+      "title": "5-2~5-3 週考前綜合特訓（三態曲線、4°C 密度與熱平衡計算）",
+      "quizTarget": "倒數 2 天備戰 12/18(五) 理化 5-2~5-3 週考",
+      "targetWeaknessIds": [
+        "W02"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "考前必檢：① kg 換 g；② 散失 20% ➔ 乘 0.8；③ 熔化與沸騰吸熱溫度不變；④ 4°C 水密度最大、體積最小。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題算式速寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "5-3 狀態變化圖表",
+          "stem": "以穩定熱源加熱某固體純物質，測得溫度與時間關係：0–2 分由 20°C 升至 60°C，2–6 分維持 60°C，6–9 分由 60°C 升至 110°C。關於此物質的敘述何者「正確」？",
+          "options": [
+            "(A) 此物質的沸點為 60°C",
+            "(B) 第 4 分鐘時，此物質處於固態與液態共存狀態",
+            "(C) 2–6 分鐘期間沒有吸收熱量",
+            "(D) 此物質一定是純水"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "2–6 分維持 60°C",
+            "第 4 分鐘"
+          ],
+          "explanation": "由固體加熱的第一段水平線 60°C 為熔點，2–6 分鐘為熔化過程，固液共存且持續吸熱；純水熔點為 0°C 故非純水。"
+        },
+        {
+          "no": 2,
+          "tag": "5-3 水的異常膨脹",
+          "stem": "將一杯 0°C 的純水緩慢加熱到 10°C（未蒸發），請問這杯水的「體積」與「密度」變化依序為何？",
+          "options": [
+            "(A) 體積先變小再變大；密度先變大再變小",
+            "(B) 體積先變大再變小；密度先變小再變大",
+            "(C) 體積持續變大；密度持續變小",
+            "(D) 體積與密度皆保持不變"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "0°C 加熱到 10°C",
+            "體積",
+            "密度"
+          ],
+          "explanation": "0°C➔4°C 水熱縮冷脹（體積變小、密度變大，4°C 時體積最小密度最大）；4°C➔10°C 恢復熱脹冷縮（體積變大、密度變小）。"
+        },
+        {
+          "no": 3,
+          "tag": "5-3 蒸發與沸騰比較",
+          "stem": "關於「蒸發」與「沸騰」的比較，下列敘述何者「錯誤」？",
+          "options": [
+            "(A) 兩者皆屬於液體變成氣體的汽化吸熱過程",
+            "(B) 蒸發在任何溫度下皆可發生，且僅發生於液體表面",
+            "(C) 沸騰僅在特定沸點發生，且液體內部與表面同時汽化",
+            "(D) 蒸發時需要放熱，所以塗酒精在皮膚上會覺得涼爽"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "錯誤"
+          ],
+          "explanation": "酒精蒸發會「吸收」皮膚的熱量，所以皮膚才會覺得涼爽，並非放熱。"
+        },
+        {
+          "no": 4,
+          "tag": "5-3 檢水實驗應用",
+          "stem": "將裝有冰塊的乾燥玻璃杯放在潮濕的室內桌面，幾分鐘後杯子外壁出現小水珠。若拿「乾燥的藍色氯化亞鈷試紙」輕觸杯壁水珠，試紙會如何變化？",
+          "options": [
+            "(A) 由藍變白",
+            "(B) 由藍變粉紅",
+            "(C) 由白變藍",
+            "(D) 維持藍色不變"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "藍色氯化亞鈷試紙",
+            "水珠"
+          ],
+          "explanation": "杯壁水珠是空氣中水蒸氣凝結而成的液態水，乾燥藍色氯化亞鈷試紙遇水會變成粉紅色。"
+        },
+        {
+          "no": 5,
+          "tag": "5-2 同熱源比熱比",
+          "stem": "以同一穩定熱源分別加熱質量 100 g 的甲液體與質量 200 g 的乙液體各 5 分鐘（無熱散失、未沸騰），結果甲溫升 20°C、乙溫升 10°C。請問甲、乙兩液體的比熱比 s甲 : s乙 為何？",
+          "options": [
+            "(A) 1 : 1",
+            "(B) 1 : 2",
+            "(C) 2 : 1",
+            "(D) 1 : 4"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "同一穩定熱源各 5 分鐘",
+            "100 g / 200 g",
+            "20°C / 10°C"
+          ],
+          "explanation": "同熱源同時間吸熱 H 相同：100 × s甲 × 20 = 200 × s乙 × 10 ➔ 2000 s甲 = 2000 s乙 ➔ s甲 : s乙 = 1 : 1。"
+        },
+        {
+          "no": 6,
+          "tag": "5-2 熱平衡與散失",
+          "stem": "將 200 g、85°C 的熱水倒入 200 g、25°C 的冷水中，若混合過程中有 20% 的熱量散失，則最終平衡溫度 T 約為多少°C？",
+          "options": [
+            "(A) 50.0°C",
+            "(B) 51.7°C",
+            "(C) 55.0°C",
+            "(D) 58.3°C"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "20% 熱量散失",
+            "乘 0.8"
+          ],
+          "explanation": "200×1×(85−T)×0.8 = 200×1×(T−25) ➔ 0.8(85−T) = T−25 ➔ 68−0.8T = T−25 ➔ 1.8T = 93 ➔ T ≈ 51.7°C。"
+        },
+        {
+          "no": 7,
+          "tag": "5-2 單位換算防呆",
+          "stem": "一穩定熱源每分鐘可供熱 1,500 cal，用來加熱 0.5 kg 的純水（無熱散失），若想使水溫由 20°C 升高到 50°C，共需加熱幾分鐘？",
+          "options": [
+            "(A) 5 分鐘",
+            "(B) 10 分鐘",
+            "(C) 15 分鐘",
+            "(D) 20 分鐘"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "0.5 kg = 500 g",
+            "每分鐘 1,500 cal"
+          ],
+          "explanation": "m = 0.5 kg = 500 g；所需總熱量 H = 500 × 1 × (50−20) = 15,000 cal；時間 = 15,000 ÷ 1,500 = 10 分鐘。"
+        },
+        {
+          "no": 8,
+          "tag": "5-3 昇華與凝華",
+          "stem": "舞台上常將乾冰（固態二氧化碳）放入熱水中製造大片「白色煙霧」，關於此現象的敘述何者「正確」？",
+          "options": [
+            "(A) 乾冰在常溫下直接由固態變成氣態稱為「蒸發」",
+            "(B) 看到的白色煙霧是二氧化碳氣體",
+            "(C) 乾冰昇華大量吸熱，使周圍空氣中的水蒸氣凝結成小水滴形成白霧",
+            "(D) 乾冰昇華過程會放出大量熱量"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "乾冰",
+            "白色煙霧",
+            "正確"
+          ],
+          "explanation": "乾冰由固態直接變氣態為「昇華」（吸熱）；二氧化碳無色看不見，看到的白霧是空氣中水蒸氣遇冷凝結的小水滴。"
+        }
+      ],
+      "microWrite": {
+        "title": "考前必寫兩道算式（寫出第 5 題與第 6 題）",
+        "items": [
+          {
+            "label": "① 第 5 題同熱源比熱比算式：",
+            "answer": "100 × s甲 × 20 = 200 × s乙 × 10 ➔ s甲 : s乙 = 1 : 1"
+          },
+          {
+            "label": "② 第 6 題 20% 散失熱平衡算式：",
+            "answer": "200×(85−T)×0.8 = 200×(T−25) ➔ 1.8T = 93 ➔ T ≈ 51.7°C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1216-CHI",
+      "date": "2026-12-16",
+      "weekday": "三",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "classLabel": "國文主動回憶特訓",
+      "color": "#B8432E",
+      "unitCode": "L8〈鳥〉暖身＋跨課字形注釋",
+      "title": "L8〈鳥〉字音修辭暖身 ＋ 跨課易錯注釋無選項默寫特訓",
+      "quizTarget": "補救 12/14 國文週考失分點・超前推進 1/4(一) B3L1–L9 週考",
+      "targetWeaknessIds": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "重點轉型：選擇題很穩，真正的加分關鍵在「沒有選項時也能一字不差寫出原字注釋與正確字形」！本卷請務必填滿底部 4 題注釋並一起拍進畫面。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題無選項注釋默寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "L8〈鳥〉必考字音",
+          "stem": "梁實秋〈鳥〉一文中，下列「　」內的讀音何者「完全正確」？",
+          "options": [
+            "(A) 羽「翮」：ㄍㄜˊ ／ 鳥「喙」：ㄏㄨㄟˋ",
+            "(B) 羽「翮」：ㄏㄜˊ ／ 「穠」纖合度：ㄋㄨㄥˊ",
+            "(C) 鳥「喙」：ㄩㄢˊ ／ 窗「櫺」：ㄌㄧㄥˊ",
+            "(D) 「曳」著長尾：ㄓㄨㄞˋ ／ 「喙」：ㄏㄨㄟˋ"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "羽翮",
+            "鳥喙",
+            "完全正確"
+          ],
+          "explanation": "L8 高頻必考音：羽翮（ㄍㄜˊ，鳥羽的莖）、鳥喙（ㄏㄨㄟˋ，鳥嘴）、穠纖（ㄒㄧㄢ）合度、窗櫺（ㄌㄧㄥˊ）、曳（ㄧˋ）。"
+        },
+        {
+          "no": 2,
+          "tag": "L8〈鳥〉文意與修辭",
+          "stem": "關於梁實秋〈鳥〉的寫作特色，下列敘述何者「正確」？",
+          "options": [
+            "(A) 全文只描寫作者在四川養籠中鳥的快樂回憶",
+            "(B) 開頭以「我愛鳥」破題，結合聽覺與視覺摹寫呈現鳥的聲音與形體之美",
+            "(C) 「跳盪得那樣輕靈，腳上像是有彈簧」使用誇飾兼反諷修辭",
+            "(D) 作者最欣賞籠中鳥乖巧安靜、不飛走的姿態"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "梁實秋〈鳥〉",
+            "正確"
+          ],
+          "explanation": "〈鳥〉以「我愛鳥」開門見山，透過聽覺（清晨鳴叫）與視覺（形體線條）摹寫愛鳥之情，並對籠中鳥與失群孤鳥寄予同情。"
+        },
+        {
+          "no": 3,
+          "tag": "跨課高頻錯別字",
+          "stem": "下列各句的用字，何者「完全沒有錯別字」？",
+          "options": [
+            "(A) 面對難題時要冷靜思考，切忌焦燥不安",
+            "(B) 經過一番努力，他終於掌握解題的決竅",
+            "(C) 陶淵明安貧樂道，對師友的勉勵念茲在茲",
+            "(D) 雄鷹在山谷高空不斷盤漩，伺機俯衝"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "完全沒有錯別字"
+          ],
+          "explanation": "(A) 應為焦「躁」（足部）；(B) 應為「訣」竅（言部）；(D) 應為盤「旋」。"
+        },
+        {
+          "no": 4,
+          "tag": "L1–L7 易錯字音",
+          "stem": "下列各組「　」中的字音，何者前後「完全不同」？",
+          "options": [
+            "(A) 「鮮」少 ／ 寡廉「鮮」恥",
+            "(B) 「曲」線 ／ 是非「曲」直",
+            "(C) 奔「喪」 ／ 垂頭「喪」氣",
+            "(D) 「蕃」盛 ／ 草木「繁」茂"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "完全不同"
+          ],
+          "explanation": "(C) 奔喪（ㄙㄤ，一聲）vs 垂頭喪氣（ㄙㄤˋ，四聲）；(A) 皆 ㄒㄧㄢˇ；(B) 皆 ㄑㄩ；(D) 皆 ㄈㄢˊ。"
+        },
+        {
+          "no": 5,
+          "tag": "成語誤用辨析",
+          "stem": "下列各句「　」中的成語，何者使用「最恰當」？",
+          "options": [
+            "(A) 這位書法家運筆流暢，字體「入木三分」，展現深厚功力",
+            "(B) 演唱會現場座無虛席，氣氛「門可羅雀」，歌迷歡呼不斷",
+            "(C) 他對這件案子的細節「胸有成竹」，完全一問三不知",
+            "(D) 兩位選手實力懸殊，比賽過程「勢均力敵」，第一局就分出勝負"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "最恰當"
+          ],
+          "explanation": "入木三分原形容書法筆力遒勁，亦比喻見解深刻；(B) 門可羅雀指冷清；(C) 胸有成竹指很有把握；(D) 勢均力敵指實力相當。"
+        },
+        {
+          "no": 6,
+          "tag": "四大句型辨析",
+          "stem": "下列哪一個句子的句型與「蓮，花之君子者也」相同（皆為判斷句）？",
+          "options": [
+            "(A) 香遠益清，亭亭淨植",
+            "(B) 儉，美德也",
+            "(C) 環堵蕭然，不蔽風日",
+            "(D) 宅邊有五柳樹"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "判斷句"
+          ],
+          "explanation": "(B)「儉，美德也」解釋「是什麼」屬判斷句；(A)(C) 表態句；(D) 有無句。"
+        },
+        {
+          "no": 7,
+          "tag": "「之」字詞性",
+          "stem": "下列各句「之」字，何者當「動詞（往、到）」使用？",
+          "options": [
+            "(A) 水陸草木「之」花",
+            "(B) 予獨愛蓮「之」出淤泥而不染",
+            "(C) 送孟浩然「之」廣陵",
+            "(D) 學而時習「之」"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "動詞（往、到）"
+          ],
+          "explanation": "(C)「之廣陵」＝前往廣陵（動詞）；(A) 介詞「的」；(B) 無義助詞；(D) 代詞「它」。"
+        },
+        {
+          "no": 8,
+          "tag": "課文原字注釋",
+          "stem": "下列課文詞語解釋，何者「完全正確」？",
+          "options": [
+            "(A) 濯清漣而不「妖」：妖精、妖怪",
+            "(B) 「致」書於友：送達",
+            "(C) 「登時」醒悟：登山的時候",
+            "(D) 可愛者甚「蕃」：稀少"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "完全正確"
+          ],
+          "explanation": "(B) 致＝送達；(A) 妖＝妖媚／豔麗；(C) 登時＝立刻；(D) 蕃＝多。"
+        }
+      ],
+      "microWrite": {
+        "title": "無選項課文注釋手寫默寫（4 題，請照課本原字寫並入鏡！）",
+        "items": [
+          {
+            "label": "① 「登時」：",
+            "answer": "立刻"
+          },
+          {
+            "label": "② 「煞是」：",
+            "answer": "極、甚、非常"
+          },
+          {
+            "label": "③ 「遺」（贈與義）：",
+            "answer": "贈送"
+          },
+          {
+            "label": "④ 「植」（亭亭淨植）：",
+            "answer": "立"
+          }
+        ]
+      }
+    }
+  ]
+}
