@@ -3,9 +3,9 @@
     "studentName": "Jasmine",
     "termTitle": "八上第三次段考（期末考）",
     "examDate": "2027-01-18",
-    "lastUpdated": "2026-12-14",
-    "lastContactBookDate": "2026-12-14",
-    "lastPortalSyncDate": "2026-12-05",
+    "lastUpdated": "2026-12-15",
+    "lastContactBookDate": "2026-12-15",
+    "lastPortalSyncDate": "2026-12-15",
     "lastWebIntelSyncDate": "2026-12-05",
     "liveSyncSheetId": "1i98jJXUBXndUK_IrOFx0dDFhuCgrB-ztUy6XcuJLnhE",
     "masterAgentSchedule": "每日 17:20 ＆ 21:30 自動同步聯絡簿、批改考卷與更新弱點",
@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-14 22:24"
+    "updatedAt": "2026-12-15 18:20"
   },
   "weeklyQuizzes": [
     {
@@ -1034,7 +1034,8 @@
           "title": "大抓周學院：長文段落標籤法與古文主語轉折技巧",
           "url": "https://school.taiwanbar.cc/posts/cap-chinese-exam"
         }
-      ]
+      ],
+      "recentQuizScore": 77.5
     },
     {
       "id": "english",
