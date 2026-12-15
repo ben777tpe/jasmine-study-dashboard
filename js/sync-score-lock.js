@@ -2,9 +2,19 @@ const RAW_HISTORY_URL =
   'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main/data/score_history.json';
 const LOCAL_HISTORY_URL = './data/score_history.json';
 const LOCAL_UPLOADS_KEY = 'jasmine_local_uploads_v5';
-const TARGET_VERSION = 'v12.22';
+const TARGET_VERSION = 'v12.23';
 
 const EXTRA_CHANGELOG_ENTRIES = [
+  {
+    ver: 'v12.23',
+    date: '2026/12/15',
+    title: '全站總體檢：修復國文週考扣分被舊均分抵銷、補齊 12/15–12/21 課表、統一模組版本',
+    items: [
+      '<strong>修正週考扣分引擎漏洞</strong>：當該科有最新週考分數且低於二段時（如 12/14 國文 77.5 分），不再誤套舊二段週考均分加分，並於「七科水位」明確顯示紅字扣分原因。',
+      '<strong>補齊 12/15–12/21 每日進度課表</strong>：完整對齊 12/16 英語、12/17 數學、12/18 理化、12/22 歷史週考與聯絡簿，並全面更新各科最新進度摘要。',
+      '<strong>統一全站模組版本與消除重複按鈕</strong>：所有頁面統一為 <code>v12.23</code> 避免快取混載舊邏輯，並修正頂部「功課批改」按鈕非同步重複插入問題。'
+    ]
+  },
   {
     ver: 'v12.22',
     date: '2026/12/13',

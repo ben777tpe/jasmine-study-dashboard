@@ -10,7 +10,7 @@ import {
   taskEffectiveStatus,
   pocketEffectiveStatus,
   showToast
-} from '../utils.js?v=12.4';
+} from '../utils.js?v=12.23';
 
 const TYPE_LABELS = {
   homework: '課表講義／習作',

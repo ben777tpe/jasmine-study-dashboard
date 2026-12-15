@@ -477,6 +477,7 @@ async function enhanceHeaderSchoolButton() {
   if (!headerActions || headerActions.querySelector('#btnSchoolGradedArchive')) return;
 
   const gradedData = await loadGradedData();
+  if (!document.body.contains(headerActions) || headerActions.querySelector('#btnSchoolGradedArchive')) return;
   const count = (gradedData.schoolPapers || []).length;
 
   const btn = document.createElement('button');

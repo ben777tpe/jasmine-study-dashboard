@@ -8,7 +8,7 @@ import {
   hasErrorToFix,
   computeExamReadiness,
   getSubjectColor
-} from './utils.js?v=12.22';
+} from './utils.js?v=12.23';
 
 const DAY_THEMES = {
   '一': { name: '櫻霧珊瑚粉', main: '#C84B5A', soft: '#FFF6F7', tint: '#FDE3E7', border: '#EBB6BE' },

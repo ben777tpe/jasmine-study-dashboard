@@ -12,18 +12,18 @@ import {
   computeExamReadiness,
   daysBetween,
   showToast
-} from './utils.js?v=12.22';
-import { renderScheduleModule } from './modules/schedule.js?v=12.22';
-import { renderQuizPrepModule } from './modules/quiz-prep.js?v=12.3';
-import { renderWeaknessesModule } from './modules/weaknesses.js?v=12.3';
-import { renderSubjectsModule } from './modules/subjects.js?v=12.3';
+} from './utils.js?v=12.23';
+import { renderScheduleModule } from './modules/schedule.js?v=12.23';
+import { renderQuizPrepModule } from './modules/quiz-prep.js?v=12.23';
+import { renderWeaknessesModule } from './modules/weaknesses.js?v=12.23';
+import { renderSubjectsModule } from './modules/subjects.js?v=12.23';
 import {
   renderUploadModal,
   renderSettingsModal,
   buildUploadDropdownCatalog,
   submitUploadForm,
   testOrSaveSettings
-} from './modules/upload.js?v=12.4';
+} from './modules/upload.js?v=12.23';
 
 const VALID_MODULES = ['schedule', 'quiz', 'weaknesses', 'subjects'];
 const PUBLIC_REPO_API = 'https://api.github.com/repos/ben777tpe/jasmine-study-dashboard';

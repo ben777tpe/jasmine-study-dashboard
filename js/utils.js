@@ -760,8 +760,10 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
     const latestWeeklyAvg = typeof stratEntry?.weeklyAvg === 'number' ? stratEntry.weeklyAvg : s.weeklyAvg;
 
     let quizBonus = 0;
-    if (typeof s.recentQuizScore === 'number' && s.recentQuizScore > exam2) {
-      quizBonus = Math.min(8.0, Number(((s.recentQuizScore - exam2) * 0.45).toFixed(1)));
+    if (typeof s.recentQuizScore === 'number') {
+      if (s.recentQuizScore > exam2) {
+        quizBonus = Math.min(8.0, Number(((s.recentQuizScore - exam2) * 0.45).toFixed(1)));
+      }
     } else if (typeof latestWeeklyAvg === 'number' && latestWeeklyAvg > exam2 && totalVerifiedWork > 0) {
       quizBonus = Math.min(6.5, Number(((latestWeeklyAvg - exam2) * 0.4).toFixed(1)));
     }
@@ -799,10 +801,16 @@ export function computeExamReadiness(data, rollingTasks, localUploads) {
       const isHardPaper =
         typeof s.recentQuizClassAvg === 'number' && s.recentQuizScore >= s.recentQuizClassAvg + 5;
       if (!isHardPaper) {
-        const dropPts = Math.min(4.0, Number(((exam2 - s.recentQuizScore) * 0.35).toFixed(1)));
+        const belowClassAvg =
+          typeof s.recentQuizClassAvg === 'number' && s.recentQuizScore < s.recentQuizClassAvg;
+        const baseDrop = Number(((exam2 - s.recentQuizScore) * 0.5).toFixed(1));
+        const dropPts = Math.min(5.0, Number((baseDrop + (belowClassAvg ? 1.0 : 0)).toFixed(1)));
         if (dropPts > 0) {
           penalty += dropPts;
-          penaltyReasons.push(`近期週考 ${s.recentQuizScore} 分低於二段 (-${dropPts.toFixed(1)})`);
+          const label = belowClassAvg
+            ? `近期週考 ${s.recentQuizScore} 分低於二段與班均 ${s.recentQuizClassAvg} (-${dropPts.toFixed(1)})`
+            : `近期週考 ${s.recentQuizScore} 分低於二段 (-${dropPts.toFixed(1)})`;
+          penaltyReasons.push(label);
         }
       }
     }
