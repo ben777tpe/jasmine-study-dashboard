@@ -9,7 +9,7 @@
     "2026-12-14",
     "2026-12-15"
   ],
-  "latestDate": "2026-12-14",
+  "latestDate": "2026-12-15",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -395,7 +395,13 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週二・英語隨身單：B3U5 曼谷市集閱讀填空、四大花費動詞與未來式（8題＋拼字）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-15T18:39:00+08:00",
+      "submissionId": "SUB-20261215101653-5lq-english",
+      "scoreText": "8/8",
+      "feedback": "英語雙滿分太穩了！選擇題 8/8 全對，花費動詞（spent/cost/will take/pay for）、There will be、When 子句三單 comes 與曼谷市集片語全部一次對；底下 4 個拼字 paid、practice、secretary、souvenir 也全部 4/4 正確，明天 12/16(三) B3U5 週考信心拉滿！",
+      "conceptCorrection": "8/8＋拼字 4/4 雙滿分過關！明天週考記得再掃一眼 beginning 雙寫 nn 就完美。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1215-SCI",
@@ -405,7 +411,13 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週二・理化隨身單：5-3 三態變化、水異常膨脹、檢水變色與 5-2 複測（8題＋速寫）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-15T18:39:00+08:00",
+      "submissionId": "SUB-20261215102059-na6-science",
+      "scoreText": "8/8",
+      "feedback": "理化 8/8 一次滿分！5-3 熔化沸騰水平線、4°C 水異常膨脹、無水硫酸銅白➔藍／氯化亞鈷藍➔粉紅、白煙＝小水滴全部全對；更讚的是兩題 5-2 錯題複測——Q5 華氏溫差直接 ×5/9（0.12）與 Q6 冷卻曲線比熱（甲>乙>丙）也都一次秒殺！",
+      "conceptCorrection": "8/8 一次滿分過關！（下次拍照記得把最底部的 2 題口訣速寫也拍進畫面喔！）",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1215-MAT",
@@ -415,7 +427,13 @@
       "subjectId": "math",
       "subject": "數學",
       "title": "週二・數學隨身單：4-2 係數不為 1 配方、公式解雙項約分與判別式（8題＋列式）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-15T18:39:00+08:00",
+      "submissionId": "SUB-20261215102120-k5w-math",
+      "scoreText": "8/8",
+      "feedback": "數學 4-2 連續第二天 8/8 一次滿分！完全平方式 ±20、係數不為 1 先除 2 再配方、Q3（4±2√3）與 Q8（(-1±√13)/3）兩道公式解雙項約分，以及判別式重根與無解最小整數 k=3 全部一次全對，12/17(四) 週考底子超紮實！",
+      "conceptCorrection": "8/8 一次滿分過關！（下次記得連同底部 2 題算式格一起入鏡。）",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1215-HIS",
@@ -425,7 +443,16 @@
       "subjectId": "history",
       "subject": "歷史",
       "title": "週二・歷史隨身單：B3U5 晚清四戰條約、四次改革與長文史料（8題＋速寫）",
-      "status": "pending"
+      "status": "retry",
+      "gradedAt": "2026-12-15T18:39:00+08:00",
+      "submissionId": "SUB-20261215101610-bkz-history",
+      "scoreText": "選擇8/8·速寫0/2",
+      "feedback": "選擇題 8/8 全部一次答對很棒！但老師抓到一個超關鍵的盲點——看選項都會選，自己動筆寫名詞卻寫錯了：① 底部第 ① 格寫成「京都大學、戊戌變法」➔ 正解是「京師大學堂；庚子後新政」（京都大學在日本喔！1905 廢科舉是庚子後新政，不是戊戌變法）；② 底部第 ② 格寫成「八國聯軍」➔ 1911 年壓垮立憲派轉向革命的是「皇族內閣」（八國聯軍是 1900 年）。用紅筆訂正這兩格重拍就過關，順便把主動回憶的記憶補牢！",
+      "conceptCorrection": "底部兩格紅筆訂正：① 戊戌唯一留存＝「京師大學堂」、1905 廢科舉＝「庚子後新政」；② 1911 壓垮立憲派轉革命＝「皇族內閣」。",
+      "wrongQuestions": [
+        "速寫①",
+        "速寫②"
+      ]
     }
   ]
 }

@@ -1,6 +1,81 @@
 {
-  "updatedAt": "2026-12-14 22:24",
+  "updatedAt": "2026-12-15 18:39",
   "pocketPapers": {
+    "PK-1215-ENG": {
+      "id": "PK-1215-ENG",
+      "date": "2026-12-15",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "B3U5 曼谷市集閱讀填空、四大花費動詞與未來式隨身單",
+      "scoreText": "8/8・拼字 4/4（雙滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "雙滿分！",
+      "correctSummary": "選擇 8/8＋拼字 4/4（paid / practice / secretary / souvenir）全部一次全對！",
+      "teacherSummary": "英語雙滿分太穩了！選擇題 8/8 全對，花費動詞（spent/cost/will take/pay for）、There will be、When 子句三單 comes 與曼谷市集片語全部一次對；底下 4 個拼字 paid、practice、secretary、souvenir 也全部 4/4 正確，明天 12/16(三) B3U5 週考信心拉滿！",
+      "generalDirection": "8/8＋拼字 4/4 雙滿分過關！明天週考記得再掃一眼 beginning 雙寫 nn 就完美。",
+      "wrongItems": []
+    },
+    "PK-1215-SCI": {
+      "id": "PK-1215-SCI",
+      "date": "2026-12-15",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "5-3 三態變化、水異常膨脹、檢水變色與 5-2 複測隨身單",
+      "scoreText": "8/8（一次滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次滿分！",
+      "correctSummary": "5-3 全部一次全對，5-2 華氏溫差與冷卻曲線兩題複測也全數秒殺！",
+      "teacherSummary": "理化 8/8 一次滿分！5-3 熔化沸騰水平線、4°C 水異常膨脹、無水硫酸銅白➔藍／氯化亞鈷藍➔粉紅、白煙＝小水滴全部全對；更讚的是兩題 5-2 錯題複測——Q5 華氏溫差直接 ×5/9（0.12）與 Q6 冷卻曲線比熱（甲>乙>丙）也都一次秒殺！",
+      "generalDirection": "8/8 一次滿分過關！（下次拍照記得把最底部的 2 題口訣速寫也拍進畫面喔！）",
+      "wrongItems": []
+    },
+    "PK-1215-MAT": {
+      "id": "PK-1215-MAT",
+      "date": "2026-12-15",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "4-2 係數不為 1 配方、公式解雙項約分與判別式隨身單",
+      "scoreText": "8/8（連續 2 天滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "連 2 滿分！",
+      "correctSummary": "4-2 配方法、公式解雙項約分（Q3、Q8）與判別式全部一次全對！",
+      "teacherSummary": "數學 4-2 連續第二天 8/8 一次滿分！完全平方式 ±20、係數不為 1 先除 2 再配方、Q3（4±2√3）與 Q8（(-1±√13)/3）兩道公式解雙項約分，以及判別式重根與無解最小整數 k=3 全部一次全對，12/17(四) 週考底子超紮實！",
+      "generalDirection": "8/8 一次滿分過關！（下次記得連同底部 2 題算式格一起入鏡。）",
+      "wrongItems": []
+    },
+    "PK-1215-HIS": {
+      "id": "PK-1215-HIS",
+      "date": "2026-12-15",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "B3U5 晚清四戰條約、四次改革與長文史料隨身單",
+      "scoreText": "選擇 8/8・速寫 0/2（待紅筆訂正）",
+      "scoreNum": 80,
+      "allCorrect": false,
+      "stampText": "速寫待訂正",
+      "correctSummary": "選擇題 8/8 全對！但底部兩格主動回憶手寫名詞誤寫，需紅筆訂正。",
+      "teacherSummary": "選擇題 8/8 全部一次答對很棒！但老師抓到一個超關鍵的盲點——看選項都會選，自己動筆寫名詞卻寫錯了：① 底部第 ① 格寫成「京都大學、戊戌變法」➔ 正解是「京師大學堂；庚子後新政」（京都大學在日本喔！1905 廢科舉是庚子後新政，不是戊戌變法）；② 底部第 ② 格寫成「八國聯軍」➔ 1911 年壓垮立憲派轉向革命的是「皇族內閣」（八國聯軍是 1900 年）。用紅筆訂正這兩格重拍就過關，順便把主動回憶的記憶補牢！",
+      "generalDirection": "底部兩格紅筆訂正：① 戊戌唯一留存＝「京師大學堂」、1905 廢科舉＝「庚子後新政」；② 1911 壓垮立憲派轉革命＝「皇族內閣」。",
+      "wrongItems": [
+        {
+          "no": "速寫①",
+          "label": "戊戌唯一留存機構 ＆ 1905 廢科舉改革名稱",
+          "studentMistake": "誤寫「京都大學、戊戌變法」",
+          "correctAnswer": "京師大學堂；庚子後新政",
+          "direction": "京都大學在日本！戊戌變法唯一保留「京師大學堂」；1905 廢科舉是「庚子後新政」。"
+        },
+        {
+          "no": "速寫②",
+          "label": "1911 壓垮立憲派轉向革命的關鍵事件",
+          "studentMistake": "誤寫「八國聯軍」",
+          "correctAnswer": "皇族內閣",
+          "direction": "八國聯軍是 1900 年；1911 年滿人佔多數的「皇族內閣」才讓立憲派徹底失望轉向革命。"
+        }
+      ]
+    },
     "PK-1214-SCI": {
       "id": "PK-1214-SCI",
       "date": "2026-12-14",
