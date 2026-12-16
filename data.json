@@ -4,8 +4,8 @@
     "termTitle": "八上第三次段考（期末考）",
     "examDate": "2027-01-18",
     "lastUpdated": "2026-12-16",
-    "lastContactBookDate": "2026-12-15",
-    "lastPortalSyncDate": "2026-12-15",
+    "lastContactBookDate": "2026-12-16",
+    "lastPortalSyncDate": "2026-12-16",
     "lastWebIntelSyncDate": "2026-12-05",
     "liveSyncSheetId": "1i98jJXUBXndUK_IrOFx0dDFhuCgrB-ztUy6XcuJLnhE",
     "masterAgentSchedule": "每日 17:20 ＆ 21:30 自動同步聯絡簿、批改考卷與更新弱點",
@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-16 20:22"
+    "updatedAt": "2026-12-16 20:33"
   },
   "weeklyQuizzes": [
     {
@@ -1232,7 +1232,7 @@
       "accent": "#1D634C",
       "accentTint": "#EAF4F0",
       "textbook": "期末考 5-2～Ch6（5-1 二段已考過）｜週考：12/11(5-2)、12/18(5-2~5-3)、1/8(5-4~6-3)",
-      "oneLineFocus": "12/14–12/16 理化隨身單連續 3 天 8/8 滿分（含 20% 熱散失算式）！後天 12/18(五) 5-2~5-3 週考穩中衝 95+",
+      "oneLineFocus": "12/11 理化 5-2 週考實考 92 分（高出班均 13.8 分・達前標！）且近 3 天隨身單全滿分，12/18 5-2~5-3 週考信心拉滿",
       "weight": 4,
       "weeklyAvg": 90.0,
       "prevScore": 77,
@@ -1250,7 +1250,8 @@
           "url": "https://www.youtube.com/watch?v=IWkGCNJApts"
         }
       ],
-      "recentQuizScore": 92
+      "recentQuizScore": 92,
+      "recentQuizClassAvg": 78.18
     },
     {
       "id": "chinese",
@@ -1310,7 +1311,7 @@
       "accent": "#2C4C9E",
       "accentTint": "#EEF2FB",
       "textbook": "期末考 Ch4～5-1｜週考：12/10(4-1)、12/17(4-2)、1/7(4-3~5-1)",
-      "oneLineFocus": "12/14–12/16 數學 4-2 連續 3 天 8/8 滿分！明日 12/17(四) 4-2 週考注意「有實數解寫 ≥ 0」與雙項約分即可",
+      "oneLineFocus": "12/10 數學 4-1 週考實考 95 分（全班最高・頂標！）且 4-2 隨身單連 3 天 8/8 滿分，明日 12/17 4-2 週考穩中衝 95+",
       "weight": 6,
       "weeklyAvg": 81.7,
       "prevScore": 84,
@@ -1327,7 +1328,9 @@
           "title": "御藍教育：國二第三次段考數學考古題與詳解",
           "url": "https://www.royalblue-education.com/school-exams/sjjh-114a-g8-3"
         }
-      ]
+      ],
+      "recentQuizScore": 95,
+      "recentQuizClassAvg": 87.44
     },
     {
       "id": "history",
