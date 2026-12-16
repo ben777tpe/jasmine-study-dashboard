@@ -10,7 +10,7 @@
     "2026-12-15",
     "2026-12-16"
   ],
-  "latestDate": "2026-12-15",
+  "latestDate": "2026-12-16",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -463,7 +463,13 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週三・英語隨身單：12/18 課外字彙搶先測（Frozen 2、家電、會話與福爾摩斯）（8題＋拼字）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-16T20:22:00+08:00",
+      "submissionId": "SUB-20261216113548-4qc-english",
+      "scoreText": "8/8",
+      "feedback": "太厲害了！才剛拿到 12/18 課外 30 字彙，8 題選擇題（Frozen 2、家電雜誌、會話片語、inferior to 與福爾摩斯）全部一次全對！語境抓得超準。下次拍照記得把最下面 4 題拼字也一起拍進畫面喔！",
+      "conceptCorrection": "8/8 一次滿分過關！週五 12/18 考前再快速默寫 sequel / enchanted / warranty / speckled 拼字就穩拿高分。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1216-MAT",
@@ -473,7 +479,13 @@
       "subjectId": "math",
       "subject": "數學",
       "title": "週三・數學隨身單：明日 12/17 4-2 週考考前衝刺（配方、雙項約分與判別式）（8題＋列式）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-16T20:22:00+08:00",
+      "submissionId": "SUB-20261216114524-bk1-math",
+      "scoreText": "8/8",
+      "feedback": "數學 4-2 連續第三天 8/8 一次滿分！配方法係數化為 1、完全平方式 ±24、Q3 與 Q7 公式解雙項約分、大數借根配方 4052 全部穩如泰山，底部第 ② 題 (3±√7)/2 算式也寫得很乾淨！唯一小提醒：底部第 ① 題「有實數解」包含重根，判別式要寫 ≥ 0（寫成 > 0 會漏掉等號，且常數項是 k-2），明天 12/17(四) 週考注意這個細節就能衝 95+！",
+      "conceptCorrection": "8/8 滿分過關！考前小叮嚀：「有實數解」判別式必寫 ≥ 0（包含重根）。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1216-SCI",
@@ -483,7 +495,13 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週三・理化隨身單：5-2~5-3 週考前綜合特訓（三態曲線、4°C 密度與熱平衡）（8題＋列式）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-16T20:22:00+08:00",
+      "submissionId": "SUB-20261216115946-u6t-science",
+      "scoreText": "8/8",
+      "feedback": "理化連續第三天 8/8 滿分，連底部兩道算式（2s:2s=1:1 與 200×1×(85-T)×0.8=200×1×(T-25)）也寫得清清楚楚！5-3 熔化水平線、0–4°C 體積先小後大、氯化亞鈷藍➔粉紅、乾冰昇華白霧與 5-2 散失計算全部到位，12/18(五) 理化週考穩了！",
+      "conceptCorrection": "8/8＋算式 2/2 雙滿分過關！繼續保持細心計算手感迎接 12/18(五) 週考。",
+      "wrongQuestions": []
     },
     {
       "id": "PK-1216-CHI",
@@ -493,7 +511,13 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週三・國文隨身單：L8〈鳥〉暖身＋跨課易錯注釋無選項默寫特訓（8題＋默寫）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-16T20:22:00+08:00",
+      "submissionId": "SUB-20261216115256-syb-chinese",
+      "scoreText": "8/8",
+      "feedback": "超級讚！！選擇題 8/8 連續第 6 次滿分，而且最關鍵的底部 4 題「無選項手寫注釋」——登時（立刻）、煞是（極、甚、非常）、遺（贈送）、植（立）全部照課本原字一字不差寫對！L8〈鳥〉羽翮ㄍㄜˊ／鳥喙ㄏㄨㄟˋ也一次掌握，完美回應主動回憶特訓！",
+      "conceptCorrection": "8/8＋注釋默寫 4/4 雙滿分過關！維持「無選項手寫原字」手感，下次 1/4 國文週考一定大幅反彈！",
+      "wrongQuestions": []
     }
   ]
 }
