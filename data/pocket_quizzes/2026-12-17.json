@@ -1,0 +1,711 @@
+{
+  "date": "2026-12-17",
+  "weekday": "四",
+  "theme": {
+    "name": "暖陽琥珀橘",
+    "main": "#B86B14",
+    "soft": "#FFF9F0",
+    "tint": "#FDEBD0",
+    "border": "#EBC896"
+  },
+  "note": "對齊週四課表與聯絡簿：直擊今日 12/17 數學 4-2 週考、明日 12/18 理化 5-2~5-3 週考與課外英語 30 字彙測驗，並銜接英講 B3U6（p.192–195）與國文 L8〈鳥〉＋文言文實戰。",
+  "sheets": [
+    {
+      "id": "PK-1217-SCI",
+      "date": "2026-12-17",
+      "weekday": "四",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "science",
+      "subject": "理化",
+      "classLabel": "理化考前衝刺",
+      "color": "#1D634C",
+      "unitCode": "5-2~5-3 週考總衝刺",
+      "title": "明日 12/18 理化 5-2~5-3 週考最後衝刺（熱平衡、三態曲線與密度陷阱）",
+      "quizTarget": "直擊明日 12/18(五) 理化 5-2~5-3 熱量比熱與物質三態變化週考",
+      "targetWeaknessIds": [
+        "W02"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "考前四必檢：① kg 必換 g；② 散失 25% ➔ 乘 0.75；③ 熔化與沸騰吸熱溫度不變；④ 4°C 水密度最大體積最小。",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題考前必寫算式後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "5-2 異物質熱平衡",
+          "stem": "將質量 200 g、溫度 90°C 的某金屬塊（比熱 0.2 cal/g·°C）投入 200 g、30°C 的純水中（無熱散失），達成熱平衡時的末溫 T 為多少°C？",
+          "options": [
+            "(A) 40°C",
+            "(B) 45°C",
+            "(C) 50°C",
+            "(D) 60°C"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "比熱 0.2",
+            "無熱散失"
+          ],
+          "explanation": "200×0.2×(90−T) = 200×1.0×(T−30) ➔ 0.2(90−T) = T−30 ➔ 18−0.2T = T−30 ➔ 1.2T = 48 ➔ T = 40°C。"
+        },
+        {
+          "no": 2,
+          "tag": "5-2 散失百分比",
+          "stem": "將 300 g、70°C 的熱水與 150 g、20°C 的冷水混合，若混合過程中散失了 25% 的熱量，請問平衡末溫 T 約為多少°C？",
+          "options": [
+            "(A) 45°C",
+            "(B) 50°C",
+            "(C) 55°C",
+            "(D) 60°C"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "散失 25%",
+            "乘 0.75"
+          ],
+          "explanation": "300×1×(70−T)×0.75 = 150×1×(T−20) ➔ 225(70−T) = 150(T−20) ➔ 3(70−T) = 2(T−20) ➔ 210−3T = 2T−40 ➔ 5T = 250 ➔ T = 50°C。"
+        },
+        {
+          "no": 3,
+          "tag": "5-2 熱容量 m×s 比較",
+          "stem": "以同一穩定熱源分別加熱 150 g 的水（比熱 1.0）與 300 g 的某液體（比熱 0.5），兩者初溫相同且皆未沸騰，則加熱相同時間後兩者的溫升比 ΔT水 : ΔT液 為何？",
+          "options": [
+            "(A) 1 : 2",
+            "(B) 2 : 1",
+            "(C) 1 : 1",
+            "(D) 1 : 4"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "150 × 1.0",
+            "300 × 0.5",
+            "同一穩定熱源"
+          ],
+          "explanation": "水之 m×s = 150×1.0 = 150；某液體 m×s = 300×0.5 = 150。吸熱相同且 m×s 相等，故溫升比為 1 : 1。"
+        },
+        {
+          "no": 4,
+          "tag": "5-3 冰加熱曲線",
+          "stem": "對一塊 0°C 的冰持續以穩定熱源加熱，2 分鐘後冰全部熔化成 0°C 的水，再加熱 5 分鐘後水溫升至 50°C。關於此過程敘述何者「正確」？",
+          "options": [
+            "(A) 前 2 分鐘冰塊沒有吸收熱量，所以溫度停在 0°C",
+            "(B) 第 1 分鐘時，燒杯內是冰與水共存的狀態",
+            "(C) 第 2 分鐘到第 7 分鐘期間，水正在進行沸騰",
+            "(D) 水的比熱隨溫度升高而變大"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "前 2 分鐘熔化",
+            "第 1 分鐘"
+          ],
+          "explanation": "0–2 分鐘為熔化過程，冰水共存且持續吸熱；2–7 分鐘為液態水升溫（未達 100°C 沸點）。"
+        },
+        {
+          "no": 5,
+          "tag": "5-3 水異常膨脹體積",
+          "stem": "將裝滿 4°C 純水的錐形瓶（瓶口插細玻璃管）分別放入 0°C 冰水與 20°C 溫水中，觀察細管內液面高度變化，下列何者「正確」？",
+          "options": [
+            "(A) 放入 0°C 冰水液面下降；放入 20°C 溫水液面上升",
+            "(B) 放入 0°C 冰水與 20°C 溫水，細管內液面「皆上升」",
+            "(C) 放入 0°C 冰水液面上升；放入 20°C 溫水液面下降",
+            "(D) 兩者液面皆維持不變"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "4°C 純水體積最小",
+            "0°C 與 20°C"
+          ],
+          "explanation": "水在 4°C 時體積最小！無論降溫到 0°C（熱縮冷脹）或升溫到 20°C（熱脹冷縮），體積都會變大，故細管液面皆上升。"
+        },
+        {
+          "no": 6,
+          "tag": "5-3 檢水試劑綜合",
+          "stem": "小華將「白色無水硫酸銅粉末」與「藍色乾燥氯化亞鈷試紙」分別滴上數滴透明液體 X，結果粉末變藍色、試紙變粉紅色。這證明液體 X 一定含有什麼成分？",
+          "options": [
+            "(A) 二氧化碳",
+            "(B) 酒精",
+            "(C) 水",
+            "(D) 食鹽"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "白➔藍",
+            "藍➔粉紅"
+          ],
+          "explanation": "無水硫酸銅（白➔藍）與乾燥氯化亞鈷試紙（藍➔粉紅）皆為檢驗「水」存在的標準試劑。"
+        },
+        {
+          "no": 7,
+          "tag": "5-3 沸點與氣壓／純物質",
+          "stem": "下列關於物質三態變化與生活現象的敘述，何者「錯誤」？",
+          "options": [
+            "(A) 衣櫃裡的樟腦丸久放變小，屬於固態直接變氣態的昇華",
+            "(B) 高山上氣壓較低，水的沸點會低於 100°C",
+            "(C) 燒開水時壺嘴冒出的白煙是高溫水蒸氣",
+            "(D) 剛洗完澡走出浴室覺得冷，是因為身上水分蒸發吸熱"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "錯誤",
+            "白煙"
+          ],
+          "explanation": "水蒸氣無色透明看不見；壺嘴冒出的白煙是水蒸氣遇到較冷空氣凝結而成的「小水滴」。"
+        },
+        {
+          "no": 8,
+          "tag": "5-2 單位換算與熱源",
+          "stem": "穩定熱源加熱 2 kg 的純水，經過 8 分鐘後水溫由 25°C 上升至 45°C（無熱散失）。請問此熱源「每分鐘」供給多少卡（cal）熱量？",
+          "options": [
+            "(A) 5 cal/分",
+            "(B) 4,000 cal/分",
+            "(C) 5,000 cal/分",
+            "(D) 40,000 cal/分"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "2 kg = 2,000 g",
+            "每分鐘（÷ 8）"
+          ],
+          "explanation": "總熱量 H = 2,000 × 1 × (45 − 25) = 40,000 cal；每分鐘供熱 = 40,000 ÷ 8 = 5,000 cal/分。"
+        }
+      ],
+      "microWrite": {
+        "title": "考前必寫兩道計算式（寫出第 1 題與第 2 題）",
+        "items": [
+          {
+            "label": "① 第 1 題異物質熱平衡算式：",
+            "answer": "200×0.2×(90−T) = 200×1×(T−30) ➔ 1.2T = 48 ➔ T = 40°C"
+          },
+          {
+            "label": "② 第 2 題 25% 散失熱平衡算式：",
+            "answer": "300×(70−T)×0.75 = 150×(T−20) ➔ 3(70−T)=2(T−20) ➔ T = 50°C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1217-ENG",
+      "date": "2026-12-17",
+      "weekday": "四",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "english",
+      "subject": "英語",
+      "classLabel": "英語課專用",
+      "color": "#1E5B88",
+      "unitCode": "12/18 課外字彙＋B3U6 暖身",
+      "title": "明日 12/18 課外字彙最終複測 ＋ B3U6 問路介系詞暖身（英講 p.192–195）",
+      "quizTarget": "直擊明日 12/18 課外 30 字彙測驗・銜接 B3U6 問路指路新課",
+      "targetWeaknessIds": [
+        "W06",
+        "W06C"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "複習重點：① get to 遇 here / there / home 絕不加 to；② in the north（內部）vs to the north（外部）；③ 課外片語 whatever floats your boat / piss sb off / spring-sprang。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題拼字（請連同底部一起入鏡！）後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "課外會話片語",
+          "stem": "A: Do you mind if I add pineapple to the pizza?  B: ______. Just don't talk loudly during the movie—that really ______ me ______.",
+          "options": [
+            "(A) Whatever floats your boat; pisses; off",
+            "(B) It's your call; pans; out",
+            "(C) Toss and turn; reunites; with",
+            "(D) Tend to; tackles; off"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "Do you mind",
+            "talk loudly during the movie"
+          ],
+          "explanation": "Whatever floats your boat＝隨你高興／你喜歡就好；piss sb off＝把某人惹毛。"
+        },
+        {
+          "no": 2,
+          "tag": "課外：Frozen 2 ＆ 家電",
+          "stem": "While listening to Elsa's soaring power ______, my mom turned on our new ______ air conditioner to save electricity.",
+          "options": [
+            "(A) sequel; suction",
+            "(B) ballad; inverter",
+            "(C) warranty; metal",
+            "(D) band; cheetah"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "soaring power",
+            "save electricity"
+          ],
+          "explanation": "ballad＝抒情慢歌（power ballad）；inverter＝變頻的（inverter air conditioner 變頻冷氣）。"
+        },
+        {
+          "no": 3,
+          "tag": "課外：福爾摩斯動詞變化",
+          "stem": "The venomous ______ snake suddenly ______ out from the air vent, and ______ Sherlock Holmes struck it back with his cane.",
+          "options": [
+            "(A) enchanted; clanged; verbally",
+            "(B) speckled; sprang; eventually",
+            "(C) surly; opposed; definitely",
+            "(D) bossy; tackled; eventually"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "snake",
+            "struck（過去式）"
+          ],
+          "explanation": "speckled＝有斑點的；spring 的過去式是 sprang（突然跳出）；eventually＝最終。"
+        },
+        {
+          "no": 4,
+          "tag": "課外：同義字與反對",
+          "stem": "Many customers strongly ______ the price increase because the new service is clearly ______ what we had last year.",
+          "options": [
+            "(A) opposed; inferior to",
+            "(B) tackled; inferior than",
+            "(C) reunited; definite to",
+            "(D) tended; opposed to"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "price increase",
+            "clearly"
+          ],
+          "explanation": "oppose＝反對；inferior 固定搭配介系詞 to（be inferior to）。"
+        },
+        {
+          "no": 5,
+          "tag": "B3U6 問路：get to 陷阱",
+          "stem": "Excuse me, how can I ______ the museum? And what time will you ______ home tonight?",
+          "options": [
+            "(A) get to; get to",
+            "(B) get; get to",
+            "(C) get to; get",
+            "(D) arrive; get"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "the museum",
+            "home（不加 to）"
+          ],
+          "explanation": "get to + 一般地點（get to the museum）；遇地方副詞 home / here / there 絕不加 to（get home）。"
+        },
+        {
+          "no": 6,
+          "tag": "B3U6 方位：in vs to",
+          "stem": "Taipei is ______ the north of Taiwan, and Japan is ______ the northeast of Taiwan.",
+          "options": [
+            "(A) in; to",
+            "(B) to; in",
+            "(C) on; in",
+            "(D) in; in"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "Taipei（臺灣內部）",
+            "Japan（臺灣外部）"
+          ],
+          "explanation": "在範圍內部用 in（in the north of Taiwan）；在範圍外部不接壤用 to（to the northeast of Taiwan）。"
+        },
+        {
+          "no": 7,
+          "tag": "B3U6 問路祈使句",
+          "stem": "Just ______ straight for two blocks, ______ the street, and you will see the bakery on your right.",
+          "options": [
+            "(A) go; go cross",
+            "(B) go; cross",
+            "(C) going; across",
+            "(D) walk; across"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "祈使句原形",
+            "cross 是動詞"
+          ],
+          "explanation": "問路祈使句用原形動詞；cross 本身就是動詞「穿越」，不可寫成 go cross（要嘛 cross，要嘛 go across）。"
+        },
+        {
+          "no": 8,
+          "tag": "B3U6 交通方式",
+          "stem": "My brother usually goes to school ______ MRT, but yesterday he went there ______ my dad's car.",
+          "options": [
+            "(A) by the; by",
+            "(B) by; in",
+            "(C) on; on",
+            "(D) take; in"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "MRT（無冠詞）",
+            "my dad's car（有所有格）"
+          ],
+          "explanation": "by + 交通工具不可加冠詞／所有格（by MRT）；若汽車前有 my dad's，須用介系詞 in（in my dad's car）。"
+        }
+      ],
+      "microWrite": {
+        "title": "12/18 課外字彙拼寫衝刺（4 題，請務必入鏡！）",
+        "items": [
+          {
+            "label": "① 家用電器（ap-pli-___）：",
+            "answer": "appliance"
+          },
+          {
+            "label": "② 較差的（in-fe-___）：",
+            "answer": "inferior"
+          },
+          {
+            "label": "③ 口頭上地（ver-bal-___）：",
+            "answer": "verbally"
+          },
+          {
+            "label": "④ 最終、終於（e-ven-tu-___）：",
+            "answer": "eventually"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1217-CHI",
+      "date": "2026-12-17",
+      "weekday": "四",
+      "period": "第二節（08:55–09:40）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "classLabel": "國文課專用",
+      "color": "#B8432E",
+      "unitCode": "L8〈鳥〉＋文言文破解＋語文常識",
+      "title": "L8〈鳥〉精讀、文言文古今異義解碼 ＋ 12/14 週考語文常識複測",
+      "quizTarget": "補救 12/14 語文常識盲點・實戰演練文言文破解手冊",
+      "targetWeaknessIds": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "複測 12/14 國文週考失分點：① 動筆必圈「不宜／錯誤」；② 敘事句不一定有賓語；③ 程度副詞修飾形容詞；④ 古今異義（去／走／恨／鮮／湯）絕不用現代意思硬猜！",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題無選項默寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "12/14 錯題複測：敘事句",
+          "stem": "關於「四大句型」的語法定義，下列敘述何者「錯誤」？",
+          "options": [
+            "(A) 敘事句的「述語」後面一定要接「賓語」，句子才算完整",
+            "(B) 判斷句用來解釋主語的含義，中間常有「是、為、乃」等繫詞",
+            "(C) 表態句用來描寫主語的性質或狀態，沒有動詞述語",
+            "(D) 有無句用來表示事物的存在或擁有，述語固定為「有、無」"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "錯誤",
+            "不一定接賓語"
+          ],
+          "explanation": "12/14 Q13 複測！敘事句述語後「不一定」要有賓語（例如「花開了」「鳥飛走了」都無賓語）。"
+        },
+        {
+          "no": 2,
+          "tag": "12/14 錯題複測：程度副詞",
+          "stem": "下列各句「　」中的字，何者屬於修飾形容詞的「程度副詞」？",
+          "options": [
+            "(A) 吃苦「耐」勞",
+            "(B) 窗外天已「大」亮",
+            "(C) 狐假虎「威」",
+            "(D) 「食」言而肥"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "程度副詞",
+            "修飾形容詞"
+          ],
+          "explanation": "12/14 Q28 複測！「大」修飾形容詞「亮」（表示非常亮），為程度副詞；耐／食為動詞、威為名詞。"
+        },
+        {
+          "no": 3,
+          "tag": "12/14 錯題複測：形近字音",
+          "stem": "下列各組「　」中的讀音，何者前後「完全相同」？",
+          "options": [
+            "(A) 「滲」透 ／ 「摻」雜",
+            "(B) 「潦」草 ／ 「遼」闊",
+            "(C) 「參」加 ／ 「慘」劇",
+            "(D) 鳥「喙」 ／ 邊「緣」"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "完全相同"
+          ],
+          "explanation": "12/14 Q32 複測！(B) 潦／遼皆讀 ㄌㄧㄠˊ；(A) 滲 ㄕㄣˋ vs 摻 ㄔㄢ；(C) 參 ㄘㄢ vs 慘 ㄘㄢˇ；(D) 喙 ㄏㄨㄟˋ vs 緣 ㄩㄢˊ。"
+        },
+        {
+          "no": 4,
+          "tag": "12/14 錯題複測：審題「不宜」",
+          "stem": "「對於這位多年來□□□□的慣犯，檢察官建請法院從重量刑。」上句空格「不宜」填入哪一個成語？",
+          "options": [
+            "(A) 惡性難改",
+            "(B) 執迷不悟",
+            "(C) 痛改前非",
+            "(D) 怙惡不悛"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "不宜"
+          ],
+          "explanation": "12/14 Q7 複測！題目問「不宜」填入，痛改前非是改過向善的正面成語，與從重量刑語境相反。"
+        },
+        {
+          "no": 5,
+          "tag": "文言文：古今異義",
+          "stem": "運用《文言文破解手冊》黑名單判斷，下列「　」中字詞的古文解釋，何者「錯誤」？",
+          "options": [
+            "(A) 「去」國懷鄉：離開",
+            "(B) 「走」馬看花：騎馬奔跑",
+            "(C) 赴「湯」蹈火：熱水",
+            "(D) 天下有一人知己，可以不「恨」：仇恨"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "錯誤",
+            "古今異義"
+          ],
+          "explanation": "古文中的「恨」多作「遺憾」解（可以不恨＝就沒有遺憾了），不是現代的仇恨！"
+        },
+        {
+          "no": 6,
+          "tag": "文言文：代詞與轉折",
+          "stem": "閱讀短古文：「人皆愛牡丹之富貴，獨余愛蓮之高潔；然群生之荷抗風更勝單株，故余作此文。」句中「余、然、故」的意思依序為何？",
+          "options": [
+            "(A) 我；但是；所以",
+            "(B) 你；竟然；原來",
+            "(C) 他；而且；因此",
+            "(D) 我；於是；但是"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "余",
+            "然",
+            "故"
+          ],
+          "explanation": "萬用解碼表核心：余＝我、然＝但是（轉折詞）、故＝所以（結論詞）。"
+        },
+        {
+          "no": 7,
+          "tag": "L8〈鳥〉字形與詞義",
+          "stem": "關於梁實秋〈鳥〉一文中的詞語與修辭，下列何者「正確」？",
+          "options": [
+            "(A) 「穠纖合度」形容鳥的體態肥瘦適中、恰到好處",
+            "(B) 「搏扶搖而直上」用來描寫籠中鳥安逸滿足的模樣",
+            "(C) 「鳥喙」是指鳥的尾巴羽毛",
+            "(D) 「羽翮」的「翮」讀音同「合」（ㄏㄜˊ）"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "穠纖合度",
+            "正確"
+          ],
+          "explanation": "(A) 正確；(B) 描寫大鵬鳥高飛壯闊；(C) 鳥喙＝鳥嘴；(D) 翮讀 ㄍㄜˊ。"
+        },
+        {
+          "no": 8,
+          "tag": "12/14 錯題複測：相似詞",
+          "stem": "下列各組詞語，何者屬於「相似詞」而非反義詞？",
+          "options": [
+            "(A) 知人善任 ／ 任人唯親",
+            "(B) 近在咫尺 ／ 一箭之遙",
+            "(C) 門可羅雀 ／ 車水馬龍",
+            "(D) 雪中送炭 ／ 落井下石"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "相似詞"
+          ],
+          "explanation": "12/14 Q6 複測！(B) 皆形容距離很近；(A)(C)(D) 皆為反義詞。"
+        }
+      ],
+      "microWrite": {
+        "title": "無選項古今異義與 L8 字音默寫（4 題）",
+        "items": [
+          {
+            "label": "① 古文「去」（去國懷鄉）：",
+            "answer": "離開"
+          },
+          {
+            "label": "② 古文「恨」（可以不恨）：",
+            "answer": "遺憾"
+          },
+          {
+            "label": "③ L8 羽「翮」注音：",
+            "answer": "ㄍㄜˊ"
+          },
+          {
+            "label": "④ L8 鳥「喙」注音：",
+            "answer": "ㄏㄨㄟˋ"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1217-MAT",
+      "date": "2026-12-17",
+      "weekday": "四",
+      "period": "第六節（14:25–15:10）",
+      "subjectId": "math",
+      "subject": "數學",
+      "classLabel": "數學課專用",
+      "color": "#2C4C9E",
+      "unitCode": "4-2 陷阱總檢＋4-3 暖身",
+      "title": "4-2 考前高頻陷阱總檢（≥ 0 與係數 ≠ 0）＋ 4-3 應用問題暖身",
+      "quizTarget": "鞏固今日 12/17 數學 4-2 週考・銜接 4-3 一元二次應用問題",
+      "targetWeaknessIds": [
+        "W07",
+        "W07B"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "今日重點：①「有實數解」包含重根 ➔ 判別式必寫 ≥ 0；② 4-3 應用題算出兩根後，務必代回題意剔除負數或不合理解！",
+      "deductionRule": "完成本卷 8 題選擇與下方兩題計算過程後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "4-2 陷阱複測：≥ 0",
+          "stem": "若一元二次方程式 x² − 6x + (k − 1) = 0「有實數解」，則常數 k 的最大整數值為何？",
+          "options": [
+            "(A) 9",
+            "(B) 10",
+            "(C) 11",
+            "(D) 12"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "有實數解（D ≥ 0）",
+            "最大整數"
+          ],
+          "explanation": "D = (−6)² − 4(1)(k−1) ≥ 0 ➔ 36 − 4k + 4 ≥ 0 ➔ 40 ≥ 4k ➔ k ≤ 10，最大整數 k = 10。"
+        },
+        {
+          "no": 2,
+          "tag": "4-2 二次項係數 ≠ 0",
+          "stem": "若一元二次方程式 (m − 2)x² + 4x + 2 = 0 有「兩個相等實數根（重根）」，則 m 的值為何？",
+          "options": [
+            "(A) 2",
+            "(B) 3",
+            "(C) 4",
+            "(D) 6"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "一元二次方程式（m ≠ 2）",
+            "重根"
+          ],
+          "explanation": "D = 16 − 4(m−2)(2) = 0 ➔ 16 = 8(m−2) ➔ m−2 = 2 ➔ m = 4（滿足 m ≠ 2）。"
+        },
+        {
+          "no": 3,
+          "tag": "4-2 公式解雙項約分",
+          "stem": "解一元二次方程式 2x² + 8x + 3 = 0，下列何者為其解？",
+          "options": [
+            "(A) (−4 ± √10) / 2",
+            "(B) (−8 ± √10) / 2",
+            "(C) (−4 ± 2√10) / 2",
+            "(D) (4 ± √10) / 2"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "前後兩項同除以 2"
+          ],
+          "explanation": "x = (−8 ± √(64−24))/4 = (−8 ± √40)/4 = (−8 ± 2√10)/4 = (−4 ± √10)/2。"
+        },
+        {
+          "no": 4,
+          "tag": "4-3 連續整數應用",
+          "stem": "有兩個連續正偶數的乘積為 168，請問這兩個正偶數的和為多少？",
+          "options": [
+            "(A) 24",
+            "(B) 26",
+            "(C) 28",
+            "(D) 30"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "連續正偶數",
+            "兩個數的和"
+          ],
+          "explanation": "設兩數為 x 與 x+2，x(x+2) = 168 ➔ x² + 2x − 168 = 0 ➔ (x+14)(x−12) = 0，取正得 12 與 14，和為 26。"
+        },
+        {
+          "no": 5,
+          "tag": "4-3 道路平移面積",
+          "stem": "一塊長 20 公尺、寬 15 公尺的長方形草地，內部開闢兩條寬皆為 x 公尺、互相垂直的十字形道路，剩餘草地面積為 234 平方公尺，則道路寬 x 為多少公尺？",
+          "options": [
+            "(A) 1",
+            "(B) 2",
+            "(C) 3",
+            "(D) 4"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "道路平移到邊緣",
+            "(20−x)(15−x) = 234"
+          ],
+          "explanation": "平移道路列 (20−x)(15−x) = 234 ➔ x² − 35x + 66 = 0 ➔ (x−2)(x−33) = 0；x=33 超過寬度不合，故 x = 2。"
+        },
+        {
+          "no": 6,
+          "tag": "4-3 單循環賽公式",
+          "stem": "校內籃球班際賽採「單循環賽制」（每兩班恰好比賽一場），總共進行了 45 場比賽，請問共有幾個班級參賽？",
+          "options": [
+            "(A) 9",
+            "(B) 10",
+            "(C) 11",
+            "(D) 12"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "單循環賽 n(n−1)/2 = 45"
+          ],
+          "explanation": "n(n−1)/2 = 45 ➔ n(n−1) = 90 ➔ 10 × 9 = 90，故共有 10 個班級。"
+        },
+        {
+          "no": 7,
+          "tag": "4-3 畢氏定理應用",
+          "stem": "一直角三角形的兩股長相差 2 公分，斜邊長為 10 公分，請問此直角三角形的「面積」為多少平方公分？",
+          "options": [
+            "(A) 20",
+            "(B) 24",
+            "(C) 30",
+            "(D) 48"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "兩股差 2",
+            "最後問面積"
+          ],
+          "explanation": "設兩股 x 與 x+2，x² + (x+2)² = 10² ➔ x² + 2x − 48 = 0 ➔ x = 6（另一股 8），面積 = 6 × 8 ÷ 2 = 24。"
+        },
+        {
+          "no": 8,
+          "tag": "4-3 驗根剔除不合理解",
+          "stem": "一正方形邊長增加 3 公分後，新正方形面積比原正方形面積的 2 倍少 7 平方公分。設原邊長為 x 公分，則 x 的值為何？",
+          "options": [
+            "(A) 4",
+            "(B) 6",
+            "(C) 8",
+            "(D) 2 或 8"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "邊長 x > 0",
+            "列式展開移項"
+          ],
+          "explanation": "(x+3)² = 2x² − 7 ➔ x² + 6x + 9 = 2x² − 7 ➔ x² − 6x − 16 = 0 ➔ (x−8)(x+2) = 0，邊長取正得 x = 8。"
+        }
+      ],
+      "microWrite": {
+        "title": "關鍵算式書寫（寫出第 1 題與第 5 題完整列式）",
+        "items": [
+          {
+            "label": "① 第 1 題「有實數解」判別式不等式（必寫 ≥ 0）：",
+            "answer": "D = (−6)² − 4(1)(k−1) ≥ 0 ➔ 40 − 4k ≥ 0 ➔ k ≤ 10"
+          },
+          {
+            "label": "② 第 5 題道路平移面積列式與驗根：",
+            "answer": "(20−x)(15−x) = 234 ➔ (x−2)(x−33) = 0 ➔ x = 2（33 不合）"
+          }
+        ]
+      }
+    }
+  ]
+}
