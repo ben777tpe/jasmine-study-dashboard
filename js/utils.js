@@ -266,12 +266,10 @@ export function taskEffectiveStatus(task, localUploads, remoteSubmissions = []) 
     .filter(u => {
       if (u.subjectId !== task.subjectId) return false;
       const tgt = String(u.target || '');
+      // Pocket quiz uploads (PK-MMDD-SUBJ) must NEVER mark daily textbook tasks (Txx) as done
+      if (/\bPK-\d{4}-[A-Z]+\b/i.test(tgt)) return false;
       if (task.id && tgt.includes(task.id)) return true;
       if (task.title && tgt.includes(task.title)) return true;
-      const uDate = String(u.date || u.uploadedAt || '').slice(0, 10);
-      if (task.unitCode && uDate && task.date && uDate >= task.date && tgt.includes(task.unitCode)) {
-        return true;
-      }
       return false;
     })
     .sort((a, b) => submissionSortMs(b) - submissionSortMs(a));

@@ -2,9 +2,17 @@ const RAW_HISTORY_URL =
   'https://raw.githubusercontent.com/ben777tpe/jasmine-study-dashboard/main/data/score_history.json';
 const LOCAL_HISTORY_URL = './data/score_history.json';
 const LOCAL_UPLOADS_KEY = 'jasmine_local_uploads_v5';
-const TARGET_VERSION = 'v12.23';
+const TARGET_VERSION = 'v12.24';
 
 const EXTRA_CHANGELOG_ENTRIES = [
+  {
+    ver: 'v12.24',
+    date: '2026/12/16',
+    title: '修正上傳隨身單誤把同科每日課表任務標成已完成的跨裝置落差',
+    items: [
+      '<strong>隔離隨身單與課表任務比對</strong>：修正 <code>taskEffectiveStatus()</code> 模糊比對 <code>unitCode</code>（如 <code>4-2</code>、<code>5-3</code>）的漏洞，上傳 <code>PK-</code> 課堂隨身單不再誤把同科的課表講義作業（如 <code>T11</code>、<code>T11B</code>）標成已完成，確保 iPad 與電腦顯示 100% 一致。'
+    ]
+  },
   {
     ver: 'v12.23',
     date: '2026/12/15',

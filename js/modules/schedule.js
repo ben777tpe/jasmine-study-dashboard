@@ -17,7 +17,7 @@ import {
   hasErrorToFix,
   renderDualReviewHtml,
   computeExamReadiness
-} from '../utils.js?v=12.23';
+} from '../utils.js?v=12.24';
 
 function computeQuickScoreOverview(data, rolling, localUploads) {
   const todayStr = getTodayStr();

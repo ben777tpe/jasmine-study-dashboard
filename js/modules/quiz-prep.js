@@ -8,7 +8,7 @@ import {
   computeRollingTasks,
   buildQuizContext,
   unitPct
-} from '../utils.js?v=12.23';
+} from '../utils.js?v=12.24';
 
 function ringStrokeColor(pct) {
   if (pct >= 75) return '#3B6B44';
