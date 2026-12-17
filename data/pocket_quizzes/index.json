@@ -528,7 +528,7 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週四・理化隨身單：明日 12/18 5-2~5-3 週考最後衝刺（熱平衡、三態曲線與密度）（8題＋列式）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1217-ENG",
@@ -538,7 +538,7 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週四・英語隨身單：明日 12/18 課外字彙最終複測＋B3U6 問路暖身（8題＋拼字）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1217-CHI",
@@ -548,7 +548,7 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週四・國文隨身單：L8〈鳥〉、文言文古今異義＋12/14 週考語文常識複測（8題＋默寫）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1217-MAT",
@@ -558,7 +558,7 @@
       "subjectId": "math",
       "subject": "數學",
       "title": "週四・數學隨身單：4-2 考前高頻陷阱總檢（≥ 0）＋4-3 應用問題暖身（8題＋列式）",
-      "status": "pending"
+      "status": "verified"
     }
   ]
 }
