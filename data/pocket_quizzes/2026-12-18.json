@@ -1,0 +1,711 @@
+{
+  "date": "2026-12-18",
+  "weekday": "五",
+  "theme": {
+    "name": "薰衣草紫",
+    "main": "#6D28D9",
+    "soft": "#F5F3FF",
+    "tint": "#EDE9FE",
+    "border": "#8B5CF6"
+  },
+  "note": "週五隨身單（12/18）：① 理化 5-2~5-3 今日週考考前秒殺複核；② 歷史 B3U5 晚清變革（12/22 週考倒數 4 天＋五口通商與戊戌變法補考）；③ 英語今日 12/18 課外字彙臨陣快檢＋B3U6 交通方式；④ 國文 L8〈鳥〉注釋修辭與文言文實戰解碼。",
+  "sheets": [
+    {
+      "id": "PK-1218-SCI",
+      "date": "2026-12-18",
+      "weekday": "五",
+      "period": "理化課前（考前 10 分鐘秒殺）",
+      "subjectId": "science",
+      "subject": "理化",
+      "classLabel": "今日週考考前複核",
+      "color": "#1D634C",
+      "unitCode": "5-2~5-3 週考臨陣總檢",
+      "title": "今日 12/18 理化 5-2~5-3 週考臨陣快檢（熱平衡散失、三態曲線與 5-4 暖身）",
+      "quizTarget": "鎖定今日 12/18(五) 理化 5-2~5-3 週考 95+ 滿分防線",
+      "targetWeaknessIds": [
+        "W02"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "考場五道防線：① kg 換 g；② 散失 20% ➔ 乘 0.8；③ 比較比熱必取「等質量」；④ 水平線＝吸熱但溫度不變（相變）；⑤ 4°C 水密度最大、體積最小。",
+      "deductionRule": "完成本卷 8 題選擇與下方 2 題考前必寫公式後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "5-2 散失 20% 熱平衡",
+          "stem": "將 200 g、80°C 的熱水倒入 300 g、20°C 的冷水中，若熱水放出的熱量有 20% 散失到空氣中，最後達成熱平衡的末溫 T 為多少°C？",
+          "options": [
+            "(A) 36°C",
+            "(B) 40.9°C",
+            "(C) 44°C",
+            "(D) 50°C"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "20% 散失",
+            "乘 0.8"
+          ],
+          "explanation": "200×(80−T)×0.8 = 300×(T−20) ➔ 160(80−T) = 300(T−20) ➔ 8(80−T) = 15(T−20) ➔ 640−8T = 15T−300 ➔ 23T = 940 ➔ T ≈ 40.87°C ≈ 40.9°C。"
+        },
+        {
+          "no": 2,
+          "tag": "5-2 比熱 T-t 圖斜率",
+          "stem": "以相同穩定熱源分別加熱質量相等的甲、乙、丙三種液體，測得溫度與加熱時間關係圖中，三條斜直線的斜率大小為「甲 > 乙 > 丙」。則三種液體的比熱大小關係為何？",
+          "options": [
+            "(A) 甲 > 乙 > 丙",
+            "(B) 丙 > 乙 > 甲",
+            "(C) 甲 = 乙 = 丙",
+            "(D) 乙 > 甲 > 丙"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "質量相等",
+            "斜率大＝比熱小"
+          ],
+          "explanation": "等質量同熱源時，ΔT = H/(m×S)，升溫越快（斜率越大）代表比熱 S 越小，故比熱大小為 丙 > 乙 > 甲。"
+        },
+        {
+          "no": 3,
+          "tag": "5-2 質量反比換算",
+          "stem": "用同一穩定熱源分別加熱甲、乙、丙三杯純水相同時間，結果三杯水的溫度上升比為 ΔT甲：ΔT乙：ΔT丙 = 2：3：6，則三杯水的質量比 m甲：m乙：m丙 為何？",
+          "options": [
+            "(A) 2：3：6",
+            "(B) 6：3：2",
+            "(C) 3：2：1",
+            "(D) 1：2：3"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "同種液體",
+            "m ∝ 1/ΔT"
+          ],
+          "explanation": "H = m×S×ΔT 相同且 S 相同，故 m ∝ 1/ΔT，質量比 = 1/2 : 1/3 : 1/6 = 3：2：1。"
+        },
+        {
+          "no": 4,
+          "tag": "5-3 加熱曲線水平段",
+          "stem": "將 0°C 的冰塊持續穩定加熱至完全變成 100°C 的水蒸氣，在溫度對時間的關係圖中會出現兩段水平線。關於這兩段水平線的敘述，何者正確？",
+          "options": [
+            "(A) 水平線代表停止吸熱，所以溫度不變",
+            "(B) 第一段水平線為固液共存，持續吸熱用於克服分子間引力",
+            "(C) 第二段水平線溫度為 0°C，此時只有液態水",
+            "(D) 兩段水平線的加熱時間必定完全相等"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "持續吸熱",
+            "固液共存"
+          ],
+          "explanation": "狀態改變期間仍持續吸熱，但吸收的熱量用於改變狀態（克服分子引力），故溫度維持定值；第一段 0°C 為固液共存，第二段 100°C 為液氣共存。"
+        },
+        {
+          "no": 5,
+          "tag": "5-3 水的異常膨脹",
+          "stem": "將一杯 0°C 的冰水緩慢加熱到 10°C 的過程中，這杯水的體積與密度變化為何？",
+          "options": [
+            "(A) 體積持續變大，密度持續變小",
+            "(B) 體積先變小後變大，密度先變大後變小",
+            "(C) 體積先變大後變小，密度先變小後變大",
+            "(D) 4°C 時體積最大，密度最小"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "0°C 到 10°C",
+            "4°C 密度最大"
+          ],
+          "explanation": "水在 4°C 時密度最大、體積最小；故從 0°C 升溫至 4°C 時體積縮小、密度增大，4°C 升至 10°C 時體積增大、密度縮小。"
+        },
+        {
+          "no": 6,
+          "tag": "5-3 檢水試紙變色",
+          "stem": "實驗室常用兩種試劑檢驗物質是否含水，下列關於乾燥與遇水顏色的配對，何者完全正確？",
+          "options": [
+            "(A) 氯化亞鈷試紙：乾燥粉紅 ➔ 遇水變藍",
+            "(B) 氯化亞鈷試紙：乾燥藍色 ➔ 遇水變粉紅",
+            "(C) 無水硫酸銅：乾燥藍色 ➔ 遇水變白",
+            "(D) 無水硫酸銅：乾燥白色 ➔ 遇水變粉紅"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "乾燥藍色",
+            "遇水變粉紅"
+          ],
+          "explanation": "氯化亞鈷試紙：乾藍濕粉紅；無水硫酸銅粉末：乾白濕藍。兩者不可搞混！"
+        },
+        {
+          "no": 7,
+          "tag": "5-3 蒸發與沸騰比較",
+          "stem": "關於液體「蒸發」與「沸騰」的比較，下列敘述何者正確？",
+          "options": [
+            "(A) 兩者都必須達到沸點才會發生",
+            "(B) 兩者都只發生在液體表面",
+            "(C) 兩者皆為吸熱過程，但蒸發在任何溫度下皆可發生",
+            "(D) 蒸發是放熱過程，所以酒精塗在皮膚上會覺得涼"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "皆為吸熱",
+            "任何溫度"
+          ],
+          "explanation": "蒸發與沸騰都是液態變氣態的吸熱過程；蒸發在任何溫度、僅於液面發生，沸騰需達沸點且於液體內部與表面同時劇烈發生。"
+        },
+        {
+          "no": 8,
+          "tag": "5-4 熱傳播暖身",
+          "stem": "保溫瓶的設計中，夾層抽成真空、內壁鍍銀、瓶蓋使用塑膠塞，分別主要是為了減少哪幾種熱傳播方式？",
+          "options": [
+            "(A) 真空防傳導與對流；鍍銀防輻射；塑膠防傳導",
+            "(B) 真空防輻射；鍍銀防傳導；塑膠防對流",
+            "(C) 真空防對流；鍍銀防傳導；塑膠防輻射",
+            "(D) 三者都只為了防止熱輻射"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "真空防傳導對流",
+            "鍍銀防輻射"
+          ],
+          "explanation": "熱傳導與對流皆需要介質，故抽真空可同時阻絕傳導與對流；光滑銀面反射熱輻射；塑膠為熱的不良導體可減少傳導。"
+        }
+      ],
+      "microWrite": {
+        "title": "考前必寫兩組防呆口訣（手寫一遍加深記憶）",
+        "items": [
+          {
+            "label": "① 兩大檢水試劑顏色（乾 ➔ 濕）：",
+            "answer": "氯化亞鈷：藍 ➔ 粉紅；無水硫酸銅：白 ➔ 藍"
+          },
+          {
+            "label": "② 第 1 題散失 20% 熱平衡算式：",
+            "answer": "200×(80−T)×0.8 = 300×(T−20) ➔ 23T = 940 ➔ T ≈ 40.9°C"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1218-HIS",
+      "date": "2026-12-18",
+      "weekday": "五",
+      "period": "歷史／自習課（12/22 週考倒數 4 天）",
+      "subjectId": "history",
+      "subject": "歷史",
+      "classLabel": "12/22 週考先遣暖身",
+      "color": "#9A3412",
+      "unitCode": "B3U5 晚清變革與救亡圖存",
+      "title": "12/22 歷史 B3U5 晚清變革暖身（鴉片戰爭 ➔ 自強 ➔ 戊戌 ➔ 辛丑全脈絡）",
+      "quizTarget": "搶攻下週二 12/22 歷史 B3U5 週考，補考五口通商與戊戌變法口訣",
+      "targetWeaknessIds": [
+        "W05"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "晚清四階段器物 ➔ 制度 ➔ 思想：自強運動（器物）➔ 戊戌變法（君主立憲）➔ 庚子後新政＆立憲 ➔ 辛亥革命（民主共和）。",
+      "deductionRule": "完成 8 題選擇並確實手寫下方兩題補考默寫，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "鴉片戰爭與南京條約",
+          "stem": "1842 年清廷戰敗簽訂《南京條約》，這是中國近代史上第一個不平等條約。下列哪一組口岸屬於該條約開放的「五口通商」？",
+          "options": [
+            "(A) 廣州、廈門、福州、寧波、上海",
+            "(B) 廣州、淡水、雞籠、打狗、安平",
+            "(C) 天津、漢口、南京、九江、上海",
+            "(D) 廣州、廈門、重慶、蘇州、杭州"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "南京條約",
+            "廣廈福寧上"
+          ],
+          "explanation": "口訣「廣廈福寧上」：廣州、廈門、福州、寧波、上海（由南而北沿海五口），同時割讓香港島並開協定關稅之端。"
+        },
+        {
+          "no": 2,
+          "tag": "英法聯軍與北京條約",
+          "stem": "英法聯軍期間，清廷先後簽訂《天津條約》與《北京條約》，導致中國喪失多項主權。下列何者「不是」英法聯軍後的條約內容？",
+          "options": [
+            "(A) 准許外國公使進駐北京",
+            "(B) 增開通商口岸（含臺灣的淡水、安平、雞籠、打狗）",
+            "(C) 准許外國傳教士進入內地傳教並保護教士",
+            "(D) 允許外國人在通商口岸設立工廠"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "不是",
+            "設廠＝馬關條約"
+          ],
+          "explanation": "允許外國人在通商口岸「設立工廠」是 1895 年甲午戰爭後《馬關條約》的內容，嚴重打擊中國民族工業。"
+        },
+        {
+          "no": 3,
+          "tag": "自強運動（器物層次）",
+          "stem": "清末曾國藩、李鴻章、左宗棠等人推動「自強運動」（1861–1895），其核心宗旨與主要推動措施，下列敘述何者正確？",
+          "options": [
+            "(A) 目標為廢除科舉並召開國會",
+            "(B) 強調「師夷長技以制夷」，設立總理衙門、京師同文館與江南機器製造局",
+            "(C) 由康有為、梁啟超上書光緒帝主導推動",
+            "(D) 在中法戰爭勝利後宣告全面成功"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "師夷長技",
+            "總理衙門"
+          ],
+          "explanation": "自強運動停留在「器物（軍事與外交機構）」層次，缺乏整體規劃與政治改革，最終於 1894–1895 年甲午戰爭慘敗宣告破產。"
+        },
+        {
+          "no": 4,
+          "tag": "甲午戰爭與馬關條約",
+          "stem": "1895 年甲午戰爭清廷戰敗簽訂《馬關條約》，對中國造成的重大衝擊不包含下列何者？",
+          "options": [
+            "(A) 割讓臺灣、澎湖群島及遼東半島（後經三國干涉還遼贖回）",
+            "(B) 承認朝鮮獨立自主",
+            "(C) 刺激列強掀起「瓜分中國」的狂潮，劃分勢力範圍",
+            "(D) 外國軍隊自此獲准駐紮北京使館區與京津鐵路沿線"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "不包含",
+            "駐軍北京＝辛丑和約"
+          ],
+          "explanation": "外國軍隊駐紮北京使館區與山海關至北京沿線，是 1901 年八國聯軍後《辛丑和約》的內容。"
+        },
+        {
+          "no": 5,
+          "tag": "戊戌變法（百日維新）",
+          "stem": "1898 年推動的「戊戌變法」（百日維新）是清廷首次嘗試「制度層次」的改革。關於此變法的敘述，何者正確？",
+          "options": [
+            "(A) 由光緒帝重用康有為、梁啟超推動，主張廢除八股、設立京師大學堂",
+            "(B) 由慈禧太后全力支持，歷時三年才結束",
+            "(C) 成功建立了三權分立的民主共和國",
+            "(D) 變法失敗後，只留下北洋艦隊作為成果"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "光緒帝",
+            "康有為、梁啟超",
+            "京師大學堂"
+          ],
+          "explanation": "戊戌變法因觸動守舊派利益，僅維持 103 天即遭慈禧太后發動戊戌政變推翻，幾乎所有新政被廢，唯獨保留「京師大學堂」（今北京大學前身）。"
+        },
+        {
+          "no": 6,
+          "tag": "義和團與八國聯軍",
+          "stem": "1900 年引發八國聯軍之役的「義和團」高舉「扶清滅洋」口號，導致《辛丑和約》簽訂。關於該事件與條約影響，何者正確？",
+          "options": [
+            "(A) 聯軍攻入北京時，東南各省督撫發起「東南互保」，使地方勢力坐大",
+            "(B) 《辛丑和約》割讓了廣東與福建給列強",
+            "(C) 條約要求清廷永遠保留科舉制度",
+            "(D) 慈禧太后從此更加排斥任何西化改革"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "東南互保",
+            "地方勢力坐大"
+          ],
+          "explanation": "義和團期間劉坤一、張之洞、李鴻章等不奉慈禧宣戰詔書而與列強協議「東南互保」；《辛丑和約》未割地但巨額賠款且允許外軍駐京，戰後慈禧被迫推動「庚子後新政」。"
+        },
+        {
+          "no": 7,
+          "tag": "庚子後新政與清末立憲",
+          "stem": "八國聯軍後，清廷推動「庚子後新政」與「預備立憲」，下列哪一項措施徹底改變了中國延續千餘年的選才制度？",
+          "options": [
+            "(A) 1905 年正式廢除科舉制度",
+            "(B) 設立總理各國事務衙門",
+            "(C) 派遣幼童赴美留學",
+            "(D) 創辦輪船招商局"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "1905 年",
+            "廢除科舉"
+          ],
+          "explanation": "1905 年清廷正式廢除自隋唐延續 1300 年的科舉制度，改辦新式學堂；後因「皇族內閣」讓立憲派徹底失望，紛紛轉向支持革命。"
+        },
+        {
+          "no": 8,
+          "tag": "立憲派與革命派分歧",
+          "stem": "清末「立憲派（保皇派）」與「革命派（同盟會）」兩大政治勢力的主張差異，下列配對何者正確？",
+          "options": [
+            "(A) 革命派：孫中山、同盟會、《民報》 ➔ 主張推翻滿清、建立民主共和",
+            "(B) 立憲派：孫中山、興中會 ➔ 主張保留皇帝、實行君主立憲",
+            "(C) 革命派：康有為、梁啟超 ➔ 主張三民主義與五權憲法",
+            "(D) 立憲派：黃興、秋瑾 ➔ 主張武裝起義建立中華民國"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "革命派＝同盟會",
+            "民主共和"
+          ],
+          "explanation": "立憲派代表為康有為、梁啟超（君主立憲）；革命派代表為孫中山、同盟會（機關報《民報》、三民主義、民主共和）。"
+        }
+      ],
+      "microWrite": {
+        "title": "12/15 歷史補考默寫（上次空白兩題，這次務必寫滿！）",
+        "items": [
+          {
+            "label": "① 《南京條約》五口通商（由南而北口訣）：",
+            "answer": "廣州、廈門、福州、寧波、上海（廣廈福寧上）"
+          },
+          {
+            "label": "② 戊戌變法三位核心人物 ＋ 唯一保留的機構：",
+            "answer": "光緒帝、康有為、梁啟超；唯一保留：京師大學堂"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1218-ENG",
+      "date": "2026-12-18",
+      "weekday": "五",
+      "period": "英語課／今日 12/18 單字測驗臨陣檢核",
+      "subjectId": "english",
+      "subject": "英語",
+      "classLabel": "12/18 字彙測驗＋B3U6",
+      "color": "#1D4ED8",
+      "unitCode": "12/18 課外字彙＋B3U6 交通",
+      "title": "今日 12/18 課外字彙臨陣複測 ＋ B3U6 交通方式句型（by / take / on foot）",
+      "quizTarget": "秒殺今日 12/18 英語字彙小考，同步預習下週 B3U6 交通句型",
+      "targetWeaknessIds": [],
+      "estimatedMinutes": 10,
+      "ruleBanner": "交通方式互換必背：go to school by bus = take a bus to school；on foot = walk；by bike = ride a bike（by 後面絕不加 a/the/s！）。",
+      "deductionRule": "完成 8 題選擇與下方 4 個高頻測驗字彙拼寫後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "12/18 字彙（Frozen 2）",
+          "stem": "After five years apart, Elsa finally ______ her family in the enchanted forest.",
+          "options": [
+            "(A) tackled",
+            "(B) reunited with",
+            "(C) panned out",
+            "(D) opposed"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "five years apart",
+            "reunited with"
+          ],
+          "explanation": "reunite with 表示「與……重逢／團聚」；tackle 為處理、pan out 為結果順利、oppose 為反對。"
+        },
+        {
+          "no": 2,
+          "tag": "12/18 字彙（雜誌）",
+          "stem": "This new washing machine comes with a three-year ______, so the company will fix it for free if it breaks down.",
+          "options": [
+            "(A) suction",
+            "(B) inverter",
+            "(C) warranty",
+            "(D) sequel"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "fix it for free",
+            "warranty"
+          ],
+          "explanation": "warranty 為「保固（書）」；suction 吸力、inverter 變頻器、sequel 續集。"
+        },
+        {
+          "no": 3,
+          "tag": "12/18 字彙（會話）",
+          "stem": "A: Should we eat ramen or pasta for dinner?  B: ______. I'm fine with either one.",
+          "options": [
+            "(A) Don't piss me off",
+            "(B) It's your call",
+            "(C) You are so bossy",
+            "(D) I toss and turn"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "fine with either",
+            "It's your call"
+          ],
+          "explanation": "It's your call. 意為「你決定吧／聽你的」（同義口語 Whatever floats your boat.）。"
+        },
+        {
+          "no": 4,
+          "tag": "12/18 字彙（同義字）",
+          "stem": "The cheap headphones had much ______ sound quality compared to the expensive ones, so I returned them.",
+          "options": [
+            "(A) definite",
+            "(B) enchanted",
+            "(C) inferior",
+            "(D) surly"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "cheap",
+            "compared to"
+          ],
+          "explanation": "inferior 表示「較差的、劣等的」（常用 inferior to）；definite 明確的、enchanted 著魔的、surly 脾氣暴躁的。"
+        },
+        {
+          "no": 5,
+          "tag": "12/18 字彙（福爾摩斯）",
+          "stem": "Because she is a ______, even the slightest noise outside her bedroom window wakes her up.",
+          "options": [
+            "(A) light sleeper",
+            "(B) speckled band",
+            "(C) blood-curdling scream",
+            "(D) metal clang"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "slightest noise",
+            "wakes her up"
+          ],
+          "explanation": "light sleeper 為「淺眠者」；blood-curdling 令人毛骨悚然的、speckled band 有斑點的帶子。"
+        },
+        {
+          "no": 6,
+          "tag": "B3U6 交通方式（by 不加冠詞）",
+          "stem": "My father usually goes to his office ______ because the traffic is terrible in the morning.",
+          "options": [
+            "(A) by the MRT",
+            "(B) by a MRT",
+            "(C) by MRT",
+            "(D) take the MRT"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "goes",
+            "by + 交通工具不加冠詞"
+          ],
+          "explanation": "句中已有動詞 goes，後方用介系詞片語 by MRT（by 與交通工具間不可加 a/the）；若用 take 則須改為 takes the MRT to his office。"
+        },
+        {
+          "no": 7,
+          "tag": "B3U6 交通方式互換（walk / on foot）",
+          "stem": "Which sentence has the SAME meaning as \"Jasmine walks to the library every Saturday\"?",
+          "options": [
+            "(A) Jasmine goes to the library by foot every Saturday.",
+            "(B) Jasmine goes to the library on foot every Saturday.",
+            "(C) Jasmine takes foot to the library every Saturday.",
+            "(D) Jasmine rides to the library on foot every Saturday."
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "walks",
+            "on foot"
+          ],
+          "explanation": "走路固定用 on foot（絕不是 by foot！），搭配動詞 go to ... on foot = walk to ...。"
+        },
+        {
+          "no": 8,
+          "tag": "B3U6 問路介系詞",
+          "stem": "Walk ______ Green Street for two blocks, and you will see the bakery ______ your right, right ______ the bank and the post office.",
+          "options": [
+            "(A) along; on; between",
+            "(B) across; in; among",
+            "(C) along; at; next to",
+            "(D) straight; on; between"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "Green Street",
+            "your right",
+            "bank and post office"
+          ],
+          "explanation": "沿著某街走用 walk along + 街名；在右邊用 on your right；在兩者之間用 between A and B。"
+        }
+      ],
+      "microWrite": {
+        "title": "12/18 必考四個長難字拼寫（先遮答案默寫一遍）",
+        "items": [
+          {
+            "label": "① 家庭電器（a 開頭）：",
+            "answer": "appliance"
+          },
+          {
+            "label": "② 最終、終於（e 開頭）：",
+            "answer": "eventually"
+          },
+          {
+            "label": "③ 令人毛骨悚然的（b-c 複合字）：",
+            "answer": "blood-curdling"
+          },
+          {
+            "label": "④ 翻來覆去睡不著（片語）：",
+            "answer": "toss and turn"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1218-CHI",
+      "date": "2026-12-18",
+      "weekday": "五",
+      "period": "國文課／L8〈鳥〉與文言文閱讀實戰",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "classLabel": "L8〈鳥〉＋文言文解碼",
+      "color": "#B45309",
+      "unitCode": "L8〈鳥〉＆文言文閱讀術",
+      "title": "L8〈鳥〉注釋修辭精煉 ＋ 文言文虛字／省略主語實戰（配合今日 T13）",
+      "quizTarget": "補齊 L8〈鳥〉高頻形音義與修辭，用文言文三步解碼法搶回閱讀失分",
+      "targetWeaknessIds": [
+        "W01",
+        "W08"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "文言文閱讀三步：① 補出省略主語（誰做動作）；② 抓「之/其/以/而」詞性（之＝代詞/的/到）；③ 單音詞擴成雙音詞（去＝離開、走＝跑）。",
+      "deductionRule": "完成 8 題選擇並手寫下方 4 個 L8〈鳥〉必考注釋後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "L8〈鳥〉作者與文體",
+          "stem": "關於〈鳥〉一文及其作者梁實秋的敘述，下列何者正確？",
+          "options": [
+            "(A) 梁實秋字實秋，為唐宋八大家之一，擅長記敘山水遊記",
+            "(B) 本文選自《雅舍小品》，風格幽默雅緻，並流露對籠中鳥的同情與對自由的嚮往",
+            "(C) 作者最喜歡把畫眉鳥關在精緻鳥籠裡近距離觀賞",
+            "(D) 本文全文採用第一人稱書信體寫成"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "《雅舍小品》",
+            "對自由的嚮往"
+          ],
+          "explanation": "梁實秋〈鳥〉選自《雅舍小品》，作者愛鳥但最不忍看籠中鳥，認為牠們失去自由、苦悶可憐。"
+        },
+        {
+          "no": 2,
+          "tag": "L8〈鳥〉字音與字形",
+          "stem": "下列各組「　」中的字，何者讀音完全相同？",
+          "options": [
+            "(A) 鳥「囀」／「轉」身",
+            "(B) 「穠」纖合度／「濃」妝豔抹",
+            "(C) 「曳」尾／「洩」漏",
+            "(D) 「佇」立／「儲」蓄"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "讀音完全相同"
+          ],
+          "explanation": "(B) 穠、濃皆讀 ㄋㄨㄥˊ；(A) 囀 ㄓㄨㄢˋ／轉 ㄓㄨㄢˇ；(C) 曳 ㄧˋ／洩 ㄒㄧㄝˋ；(D) 佇 ㄓㄨˋ／儲 ㄔㄨˇ。"
+        },
+        {
+          "no": 3,
+          "tag": "L8〈鳥〉修辭（譬喻與轉化）",
+          "stem": "〈鳥〉文中寫道：「好銳利的喜悅刺上我的心頭。」這句話運用了哪一種修辭技巧，將抽象的喜悅化為具體的觸覺？",
+          "options": [
+            "(A) 形象化（轉化中的擬物）",
+            "(B) 設問",
+            "(C) 倒反",
+            "(D) 頂真"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "銳利",
+            "刺上",
+            "抽象化具體"
+          ],
+          "explanation": "將抽象的情緒「喜悅」賦予「銳利、刺上」的具體鋒利觸覺，屬於轉化修辭中的「形象化（擬虛為實）」。"
+        },
+        {
+          "no": 4,
+          "tag": "L8〈鳥〉映襯手法",
+          "stem": "作者在〈鳥〉中寫到早晨聽見鳥鳴的清爽愉悅，接著又描寫客居四川時聽到杜鵑聲的悲苦淒絕。這種將兩種截然不同感受並舉對比的寫法是：",
+          "options": [
+            "(A) 映襯",
+            "(B) 誇飾",
+            "(C) 借代",
+            "(D) 排比"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "愉悅 vs 悲苦",
+            "對比"
+          ],
+          "explanation": "將正反或不同性質的感受並列對照，使彼此特徵更加鮮明，即為「映襯」修辭。"
+        },
+        {
+          "no": 5,
+          "tag": "文言文高頻虛字「之」",
+          "stem": "下列各選項中「之」字的詞性與用法，何者當作動詞「往、到」解？",
+          "options": [
+            "(A) 予獨愛蓮「之」出淤泥而不染",
+            "(B) 送孟浩然「之」廣陵",
+            "(C) 水陸草木「之」花",
+            "(D) 驅「之」別院"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "動詞",
+            "往、到"
+          ],
+          "explanation": "(B) 之＋地名（廣陵）＝動詞「往、到」；(A) 助詞無義；(C) 介詞「的」；(D) 代詞「牠（蛤蟆）」。"
+        },
+        {
+          "no": 6,
+          "tag": "文言文古今異義",
+          "stem": "閱讀文言文時不可望文生義。下列各句「　」中字詞的古義解釋，何者「錯誤」？",
+          "options": [
+            "(A) 過中不至，太丘舍「去」：離開",
+            "(B) 兩股戰戰，幾欲先「走」：逃跑、奔跑",
+            "(C) 率「妻子」邑人來此絕境：僅指太太一人",
+            "(D) 屋舍「儼然」：整齊的樣子"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "錯誤",
+            "妻子＝妻與子"
+          ],
+          "explanation": "古文「妻子」是兩個單音詞合用，指「妻子與兒女」，並非現代單指配偶。"
+        },
+        {
+          "no": 7,
+          "tag": "文言文省略主語實戰",
+          "stem": "《世說新語》：「（陳元方）答曰：『君與家君期日中。日中不至，則是無信；對子罵父，則是無禮。』友人慚，下車引之。元方入門不顧。」其中「下車引之」的主語與「之」各指何人？",
+          "options": [
+            "(A) 主語為元方；之指友人",
+            "(B) 主語為友人；之指元方",
+            "(C) 主語為陳太丘；之指友人",
+            "(D) 主語為友人；之指陳太丘"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "友人慚",
+            "下車引之"
+          ],
+          "explanation": "承前句主語「友人慚」，故「下車引之」是友人下車想拉元方的手道歉，代詞「之」指元方。"
+        },
+        {
+          "no": 8,
+          "tag": "歷史典故暖身（T13）",
+          "stem": "下列成語與歷史人物的配對，何者「錯誤」？",
+          "options": [
+            "(A) 臥薪嘗膽 ➔ 越王勾踐",
+            "(B) 破釜沉舟 ➔ 項羽",
+            "(C) 三顧茅廬 ➔ 劉備拜訪諸葛亮",
+            "(D) 紙上談兵 ➔ 廉頗"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "錯誤",
+            "紙上談兵＝趙括"
+          ],
+          "explanation": "「紙上談兵」的主角是戰國趙國的「趙括」（長平之戰慘敗），不是廉頗（廉頗典故為「負荊請罪」）。"
+        }
+      ],
+      "microWrite": {
+        "title": "L8〈鳥〉四個必考注釋手寫默測（搭配今日 T13）",
+        "items": [
+          {
+            "label": "① 穠纖合度：",
+            "answer": "胖瘦適中、恰到好處"
+          },
+          {
+            "label": "② 戟張：",
+            "answer": "像戟一樣張開（形容鳥羽蓬鬆張開）"
+          },
+          {
+            "label": "③ 搏扶搖而直上：",
+            "answer": "乘著旋風直飛高空"
+          },
+          {
+            "label": "④ 佇立：",
+            "answer": "久立、長時間站著"
+          }
+        ]
+      }
+    }
+  ]
+}
