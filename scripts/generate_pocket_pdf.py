@@ -107,7 +107,7 @@ def main():
             for idx, sh in enumerate(sheets, start=1):
                 sid = sh["id"]
                 subj = sh["subject"]
-                period_short = sh["period"].split("（")[0]
+                period_short = sh["period"].split("（")[0].replace("/", "-").replace("／", "_").replace(" ", "")
                 single_pdf = out_dir / f"{idx:02d}_{args.date}_{period_short}_{subj}_{sid}.pdf"
                 export_pdf(
                     chrome,
