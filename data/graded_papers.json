@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-17 18:38",
+  "updatedAt": "2026-12-19 05:08",
   "pocketPapers": {
     "PK-1217-SCI": {
       "id": "PK-1217-SCI",
@@ -751,6 +751,74 @@
           "direction": "先背口訣「器物（自強）➔ 制度短命（戊戌）➔ 廢科舉（庚子後新政）➔ 皇族內閣（立憲）」。"
         }
       ]
+    },
+    "PK-1218-SCI": {
+      "id": "PK-1218-SCI",
+      "date": "2026-12-18",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "今日 12/18 理化 5-2~5-3 週考臨陣快檢（熱平衡散失、三態曲線與 5-4 暖身）",
+      "scoreText": "8/8・算式 2/2（連 5 滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "連 5 滿分！",
+      "correctSummary": "Q1～Q8 全對＋底部兩組檢水試劑顏色與 20% 散失熱平衡算式全數精準寫出！",
+      "teacherSummary": "太強了！理化連續 5 天 8/8 一次滿分，連底部兩題（CoCl2 B→P／無水硫酸銅 W→B 與 200×(80-x)×0.8=300×(x-20)）全部寫得乾淨俐落，連 5-4 保溫瓶暖身題也一次秒殺！",
+      "generalDirection": "5-2~5-3 核心題型已完全內化；週末可順勢推進 5-4 熱傳播與保溫瓶（T14C）。",
+      "wrongItems": []
+    },
+    "PK-1218-HIS": {
+      "id": "PK-1218-HIS",
+      "date": "2026-12-18",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "12/22 歷史 B3U5 晚清變革暖身（鴉片戰爭 ➔ 自強 ➔ 戊戌 ➔ 辛丑全脈絡）",
+      "scoreText": "7/8（88 分｜錯 Q8）",
+      "scoreNum": 88,
+      "allCorrect": false,
+      "stampText": "只錯 1 題",
+      "correctSummary": "Q1～Q7 晚清四場戰爭條約與改革脈絡全對（南京五口、馬關設廠、自強、辛丑駐軍、戊戌京師大學堂、東南互保、1905 廢科舉）！",
+      "teacherSummary": "前 7 題晚清主線非常穩，唯一在 Q8 把立憲派與革命派人物配反了！記死口訣：立憲派（保皇派）＝康有為、梁啟超（君主立憲）；革命派（同盟會、《民報》）＝孫中山（推翻滿清、民主共和）。另拍照裁切到底部兩題默寫欄，週末做習作時記得再手寫一遍五口通商與戊戌三人。",
+      "generalDirection": "下週二 12/22 歷史 B3U5 週考前，把「立憲派 vs 革命派」與「無選項名詞默寫」鎖死就能穩上 90+。",
+      "wrongItems": [
+        {
+          "no": 8,
+          "tag": "立憲派與革命派分歧",
+          "studentAns": "C",
+          "correctAns": "A",
+          "note": "誤選 C（把康有為、梁啟超當成革命派）；康梁為立憲派（君主立憲），孫中山、同盟會、《民報》才是革命派（三民主義、民主共和）。"
+        }
+      ]
+    },
+    "PK-1218-ENG": {
+      "id": "PK-1218-ENG",
+      "date": "2026-12-18",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "今日 12/18 課外字彙臨陣複測 ＋ B3U6 交通方式句型（by / take / on foot）",
+      "scoreText": "8/8（滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "選擇滿分！",
+      "correctSummary": "Q1～Q5 課外字彙全數命中，Q6～Q8 B3U6 交通方式（by MRT / on foot）與問路介系詞一次全對！",
+      "teacherSummary": "英語選擇 8/8 一次全對，B3U6 新課交通與問路介系詞上手超快！小提醒：底部 4 個拼字欄（appliance / eventually / blood-curdling / toss and turn）下次拍照記得完整拍進畫面。",
+      "generalDirection": "週末按排程推進英講 L6 問路介系詞與交通句型轉換（T14B、T15B）。",
+      "wrongItems": []
+    },
+    "PK-1218-CHI": {
+      "id": "PK-1218-CHI",
+      "date": "2026-12-18",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "L8〈鳥〉注釋修辭精煉 ＋ 文言文虛字／省略主語實戰（配合今日 T13）",
+      "scoreText": "8/8（選擇連 8 滿分！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "連 8 滿分！",
+      "correctSummary": "Q1～Q8 全對：L8〈鳥〉作者、字音、形象化／映襯修辭、文言文虛字「之」與省略主語實戰全數過關！",
+      "teacherSummary": "國文選擇連續 8 次滿分！文言文三步解碼法（省略主語、虛字「之」、古今異義「妻子」）今天全部答對。小提醒：底部 4 題 L8〈鳥〉注釋手寫欄（穠纖合度、戟張、搏扶搖而直上、佇立）還沒填，週末補寫一下加深手寫記憶！",
+      "generalDirection": "選擇題手感極佳，接下來把心力集中在 L8〈鳥〉注釋手寫默寫與歷史典故 13–14 補進度。",
+      "wrongItems": []
     }
   },
   "schoolPapers": [
