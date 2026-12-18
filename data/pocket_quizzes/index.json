@@ -10,9 +10,10 @@
     "2026-12-15",
     "2026-12-16",
     "2026-12-17",
-    "2026-12-18"
+    "2026-12-18",
+    "2026-12-19"
   ],
-  "latestDate": "2026-12-18",
+  "latestDate": "2026-12-19",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -569,7 +570,7 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週五・理化隨身單：12/18 5-2~5-3 週考臨陣快檢＋5-4 暖身（8題＋防呆公式）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1218-HIS",
@@ -579,7 +580,7 @@
       "subjectId": "history",
       "subject": "歷史",
       "title": "週五・歷史隨身單：B3U5 晚清變革全脈絡＋五口通商／戊戌補考（8題＋默寫）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1218-ENG",
@@ -589,7 +590,7 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週五・英語隨身單：12/18 課外字彙臨陣複測＋B3U6 交通句型（8題＋拼寫）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1218-CHI",
@@ -599,6 +600,46 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週五・國文隨身單：L8〈鳥〉注釋修辭＋文言文虛字與省略主語實戰（8題＋默寫）",
+      "status": "verified"
+    },
+    {
+      "id": "PK-1219-HIS",
+      "date": "2026-12-19",
+      "weekday": "六",
+      "period": "週末場次一（歷史）",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "週六・歷史隨身單：12/22 B3U5 晚清變革衝刺＋無選項名詞特訓（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1219-ENG",
+      "date": "2026-12-19",
+      "weekday": "六",
+      "period": "週末場次二（英語）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週六・英語隨身單：B3U6 問路指路、方位介系詞與交通句型（8題＋拼寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1219-SCI",
+      "date": "2026-12-19",
+      "weekday": "六",
+      "period": "週末場次三（理化）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週六・理化隨身單：5-4 熱傳導、對流、輻射與保溫瓶原理（8題＋速寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1219-GEO",
+      "date": "2026-12-19",
+      "weekday": "六",
+      "period": "週末場次四（地理）",
+      "subjectId": "geography",
+      "subject": "地理",
+      "title": "週六・地理隨身單：12/29 B3U5 暖身・日本海豪雪、洋流與氣候圖（8題＋速寫）",
       "status": "pending"
     }
   ]
