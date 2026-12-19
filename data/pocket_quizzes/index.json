@@ -11,9 +11,10 @@
     "2026-12-16",
     "2026-12-17",
     "2026-12-18",
-    "2026-12-19"
+    "2026-12-19",
+    "2026-12-20"
   ],
-  "latestDate": "2026-12-19",
+  "latestDate": "2026-12-20",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -630,7 +631,7 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週六・理化隨身單：5-4 熱傳導、對流、輻射與保溫瓶原理（8題＋速寫）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1219-GEO",
@@ -640,6 +641,46 @@
       "subjectId": "geography",
       "subject": "地理",
       "title": "週六・地理隨身單：12/29 B3U5 暖身・日本海豪雪、洋流與氣候圖（8題＋速寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1220-HIS",
+      "date": "2026-12-20",
+      "weekday": "日",
+      "period": "週末場次一（歷史 Day 2）",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "週日・歷史隨身單：12/22 週考壓軸・立憲派 vs 革命派、辛亥與條約（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1220-MAT",
+      "date": "2026-12-20",
+      "weekday": "日",
+      "period": "週末場次二（數學）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週日・數學隨身單：4-3 應用問題實戰・升降價、相框等寬與驗根（8題＋列式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1220-CHI",
+      "date": "2026-12-20",
+      "weekday": "日",
+      "period": "週末場次三（國文）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週日・國文隨身單：L8〈鳥〉原字注釋與修辭、典故與成語字形（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1220-CIV",
+      "date": "2026-12-20",
+      "weekday": "日",
+      "period": "週末場次四（公民）",
+      "subjectId": "civics",
+      "subject": "公民",
+      "title": "週日・公民隨身單：1/5 B3U5 暖身・均權制度、地方自治與行政區（8題＋默寫）",
       "status": "pending"
     }
   ]
