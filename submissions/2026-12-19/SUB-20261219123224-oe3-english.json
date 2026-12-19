@@ -1,0 +1,18 @@
+{
+  "id": "SUB-20261219123224-oe3-english",
+  "uploadedAt": "2026-12-19T12:32:24.867Z",
+  "date": "2026-12-19",
+  "subjectId": "english",
+  "subjectName": "英語",
+  "type": "exam",
+  "isCustomExtra": false,
+  "target": "PK-1219-ENG 週六・英語隨身單：B3U6 問路指路、方位介系詞與交通句型（8題＋拼寫）",
+  "pocketId": "PK-1219-ENG",
+  "note": "",
+  "files": [
+    "submissions/2026-12-19/SUB-20261219123224-oe3-english_1.jpg"
+  ],
+  "repo": "ben777tpe/jasmine-study-dashboard",
+  "status": "uploaded",
+  "teacherReviewed": false
+}
