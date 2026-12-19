@@ -1,6 +1,73 @@
 {
-  "updatedAt": "2026-12-19 18:36",
+  "updatedAt": "2026-12-19 20:42",
   "pocketPapers": {
+    "PK-1219-GEO": {
+      "id": "PK-1219-GEO",
+      "date": "2026-12-19",
+      "subjectId": "geography",
+      "subject": "地理",
+      "title": "12/29 地理 B3U5 提前暖身：日本海豪雪、洋流、櫻楓前線與氣候圖",
+      "scoreText": "8/8（選擇一次全對！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次滿分！",
+      "correctSummary": "東北亞自然環境 Q1–Q8 全數一次答對：日本海豪雪、東京背風側、黑潮親潮漁場、櫻楓前線、太白山脈與溫帶季風氣候判讀全穩！",
+      "teacherSummary": "地理 B3U5 東北亞自然環境 8/8 一次全對！從冬季西北風經日本海造成西側豪雪、東京背風側乾燥、黑潮親潮交會漁場、櫻前線南向北／楓前線北向南、日本板塊短急河川、朝鮮半島太白山脈東高西低、最冷月 -4°C 溫帶季風氣候到韓屋暖炕全部秒殺！12/29 地理週考這波暖身超穩。小提醒：下次拍照記得連底部 2 題口訣速寫一起拍入鏡頭。",
+      "generalDirection": "8/8 選擇全對過關！底部 2 題自我核對：① 最冷月 <0°C 溫帶、0–18°C 副熱帶、>18°C 熱帶；② 冬季日本「西側（日本海側）」降下豪雪。",
+      "wrongItems": []
+    },
+    "PK-1219-HIS": {
+      "id": "PK-1219-HIS",
+      "date": "2026-12-19",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "12/22 歷史 B3U5 晚清變革衝刺：四戰條約、四次改革與無選項名詞特訓",
+      "scoreText": "8/8（選擇一次全對！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次滿分！",
+      "correctSummary": "晚清四戰條約與四次改革因果全對：《南京》五口、英法聯軍深入內地、自強器物、《馬關》設廠、戊戌京師大學堂、《辛丑》駐兵、1905 庚子後新政、1911 皇族內閣！",
+      "teacherSummary": "歷史 B3U5 晚清變革 8/8 一次全對！從《南京條約》五口通商、英法聯軍深入內地、自強運動器物層次、《馬關條約》外資設廠、戊戌保留京師大學堂、《辛丑和約》使館駐兵、1905 庚子後新政廢科舉到 1911 皇族內閣全數命中！下週二 12/22 週考氣勢非常穩。小提醒：這次拍照裁切到底部 4 題專有名詞默寫欄，記得遮書手寫核對一遍（京師大學堂／庚子後新政／皇族內閣／馬關條約）。",
+      "generalDirection": "8/8 選擇全對過關！週末做 T14／T15 學校習作與精華集時，務必手寫默測一遍：京師大學堂、庚子後新政、皇族內閣、馬關條約，並記牢立憲派康梁 vs 革命派孫中山。",
+      "wrongItems": []
+    },
+    "PK-1219-ENG": {
+      "id": "PK-1219-ENG",
+      "date": "2026-12-19",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "英講 B3U6 問路指路、方位介系詞（in / on / to）與交通方式句型",
+      "scoreText": "5/8（63 分｜錯 Q1、Q5、Q8，待紅筆訂正）",
+      "scoreNum": 63,
+      "allCorrect": false,
+      "stampText": "3 題待訂正",
+      "correctSummary": "Q2(get home)、Q3(across/at/on)、Q4(go straight for)、Q6(walks to)、Q7(on a bus) 五題答對；抓出 Q1/Q5/Q8 三個 B3U6 必考介系詞與冠詞盲點。",
+      "teacherSummary": "B3U6 新課這 5 題對得很穩，不過今天剛好抓出三個超值錢的 B3U6 必考陷阱：① Q1 沖繩在臺灣「外部不接壤」要用 to（不是 on）；② Q5 by scooter 絕不加 a，而 my aunt's car 有所有格要用 in；③ Q8 問便利商店在哪裡應回答 It's across from the bank.（(D) 錯在 on two blocks，直走街區是用 for，且沒回答位置）。紅筆訂正這 3 題並補寫底部 4 個拼字後重拍就過關！",
+      "generalDirection": "① 外部不接壤用 to（Okinawa is to the northeast of Taiwan）；② by＋交通工具絕不加 a/the（by scooter），汽車前有所有格改用 in（in my aunt's car）；③ 問地點位置優先選 across from＋地點，並遮字默寫 straight / across / corner / convenient。",
+      "wrongItems": [
+        {
+          "no": 1,
+          "tag": "方位介系詞 in / on / to",
+          "studentAns": "D",
+          "correctAns": "A",
+          "note": "誤選 D（in; on）；沖繩與臺灣隔海不相連，外部不接壤用 to（to the northeast of Taiwan），on 僅用於陸地接壤。"
+        },
+        {
+          "no": 5,
+          "tag": "交通方式：by vs in/on",
+          "studentAns": "A",
+          "correctAns": "C",
+          "note": "誤選 A（by a; by）；by＋交通工具單數不可加冠詞 a/the（by scooter），汽車前有所有格 my aunt's 須用 in（in my aunt's car）。"
+        },
+        {
+          "no": 8,
+          "tag": "B3U6 問路對話綜合",
+          "studentAns": "D",
+          "correctAns": "A",
+          "note": "誤選 D（Turn left on two blocks.）；問便利商店位置應回答 It's across from the bank.，且直走街區介系詞是 for（for two blocks）。"
+        }
+      ]
+    },
     "PK-1219-SCI": {
       "id": "PK-1219-SCI",
       "date": "2026-12-19",

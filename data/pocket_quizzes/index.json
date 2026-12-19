@@ -611,7 +611,7 @@
       "subjectId": "history",
       "subject": "歷史",
       "title": "週六・歷史隨身單：12/22 B3U5 晚清變革衝刺＋無選項名詞特訓（8題＋默寫）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1219-ENG",
@@ -621,7 +621,7 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週六・英語隨身單：B3U6 問路指路、方位介系詞與交通句型（8題＋拼寫）",
-      "status": "pending"
+      "status": "retry"
     },
     {
       "id": "PK-1219-SCI",
@@ -641,7 +641,7 @@
       "subjectId": "geography",
       "subject": "地理",
       "title": "週六・地理隨身單：12/29 B3U5 暖身・日本海豪雪、洋流與氣候圖（8題＋速寫）",
-      "status": "pending"
+      "status": "verified"
     },
     {
       "id": "PK-1220-HIS",

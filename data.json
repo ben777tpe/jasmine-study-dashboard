@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-19 18:36"
+    "updatedAt": "2026-12-19 20:42"
   },
   "weeklyQuizzes": [
     {
@@ -1274,7 +1274,7 @@
       "linkedSchedule": "12/09 T05B、12/27 ENG-14、01/15 ENG-25",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "12/16–12/17 課外 30 字彙＋B3U6 問路選擇連兩天 8/8 一次滿分，週五 12/18 測驗前再默寫拼字即可。"
+      "progressNote": "12/19 B3U6 問路與交通隨身單 5/8（抓出 Q1 外部隔海用 to 非 on、Q5 by scooter 不加 a 與 in my aunt's car、Q8 across from 問路回答），待紅筆訂正 Q1/Q5/Q8 後重拍過關。"
     },
     {
       "id": "W07",
@@ -1314,7 +1314,7 @@
       "linkedSchedule": "12/26～12/28 備戰地理週考",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "進步中：12/12 地理東北亞隨身單 8/8 一次滿分（日本海豪雪、黑潮親潮、太白山脈、氣候圖判讀全對），12/26–28 寫完學校 i 學習衝 85+。",
+      "progressNote": "超穩！12/12 與 12/19 地理 B3U5 東北亞隨身單連兩次 8/8 一次滿分（日本海豪雪、黑潮親潮、櫻楓前線、太白山脈與氣候圖判讀全對），12/26–28 寫完學校 i 學習衝 85+。",
       "diagram": "assets/diagrams/W08-northeast-asia.svg"
     },
     {
@@ -1342,7 +1342,7 @@
       "linkedSchedule": "12/19～12/21、01/10、01/15 歷史排程",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "12/18 歷史隨身單 7/8：戰爭條約與改革主線 Q1–Q7 全對，唯一錯 Q8 把康有為／梁啟超（立憲派・君主立憲）與孫中山／同盟會（革命派・民主共和）配反，已列入 12/19–21 週末學校習作與精華集必鎖盲點。",
+      "progressNote": "大回穩！12/19 歷史 B3U5 隨身單（PK-1219-HIS）8/8 一次全對（四戰條約、京師大學堂、庚子後新政、皇族內閣全穩）；週末寫 T14／T15 學校習作與精華集再手寫默測名詞，迎戰 12/22 週考！",
       "diagram": "assets/diagrams/W10-late-qing.svg"
     }
   ],
@@ -1407,7 +1407,7 @@
       "accent": "#1E5B88",
       "accentTint": "#EBF3F9",
       "textbook": "期末考：B3U5–6、空美 12 月、英檢通第四回、瞄準句型 U36 & 46｜週考：12/16(U5)、1/6(U6)、1/12(英聽)、1/13(常春藤U35–38)",
-      "oneLineFocus": "12/17 英語選擇 8/8 滿分（課外字彙＋B3U6 問路全對）！明日 12/18 課外字彙測驗前再默寫 appliance / inferior / verbally / eventually",
+      "oneLineFocus": "12/19 B3U6 隨身單 5/8（抓出外部用 to、by 不加 a 與 across from 三陷阱），先紅筆訂正重拍並於週末推進英講 L6 p.191–210（T14B／T15B）",
       "weight": 5,
       "weeklyAvg": 97.0,
       "prevScore": 88,
@@ -1459,7 +1459,7 @@
       "accent": "#8C4A27",
       "accentTint": "#FAF1EB",
       "textbook": "期末考 B3U5–U6｜學校本主力：習作(26題)＋精華集(102題，U5筆記37格全對)；坊間講義留作考前二刷",
-      "oneLineFocus": "12/22 B3U5 週考倒數 3 天！12/18 隨身單 7/8（戰爭條約全對），週末鎖死「立憲派康梁 vs 革命派孫中山同盟會」與學校習作／精華集。",
+      "oneLineFocus": "12/22 B3U5 週考倒數 3 天！12/19 隨身單 8/8 一次全對，週末寫完學校習作與精華集並手寫默測名詞（康梁立憲 vs 孫中山革命）穩衝 90+",
       "weight": 1,
       "weeklyAvg": 94.0,
       "prevScore": 82,
@@ -1505,7 +1505,7 @@
       "accent": "#186A6B",
       "accentTint": "#E9F5F5",
       "textbook": "期末考 B3U5–U6｜學校本主力：地理 i 學習 p.53–73(109題＋20格填圖全齊)；坊間講義配 p.77 氣候表與二刷",
-      "oneLineFocus": "12/26–12/28 寫完 i 學習 U5 填圖與 40 題衝 85+；1/11–12 清完 U6、1/15–16 雙模考",
+      "oneLineFocus": "12/19 地理 B3U5 暖身隨身單 8/8 一次全對（連兩次滿分）！12/26–28 寫完 i 學習 U5 填圖與 40 題迎戰 12/29 週考",
       "weight": 1,
       "weeklyAvg": 72.0,
       "prevScore": 72,
