@@ -134,6 +134,22 @@
       ]
     },
     {
+      "id": "Q17-5",
+      "week": "十七",
+      "date": "2026-12-25",
+      "weekday": "五",
+      "subjectId": "english",
+      "subject": "英語",
+      "scope": "課外 38 字彙（美女與野獸・雜誌・會話・同義字・福爾摩斯）",
+      "prep": "背熟 12/18《美女與野獸》電影賞析、雜誌 5 詞、會話 6 片語、同義字三組對照（evident/apparent vs obscure/ambiguous；celebrated/renowned/distinguished/eminent；priceless）與福爾摩斯 13 詞，並寫完 27 題模擬測驗卷（EX-02）。",
+      "prepDays": "12/20～12/24",
+      "hotQuestions": [
+        "同義字三組秒殺：`evident = apparent`（明顯）vs `obscure / ambiguous`（含糊）；`celebrated = renowned = distinguished = eminent`（著名傑出）；`priceless`＝無價極珍貴。",
+        "會話口語搭配：`I don't buy it`（我不信）、`take sth with a grain of salt`（半信半疑）、`be skeptical about`、`white lie`（善意謊言）。",
+        "拼字黑名單：`lyricist`、`complications`、`apparent`、`ambiguous`、`distinguished`、`skeptical`、`thoroughly`、`biographer`、`chemistry`、`pursue`；注意福爾摩斯 `will` 作名詞＝遺囑。"
+      ]
+    },
+    {
       "id": "Q18-2",
       "week": "十八",
       "date": "2026-12-29",
@@ -862,6 +878,21 @@
       "title": "理化 6-2 金屬與非金屬元素（翰林自修 p.215–218 ＋ 寰宇演練 32）",
       "pages": "完成【翰林自修 p.215–218】與【寰宇演練 32】，熟記常溫液態元素（汞 Hg、溴 Br）與石墨導電例外。",
       "reason": "備戰 1/8(五) 理化 5-4~6-3 週考",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
+      "id": "T19C",
+      "date": "2026-12-24",
+      "weekday": "四",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "課外 38 字彙",
+      "title": "12/25 課外 38 字彙背誦與模擬考題衝刺（美女與野獸・同義字・福爾摩斯）",
+      "pages": "完成已列印之【12/25 課外 38 字彙背誦表與 27 題模擬測驗卷（EX-02）】，對答案紅筆訂正錯字並遮中文默寫 10 個高頻易錯拼字。",
+      "reason": "直擊明日 12/25(五) 課外 38 字彙測驗",
       "status": "pending",
       "examDocUrl": "",
       "feedback": "",

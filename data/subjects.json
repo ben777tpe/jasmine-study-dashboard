@@ -60,7 +60,7 @@
       "accent": "#1E5B88",
       "accentTint": "#EBF3F9",
       "textbook": "期末考：B3U5–6、空美 12 月、英檢通第四回、瞄準句型 U36 & 46｜週考：12/16(U5)、1/6(U6)、1/12(英聽)、1/13(常春藤U35–38)",
-      "oneLineFocus": "12/19 B3U6 隨身單 5/8（抓出外部用 to、by 不加 a 與 across from 三陷阱），先紅筆訂正重拍並於週末推進英講 L6 p.191–210（T14B／T15B）",
+      "oneLineFocus": "12/19 B3U6 隨身單 5/8 待訂正 Q1/Q5/Q8；週末推進英講 L6 p.191–210 並起跑 12/25 課外 38 字彙（美女與野獸・同義字・福爾摩斯）",
       "weight": 5,
       "weeklyAvg": 97.0,
       "prevScore": 88,
@@ -562,6 +562,19 @@
       "reason": "直接對應寰宇 p.215 溫標錯題與 12/11(五) 理化 5-2 週考計算圖表題（單選 16 題＋題組 9 題，附詳解）。",
       "docUrl": "https://docs.google.com/document/d/1ylNZQA0J4wUJoBQ8HwBEi97OMDNXrot0zu7jyT-iDso/edit",
       "status": "verified",
+      "feedback": ""
+    },
+    {
+      "id": "EX-02",
+      "createdAt": "2026-12-19",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "12/25 課外字彙 38 詞背誦表與模擬考題（美女與野獸・會話・同義字・福爾摩斯）",
+      "questionCount": 27,
+      "durationMin": 15,
+      "reason": "對應 12/18《Beauty and the Beast》電影賞析與五大主題 38 詞彙（語境選擇 12 題＋同義配對 5 題＋高頻拼字 10 題，已輸出可列印 A4 PDF）。",
+      "docUrl": "",
+      "status": "pending",
       "feedback": ""
     }
   ],

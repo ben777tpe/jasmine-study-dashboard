@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-19 20:42"
+    "updatedAt": "2026-12-19 21:00"
   },
   "weeklyQuizzes": [
     {
@@ -148,6 +148,22 @@
         "甲午《馬關條約》關鍵條款：允許日人在通商口岸設廠，重創中國本土民生工業",
         "改革高頻陷阱：廢除科舉是 1905 年「庚子後新政」（不是戊戌變法），戊戌變法唯一留存的是「京師大學堂」",
         "立憲轉革命：受日俄戰爭日本勝出刺激而推動立憲，因「皇族內閣」失民心讓立憲派轉向革命"
+      ]
+    },
+    {
+      "id": "Q17-5",
+      "week": "十七",
+      "date": "2026-12-25",
+      "weekday": "五",
+      "subjectId": "english",
+      "subject": "英語",
+      "scope": "課外 38 字彙（美女與野獸・雜誌・會話・同義字・福爾摩斯）",
+      "prep": "背熟 12/18《美女與野獸》電影賞析、雜誌 5 詞、會話 6 片語、同義字三組對照（evident/apparent vs obscure/ambiguous；celebrated/renowned/distinguished/eminent；priceless）與福爾摩斯 13 詞，並寫完 27 題模擬測驗卷（EX-02）。",
+      "prepDays": "12/20～12/24",
+      "hotQuestions": [
+        "同義字三組秒殺：`evident = apparent`（明顯）vs `obscure / ambiguous`（含糊）；`celebrated = renowned = distinguished = eminent`（著名傑出）；`priceless`＝無價極珍貴。",
+        "會話口語搭配：`I don't buy it`（我不信）、`take sth with a grain of salt`（半信半疑）、`be skeptical about`、`white lie`（善意謊言）。",
+        "拼字黑名單：`lyricist`、`complications`、`apparent`、`ambiguous`、`distinguished`、`skeptical`、`thoroughly`、`biographer`、`chemistry`、`pursue`；注意福爾摩斯 `will` 作名詞＝遺囑。"
       ]
     },
     {
@@ -885,6 +901,21 @@
       "conceptCorrection": ""
     },
     {
+      "id": "T19C",
+      "date": "2026-12-24",
+      "weekday": "四",
+      "subjectId": "english",
+      "subject": "英語",
+      "unitCode": "課外 38 字彙",
+      "title": "12/25 課外 38 字彙背誦與模擬考題衝刺（美女與野獸・同義字・福爾摩斯）",
+      "pages": "完成已列印之【12/25 課外 38 字彙背誦表與 27 題模擬測驗卷（EX-02）】，對答案紅筆訂正錯字並遮中文默寫 10 個高頻易錯拼字。",
+      "reason": "直擊明日 12/25(五) 課外 38 字彙測驗",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
       "id": "T20",
       "date": "2026-12-25",
       "weekday": "五",
@@ -1247,7 +1278,7 @@
       "linkedSchedule": "12/06 T02C、12/12 T08B、01/12 ENG-24",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "明顯進步：12/14–12/17 選擇題連穩，12/18 課外字彙測驗前再遮字默寫今日未入鏡 4 拼字：appliance / inferior / verbally / eventually（＋ sequel / enchanted / warranty / speckled）。"
+      "progressNote": "12/14–12/18 選擇題連穩；12/25 課外 38 字彙已整理 A4 拼字黑名單（lyricist / complications / skeptical / ambiguous / distinguished / thoroughly / biographer / chemistry），考前遮字默寫 2 遍。"
     },
     {
       "id": "W06B",
@@ -1407,7 +1438,7 @@
       "accent": "#1E5B88",
       "accentTint": "#EBF3F9",
       "textbook": "期末考：B3U5–6、空美 12 月、英檢通第四回、瞄準句型 U36 & 46｜週考：12/16(U5)、1/6(U6)、1/12(英聽)、1/13(常春藤U35–38)",
-      "oneLineFocus": "12/19 B3U6 隨身單 5/8（抓出外部用 to、by 不加 a 與 across from 三陷阱），先紅筆訂正重拍並於週末推進英講 L6 p.191–210（T14B／T15B）",
+      "oneLineFocus": "12/19 B3U6 隨身單 5/8 待訂正 Q1/Q5/Q8；週末推進英講 L6 p.191–210 並起跑 12/25 課外 38 字彙（美女與野獸・同義字・福爾摩斯）",
       "weight": 5,
       "weeklyAvg": 97.0,
       "prevScore": 88,
@@ -1909,6 +1940,19 @@
       "reason": "直接對應寰宇 p.215 溫標錯題與 12/11(五) 理化 5-2 週考計算圖表題（單選 16 題＋題組 9 題，附詳解）。",
       "docUrl": "https://docs.google.com/document/d/1ylNZQA0J4wUJoBQ8HwBEi97OMDNXrot0zu7jyT-iDso/edit",
       "status": "verified",
+      "feedback": ""
+    },
+    {
+      "id": "EX-02",
+      "createdAt": "2026-12-19",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "12/25 課外字彙 38 詞背誦表與模擬考題（美女與野獸・會話・同義字・福爾摩斯）",
+      "questionCount": 27,
+      "durationMin": 15,
+      "reason": "對應 12/18《Beauty and the Beast》電影賞析與五大主題 38 詞彙（語境選擇 12 題＋同義配對 5 題＋高頻拼字 10 題，已輸出可列印 A4 PDF）。",
+      "docUrl": "",
+      "status": "pending",
       "feedback": ""
     }
   ],
