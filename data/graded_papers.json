@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-20 22:33",
+  "updatedAt": "2026-12-21 06:45",
   "pocketPapers": {
     "PK-1220-HIS": {
       "id": "PK-1220-HIS",
@@ -979,6 +979,162 @@
     }
   },
   "schoolPapers": [
+    {
+      "id": "SCH-1221-MAT-31",
+      "date": "2026-12-21",
+      "category": "school_hw",
+      "categoryLabel": "錯題強化卷",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "數學 3-1 錯題強化練習卷（提公因式與乘法公式因式分解）",
+      "scoreText": "5.5 / 6（觀念通暢，僅題 2 未分解到底＆題 5/6 提醒補寫結論）",
+      "scoreNum": 92,
+      "allCorrect": false,
+      "stampText": "觀念穩健",
+      "correctSummary": "第 1 題分數係數提出、第 3–4 題括號型平方差與係數對照（a=9, b=1）及第 5–6 題代換法列式全對！",
+      "teacherSummary": "這張 3-1 錯題強化卷整體觀念非常清楚，第 3–4 題把係數放進平方裡再用平方差一氣呵成做對！唯獨第 2 題提出 4/25 後留著 (x²-100) 忘記繼續拆成 (x+10)(x-10)，且第 5、6 題雖算出 3×31×41 與 8×8×7×16，記得在作答區明寫出最終相異質因數清單。",
+      "generalDirection": "提公因式後一定要二次檢查括號內是否還能再用平方差公式分解；計算題最後一步要把「相異質因數」清單明確寫出來。",
+      "wrongItems": [
+        {
+          "no": "第 2 題",
+          "label": "提出分數公因式後須分解到底",
+          "studentMistake": "提出 4/25 後僅寫 4/25 (x² - 100)，未再使用平方差",
+          "correctAnswer": "4/25 (x + 10)(x - 10)",
+          "direction": "看到 (x² - 100) 要立刻反應 100 = 10²，必須繼續用平方差拆成 (x + 10)(x - 10) 才算分解完成。"
+        },
+        {
+          "no": "第 5–6 題",
+          "label": "相異質因數結尾清單補全",
+          "studentMistake": "分解算式正確（已拆出 3×31×41 與 8×8×7×16），但未寫出最終相異質因數答案",
+          "correctAnswer": "第 5 題：3、31、41；第 6 題：2、7",
+          "direction": "算完質因數分解後，最後一行要明確列出所有「相異質因數」，避免考場被扣結尾步驟分。"
+        }
+      ]
+    },
+    {
+      "id": "SCH-1221-ENG-B3U5",
+      "date": "2026-12-21",
+      "category": "school_exam",
+      "categoryLabel": "學校考卷",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "英語 B3U5 (B) 學校考卷（花費動詞、未來式與造問句）",
+      "scoreText": "90 分（已紅筆訂正完成）",
+      "scoreNum": 90,
+      "allCorrect": false,
+      "stampText": "90 分已訂正",
+      "correctSummary": "四大花費動詞選擇題 23/24 命中，僅 Q8 誤選 preparing，其餘時態與問句結構相當穩定。",
+      "teacherSummary": "B3U5 拿到 90 分且已確實完成紅筆訂正！花費動詞選擇幾乎全拿，錯的幾處集中在手寫細節：It takes sb. time to V 誤寫成 It spends 且漏掉 often、人名 Jack 拼成 Jake、bakery 多了 c、翻譯漏寫 NT dollars，考前把這幾處掃過一次就穩上 95+。",
+      "generalDirection": "虛主詞花費句型固定用 It takes＋人＋時間＋to V；手寫翻譯與改寫務必逐字核對人名、所有格撇號與幣別單位。",
+      "wrongItems": [
+        {
+          "no": "選擇 Q8",
+          "label": "虛主詞 It took sb. time to V",
+          "studentMistake": "誤選 (C) preparing",
+          "correctAnswer": "(B) to prepare",
+          "direction": "虛主詞句型 It takes / took＋人＋時間＋to V，後面一定要接不定詞 to V，不可用 V-ing。"
+        },
+        {
+          "no": "依提示 Q4",
+          "label": "spend 改寫為虛主詞 It takes",
+          "studentMistake": "寫成 It spends Cathy... 且漏掉頻率副詞 often",
+          "correctAnswer": "It often takes Cathy half an hour to shop for food.",
+          "direction": "花「時間」且主詞為虛主詞 It 時動詞只能用 takes，不可用 spends；改寫時原句的頻率副詞 often 要保留。"
+        },
+        {
+          "no": "依提示 Q5",
+          "label": "人名拼寫與複數所有格",
+          "studentMistake": "Jack 寫成 Jake，all his students' names 寫成 student's",
+          "correctAnswer": "How long did it take Jack to remember all his students' names?",
+          "direction": "抄寫題幹人名要對準字母，且前面有 all 修飾複數名詞時，所有格應為 students'。"
+        },
+        {
+          "no": "翻譯 Q1–Q2",
+          "label": "bakery 拼寫與 NT dollars 單位",
+          "studentMistake": "bakery 拼成 backery；新台幣一千元僅寫 one thousand 漏掉 NT dollars",
+          "correctAnswer": "I'm going to meet Taylor at the bakery this afternoon. / Alex paid one thousand NT dollars for this ticket.",
+          "direction": "bake 加 -ry 去 e 為 bakery；翻譯新台幣金額務必寫出完整單位 NT dollars。"
+        }
+      ]
+    },
+    {
+      "id": "SCH-1221-ENG-B3U4",
+      "date": "2026-12-21",
+      "category": "school_exam",
+      "categoryLabel": "學校考卷",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "英語 B3U4 (B) 學校考卷（動名詞、不定詞與虛主詞）",
+      "scoreText": "95 分（選擇全對，已紅筆訂正）",
+      "scoreNum": 95,
+      "allCorrect": false,
+      "stampText": "95 分高分",
+      "correctSummary": "第一大題文法選擇 13/13 全對、依提示第一題虛主詞改寫全對，拿下 95 分高分！",
+      "teacherSummary": "選擇題 13 題全對拿到 95 分非常漂亮！最後 5 分扣在三個超小細節：by＋V-ing 表「藉由…方法」、listen to music 漏掉介系詞 to、interesting 少一個 e，以及克漏字 love to＋原形動詞的平行結構，訂正後已經全部補齊！",
+      "generalDirection": "① 藉由某動作表方式用 by＋V-ing；② listen 必搭配 to；③ 複習拼字黑名單 interesting（in-ter-est-ing）。",
+      "wrongItems": [
+        {
+          "no": "依提示 Q2",
+          "label": "by＋V-ing 表方式合併句子",
+          "studentMistake": "寫成 Ella helped her mom to take care of...",
+          "correctAnswer": "Ella helped her mom by taking care of her sister last weekend.",
+          "direction": "兩句合併表「藉由做某事來幫忙」時，使用介系詞 by＋動名詞（by taking care of）。"
+        },
+        {
+          "no": "翻譯 Q1",
+          "label": "片語介系詞與高頻拼字",
+          "studentMistake": "Listening music 漏了 to，且 interesting 拼成 intresting",
+          "correctAnswer": "Listening to music and watching movies are interesting.",
+          "direction": "聽音樂固定是 listen to music；interesting 四音節 in-ter-est-ing 不可漏掉中間的 e。"
+        },
+        {
+          "no": "克漏字 Q1",
+          "label": "平行結構對等連接詞",
+          "studentMistake": "誤選 playing",
+          "correctAnswer": "(B) to play",
+          "direction": "句尾接續 ..., surf the Internet, or read comic books 皆為原形，前面應選 (B) to play 形成 to play, (to) surf, or (to) read 平行結構。"
+        }
+      ]
+    },
+    {
+      "id": "SCH-1221-GEO-CH3",
+      "date": "2026-12-21",
+      "category": "school_exam",
+      "categoryLabel": "學校週考",
+      "subjectId": "geography",
+      "subject": "地理",
+      "title": "地理 Ch3 學校週考（11/3 補建檔・中國農工礦產與區域地圖）",
+      "scoreText": "84 分（21/25｜第一頁錯 Q6/Q13/Q14，已紅筆訂正）",
+      "scoreNum": 84,
+      "allCorrect": false,
+      "stampText": "84 分存檔",
+      "correctSummary": "中國農業商業化、東北黑龍江稻米、珠三角經濟特區、高鐵優勢與區域氣候判斷多數答對，補建檔留存。",
+      "teacherSummary": "11/3 補建檔的 Ch3 地理週考拿 84 分且第一頁 3 題錯題已用紅筆訂正（犛牛＝甲青藏高原、水運便利河川＝丙長江流域、礦產圖＝B 能源集中北部及新疆）。這類區域地圖題與本學期東北亞位置判讀方法相通，都是先看輪廓與相對方位再選答案。",
+      "generalDirection": "地理地圖題先找指標地理特徵（青藏高原位置、長江入海口、圖例對應分布）再作答，避免看太快誤選鄰近區塊。",
+      "wrongItems": [
+        {
+          "no": "Q6",
+          "label": "青藏高原高原之舟犛牛分布",
+          "studentMistake": "誤選 (C) 丙（新疆）",
+          "correctAnswer": "(A) 甲（青藏高原）",
+          "direction": "犛牛耐高寒缺氧，是青藏高原（圖中甲區）最具代表性的牲畜與交通工具。"
+        },
+        {
+          "no": "Q13",
+          "label": "中國重要水運河川識別",
+          "studentMistake": "誤選 (B) 乙",
+          "correctAnswer": "(C) 丙（長江流域）",
+          "direction": "長江（圖中丙）水量豐沛、黃金水道航運發達，與沿海地區同為工業設廠首選。"
+        },
+        {
+          "no": "Q14",
+          "label": "中國礦產分布圖判讀",
+          "studentMistake": "誤選 (D)",
+          "correctAnswer": "(B) 能源礦產主要分布在中國北部及新疆地區",
+          "direction": "對照圖例，煤與石油主要集中於華北、東北及新疆（北部與西北），南多金屬、北多能源。"
+        }
+      ]
+    },
     {
       "id": "SCH-1216-MAT-K12",
       "date": "2026-12-16",
