@@ -1,0 +1,715 @@
+{
+  "date": "2026-12-21",
+  "weekday": "一",
+  "theme": {
+    "name": "晨曦翡翠綠",
+    "main": "#047857",
+    "soft": "#ECFDF5",
+    "tint": "#D1FAE5",
+    "border": "#6EE7B7"
+  },
+  "note": "對齊週一課表與最新錯題複測：① 歷史明日 12/22 B3U5 週考最後鎖題（重測 12/20 Q1/Q2/Q3/Q4/Q8 五大盲點）；② 英語重測 B3U6 外部 to 與 by 不加 a ＋ 12/25 課外字彙暖身；③ 數學複測 4-3 四周等寬 +2x 與滑動變化量；④ 國文聚焦 L8〈鳥〉、L9 預習、成語字形與課外文言文。",
+  "sheets": [
+    {
+      "id": "PK-1221-HIS",
+      "date": "2026-12-21",
+      "weekday": "一",
+      "period": "早自習／明日 12/22 歷史週考考前必寫",
+      "subjectId": "history",
+      "subject": "歷史",
+      "classLabel": "明日週考最後衝刺",
+      "color": "#8C4A27",
+      "unitCode": "B3U5 考前複測（12/22 週考）",
+      "title": "明日 12/22 歷史 B3U5 週考考前救命複測（12/20 五大錯題＋條約因果全檢）",
+      "quizTarget": "直接複測 12/20 PK-1220-HIS 錯題 Q1/Q2/Q3/Q4/Q8・對齊今日 T16 精華集衝刺",
+      "targetWeaknessIds": [
+        "W10"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "明日考前四口訣：① 立憲＝康梁《新民叢報》、革命＝孫中山同盟會《民報》；② 《南京》五口協定關稅、《馬關》口岸設廠、《辛丑》禁排外＋拆砲臺＋使館駐兵；③ 東南互保＝地方督撫權大；④ 1905 廢科舉＝庚子後新政、1911＝皇族內閣。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題無選項專有名詞默寫（請連同底部一起入鏡！）後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "12/20 Q1 複測：立憲 vs 革命",
+          "stem": "清末「立憲派」與「革命派」曾針對中國未來政體展開激烈筆戰。下列哪一組人物與政治主張的配對完全「正確」？",
+          "options": [
+            "(A) 康有為、梁啟超：屬於革命派，主張推翻清廷建立共和國",
+            "(B) 康有為、梁啟超：屬於立憲派，主張保留君主、推動君主立憲",
+            "(C) 孫中山、黃興：屬於立憲派，呼籲清廷召開國會與設內閣",
+            "(D) 曾國藩、李鴻章：創立中國同盟會並提出三民主義"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "康有為、梁啟超",
+            "立憲派（君主立憲）"
+          ],
+          "explanation": "12/20 Q1 複測！康有為與梁啟超是「立憲派」（保皇派，主張君主立憲）；孫中山與同盟會是「革命派」（主張推翻滿清、建立民主共和）。"
+        },
+        {
+          "no": 2,
+          "tag": "12/20 Q2 複測：同盟會機關報",
+          "stem": "1905 年孫中山成立中國同盟會後，革命派與立憲派分別透過刊物宣揚理念。同盟會創辦以宣揚「民族、民權、民生」三民主義的機關報為何？",
+          "options": [
+            "(A) 《申報》",
+            "(B) 《萬國公報》",
+            "(C) 《新民叢報》",
+            "(D) 《民報》"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "中國同盟會",
+            "三民主義機關報"
+          ],
+          "explanation": "12/20 Q2 複測！革命派中國同盟會的機關報為《民報》；梁啟超主編的立憲派刊物為《新民叢報》；《萬國公報》為傳教士林樂知創辦；《申報》為上海商業報紙。"
+        },
+        {
+          "no": 3,
+          "tag": "12/20 Q3 複測：馬關 vs 南京條約",
+          "stem": "比較 1842 年《南京條約》與 1895 年《馬關條約》對中國經濟造成的衝擊，列強在《馬關條約》簽訂後新增了哪一項更具侵略性的經濟特權？",
+          "options": [
+            "(A) 外國人獲准在中國通商口岸開設工廠從事製造",
+            "(B) 清廷首度放棄關稅自主權，改採中英協定關稅",
+            "(C) 開放廣州、廈門、福州、寧波、上海五口通商",
+            "(D) 允許外國傳教士進入中國內地自由傳教"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "《馬關條約》新增",
+            "經濟特權"
+          ],
+          "explanation": "12/20 Q3 複測！(B)(C) 皆屬 1842 年《南京條約》內容；(D) 為英法聯軍；《馬關條約》允許外資在通商口岸「設廠製造」，直接打擊中國本土民族工業。"
+        },
+        {
+          "no": 4,
+          "tag": "12/20 Q4 複測：東南互保",
+          "stem": "1900 年慈禧太后向列強宣戰時，東南各省督撫如劉坤一、張之洞等卻拒不奉詔，自行與各國簽訂「東南互保」協議以維持地方穩定。此舉顯示出當時清廷的何種局面？",
+          "options": [
+            "(A) 八國聯軍只攻打山東省，對長江流域毫無興趣",
+            "(B) 清廷中央軍力強大，下令地方督撫採取誘敵戰術",
+            "(C) 清廷中央權威式微，地方漢人督撫勢力已坐大難制",
+            "(D) 東南各省已於 1900 年正式宣布獨立建立中華民國"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "拒不奉詔",
+            "東南互保"
+          ],
+          "explanation": "12/20 Q4 複測！地方督撫敢公然違抗朝廷宣戰命令、自行與外國締約保境，正反映清廷中央控制力低落、地方漢人督撫權勢坐大。"
+        },
+        {
+          "no": 5,
+          "tag": "12/20 Q8 複測：辛丑和約",
+          "stem": "1901 年八國聯軍後清廷簽訂《辛丑和約》，下列哪幾項規定是該條約的「核心內容」？",
+          "options": [
+            "(A) 開放廣州、上海等五口通商，並割讓香港島給英國",
+            "(B) 拆毀大沽砲臺、允許各國使館區駐兵，並嚴禁民眾成立排外組織",
+            "(C) 割讓臺灣與澎湖群島予日本，並開放重慶、蘇州為商埠",
+            "(D) 允許英國公使進駐北京，並開放長江沿岸各省口岸"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "1901《辛丑和約》",
+            "核心內容"
+          ],
+          "explanation": "12/20 Q8 複測！(A) 是《南京條約》；(C) 是《馬關條約》；(D) 是英法聯軍《天津／北京條約》；《辛丑和約》賠款四億五千萬兩、拆大沽砲臺、使館駐兵並禁止排外團體。"
+        },
+        {
+          "no": 6,
+          "tag": "四次改革與保留機構",
+          "stem": "關於清末「自強運動」、「戊戌變法」、「庚子後新政」與「預備立憲」的對應配對，下列何者「錯誤」？",
+          "options": [
+            "(A) 自強運動：設立江南機器製造總局與同文館，重在器物模仿",
+            "(B) 戊戌變法：因守舊派政變失敗，唯一留存的機構為京師大學堂",
+            "(C) 庚子後新政：於 1905 年正式下詔廢除實行千餘年的科舉制度",
+            "(D) 預備立憲：1911 年公布皇族內閣名單後，獲得各地立憲派大力讚賞"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "錯誤",
+            "皇族內閣"
+          ],
+          "explanation": "1911 年皇族內閣滿人佔過半數，讓立憲派徹底失望，紛紛轉向支持革命而非讚賞。"
+        },
+        {
+          "no": 7,
+          "tag": "英法聯軍與船政影響",
+          "stem": "臺灣在清末曾兩度受到不平等條約影響而開放口岸或割讓。下列「開港通商」與「割讓領土」所對應的條約先後順序為何？",
+          "options": [
+            "(A) 《南京條約》開臺灣四口 ➔ 《辛丑和約》割臺灣",
+            "(B) 英法聯軍《天津／北京條約》開臺灣四口 ➔ 《馬關條約》割臺澎",
+            "(C) 《馬關條約》開臺灣四口 ➔ 英法聯軍條約割臺灣",
+            "(D) 兩者皆記載於 1842 年《南京條約》"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "臺灣開港（淡水、雞籠、安平、打狗）",
+            "割臺澎"
+          ],
+          "explanation": "1858–1860 年英法聯軍後開放臺灣四口通商；1895 年甲午戰敗簽訂《馬關條約》將臺灣、澎湖割讓日本。"
+        },
+        {
+          "no": 8,
+          "tag": "武昌起義與保路運動",
+          "stem": "1911 年清廷推動「鐵路國有」政策引發四川保路運動，清廷緊急調動哪一省的新軍入川鎮壓，反而造成武漢防務空虛而引爆辛亥革命？",
+          "options": [
+            "(A) 廣東新軍",
+            "(B) 湖北新軍",
+            "(C) 福建新軍",
+            "(D) 山東新軍"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "保路運動",
+            "武漢防務空虛"
+          ],
+          "explanation": "清廷調動湖北新軍前往四川鎮壓保路運動，湖北革命黨人遂趁武漢兵力空虛於 1911 年 10 月 10 日發動武昌起義。"
+        }
+      ],
+      "microWrite": {
+        "title": "12/22 週考前必寫四組專有名詞默寫（4 題，請務必入鏡！）",
+        "items": [
+          {
+            "label": "① 主張「君主立憲」的立憲派兩位代表人物：",
+            "answer": "康有為、梁啟超"
+          },
+          {
+            "label": "② 1905 年中國同盟會創辦宣揚三民主義的刊物：",
+            "answer": "《民報》"
+          },
+          {
+            "label": "③ 允許外國人在通商口岸設廠製造的條約：",
+            "answer": "《馬關條約》"
+          },
+          {
+            "label": "④ 規定使館區駐兵與嚴禁排外團體的條約：",
+            "answer": "《辛丑和約》"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1221-ENG",
+      "date": "2026-12-21",
+      "weekday": "一",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "english",
+      "subject": "英語",
+      "classLabel": "英語課專用",
+      "color": "#1E5B88",
+      "unitCode": "B3U6 錯題複測＋12/25 課外暖身",
+      "title": "B3U6 陷阱複測（to / by / across from）＋ 12/25 課外字彙搶先暖身",
+      "quizTarget": "複測 12/19 PK-1219-ENG 錯題 Q1/Q5/Q8・暖身 12/25《美女與野獸》課外字彙",
+      "targetWeaknessIds": [
+        "W06",
+        "W06C"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "複測三鐵律：① 隔海不接壤用 to（不用 on）；② by＋交通工具絕不加 a/the，汽車有所有格用 in；③ 問地點位置回 It's across from...（直走街區用 for two blocks）。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題拼寫（請連同底部一起入鏡！）後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "12/19 Q1 複測：方位 in / on / to",
+          "stem": "Kaohsiung is ______ the south of Taiwan, and the Philippines is ______ the south of Taiwan.",
+          "options": [
+            "(A) in; on",
+            "(B) in; to",
+            "(C) to; in",
+            "(D) on; to"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "Kaohsiung（臺灣內部）",
+            "the Philippines（隔海外部）"
+          ],
+          "explanation": "12/19 Q1 複測！高雄在臺灣內部用 in；菲律賓與臺灣隔海不相連（外部不接壤），必須用 to（不可用 on）。"
+        },
+        {
+          "no": 2,
+          "tag": "12/19 Q5 複測：by vs in/on",
+          "stem": "Mr. Lin usually goes to the office ______ train, but today he went there ______ his wife's car.",
+          "options": [
+            "(A) by a; by",
+            "(B) on; by",
+            "(C) by; in",
+            "(D) by; on"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "train（無冠詞）",
+            "his wife's car（有所有格）"
+          ],
+          "explanation": "12/19 Q5 複測！by + 單數交通工具絕不可加 a/the（by train）；汽車前有所有格 his wife's，必須用介系詞 in（in his wife's car）。"
+        },
+        {
+          "no": 3,
+          "tag": "12/19 Q8 複測：問路對話",
+          "stem": "A: Excuse me, is there a bookstore near here?  B: Yes. Just go straight ______ two blocks. ______",
+          "options": [
+            "(A) on; I took a bus here.",
+            "(B) for; It's across from the park.",
+            "(C) at; Turn left on two blocks.",
+            "(D) in; It's between the bank."
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "two blocks（用 for）",
+            "is there a bookstore"
+          ],
+          "explanation": "12/19 Q8 複測！直走幾個街區固定搭配 for（go straight for two blocks），並明確回答位置 It's across from the park.。"
+        },
+        {
+          "no": 4,
+          "tag": "12/25 課外：美女與野獸",
+          "stem": "Howard Ashman was a talented ______ who teamed up with Alan Menken; the ______ created unforgettable songs for the 1991 ______ Beauty and the Beast.",
+          "options": [
+            "(A) biographer; tank; white lie",
+            "(B) lyricist; duo; animated movie",
+            "(C) landlady; chemistry; live action film",
+            "(D) duo; lyricist; complications"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "teamed up with",
+            "1991 Beauty and the Beast"
+          ],
+          "explanation": "lyricist＝作詞人；duo＝二人創作搭檔；1991 年版本為 animated movie（動畫電影）。"
+        },
+        {
+          "no": 5,
+          "tag": "12/25 課外：會話片語",
+          "stem": "A: Tom said he finished all 300 pages in ten minutes!  B: ______. We should ______ his words ______ because I ______ about it.",
+          "options": [
+            "(A) I don't buy it; take / with a grain of salt; am skeptical",
+            "(B) Ask for it; make / repairs; am grumpy",
+            "(C) White lie; assume / intently; am lousy",
+            "(D) Take it; disrupt / thoroughly; am apparent"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "300 pages in ten minutes",
+            "懷疑態度"
+          ],
+          "explanation": "I don't buy it＝我才不信；take sth with a grain of salt＝半信半疑；be skeptical＝抱持懷疑態度。"
+        },
+        {
+          "no": 6,
+          "tag": "12/25 課外：同義與反義字",
+          "stem": "From the footprints on the floor, it is ______ that someone came in; however, the stranger's motive remains ______ and hard to understand.",
+          "options": [
+            "(A) obscure; evident",
+            "(B) apparent; ambiguous",
+            "(C) lousy; priceless",
+            "(D) grumpy; eminent"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "however（前後轉折）",
+            "hard to understand"
+          ],
+          "explanation": "apparent＝顯而易見的（＝evident）；由 however 轉折後接 ambiguous＝含糊不清、模稜兩可的（＝obscure）。"
+        },
+        {
+          "no": 7,
+          "tag": "12/25 課外：雜誌字彙",
+          "stem": "Because the ______ leaked ______ waste into the river, the government warned it would ______ the ecosystem.",
+          "options": [
+            "(A) will; priceless; scold",
+            "(B) tank; acidic; disrupt",
+            "(C) duo; grumpy; analyze",
+            "(D) daybreak; lousy; assume"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "leaked",
+            "ecosystem"
+          ],
+          "explanation": "tank＝儲液槽；acidic＝酸性的；disrupt＝擾亂、破壞。"
+        },
+        {
+          "no": 8,
+          "tag": "12/25 課外：福爾摩斯",
+          "stem": "Holmes promised to ______ the strange case ______ at ______, while his ______ Watson watched him ______.",
+          "options": [
+            "(A) scold; lousy; will; landlady; grumpy",
+            "(B) investigate; thoroughly; daybreak; biographer; intently",
+            "(C) pursue; acidic; tank; duo; apparent",
+            "(D) disrupt; obscure; chemistry; lyricist; eminent"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "strange case",
+            "Watson"
+          ],
+          "explanation": "investigate＝調查；thoroughly＝徹底地；daybreak＝黎明破曉；biographer＝傳記作家；intently＝專注地。"
+        }
+      ],
+      "microWrite": {
+        "title": "B3U6 ＋ 12/25 課外高頻拼字（4 題，請務必入鏡！）",
+        "items": [
+          {
+            "label": "① 筆直地（st-r-___）：",
+            "answer": "straight"
+          },
+          {
+            "label": "② 作詞人（lyr-i-___）：",
+            "answer": "lyricist"
+          },
+          {
+            "label": "③ 模稜兩可的（am-big-___）：",
+            "answer": "ambiguous"
+          },
+          {
+            "label": "④ 徹底地（thor-___）：",
+            "answer": "thoroughly"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1221-MAT",
+      "date": "2026-12-21",
+      "weekday": "一",
+      "period": "第二節（08:55–09:40）",
+      "subjectId": "math",
+      "subject": "數學",
+      "classLabel": "數學課專用",
+      "color": "#2C4C9E",
+      "unitCode": "4-3 錯題複測與精熟應用",
+      "title": "數學 4-3 錯題複測（四周等寬 +2x、滑動變化量）與應用問題總檢",
+      "quizTarget": "複測 12/20 PK-1220-MAT 錯題 Q2/Q7・強化 4-3 應用問題列式與驗根",
+      "targetWeaknessIds": [
+        "W07",
+        "W07B"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "複測兩重點：① 四周鑲等寬邊界，長寬兩側各加 x ➔ 必寫 (長 + 2x)(寬 + 2x)；② 梯子滑動問題，用畢氏算出新位置後，務必減原本距離求「滑動量」！",
+      "deductionRule": "完成本卷 8 題選擇與下方 2 題完整算式驗根（請連同底部一起入鏡！）後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "12/20 Q2 複測：四周等寬 +2x",
+          "stem": "一張長 16 公分、寬 10 公分的長方形畫作，四周鑲上一圈等寬 x 公分的木質畫框後，含畫框的總面積變為 280 平方公分。請問畫框寬度 x 為多少公分？",
+          "options": [
+            "(A) 1",
+            "(B) 2",
+            "(C) 3",
+            "(D) 4"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "四周等寬（兩邊都加 2x）"
+          ],
+          "explanation": "12/20 Q2 複測！長寬兩側各加 x，總長 16+2x、總寬 10+2x，列 (16+2x)(10+2x) = 280 ➔ (8+x)(5+x) = 70 ➔ x² + 13x − 30 = 0 ➔ (x−2)(x+15) = 0，取正得 x = 2。"
+        },
+        {
+          "no": 2,
+          "tag": "12/20 Q7 複測：梯子滑動量",
+          "stem": "一根長 25 公尺的梯子斜靠在垂直牆面上，梯腳原本距離牆角 7 公尺。若梯頂向下滑落 4 公尺，請問梯腳會向外滑動多少公尺？",
+          "options": [
+            "(A) 7 公尺",
+            "(B) 8 公尺",
+            "(C) 15 公尺",
+            "(D) 20 公尺"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "滑落 4 公尺",
+            "問向外滑動幾公尺（最後減 7）"
+          ],
+          "explanation": "12/20 Q7 複測！原高 √(25²−7²) = 24 公尺；下滑 4 公尺後高 20 公尺，新梯腳距牆角 √(25²−20²) = 15 公尺；向外滑動量 = 15 − 7 = 8 公尺！"
+        },
+        {
+          "no": 3,
+          "tag": "4-3 道路平移面積",
+          "stem": "一塊長 26 公尺、寬 18 公尺的矩形花園，內部開闢兩條寬為 x 公尺且互相垂直的步道，剩餘花圃面積為 384 平方公尺，則步道寬 x 為多少公尺？",
+          "options": [
+            "(A) 1",
+            "(B) 2",
+            "(C) 3",
+            "(D) 4"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "道路平移 (26−x)(18−x) = 384"
+          ],
+          "explanation": "(26−x)(18−x) = 384 ➔ x² − 44x + 84 = 0 ➔ (x−2)(x−42) = 0；x=42 超過寬度不合，故 x = 2。"
+        },
+        {
+          "no": 4,
+          "tag": "4-3 單循環 vs 互贈卡片",
+          "stem": "一場羽球友誼賽採「單循環賽制」（每兩位選手恰好對戰一場），總共進行了 66 場比賽，請問共有幾位選手參賽？",
+          "options": [
+            "(A) 11 位",
+            "(B) 12 位",
+            "(C) 13 位",
+            "(D) 22 位"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "單循環（除以 2：n(n−1)/2 = 66）"
+          ],
+          "explanation": "n(n−1)/2 = 66 ➔ n(n−1) = 132 ➔ 12 × 11 = 132，故有 12 位選手。"
+        },
+        {
+          "no": 5,
+          "tag": "4-3 連續奇數與正整數",
+          "stem": "有兩個連續正奇數的平方和為 130，請問這兩個正奇數的和為多少？",
+          "options": [
+            "(A) 14",
+            "(B) 16",
+            "(C) 18",
+            "(D) 20"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "連續正奇數",
+            "兩數的和"
+          ],
+          "explanation": "設兩數為 x 與 x+2，x² + (x+2)² = 130 ➔ 2x² + 4x − 126 = 0 ➔ x² + 2x − 63 = 0 ➔ (x+9)(x−7) = 0，取正得 7 與 9，和為 16。"
+        },
+        {
+          "no": 6,
+          "tag": "4-3 降價收益與薄利多銷",
+          "stem": "某文具店原本每個筆記本賣 100 元，每天賣 40 本；若每本降價 5 元，每天多賣 4 本。設每本降價 5x 元（x > 0），欲使單日總收入為 4,500 元且銷量越多越好，則每本應定價多少元？",
+          "options": [
+            "(A) 75 元",
+            "(B) 80 元",
+            "(C) 85 元",
+            "(D) 90 元"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "(100−5x)(40+4x) = 4500",
+            "銷量越多（x 取大）"
+          ],
+          "explanation": "除以 20 得 (20−x)(10+x) = 225 ➔ x² − 10x + 25 = 0 ➔ (x−5)² = 0 ➔ x = 5，定價 100 − 25 = 75 元。"
+        },
+        {
+          "no": 7,
+          "tag": "4-3 摺紙盒無蓋體積",
+          "stem": "將一張長 18 公分、寬 14 公分的長方形厚紙板四個角各剪去一個邊長 x 公分的正方形，再摺成一個無蓋長方體紙盒，若底面積為 96 平方公分，則 x 為多少公分？",
+          "options": [
+            "(A) 2",
+            "(B) 3",
+            "(C) 4",
+            "(D) 5"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "四角各剪 x（長寬各減 2x）"
+          ],
+          "explanation": "底面長 18−2x、寬 14−2x，列 (18−2x)(14−2x) = 96 ➔ (9−x)(7−x) = 24 ➔ x² − 16x + 39 = 0 ➔ (x−3)(x−13) = 0；13 不合，故 x = 3。"
+        },
+        {
+          "no": 8,
+          "tag": "4-2 回顧：判別式與係數",
+          "stem": "若一元二次方程式 (k−1)x² + 4x + 1 = 0「有兩個不相等的實數根」，則常數 k 的範圍為何？",
+          "options": [
+            "(A) k < 5",
+            "(B) k ≤ 5",
+            "(C) k < 5 且 k ≠ 1",
+            "(D) k > 5"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "一元二次（k ≠ 1）",
+            "兩相異實根（D > 0）"
+          ],
+          "explanation": "D = 16 − 4(k−1) > 0 ➔ 20 − 4k > 0 ➔ k < 5；同時須滿足二次項係數 k − 1 ≠ 0 ➔ k ≠ 1！"
+        }
+      ],
+      "microWrite": {
+        "title": "關鍵算式與驗根書寫（寫出第 1 題與第 2 題完整步驟）",
+        "items": [
+          {
+            "label": "① 第 1 題四周等寬畫框列式（必寫 +2x）與解：",
+            "answer": "(16+2x)(10+2x) = 280 ➔ (x−2)(x+15) = 0 ➔ x = 2（-15 不合）"
+          },
+          {
+            "label": "② 第 2 題梯腳新距離與向外滑動量算式：",
+            "answer": "√(25²−20²) = 15；滑動量 = 15 − 7 = 8 公尺"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1221-CHI",
+      "date": "2026-12-21",
+      "weekday": "一",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "classLabel": "國文課專用",
+      "color": "#B8432E",
+      "unitCode": "L8〈鳥〉・L9 暖身・成語・課外文言文",
+      "title": "L8〈鳥〉錯題複測、L9〈圖書館〉預習、成語正字與課外文言文實戰",
+      "quizTarget": "複測 12/20 錯題（戟張／畫蛇添足／相形見絀／焦躁）・推進 L9 與課外古文（備戰 1/4 週考）",
+      "targetWeaknessIds": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "今日重點：① 複測「戟張＝像戟一樣張開」、「相形見絀（非拙）」、「焦躁不安（足部）」；② L9〈圖書館〉掌握移步換景與五感摹寫；③ 文言文閱讀先抓主語、虛字與古今異義。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題無選項注釋正字默寫（請連同底部一起入鏡！）後，拍照上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "12/20 Q6 複測：成語正字",
+          "stem": "下列各組常用成語的字形，何者「完全正確」，沒有任何錯別字？",
+          "options": [
+            "(A) 相形見拙 ／ 再接再勵",
+            "(B) 焦燥不安 ／ 迫不及待",
+            "(C) 墨守成規 ／ 不假思索",
+            "(D) 義不容詞 ／ 川流不息"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "完全正確"
+          ],
+          "explanation": "12/20 Q6 複測！(C) 墨守成規／不假思索完全正確；(A) 應為相形見絀、再接再厲；(B) 應為焦躁不安；(D) 應為義不容辭。"
+        },
+        {
+          "no": 2,
+          "tag": "12/20 Q5 複測：歷史典故寓意",
+          "stem": "閱讀成語故事寓意：「楚國有祠者賜其舍人卮酒，一人畫蛇畢，左手持卮，右手復為之足，遂失其酒。」這個故事（畫蛇添足）主要告誡世人什麼道理？",
+          "options": [
+            "(A) 做事應該細心周全，多做額外準備以防萬一",
+            "(B) 做多餘無益的事，反而弄巧成拙、失去原有的成果",
+            "(C) 面對危機必須下定決心，不留後路奮戰到底",
+            "(D) 朋友之間若志向不合，應果斷斷絕往來"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "畫蛇添足",
+            "復為之足，遂失其酒"
+          ],
+          "explanation": "12/20 Q5 複測！畫蛇添足比喻做多餘的事反而弄巧成拙；(C) 為破釜沉舟；(D) 為管寧割席。"
+        },
+        {
+          "no": 3,
+          "tag": "L8〈鳥〉注釋與詞義",
+          "stem": "關於梁實秋〈鳥〉一文中的詞語與字音解釋，下列何者「完全正確」？",
+          "options": [
+            "(A) 「戟張」：形容像武器「戟」一樣張開（如鳥的羽毛張開）",
+            "(B) 「穠纖合度」：形容鳥的聲音清脆響亮、高低起伏",
+            "(C) 「搏扶搖而直上」：指鳥兒受傷後跌落地面掙扎",
+            "(D) 羽「翮」的「翮」讀音為 ㄏㄜˊ，指鳥的眼睛"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "戟張",
+            "完全正確"
+          ],
+          "explanation": "12/20 默寫 ④ 複測！戟張＝像戟一樣張開；穠纖合度＝形容體態胖瘦適中勻稱得宜；搏扶搖而直上＝拍擊旋風直衝上天；翮讀 ㄍㄜˊ（鳥翅／羽莖）。"
+        },
+        {
+          "no": 4,
+          "tag": "L9〈圖書館〉寫作手法暖身",
+          "stem": "鍾文音〈圖書館〉一文以作者在城市與圖書館之間移動的路線，逐一描繪建築空間、光影書架與閱讀氛圍。這種依照空間位置移動順序來描寫景物的寫作手法稱為何者？",
+          "options": [
+            "(A) 移步換景",
+            "(B) 倒裝設問",
+            "(C) 託物言志",
+            "(D) 順敘補敘"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "空間位置移動順序"
+          ],
+          "explanation": "L9〈圖書館〉核心寫作手法為「移步換景」（隨腳步移動描寫不同空間景物）搭配五感摹寫。"
+        },
+        {
+          "no": 5,
+          "tag": "課外文言文：主語與文意",
+          "stem": "閱讀短古文：「齊人有好獵者，曠日持久而不得獸，入則羞其家室，出則愧其知友州里。惟其所以不得之故，則狗惡也。欲得良狗，則家貧無以。」文中「入則羞其家室，出則愧其知友州里」的省略主語與意思為何？",
+          "options": [
+            "(A) 主語是良狗；意思是狗覺得自己沒抓到獵物很丟臉",
+            "(B) 主語是齊人；意思是回到家愧對家人、出門愧對親友鄉鄰",
+            "(C) 主語是家室；意思是家人責怪獵人每天出門不工作",
+            "(D) 主語是知友；意思是鄰居嘲笑獵人家境貧窮"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "入（回家）／出（出門）",
+            "省略主語"
+          ],
+          "explanation": "文言文省略主語必看上文（齊人有好獵者）：齊人長時間打不到獵物，回家羞見家人、出門愧對親友鄉里。"
+        },
+        {
+          "no": 6,
+          "tag": "課外文言文：虛字「則」與「之」",
+          "stem": "承上題，句中「惟其所以不得之故，則狗惡也」與「欲得良狗，則家貧無以」兩句中的「惡」字與「無以」分別是什麼意思？",
+          "options": [
+            "(A) 惡＝兇猛；無以＝沒有問題",
+            "(B) 惡＝劣、不好；無以＝沒有錢財（無法購買）",
+            "(C) 惡＝討厭；無以＝不必理會",
+            "(D) 惡＝生病；無以＝無家可歸"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "狗惡（與下文良狗對比）",
+            "家貧無以"
+          ],
+          "explanation": "下文接「欲得良狗」，可見前文「狗惡」的惡與「良」相對，作「劣、不好」解；「無以（得之）」指家貧沒有辦法（買到好狗）。"
+        },
+        {
+          "no": 7,
+          "tag": "文言文：古今異義判斷",
+          "stem": "下列各文言詞句「　」中的字詞解釋，何者「正確」？",
+          "options": [
+            "(A) 「去」國懷鄉：前往",
+            "(B) 赴「湯」蹈火：熱湯食物",
+            "(C) 天下有一人知己，可以不「恨」：遺憾",
+            "(D) 「走」馬看花：慢慢散步"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "古今異義",
+            "正確"
+          ],
+          "explanation": "(C) 古文「恨」常作遺憾解；(A) 去＝離開；(B) 湯＝熱水；(D) 走＝奔跑。"
+        },
+        {
+          "no": 8,
+          "tag": "語法：四大句型綜合",
+          "stem": "下列四個句子中，何者屬於「判斷句」？",
+          "options": [
+            "(A) 牡丹之愛，宜乎眾矣",
+            "(B) 蓮，花之君子者也",
+            "(C) 山坡上的松樹十分蒼翠",
+            "(D) 飛鳥掠過平靜的湖面"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "解釋主語是什麼（……者也）"
+          ],
+          "explanation": "(B)「……者也」為典型文言判斷句，解釋蓮花是什麼；(A)(C) 為表態句；(D) 為敘事句。"
+        }
+      ],
+      "microWrite": {
+        "title": "L8 注釋與成語正字無選項默寫（4 題，請務必入鏡！）",
+        "items": [
+          {
+            "label": "① L8〈鳥〉「戟張」解釋：",
+            "answer": "像戟一樣張開"
+          },
+          {
+            "label": "② L8〈鳥〉「穠纖合度」解釋：",
+            "answer": "形容體態胖瘦適中，勻稱得宜"
+          },
+          {
+            "label": "③ 補寫正確國字：相形見「　　」（音 ㄔㄨˋ）：",
+            "answer": "絀"
+          },
+          {
+            "label": "④ 補寫正確國字：焦「　　」不安（足部）：",
+            "answer": "躁"
+          }
+        ]
+      }
+    }
+  ]
+}

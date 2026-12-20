@@ -12,9 +12,10 @@
     "2026-12-17",
     "2026-12-18",
     "2026-12-19",
-    "2026-12-20"
+    "2026-12-20",
+    "2026-12-21"
   ],
-  "latestDate": "2026-12-20",
+  "latestDate": "2026-12-21",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -651,7 +652,7 @@
       "subjectId": "history",
       "subject": "歷史",
       "title": "週日・歷史隨身單：12/22 週考壓軸・立憲派 vs 革命派、辛亥與條約（8題＋默寫）",
-      "status": "pending"
+      "status": "retry"
     },
     {
       "id": "PK-1220-MAT",
@@ -681,6 +682,46 @@
       "subjectId": "civics",
       "subject": "公民",
       "title": "週日・公民隨身單：1/5 B3U5 暖身・均權制度、地方自治與行政區（8題＋默寫）",
+      "status": "verified"
+    },
+    {
+      "id": "PK-1221-HIS",
+      "date": "2026-12-21",
+      "weekday": "一",
+      "period": "早自習／明日 12/22 歷史週考考前必寫",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "週一・歷史隨身單：12/22 B3U5 週考考前救命複測（12/20 五大錯題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1221-ENG",
+      "date": "2026-12-21",
+      "weekday": "一",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週一・英語隨身單：B3U6 陷阱複測（to/by/across from）＋12/25 課外暖身（8題＋拼寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1221-MAT",
+      "date": "2026-12-21",
+      "weekday": "一",
+      "period": "第二節（08:55–09:40）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週一・數學隨身單：4-3 錯題複測（四周等寬 +2x 與滑動量）＋應用總檢（8題＋列式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1221-CHI",
+      "date": "2026-12-21",
+      "weekday": "一",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週一・國文隨身單：L8 錯題複測、L9 預習、成語正字與課外文言文實戰（8題＋默寫）",
       "status": "pending"
     }
   ]
