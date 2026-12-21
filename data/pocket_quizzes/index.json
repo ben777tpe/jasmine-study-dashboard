@@ -13,9 +13,10 @@
     "2026-12-18",
     "2026-12-19",
     "2026-12-20",
-    "2026-12-21"
+    "2026-12-21",
+    "2026-12-22"
   ],
-  "latestDate": "2026-12-21",
+  "latestDate": "2026-12-22",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -722,6 +723,46 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週一・國文隨身單：L8 錯題複測、L9 預習、成語正字與課外文言文實戰（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1222-HIS",
+      "date": "2026-12-22",
+      "weekday": "二",
+      "period": "早自習／今日 12/22 歷史週考考前必寫",
+      "subjectId": "history",
+      "subject": "歷史",
+      "title": "週二・歷史隨身單：12/22 週考考前終極快篩（條約改革・立憲革命・民國）（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1222-SCI",
+      "date": "2026-12-22",
+      "weekday": "二",
+      "period": "第三節（09:50–10:35）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週二・理化隨身單：5-4 熱傳播保溫瓶總檢 × 6-1 純物質與元素符號入門（8題＋快寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1222-MAT",
+      "date": "2026-12-22",
+      "weekday": "二",
+      "period": "第七節（15:20–16:05）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週二・數學隨身單：3-1 錯題強化複測（分數公因式到底）× 4-3 幾何應用（8題＋手寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1222-ENG",
+      "date": "2026-12-22",
+      "weekday": "二",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週二・英語隨身單：B3U4/U5 考卷扣分複測 × 12/25 課外 38 字彙全檢（8題＋拼寫）",
       "status": "pending"
     }
   ]
