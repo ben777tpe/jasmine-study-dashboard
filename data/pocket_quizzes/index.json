@@ -14,9 +14,10 @@
     "2026-12-19",
     "2026-12-20",
     "2026-12-21",
-    "2026-12-22"
+    "2026-12-22",
+    "2026-12-23"
   ],
-  "latestDate": "2026-12-22",
+  "latestDate": "2026-12-23",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -763,6 +764,46 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週二・英語隨身單：B3U4/U5 考卷扣分複測 × 12/25 課外 38 字彙全檢（8題＋拼寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1223-CHI",
+      "date": "2026-12-23",
+      "weekday": "三",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週三第1節・國文隨身單：L8〈鳥〉・L9〈圖書館〉・成語正字與課外古文（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1223-ENG",
+      "date": "2026-12-23",
+      "weekday": "三",
+      "period": "第五節（13:30–14:15）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週三第5節・英語隨身單：12/25 課外 38 字彙全檢 × B3U6 問路介系詞（8題＋拼寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1223-MAT",
+      "date": "2026-12-23",
+      "weekday": "三",
+      "period": "第六節（14:25–15:10）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週三第6節・數學隨身單：4-3 年齡／畢氏／速率／利潤 × 5-1 統計與 3-1 複測（8題＋手寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1223-SCI",
+      "date": "2026-12-23",
+      "weekday": "三",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週三第8節・理化隨身單：6-1 元素分類 × 6-2 金屬與非金屬性質全檢（8題＋快寫）",
       "status": "pending"
     }
   ]

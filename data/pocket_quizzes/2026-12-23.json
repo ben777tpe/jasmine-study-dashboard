@@ -1,0 +1,716 @@
+{
+  "date": "2026-12-23",
+  "weekday": "三",
+  "theme": {
+    "name": "琥珀暖橘",
+    "main": "#B45309",
+    "soft": "#FFFBEB",
+    "tint": "#FEF3C7",
+    "border": "#FCD34D"
+  },
+  "note": "對齊週三課表與本週實戰衝刺：① 國文鎖定 L8〈鳥〉、L9〈圖書館〉、成語字形與課外文言文；② 英語全面檢核後天 12/25 課外 38 字彙與 B3U6 問路介系詞；③ 數學強化 4-3 應用變化題＋ 5-1 統計累積相對次數暖身＋ 3-1 分數公因式；④ 理化推進 6-2 金屬與非金屬性質全檢。",
+  "sheets": [
+    {
+      "id": "PK-1223-CHI",
+      "date": "2026-12-23",
+      "weekday": "三",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "classLabel": "國文課專用",
+      "color": "#B8432E",
+      "unitCode": "L8〈鳥〉・L9〈圖書館〉・典故與課外古文",
+      "title": "L8〈鳥〉聽視覺摹寫 × L9〈圖書館〉空間筆法 × 成語典故與課外文言文",
+      "quizTarget": "鞏固 L8–L9 課內考點、成語正字（W05）與課外短古文閱讀判斷",
+      "targetWeaknessIds": [
+        "W03",
+        "W04",
+        "W05"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "今日國文四焦點：① L8〈鳥〉「穠纖合度／戟張／佇立／搏扶搖」原字注釋與抑揚修辭；② L9 鍾文音〈圖書館〉「移步換景」空間結構與光影靜謐意象；③ 成語形近字（相形見絀／焦躁不安／墨守成規／不假思索）；④ 課外古文先抓主語再看代詞指代。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題無選項注釋與正字默寫（務必拍入鏡頭！）後上傳。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "L8〈鳥〉寫作手法與情感轉折",
+          "stem": "梁實秋〈鳥〉開頭直寫「我愛鳥」，先描繪籠中鳥的苦悶，轉而寫野外山林飛鳥的自由靈動，並引用杜甫詩句「感時花濺淚，恨別鳥驚心」。本文運用最明顯的寫作對比為何？",
+          "options": [
+            "(A) 只讚美外國珍奇鳥類，完全否定臺灣本土常見鳥種",
+            "(B) 先寫愛鳥卻不忍見籠中鳥失去自由，再襯托自然界野鳥的生氣勃勃，表達對自由的推崇與憐惜",
+            "(C) 批評古人寫鳥詩詞過於悲傷，主張科學飼養觀念",
+            "(D) 全篇採純粹說明文體裁，毫無抒情成分"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "籠中鳥苦悶",
+            "野鳥自由"
+          ],
+          "explanation": "梁實秋愛鳥卻痛恨囚鳥入籠，先抑（籠鳥之苦）後揚（山野飛鳥之樂與高潔姿態），最後嘆惜鳥也有悲苦一面（杜甫詩），情感層層轉折。"
+        },
+        {
+          "no": 2,
+          "tag": "L8〈鳥〉形音義辨析",
+          "stem": "下列出自 L8〈鳥〉的詞語讀音與字義配對，何者「完全正確」？",
+          "options": [
+            "(A) 羽「翮」：讀 ㄏㄜˊ，指鳥類翅膀上的羽毛；「曳」著尾巴：讀 ㄧˋ",
+            "(B) 「穠纖」合度：讀 ㄋㄨㄥˊ ㄒㄧㄢ，形容胖瘦適中；「佇」立：讀 ㄓㄨˋ，久立",
+            "(C) 鳥「喙」：讀 ㄓㄨㄛˊ；「聒」噪：讀 ㄍㄨㄚ，大聲說話使人厭煩",
+            "(D) 「棲」息：讀 ㄒㄧ；「昂首」望天：讀 ㄧㄤˊ"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "完全正確"
+          ],
+          "explanation": "(A)「翮」讀 ㄍㄜˊ、「曳」讀 ㄧˋ（拖著）；(B) 穠纖合度（ㄋㄨㄥˊ ㄒㄧㄢ）、佇立（ㄓㄨˋ）皆正確；(C)「喙」讀 ㄏㄨㄟˋ；(D)「棲」讀 ㄑㄧ、「昂」讀 ㄤˊ。"
+        },
+        {
+          "no": 3,
+          "tag": "L9〈圖書館〉結構與感官意象",
+          "stem": "關於鍾文音〈圖書館〉一文的敘述，下列何者最「不符合」作者想傳達的核心感受？",
+          "options": [
+            "(A) 作者採用「移步換景」的順序，帶領讀者從館外光影走入館內書架與閱讀角落",
+            "(B) 圖書館不只是冰冷借還書的倉庫，更是能安頓心靈、與時間對話的沉靜空間",
+            "(C) 文中透過微塵光束、翻書紙聲等細節，營造出靜謐而富生命力的閱讀氛圍",
+            "(D) 作者認為數位時代已使紙本圖書館完全失去價值，應立即全面拆遷"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "最不符合"
+          ],
+          "explanation": "鍾文音〈圖書館〉歌詠圖書館作為文化記憶與心靈避難所的溫度，透過移步換景描繪光影書頁之美，並非主張拆除。"
+        },
+        {
+          "no": 4,
+          "tag": "成語正字與形音義復測",
+          "stem": "下列各句括號內的成語用字，何者「完全沒有錯別字」？",
+          "options": [
+            "(A) 兩位選手實力懸殊，乙隊相比之下顯得相形見「拙」",
+            "(B) 面對急躁的情緒，他顯得有點焦「燥」不安",
+            "(C) 在這場緊急辯論中，她反應極快，總是不「假」思索便切中要害",
+            "(D) 做學問必須勇於創新，千萬不可「默」守成規"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "完全沒有錯別字",
+            "不假思索"
+          ],
+          "explanation": "(A) 應為「相形見絀」（ㄔㄨˋ，不足）；(B) 情緒煩亂用足部的「焦躁不安」；(C)「不假思索」（假＝憑藉、經過）完全正確；(D) 應為戰國墨子守城的「墨守成規」。"
+        },
+        {
+          "no": 5,
+          "tag": "歷史典故 13–16 出處與寓意",
+          "stem": "下列四則常見歷史典故與其對應的人物或核心寓意配對，何者「錯誤」？",
+          "options": [
+            "(A) 「破釜沉舟」：項羽鉅鹿之戰斷絕退路、必死決戰的決心",
+            "(B) 「程門立雪」：楊時在雪中靜候老師程頤，比喻尊師重道、求學虔誠",
+            "(C) 「畫蛇添足」：門客多此一舉反失美酒，告誡做事切忌弄巧成拙",
+            "(D) 「草木皆兵」：劉備赤壁之戰前夕因害怕曹操水軍而將蘆葦看成敵兵"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "錯誤"
+          ],
+          "explanation": "「草木皆兵」出自淝水之戰前秦天王「苻堅」在壽陽城頭遠望八公山草木，皆疑為東晉大軍，並非劉備與赤壁之戰。"
+        },
+        {
+          "no": 6,
+          "tag": "課外文言文閱讀（上篇）",
+          "stem": "閱讀以下寓言：「葉公子高好龍，鉤以寫龍，鑿以寫龍，屋室雕文以寫龍。於是天龍聞而下之，窺頭於牖，施尾於堂。葉公見之，棄而還走，失其魂魄，五色無主。」這則故事（葉公好龍）最主要在諷刺哪一種人？",
+          "options": [
+            "(A) 勇於挑戰未知事物且不畏危險的探險家",
+            "(B) 嘴上說愛好某事物，實際真正遇到時卻心生恐懼、言行不一的人",
+            "(C) 精於室內雕刻與建築設計的古代工匠",
+            "(D) 對朋友非常講究信用與禮節的君子"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "屋室皆寫龍",
+            "見真龍棄而還走"
+          ],
+          "explanation": "葉公家中到處畫滿龍雕，真龍現身卻嚇得逃跑，生動諷刺「表面喜愛、並非真正熱愛、名實不符」的虛假態度。"
+        },
+        {
+          "no": 7,
+          "tag": "課外文言文詞義：詞性與虛字",
+          "stem": "承上題，「葉公見之，棄而還走」句中的「之」與「走」，解釋依序應為何？",
+          "options": [
+            "(A) 之：結構助詞「的」；走：慢步散步",
+            "(B) 之：代名詞，指真龍；走：奔跑、逃跑",
+            "(C) 之：動詞「前往」；走：走近觀察",
+            "(D) 之：無義助詞；走：跪拜行禮"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "見之",
+            "棄而還走"
+          ],
+          "explanation": "古文「見之」的之指前面出現的「天龍」；古漢語中的「走」常指快速奔跑（如走馬看花、逃走），步行才稱「行」。"
+        },
+        {
+          "no": 8,
+          "tag": "四大句型綜合辨識",
+          "stem": "分析下列四個句子的句型歸類，哪一組判斷「完全正確」？（提醒：先分清敘事・表態・判斷・有無四句型！）",
+          "options": [
+            "(A) 「夕陽西下」是表態句；「菊，花之隱逸者也」是有無句",
+            "(B) 「春風和煦」是表態句；「鳥聲悅耳」是判斷句",
+            "(C) 「蓮之愛，同予者何人」為倒裝句；「花開了」是無賓語的敘事句",
+            "(D) 「庭中有奇樹」是判斷句；「她是一隻快樂的小鳥」是敘事句"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "完全正確"
+          ],
+          "explanation": "(A)「夕陽西下（西＝向西落下）」為敘事句，「菊，花之隱逸者也」為判斷句；(B)「鳥聲悅耳」描寫狀態是表態句；(C)「花開了」主語花＋述語開（無賓語），確實是敘事句；(D)「庭中有奇樹」是有無句，「她是一隻快樂的小鳥」是判斷句。"
+        }
+      ],
+      "microWrite": {
+        "title": "L8 注釋與成語正字無選項默寫（4 題，請務必入鏡！）",
+        "items": [
+          {
+            "label": "① 補寫正確成語字形：相形見「　　」（音 ㄔㄨˋ）",
+            "answer": "絀"
+          },
+          {
+            "label": "② 補寫正確成語字形：「　　」守成規（固執不知變通）",
+            "answer": "墨"
+          },
+          {
+            "label": "③ 補寫正確成語字形：草木「　　」兵（驚懼多疑）",
+            "answer": "皆"
+          },
+          {
+            "label": "④ L8〈鳥〉「搏扶搖而直上」中「扶搖」的課本注釋：",
+            "answer": "盤旋而上的暴風（旋風）"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1223-ENG",
+      "date": "2026-12-23",
+      "weekday": "三",
+      "period": "第五節（13:30–14:15）",
+      "subjectId": "english",
+      "subject": "英語",
+      "classLabel": "英語課專用",
+      "color": "#1E5B88",
+      "unitCode": "B3U6 問路轉乘 × 12/25 課外 38 字彙終極掃雷",
+      "title": "後天 12/25 課外 38 字彙總驗收 × B3U6 問路介系詞與句子改寫",
+      "quizTarget": "搶先覆蓋 12/25《美女與野獸・雜誌・會話・同義字・福爾摩斯》全組字彙 ＋ B3U6 高頻文法",
+      "targetWeaknessIds": [
+        "W06",
+        "W06B",
+        "W06C"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "後天 12/25 考前必看 38 字彙五大分組：① 雜誌(tank/acidic/disrupt/grumpy/Tanzania)；② 美女與野獸(animated movie/live action film/lyricist/duo/complications)；③ 會話(ask for it/lousy/I don't buy it/grain of salt/be skeptical/white lie)；④ 同義字(evident/apparent/obscure/ambiguous/renowned/eminent/priceless)；⑤ 福爾摩斯(investigate/thoroughly/intently/make repairs/daybreak/biographer/landlady/scold/chemistry/assume/pursue/will)。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題高頻拼字（務必連同底部一起入鏡！）後上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "B3U6 方位介系詞與交通句型轉換",
+          "stem": "Taiwan is ______ the southeast of China, and my uncle goes to Taipei ______ every morning because driving ______ his own car takes too much time.",
+          "options": [
+            "(A) in; by bus; on",
+            "(B) on; by a bus; in",
+            "(C) to; by bus; in",
+            "(D) to; on bus; with"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "Taiwan 與 China 隔海不接壤",
+            "by+無冠詞",
+            "his own car 有所有格"
+          ],
+          "explanation": "臺灣與中國大陸隔海相望不接壤 ➔ to；by＋交通工具絕不加 a/the ➔ by bus；car 前面有所有格 his own ➔ in his own car！"
+        },
+        {
+          "no": 2,
+          "tag": "B3U6 問路轉彎與 get here/home",
+          "stem": "______ the street, go straight ______ two blocks, and turn right. Then you can get ______ without asking anyone.",
+          "options": [
+            "(A) Go cross; for; to home",
+            "(B) Cross; for; home",
+            "(C) Across; on; home",
+            "(D) Go across; at; to home"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "動詞放句首祈使句",
+            "兩街區時間距離用 for",
+            "get home 無 to"
+          ],
+          "explanation": "祈使句需用動詞原形 Cross（或 Go across，絕不能寫 Go cross，Across 是介系詞不能當動詞）；for two blocks；get home 中間絕不加 to！"
+        },
+        {
+          "no": 3,
+          "tag": "12/25 課外 38 字彙：雜誌與生活",
+          "stem": "Don't add lemon juice to that fish ______; it's already too ______. Also, let's visit ______ next summer to see wild animals.",
+          "options": [
+            "(A) tank; acidic; Tanzania",
+            "(B) repair; grumpy; will",
+            "(C) duo; lousy; biographer",
+            "(D) chemistry; priceless; daybreak"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "lemon juice（酸的）",
+            "see wild animals（非洲國家）"
+          ],
+          "explanation": "tank＝水族箱／水箱／坦克；acidic＝酸性的；Tanzania＝坦尚尼亞（東非著名野生動物旅遊國）。"
+        },
+        {
+          "no": 4,
+          "tag": "12/25 課外 38 字彙：美女與野獸",
+          "stem": "Disney first released the ______ version of Beauty and the Beast in 1991, and later turned it into a ______ starring Emma Watson in 2017.",
+          "options": [
+            "(A) white lie; biographer",
+            "(B) animated movie; live action film",
+            "(C) grain of salt; landlady",
+            "(D) chemistry; daybreak"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "1991卡通版本",
+            "2017 Emma Watson 真人演出"
+          ],
+          "explanation": "animated movie＝動畫電影；live action film＝真人版電影（雙詞組皆為 12/25 必考片語）。"
+        },
+        {
+          "no": 5,
+          "tag": "12/25 課外 38 字彙：會話人句組",
+          "stem": "If you never study before tests and play games all night, you really ______. And don't tell me you just told a ______ to make me feel better; your excuse sounds ______!",
+          "options": [
+            "(A) ask for it; white lie; lousy",
+            "(B) buy it; grain of salt; evident",
+            "(C) make repairs; chemistry; eminent",
+            "(D) pursue it; lyricist; obscure"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "不讀書自討苦吃",
+            "善意謊言",
+            "糟糕的藉口"
+          ],
+          "explanation": "ask for it＝自討苦吃、活該；white lie＝善意的謊言；lousy＝極差的、糟糕的。"
+        },
+        {
+          "no": 6,
+          "tag": "12/25 課外 38 字彙：同義字全檢",
+          "stem": "Which sentence has a DIFFERENT meaning from the others regarding the underlined synonym?",
+          "options": [
+            "(A) Her explanation was very apparent to everyone in the room.",
+            "(B) Her explanation was quite evident to all of us.",
+            "(C) Her explanation was rather ambiguous to the audience.",
+            "(D) It was clear what she wanted to say."
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "DIFFERENT meaning"
+          ],
+          "explanation": "(A) apparent＝(B) evident＝(D) clear（清楚明顯的）；唯獨 (C) ambiguous＝模糊不清的、有歧義的（同 obscure）。"
+        },
+        {
+          "no": 7,
+          "tag": "12/25 課外 38 字彙：名人與珍貴同義字",
+          "stem": "Dr. Lee is a ______ scientist who won international awards, and the museum keeps his ______ handwritten notebooks behind thick glass.",
+          "options": [
+            "(A) grumpy; acidic",
+            "(B) renowned; priceless",
+            "(C) obscure; lousy",
+            "(D) skeptical; ambiguous"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "international awards（知名）",
+            "behind thick glass（無價的）"
+          ],
+          "explanation": "celebrated＝renowned＝distinguished＝eminent（著名的、傑出的）；priceless＝極其珍貴的、無價的（小心：不是「無價值的」而是「貴到無法定價」！）。"
+        },
+        {
+          "no": 8,
+          "tag": "12/25 課外 38 字彙：福爾摩斯動詞與名詞",
+          "stem": "Holmes promised to ______ the strange ______ at ______ and ______ the clues ______ while Watson watched ______.",
+          "options": [
+            "(A) investigate; will; daybreak; analyze; thoroughly; intently",
+            "(B) scold; landlady; duo; pursue; grumpy; loosely",
+            "(C) assume; repairs; tank; disrupt; acidic; loudly",
+            "(D) buy; complications; lie; make; evident; terribly"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "調查遺囑",
+            "破曉時分",
+            "徹底分析",
+            "專注觀看"
+          ],
+          "explanation": "一次串完福爾摩斯 6 個高頻字：investigate（調查）、will（遺囑）、daybreak（破曉）、analyze（分析）、thoroughly（徹底地）、intently（專注地）！另外務必記牢 pursue（追捕）、assume（假設／以為）、make repairs（修理）。"
+        }
+      ],
+      "microWrite": {
+        "title": "12/25 課外 38 字彙進階難拼字實寫（4 題，請務必入鏡！）",
+        "items": [
+          {
+            "label": "① 著名的／傑出的（re-no-___）：",
+            "answer": "renowned"
+          },
+          {
+            "label": "② 傳記作者（bio-gra-___）：",
+            "answer": "biographer"
+          },
+          {
+            "label": "③ 併發症／複雜情況（com-pli-___）：",
+            "answer": "complications"
+          },
+          {
+            "label": "④ 懷疑的（skep-___）：",
+            "answer": "skeptical"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1223-MAT",
+      "date": "2026-12-23",
+      "weekday": "三",
+      "period": "第六節（14:25–15:10）",
+      "subjectId": "math",
+      "subject": "數學",
+      "classLabel": "數學課專用",
+      "color": "#2C4C9E",
+      "unitCode": "4-3 應用變化題 × 5-1 統計暖身 × 3-1 複測",
+      "title": "4-3 年齡／畢氏／速率／利潤變化題 × 5-1 統計累積次數入門",
+      "quizTarget": "覆蓋 1/7 數學週考（4-3～5-1）全部題型並鞏固 3-1 平方差係數與分數公因式",
+      "targetWeaknessIds": [
+        "W07",
+        "W07B"
+      ],
+      "estimatedMinutes": 12,
+      "ruleBanner": "1/7 週考兩大關鍵：① 4-3 應用問題列好式後「問誰答誰」（如問三角形面積別只算出股長 x 就交卷、問年齡和要相加、薄利多銷選賣較多件）；② 絕對不可以直接兩邊同除含 x 因式！",
+      "deductionRule": "完成本卷 8 題選擇與下方 2 題完整算式驗根（請連同底部算式一起入鏡！）後上傳。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "3-1 括號型平方差係數對照",
+          "stem": "已知多項式 4(3x − 1)² − 9(x + 2)² 可因式分解成 (ax + b)(cx + d)，若 a ＞ c ＞ 0 且 b、d 為整數，則 a + b + c + d 之值為何？",
+          "options": [
+            "(A) 10",
+            "(B) 8",
+            "(C) 16",
+            "(D) 4"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "[2(3x−1)]² − [3(x+2)]²"
+          ],
+          "explanation": "原式＝[2(3x−1) + 3(x+2)][2(3x−1) − 3(x+2)] = (6x−2+3x+6)(6x−2−3x−6) = (9x + 4)(3x − 8)，a=9, b=4, c=3, d=−8 ➔ 9 + 4 + 3 − 8 = 8！"
+        },
+        {
+          "no": 2,
+          "tag": "4-3 年齡乘積與最後問什麼",
+          "stem": "小軒今年與妹妹年齡的乘積為 180，且已知小軒比妹妹大 3 歲，則今年兩人年齡的「總和」為多少歲？",
+          "options": [
+            "(A) 12 歲",
+            "(B) 15 歲",
+            "(C) 27 歲",
+            "(D) 30 歲"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "比妹妹大 3 歲",
+            "最後問年齡總和"
+          ],
+          "explanation": "設妹妹 x 歲、小軒 (x + 3) 歲 ➔ x(x + 3) = 180 ➔ x² + 3x − 180 = 0 ➔ (x − 12)(x + 15) = 0 ➔ x = 12 歲、小軒 15 歲，總和＝ 12 + 15 = 27 歲。"
+        },
+        {
+          "no": 3,
+          "tag": "4-3 直角三角形畢氏面積",
+          "stem": "已知一個直角三角形的斜邊長為 17 公分，兩股的長度相差 7 公分，則此直角三角形的「面積」為多少平方公分？",
+          "options": [
+            "(A) 8",
+            "(B) 60",
+            "(C) 120",
+            "(D) 30"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "斜邊 17",
+            "問面積（底×高÷2）"
+          ],
+          "explanation": "設兩股 x 與 x + 7 ➔ x² + (x + 7)² = 17² ➔ 2x² + 14x − 240 = 0 ➔ x² + 7x − 120 = 0 ➔ (x − 8)(x + 15) = 0 ➔ 兩股 8、15（8-15-17），面積 = 8 × 15 ÷ 2 = 60。"
+        },
+        {
+          "no": 4,
+          "tag": "4-3 速率與時間差列式",
+          "stem": "甲、乙兩人騎車前往相距 60 公里的營地，甲的時速比乙快 5 公里，結果甲比乙提早 1 小時抵達。若設乙的時速為 x 公里，依題意可列出下列哪一個方程式？",
+          "options": [
+            "(A) 60/x − 60/(x + 5) = 1",
+            "(B) 60/(x + 5) − 60/x = 1",
+            "(C) 60/x + 60/(x − 5) = 1",
+            "(D) 60(x + 5) − 60x = 1"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "乙比較慢、花較多時間",
+            "乙時間 − 甲時間 = 1"
+          ],
+          "explanation": "時間＝距離 ÷ 速率。乙較慢故時間較長（60/x），甲較快時間較短（60/(x+5)），兩者相差 1 小時 ➔ 60/x − 60/(x+5) = 1（解得 x = 15）。"
+        },
+        {
+          "no": 5,
+          "tag": "4-3 利潤與薄利多銷判別",
+          "stem": "某商品成本每件 300 元，當售價定為 500 元時每天可賣 40 件。若售價每降低 10 元，每天就可多賣 5 件；為使單日總「利潤」（(售價 − 成本) × 件數）達到 9,000 元，且希望「薄利多銷」，則每件售價應訂為多少元？",
+          "options": [
+            "(A) 480 元",
+            "(B) 450 元",
+            "(C) 400 元",
+            "(D) 380 元"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "減去成本 300",
+            "薄利多銷（賣較多件）"
+          ],
+          "explanation": "設降價 x 次（每次 10 元）：每件利潤 (200 − 10x) 元、件數 (40 + 5x) ➔ 50(20 − x)(8 + x) = 9000 ➔ x² − 12x + 20 = 0 ➔ x = 2 或 x = 10；薄利多銷取較多件（x=10，售價 500 − 100 = 400 元）。"
+        },
+        {
+          "no": 6,
+          "tag": "5-1 統計累積相對次數暖身",
+          "stem": "【1/7 週考 5-1 暖身】八年級某班 40 位學生的段考數學成績統計中，未滿 70 分的累積人數為 12 人，70～80 分這組的次數為 10 人，則未滿 80 分的「累積相對次數」為多少？",
+          "options": [
+            "(A) 30%",
+            "(B) 25%",
+            "(C) 55%",
+            "(D) 45%"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "總人數 40",
+            "未滿 80 分累積次數"
+          ],
+          "explanation": "未滿 80 分累積次數 = 12 + 10 = 22 人 ➔ 累積相對次數 = 22 / 40 × 100% = 55%。"
+        },
+        {
+          "no": 7,
+          "tag": "4-2 判別式無實數解最小整數",
+          "stem": "若一元二次方程式 x² − 6x + (k − 1) = 0 無實數解（無解），則整數 k 的最小值為何？",
+          "options": [
+            "(A) 9",
+            "(B) 10",
+            "(C) 11",
+            "(D) 12"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "無實數解 D < 0",
+            "最小整數 k"
+          ],
+          "explanation": "判別式 D = (−6)² − 4(1)(k − 1) < 0 ➔ 36 − 4k + 4 < 0 ➔ 4k > 40 ➔ k > 10，故整數 k 最小值為 11。"
+        },
+        {
+          "no": 8,
+          "tag": "4-1 絕對不可同除含 x 因式",
+          "stem": "解一元二次方程式 (2x − 1)² = 3(2x − 1)，求出這兩個根的「總和」為何？",
+          "options": [
+            "(A) 2",
+            "(B) 5/2",
+            "(C) 3/2",
+            "(D) 1/2"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "先移項提公因式 (2x − 1)",
+            "兩根總和"
+          ],
+          "explanation": "不可直接同除 (2x − 1)！正確作法：移項提公因式得 (2x − 1)[(2x − 1) − 3] = 0 ➔ (2x − 1)(2x − 4) = 0 ➔ x = 1/2 或 x = 2，兩根和＝ 5/2。"
+        }
+      ],
+      "microWrite": {
+        "title": "手寫完整分解與驗根區（請完整寫出算式並連同底部入鏡！）",
+        "items": [
+          {
+            "label": "① 提出分數公因式 4/25 並「完全因式分解」：4/25 x² − 36 ＝",
+            "answer": "4/25 (x² − 225) ＝ 4/25 (x + 15)(x − 15)"
+          },
+          {
+            "label": "② 解方程式 (5x + 2)² = 121，寫出完整化簡後的兩根：",
+            "answer": "5x + 2 = ±11 ➔ x = 9/5 或 x = -13/5"
+          }
+        ]
+      }
+    },
+    {
+      "id": "PK-1223-SCI",
+      "date": "2026-12-23",
+      "weekday": "三",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "science",
+      "subject": "理化",
+      "classLabel": "理化課專用",
+      "color": "#1D634C",
+      "unitCode": "6-1 元素性質 × 6-2 金屬與非金屬",
+      "title": "6-1~6-2 常見金屬／非金屬元素特性、鹼金屬反應與生活應用全檢",
+      "quizTarget": "搶先預習 12/24 T19B（6-2 自修 p.215–218＋寰宇 32）直衝 1/8 理化週考",
+      "targetWeaknessIds": [
+        "W02"
+      ],
+      "estimatedMinutes": 10,
+      "ruleBanner": "6-2 必背五大考點：① 石墨（碳）是「唯一可導電的非金屬」；② 鋁（Al）易氧化但產生「緻密氧化層」可防裡面繼續鏽蝕；③ 鈉（Na）／鉀（K）活性極大須保存在「礦物油（石油）」中，投入水生成鹼性溶液使酚酞變紅＋產生氫氣 H₂；④ 矽（Si）為半導體製造晶片關鍵材料；⑤ 鐵礦煉鐵中加入「生鐵（脆）／熟鐵（延展佳）／鋼（適中）」含碳量比較：生鐵 ＞ 鋼 ＞ 熟鐵。",
+      "deductionRule": "完成本卷 8 題選擇與下方 4 題元素應用快寫（務必入鏡！）後上傳批改。",
+      "questions": [
+        {
+          "no": 1,
+          "tag": "6-2 非金屬導電例外：石墨",
+          "stem": "非金屬元素大多不導電、不具延展性，但有一種非金屬元素的晶體不僅能導電，還常製成乾電池中央的正極電極棒。這種元素為下列何者？",
+          "options": [
+            "(A) 硫（S）",
+            "(B) 碳（C，石墨）",
+            "(C) 磷（P）",
+            "(D) 碘（I）"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "乾電池正極棒",
+            "可導電的非金屬"
+          ],
+          "explanation": "「碳（C）」形成的石墨具有良好導電性，是國中理化必考的「唯一常溫固態可導電非金屬」（鉛筆芯、乾電池碳棒皆為石墨）。"
+        },
+        {
+          "no": 2,
+          "tag": "6-2 鋁的緻密氧化層保護",
+          "stem": "鋁（Al）對氧的活性比鐵（Fe）還大，理論上比鐵更容易氧化，但日常生活中鋁門窗卻遠比鐵門窗耐腐蝕而不易鏽穿，主要原因為何？",
+          "options": [
+            "(A) 鋁表面形成的氧化鋁結構緻密，能隔絕氧氣與水防止內部繼續氧化",
+            "(B) 鋁根本不會和空氣中的氧氣發生任何化學反應",
+            "(C) 鋁的密度比鐵還要重得多，因此水氣無法進入",
+            "(D) 鐵遇到陽光會立刻汽化，鋁則不會"
+          ],
+          "answer": "A",
+          "mustCircle": [
+            "鋁比鐵活潑卻耐腐蝕"
+          ],
+          "explanation": "鐵鏽（氧化鐵）疏鬆多孔易剝落，讓內部持續生鏽；鋁表面形成的氧化鋁（Al₂O₃）質地細密堅硬，能像保護膜般阻止裡面繼續腐蝕。"
+        },
+        {
+          "no": 3,
+          "tag": "6-2 鐵與鋼的含碳量比較",
+          "stem": "工業上常見的三種鐵合金材料：「生鐵」、「鋼」、「熟鐵」，若依照「含碳量」由高到低排列，正確順序應為何？",
+          "options": [
+            "(A) 熟鐵 ＞ 鋼 ＞ 生鐵",
+            "(B) 鋼 ＞ 生鐵 ＞ 熟鐵",
+            "(C) 生鐵 ＞ 鋼 ＞ 熟鐵",
+            "(D) 三者含碳量完全相同，只差溫度"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "含碳量由高到低"
+          ],
+          "explanation": "含碳量：生鐵（＞2%，質地硬而脆適合鑄造） ＞ 鋼（介於兩者，兼具強度與韌性） ＞ 熟鐵（含碳極低，最軟富延展性）。"
+        },
+        {
+          "no": 4,
+          "tag": "6-2 鈉／鉀的保存與冷水反應",
+          "stem": "實驗室中會將金屬鈉（Na）浸泡在「石油（礦物油）」中保存。若取一小塊鈉投入滴有酚酞指示劑的冷水燒杯中，可觀察到下列哪一種現象？",
+          "options": [
+            "(A) 鈉沉入杯底毫無反應，溶液保持無色",
+            "(B) 鈉浮在水面上劇烈反應並產生氫氣，溶液變為紅色（呈鹼性）",
+            "(C) 鈉立即燃燒產生氧氣，溶液變為藍色",
+            "(D) 鈉直接變成黃金沉澱物"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "鈉投入冷水",
+            "酚酞變色"
+          ],
+          "explanation": "鈉密度約 0.97 小於水，會浮在水面上劇烈反應產生氫氣（H₂）與強鹼氫氧化鈉（NaOH），使酚酞指示劑由無色變為紅色！且鈉易與空氣和水反應，須隔絕保存於礦物油（石油）中。"
+        },
+        {
+          "no": 5,
+          "tag": "6-2 半導體與矽（Si）",
+          "stem": "臺灣科技產業「護國神山」晶圓代工所使用的核心晶圓材料，在地殼含量僅次於氧，且導電性介於導體與絕緣體之間的「半導體」關鍵元素為何？",
+          "options": [
+            "(A) 硫（S）",
+            "(B) 矽（Si）",
+            "(C) 汞（Hg）",
+            "(D) 鎂（Mg）"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "晶圓代工半導體"
+          ],
+          "explanation": "矽（Si）具有半導體性質，是製造太陽能電池與積體電路（IC）晶圓的核心元素；地殼元素含量前兩名為氧（O）、矽（Si）。"
+        },
+        {
+          "no": 6,
+          "tag": "6-1 元素 vs 化合物同素異形體",
+          "stem": "氧氣（O₂）與臭氧（O₃）皆僅由「氧原子」組成，但兩者在常溫下的氣味與保護臭氧層功能截然不同。若將氧氣與臭氧裝在同一個密閉鋼瓶內混合，請問鋼瓶內裝的屬於何者？",
+          "options": [
+            "(A) 單一元素",
+            "(B) 化合物",
+            "(C) 混合物（由兩種不同性質的純物質混在一起）",
+            "(D) 無法歸類"
+          ],
+          "answer": "C",
+          "mustCircle": [
+            "O₂ 與 O₃ 裝在同一瓶內混合"
+          ],
+          "explanation": "超經典考題！單獨的 O₂ 是元素、單獨的 O₃ 也是元素；但「O₂ ＋ O₃ 混在一起」包含兩種不同分子與不同沸點的純物質 ➔ 屬於「混合物」！"
+        },
+        {
+          "no": 7,
+          "tag": "6-2 常見非金屬氣體用途與特性",
+          "stem": "關於空氣中與工業常見氣體元素的性質配對，下列何者「錯誤」？",
+          "options": [
+            "(A) 氮氣（N₂）：占空氣體積約 78%，化學性質極不活潑，常填充於洋芋片包裝防變質",
+            "(B) 氦氣（He）：密度極小且不助燃也不自燃，是比氫氣更安全的氣球填充氣體",
+            "(C) 氯氣（Cl₂）：常溫為黃綠色有毒氣體，微量溶於水常用於自來水消毒殺菌",
+            "(D) 氬氣（Ar）：化學性質極度活潑，只要接觸電燈泡鎢絲就會瞬間爆炸"
+          ],
+          "answer": "D",
+          "mustCircle": [
+            "錯誤"
+          ],
+          "explanation": "氬氣（Ar）為第 18 族鈍氣（惰性氣體），性質極不活潑，常填充於白熾燈泡內防止高溫鎢絲氧化燒斷！"
+        },
+        {
+          "no": 8,
+          "tag": "6-2 金屬物理特性之最",
+          "stem": "下列關於金屬元素「世界之最」或「特殊用途」的配對，何者「完全正確」？",
+          "options": [
+            "(A) 導電導熱性最好的金屬：銅（Cu）；延展性最好的金屬：鋁（Al）",
+            "(B) 導電導熱性最好的金屬：銀（Ag）；延展性最好的金屬：金（Au）",
+            "(C) 熔點最高的金屬：汞（Hg）；常溫最輕的液態金屬：鐵（Fe）",
+            "(D) 地殼含量最多的金屬元素：金（Au）"
+          ],
+          "answer": "B",
+          "mustCircle": [
+            "完全正確"
+          ],
+          "explanation": "導電導熱冠軍＝銀（Ag，因價錢貴才改用僅次於銀的銅做電線）；延展性冠軍＝金（Au）；熔點最高常用做燈泡燈絲＝鎢（W）；地殼含量最多的金屬＝鋁（Al）。"
+        }
+      ],
+      "microWrite": {
+        "title": "6-1~6-2 化學符號與金屬反應快寫（4 題，請務必入鏡！）",
+        "items": [
+          {
+            "label": "① 寫出化學符號：矽（　　）、硫（　　）、鋁（　　）、鐵（　　）",
+            "answer": "Si、S、Al、Fe"
+          },
+          {
+            "label": "② 寫出化學符號：鎢（　　）、金（　　）、鎂（　　）、鉀（　　）",
+            "answer": "W、Au、Mg、K"
+          },
+          {
+            "label": "③ 乾電池裡唯一可導電的非金屬固體是（　　　，元素名稱）",
+            "answer": "碳（石墨）"
+          },
+          {
+            "label": "④ 鈉（Na）因活性極大，實驗室須保存在（　　　）中避免與水氧反應",
+            "answer": "礦物油（石油）"
+          }
+        ]
+      }
+    }
+  ]
+}
