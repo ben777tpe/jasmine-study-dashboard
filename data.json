@@ -3,9 +3,9 @@
     "studentName": "Jasmine",
     "termTitle": "八上第三次段考（期末考）",
     "examDate": "2027-01-18",
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "lastContactBookDate": "2026-12-16",
-    "lastPortalSyncDate": "2026-12-16",
+    "lastPortalSyncDate": "2026-12-22",
     "lastWebIntelSyncDate": "2026-12-05",
     "liveSyncSheetId": "1i98jJXUBXndUK_IrOFx0dDFhuCgrB-ztUy6XcuJLnhE",
     "masterAgentSchedule": "每日 17:30 ＆ 21:30 自動同步聯絡簿、批改考卷與更新弱點",
@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-21 20:32"
+    "updatedAt": "2026-12-22 18:32"
   },
   "weeklyQuizzes": [
     {
@@ -1373,7 +1373,7 @@
       "linkedSchedule": "12/19～12/21、01/10、01/15 歷史排程",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "12/20 歷史隨身單（PK-1220-HIS）已紅筆訂正 Q1/Q2/Q3/Q4/Q8 8/8 過關！明日 12/21 早自習寫 PK-1221-HIS 考前複測單與學校精華集衝刺，穩迎 12/22 週考！",
+      "progressNote": "12/22 歷史 B3U5 週考已於學習平台公告拿下 84 分（高於班平均 80.96 與二段 82 分；前標 90.72、頂標 96.54）！待考卷發回拍照上傳訂正失分題（T17），並預備進入 B3U6。",
       "diagram": "assets/diagrams/W10-late-qing.svg"
     }
   ],
@@ -1490,7 +1490,7 @@
       "accent": "#8C4A27",
       "accentTint": "#FAF1EB",
       "textbook": "期末考 B3U5–U6｜學校本主力：習作(26題)＋精華集(102題，U5筆記37格全對)；坊間講義留作考前二刷",
-      "oneLineFocus": "12/20 歷史壓軸隨身單已紅筆訂正 8/8 過關（康梁立憲 vs 孫中山《民報》／馬關設廠／東南互保／辛丑）！12/21 寫完 PK-1221-HIS 考前複測穩迎 12/22 週考",
+      "oneLineFocus": "12/22 歷史 B3U5 週考拿下 84 分（優於班平均 80.96 與二段 82 分，頂標 96.54）！待發卷後拍照上傳訂正錯題並穩步推進 U6",
       "weight": 1,
       "weeklyAvg": 94.0,
       "prevScore": 82,
@@ -1507,7 +1507,9 @@
           "title": "國二上歷史三段重點：清末戰爭、自強運動與維新立憲",
           "url": "https://www.youtube.com/watch?v=8fXAo7iZCpU"
         }
-      ]
+      ],
+      "recentQuizScore": 84,
+      "recentQuizClassAvg": 80.96
     },
     {
       "id": "civics",
