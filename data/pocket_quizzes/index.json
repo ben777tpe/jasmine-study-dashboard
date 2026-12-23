@@ -775,12 +775,12 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週三第1節・國文隨身單：L8〈鳥〉・L9〈圖書館〉・成語正字與課外古文（8題＋默寫）",
-      "status": "retry",
-      "gradedAt": "2026-12-23T18:40:00+08:00",
-      "submissionId": "SUB-20261223102704-ipt-chinese",
-      "scoreText": "7/8（Q7 空白待補＋底部待拍）",
-      "feedback": "Q1–Q6, Q8 全部答對，唯獨 Q7 打星號留白（見之「之」＝代名詞指真龍、「走」＝奔跑逃跑，正解 B）且底部 4 題默寫漏入鏡。",
-      "conceptCorrection": "紅筆補完 Q7（B）與底部 4 題默寫（絀／墨／皆／盤旋而上的暴風）並完整拍照重傳即過關！"
+      "status": "verified",
+      "gradedAt": "2026-12-23T22:33:00+08:00",
+      "submissionId": "SUB-20261223131214-03g-chinese",
+      "scoreText": "8/8（Q7 紅筆補寫過關！）",
+      "feedback": "Q7 已用紅筆補寫正解 (B)（見之「之」＝代名詞指真龍；棄而還走「走」＝奔跑逃跑），搭配原本全對的 7 題，今日 PK-1223-CHI 8/8 過關！明日 PK-1224-CHI 將直接複測古文詞義與成語正字。",
+      "conceptCorrection": ""
     },
     {
       "id": "PK-1223-ENG",
@@ -790,12 +790,12 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週三第5節・英語隨身單：12/25 課外 38 字彙全檢 × B3U6 問路介系詞（8題＋拼寫）",
-      "status": "retry",
-      "gradedAt": "2026-12-23T18:40:00+08:00",
-      "submissionId": "SUB-20261223102721-ard-english",
-      "scoreText": "7/8（錯 Q8＋底部拼字待拍）",
-      "feedback": "Q1–Q7 全對，B3U6 介系詞與 12/25 課外詞彙穩健；Q8 福爾摩斯動詞名詞誤選 B（正解 A），且底部 4 題拼字漏入鏡。",
-      "conceptCorrection": "紅筆訂正 Q8（investigate / will / daybreak / analyze / thoroughly / intently）並手寫底部 4 字（renowned / biographer / complications / skeptical）重拍！"
+      "status": "verified",
+      "gradedAt": "2026-12-23T22:33:00+08:00",
+      "submissionId": "SUB-20261223131050-rf5-english",
+      "scoreText": "8/8（Q8 紅筆訂正過關！）",
+      "feedback": "紅筆訂正超確實！Q8 改選 (A) 並把 6 個單字親手填進空格讀通句子（investigate / will / daybreak / analyze / thoroughly / intently），今天 PK-1223-ENG 8/8 過關！（小提醒：手寫 thoroughly 別漏第一個 o 寫成 throughly，明日 PK-1224-ENG 再加強拼寫。）",
+      "conceptCorrection": ""
     },
     {
       "id": "PK-1223-MAT",

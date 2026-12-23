@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-23 20:35",
+  "updatedAt": "2026-12-23 22:33",
   "pocketPapers": {
     "PK-1223-SCI": {
       "id": "PK-1223-SCI",
@@ -22,22 +22,14 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "L8〈鳥〉聽視覺摹寫 × L9〈圖書館〉空間筆法 × 成語典故與課外文言文",
-      "scoreText": "7/8（88 分｜Q7 打星號空白待補＋底部 4 題漏入鏡）",
-      "scoreNum": 88,
-      "allCorrect": false,
-      "stampText": "1 題＋默寫待補",
-      "correctSummary": "L8〈鳥〉抑揚對比與字音（穠纖合度/佇立）、L9 移步換景、不假思索成語正字、草木皆兵典故、葉公好龍主旨及四大句型（含「花開了」無賓語敘事句）全部一次答對！",
-      "teacherSummary": "前 6 題跟第 8 題句型一次全對超讚！只有 Q7「葉公見之，棄而還走」打了星號留白尚未選填，加上底部 4 題默寫沒拍入鏡頭。記得文言文讀「見之」時先往前一行找主語名詞（「天龍聞而下之」➔ 之＝真龍），古文「走」＝奔跑逃跑，補寫完重拍就過關！",
-      "generalDirection": "紅筆補寫 Q7 正解 (B)（之：代名詞指真龍；走：奔跑逃跑），並完成底部 4 題默寫（絀／墨／皆／盤旋而上的暴風）拍整張上傳。",
-      "wrongItems": [
-        {
-          "no": 7,
-          "tag": "課外文言文詞義：詞性與虛字",
-          "studentAns": "未填（打星號空白）",
-          "correctAns": "B",
-          "note": "前句「天龍聞而下之」登場主角為天龍，故「葉公見之」的之為代名詞指真龍；「棄而還走」之「走」古義為奔跑、逃跑。"
-        }
-      ]
+      "scoreText": "8/8（Q7 紅筆補寫過關！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "訂正過關！",
+      "correctSummary": "Q1–Q6 與 Q8 一次答對，Q7 課外古文詞義（之＝代名詞指真龍；走＝奔跑、逃跑）已用紅筆補寫為 (B) 過關！",
+      "teacherSummary": "太棒了！原本留白的 Q7 已經用紅筆補寫正解 (B)，今日國文隨身單正式 8/8 亮綠燈過關！加上理化 8/8、數學 8/8 與英語 8/8，今天週三四科隨身單全數清零過關！明日 PK-1224-CHI 會複測同型題《鄭人買履》與成語正字。",
+      "generalDirection": "8/8 訂正過關！明日 PK-1224-CHI 將直接複測古文「之／走」一字多義與成語正字。",
+      "wrongItems": []
     },
     "PK-1223-ENG": {
       "id": "PK-1223-ENG",
@@ -45,22 +37,14 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "後天 12/25 課外 38 字彙總驗收 × B3U6 問路介系詞與句子改寫",
-      "scoreText": "7/8（88 分｜錯 Q8 ＋ 底部 4 題拼字漏入鏡）",
-      "scoreNum": 88,
-      "allCorrect": false,
-      "stampText": "1 題＋拼字待訂正",
-      "correctSummary": "Q1–Q7 全數答對！B3U6 隔海 to/by bus/get home 與 12/25 課外《美女與野獸・雜誌・會話・同義字》非常穩！",
-      "teacherSummary": "前 7 題全部命中！12/25 課外單字跟 B3U6 介系詞記得很牢！唯一錯在 Q8 福爾摩斯字彙組誤選 (B)（scold 責罵與 grumpy 脾氣暴躁），正解應為 (A) investigate（調查）will（遺囑）at daybreak（破曉）並 analyze（分析）thoroughly（徹底地）while Watson watched intently（專注地）。紅筆訂正 Q8 並把底部 4 字拼寫拍入鏡頭即可過關！",
-      "generalDirection": "紅筆訂正 Q8 為 (A)（記熟 investigate / will / daybreak / analyze / thoroughly / intently 六字），並手寫底部 4 字（renowned / biographer / complications / skeptical）拍照重傳。",
-      "wrongItems": [
-        {
-          "no": 8,
-          "tag": "12/25 課外 38 字彙：福爾摩斯動詞與名詞",
-          "studentAns": "B",
-          "correctAns": "A",
-          "note": "誤選 B（scold; landlady; duo; pursue; grumpy; loosely）；句意為福爾摩斯調查遺囑並在破曉徹底分析線索，正解為 A。"
-        }
-      ]
+      "scoreText": "8/8（Q8 紅筆訂正過關！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "訂正過關！",
+      "correctSummary": "Q1–Q7 一次答對，Q8 已用紅筆改為 (A) 並親手將 investigate / will / daybreak / analyze / thoroughly / intently 填入題目空格，今日 8/8 過關！",
+      "teacherSummary": "紅筆訂正非常用心！！不光只改選項 (A)，還把六個字全部填回句子裡讀順！小提醒一個拼字小細節：你在空格手寫了 throughly（少了一個 o），正確拼法是 thor-ough-ly，明天 PK-1224-ENG 與後天 12/25 考前複習黑名單時別忘了多瞄一眼！",
+      "generalDirection": "8/8 訂正過關！考前留意 thoroughly（中間有 o）與 bottom 拼寫字組（renowned / biographer / ambiguous / chemistry）。",
+      "wrongItems": []
     },
     "PK-1223-MAT": {
       "id": "PK-1223-MAT",
