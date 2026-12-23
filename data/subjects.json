@@ -6,7 +6,7 @@
       "accent": "#1D634C",
       "accentTint": "#EAF4F0",
       "textbook": "期末考 5-2～Ch6（5-1 二段已考過）｜週考：12/11(5-2)、12/18(5-2~5-3)、1/8(5-4~6-3)",
-      "oneLineFocus": "12/14–12/18 5-2~5-3 連 5 天滿分後，12/19 5-4 熱傳播與保溫瓶隨身單 8/8 紅筆訂正 Q4 過關！週末穩步推進自修 p.198–204",
+      "oneLineFocus": "12/18 理化週考 79 分（高於二段 77 與班均 74.13）！12/23 PK-1223-SCI 6-1～6-2 金屬與非金屬 8/8 選擇一次全對，穩步推進 6-2 自修與寰宇演練",
       "weight": 4,
       "weeklyAvg": 90.0,
       "prevScore": 77,
@@ -24,8 +24,8 @@
           "url": "https://www.youtube.com/watch?v=IWkGCNJApts"
         }
       ],
-      "recentQuizScore": 92,
-      "recentQuizClassAvg": 78.18
+      "recentQuizScore": 79,
+      "recentQuizClassAvg": 74.13
     },
     {
       "id": "chinese",
@@ -33,7 +33,7 @@
       "accent": "#B8432E",
       "accentTint": "#FCEEEB",
       "textbook": "期末考：B3 全、歷史典故 13–18｜週考：12/7 作文、12/14(L1–L7＋成語170–179＋世說76–80)、1/4(L1–L9＋成語180–189＋世說81–85)",
-      "oneLineFocus": "12/20 L8〈鳥〉與默寫 3/4 穩健，抓出成語錯別字（相形見絀／焦躁不安）與畫蛇添足；近期不考《世說新語》，改攻 L8–L9＋成語典故。",
+      "oneLineFocus": "12/23 PK-1223-CHI 7/8（L8〈鳥〉／L9／成語／四大句型全對），待紅筆補齊 Q7 課外古文詞義（之／走）與底部 4 題默寫重拍即過關",
       "weight": 5,
       "weeklyAvg": 89.0,
       "prevScore": 81,
@@ -60,7 +60,7 @@
       "accent": "#1E5B88",
       "accentTint": "#EBF3F9",
       "textbook": "期末考：B3U5–6、空美 12 月、英檢通第四回、瞄準句型 U36 & 46｜週考：12/16(U5)、1/6(U6)、1/12(英聽)、1/13(常春藤U35–38)",
-      "oneLineFocus": "12/21 已同步 B3U4(95) 與 B3U5(90) 學校考卷（選擇超穩，微調 interesting／bakery／It takes／NT dollars）；推進 L6 p.191–210 並起跑 12/25 課外 38 字彙",
+      "oneLineFocus": "12/16 英語週考 86 分（領先班平均 80.49 達 +5.51 分）！12/23 PK-1223-ENG 7/8（僅錯 Q8 福爾摩斯字彙＋底部拼字待補拍），全力備戰 12/25 課外 38 字彙考",
       "weight": 5,
       "weeklyAvg": 97.0,
       "prevScore": 88,
@@ -77,7 +77,9 @@
           "title": "名師精講：國二英文三段 spend/cost/pay/take 必考分辨",
           "url": "https://www.youtube.com/watch?v=kZMcM2NVRCw"
         }
-      ]
+      ],
+      "recentQuizScore": 86,
+      "recentQuizClassAvg": 80.49
     },
     {
       "id": "math",
@@ -85,7 +87,7 @@
       "accent": "#2C4C9E",
       "accentTint": "#EEF2FB",
       "textbook": "期末考 Ch4～5-1｜週考：12/10(4-1)、12/17(4-2)、1/7(4-3~5-1)",
-      "oneLineFocus": "12/21 數學 3-1 錯題強化卷 5.5/6 驗收過關（記得 (x²-100) 分解到底與補寫質因數結論）；12/20 4-3 隨身單 8/8 過關，續鞏固 1/7 週考",
+      "oneLineFocus": "12/17 高難度數學週考 75 分（領先班平均 67.78 達 +7.22 分）！12/23 PK-1223-MAT 3/8 抓出五大細節陷阱（−2 抄成 +2／漏問總和／三角形漏÷2／速率反／薄利多銷），待紅筆訂正重算",
       "weight": 6,
       "weeklyAvg": 81.7,
       "prevScore": 84,
@@ -103,8 +105,8 @@
           "url": "https://www.royalblue-education.com/school-exams/sjjh-114a-g8-3"
         }
       ],
-      "recentQuizScore": 95,
-      "recentQuizClassAvg": 87.44
+      "recentQuizScore": 75,
+      "recentQuizClassAvg": 67.78
     },
     {
       "id": "history",

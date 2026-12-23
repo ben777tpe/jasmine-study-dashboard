@@ -774,7 +774,12 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週三第1節・國文隨身單：L8〈鳥〉・L9〈圖書館〉・成語正字與課外古文（8題＋默寫）",
-      "status": "pending"
+      "status": "retry",
+      "gradedAt": "2026-12-23T18:40:00+08:00",
+      "submissionId": "SUB-20261223102704-ipt-chinese",
+      "scoreText": "7/8（Q7 空白待補＋底部待拍）",
+      "feedback": "Q1–Q6, Q8 全部答對，唯獨 Q7 打星號留白（見之「之」＝代名詞指真龍、「走」＝奔跑逃跑，正解 B）且底部 4 題默寫漏入鏡。",
+      "conceptCorrection": "紅筆補完 Q7（B）與底部 4 題默寫（絀／墨／皆／盤旋而上的暴風）並完整拍照重傳即過關！"
     },
     {
       "id": "PK-1223-ENG",
@@ -784,7 +789,12 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週三第5節・英語隨身單：12/25 課外 38 字彙全檢 × B3U6 問路介系詞（8題＋拼寫）",
-      "status": "pending"
+      "status": "retry",
+      "gradedAt": "2026-12-23T18:40:00+08:00",
+      "submissionId": "SUB-20261223102721-ard-english",
+      "scoreText": "7/8（錯 Q8＋底部拼字待拍）",
+      "feedback": "Q1–Q7 全對，B3U6 介系詞與 12/25 課外詞彙穩健；Q8 福爾摩斯動詞名詞誤選 B（正解 A），且底部 4 題拼字漏入鏡。",
+      "conceptCorrection": "紅筆訂正 Q8（investigate / will / daybreak / analyze / thoroughly / intently）並手寫底部 4 字（renowned / biographer / complications / skeptical）重拍！"
     },
     {
       "id": "PK-1223-MAT",
@@ -794,7 +804,12 @@
       "subjectId": "math",
       "subject": "數學",
       "title": "週三第6節・數學隨身單：4-3 年齡／畢氏／速率／利潤 × 5-1 統計與 3-1 複測（8題＋手寫）",
-      "status": "pending"
+      "status": "retry",
+      "gradedAt": "2026-12-23T18:40:00+08:00",
+      "submissionId": "SUB-20261223102745-j3y-math",
+      "scoreText": "3/8（錯 Q1–Q5＋底部算式待拍）",
+      "feedback": "Q6（5-1 相對次數 55%）、Q7（k=11）、Q8（不可同除得 5/2）答對；Q1–Q5 抓出抄錯負號、漏問年齡總和、三角形漏÷2、速率方向寫反、漏看薄利多銷五處失分細節。",
+      "conceptCorrection": "紅筆逐題重算 Q1–Q5（Q1 正解 B、Q2 正解 C、Q3 正解 B、Q4 正解 A、Q5 正解 C）＋完成底部 2 題完整算式後重拍過關！"
     },
     {
       "id": "PK-1223-SCI",
@@ -804,7 +819,12 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週三第8節・理化隨身單：6-1 元素分類 × 6-2 金屬與非金屬性質全檢（8題＋快寫）",
-      "status": "pending"
+      "status": "verified",
+      "gradedAt": "2026-12-23T18:40:00+08:00",
+      "submissionId": "SUB-20261223102801-2kb-science",
+      "scoreText": "8/8（選擇一次全對！）",
+      "feedback": "6-1～6-2 金屬與非金屬性質 8/8 一次全對（石墨導電、鋁緻密氧化層、生鐵＞鋼＞熟鐵、鈉反應、矽半導體、O₂＋O₃ 混合物、氬氣、銀／金特性全對）！提醒補寫並自核底部 4 題化學符號。",
+      "conceptCorrection": ""
     }
   ]
 }
