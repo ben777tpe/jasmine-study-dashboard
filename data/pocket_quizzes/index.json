@@ -16,9 +16,10 @@
     "2026-12-21",
     "2026-12-22",
     "2026-12-23",
-    "2026-12-24"
+    "2026-12-24",
+    "2026-12-25"
   ],
-  "latestDate": "2026-12-24",
+  "latestDate": "2026-12-25",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -835,7 +836,12 @@
       "subjectId": "english",
       "subject": "英語",
       "title": "週四第1節・英語隨身單：明日 12/25 課外 38 字彙總驗收 × 昨日 Q8 複測（8題＋拼寫）",
-      "status": "pending"
+      "status": "retry",
+      "gradedAt": "2026-12-24T20:38:00+08:00",
+      "submissionId": "SUB-20261224103152-ti1-english",
+      "scoreText": "7/8（錯 Q7＋底部拼字待拍）",
+      "feedback": "Q1–Q6 與 Q8 全對（昨日錯的福爾摩斯 Q1 秒殺）！唯獨 Q7 誤選 (A)（taking the MRT 為事物主詞，花時間應用 took 非 spent），且底部 4 題拼字漏入鏡。",
+      "conceptCorrection": "紅筆訂正 Q7 為 (B)（took; took）並完成底部 4 字拼寫（renowned / biographer / ambiguous / chemistry）重拍即過關！"
     },
     {
       "id": "PK-1224-CHI",
@@ -845,7 +851,12 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週四第2節・國文隨身單：古文詞義「之／走」複測 × L8/L9 × 典故正字（8題＋默寫）",
-      "status": "pending"
+      "status": "retry",
+      "gradedAt": "2026-12-24T20:38:00+08:00",
+      "submissionId": "SUB-20261224103314-1qe-chinese",
+      "scoreText": "Q2–Q8 全對 7/7（Q1 裁切＋底部待補拍）",
+      "feedback": "拍入鏡頭的 Q2–Q8 7 題全對（L8/L9、焦躁不安/墨守成規、負荊請罪、曾子殺彘之三連擊、表態/判斷句全部秒殺）！唯最上方 Q1 裁切在畫面外且底部 4 題漏入鏡，待補拍 Q1 與底部。",
+      "conceptCorrection": "補拍完整張含 Q1（正解 B：之＝度尺碼／走＝奔跑）與底部 4 題默寫（絀／及／像戟一樣張開／廉頗與藺相如）重傳即過關！"
     },
     {
       "id": "PK-1224-MAT",
@@ -870,6 +881,51 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週四第8節・理化隨身單：6-2 金屬與非金屬精熟 × 6-3 原子結構計算入門（8題＋快寫）",
+      "status": "verified",
+      "gradedAt": "2026-12-24T20:38:00+08:00",
+      "submissionId": "SUB-20261224103354-gem-science",
+      "scoreText": "8/8（選擇一次全對！）",
+      "feedback": "6-2～6-3 選擇 8/8 一次全對過關！！鹼金屬、Br₂/S/Cl₂、原子核質量、²⁷₁₃Al 質13中14電13、離子只變電子、同位素與鹽酸／合金混合物全部秒殺！（底部 4 題快寫漏入鏡，記得自核並於明日 PK-1225-SCI 補拍。）",
+      "conceptCorrection": ""
+    },
+    {
+      "id": "PK-1225-ENG",
+      "date": "2026-12-25",
+      "weekday": "五",
+      "period": "早自習／今日 12/25 英語週考考前必寫",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週五・英語隨身單：12/25 課外 38 字彙週考終極快篩 × 昨日 Q7 複測（8題＋拼寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1225-CHI",
+      "date": "2026-12-25",
+      "weekday": "五",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週五第1節・國文隨身單：《鄭人買履》補測 × 成語 P.180–184 正字與古文（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1225-SCI",
+      "date": "2026-12-25",
+      "weekday": "五",
+      "period": "第三節（09:50–10:35）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週五第3節・理化隨身單：6-3 原子史（道湯拉查）× 離子粒子計算與 5-4（8題＋快寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1225-GEO",
+      "date": "2026-12-25",
+      "weekday": "五",
+      "period": "課餘／12/29 地理 B3U5 週考倒數 4 天",
+      "subjectId": "geography",
+      "subject": "地理",
+      "title": "週五・地理隨身單：12/29 B3U5 暖身・東北亞豪雪、洋流漁場與氣候判讀（8題＋快寫）",
       "status": "pending"
     }
   ]

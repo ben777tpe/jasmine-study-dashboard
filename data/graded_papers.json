@@ -1,6 +1,67 @@
 {
-  "updatedAt": "2026-12-24 18:35",
+  "updatedAt": "2026-12-24 20:38",
   "pocketPapers": {
+    "PK-1224-SCI": {
+      "id": "PK-1224-SCI",
+      "date": "2026-12-24",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "6-2 週期表與金屬活潑性 × 6-3 原子質量數與離子質子電子計算",
+      "scoreText": "8/8（選擇一次全對！）",
+      "scoreNum": 100,
+      "allCorrect": true,
+      "stampText": "一次滿分！",
+      "correctSummary": "6-2 鹼金屬、非金屬常溫色態、純物質與鹽酸／合金混合物分類，以及 6-3 原子核質量、²⁷₁₃Al 粒子計算、Na⁺/Cl⁻ 僅改變電子數與同位素定義 Q1–Q8 全數一次答對！",
+      "teacherSummary": "理化連續兩天 8/8 一次滿分！！剛進 6-3 原子結構就能在離子只變電子數不變質子數、質量數計算跟同位素這三題必考陷阱全部零失誤秒殺，概念吸收超快！小提醒：這次底部 4 題快寫欄裁出畫面外，記得自核寫完並在明天 PK-1225-SCI 連同底部拍進鏡頭。",
+      "generalDirection": "8/8 選擇全對過關！底部自核：Si/Al/Fe/W、Au/Ag/Cu/Hg、Mg²⁺ 質12電10、鹽酸與黃銅。",
+      "wrongItems": []
+    },
+    "PK-1224-ENG": {
+      "id": "PK-1224-ENG",
+      "date": "2026-12-24",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "明日 12/25 課外 38 字彙考前總驗收 × 昨日 Q8 福爾摩斯字彙複測",
+      "scoreText": "7/8（88 分｜錯 Q7＋底部 4 題拼寫漏入鏡）",
+      "scoreNum": 88,
+      "allCorrect": false,
+      "stampText": "1 題＋拼寫待補",
+      "correctSummary": "Q1–Q6 與 Q8 全數一次答對！昨日錯的福爾摩斯字彙 Q1 今天直接秒殺，12/25 課外字彙表現很穩！",
+      "teacherSummary": "Q1 福爾摩斯字彙昨天才訂正過今天馬上秒殺超讚，12/25 課外 38 字彙這幾組也答得很穩！唯一小陷阱在 Q7「taking the MRT ______ him twice as much time」，主詞是「搭捷運這件事（事物）」，花時間只能用 took（不能用人的 spend/spent），記得紅筆訂正為 (B) 并把底部 4 字拼寫拍入重傳！另外你比耶自拍告訴老師學校已寫完 T19C 模擬卷超可愛，明天帶回家再拍試卷照補驗收喔！",
+      "generalDirection": "紅筆訂正 Q7 為 (B)（事物主詞花時間用 takes/took）並拍齊底部 4 字（renowned / biographer / ambiguous / chemistry）。",
+      "wrongItems": [
+        {
+          "no": 7,
+          "tag": "B3U6 問路與交通句型綜合",
+          "studentAns": "A",
+          "correctAns": "B",
+          "note": "誤選 A（took; spent）；第二格主詞為動名詞片語 taking the MRT（搭捷運這件事），事物當主詞花時間須用 took，只有「人」才用 spent。"
+        }
+      ]
+    },
+    "PK-1224-CHI": {
+      "id": "PK-1224-CHI",
+      "date": "2026-12-24",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "古文詞義「之／走」複測 × L8〈鳥〉與 L9〈圖書館〉比較 × 典故與成語正字",
+      "scoreText": "Q2–Q8 全對 7/7（Q1 與底部裁出畫面外待補拍）",
+      "scoreNum": 88,
+      "allCorrect": false,
+      "stampText": "Q1 與底部待補拍",
+      "correctSummary": "拍入畫面的 Q2–Q8 七題全部一次答對！（L8 摹寫、L9 空間比較、焦躁不安/墨守成規正字、負荊請罪典故、《曾子殺彘》之三連擊、表態與判斷句全穩！）",
+      "teacherSummary": "看到的 Q2–Q8 七題全部答對表現超棒！特別是《曾子殺彘》一句三個「之」字的詞性判斷一次命中！唯獨這張橫拍時不小心把最上面的 Q1（《鄭人買履》）跟最下面的 4 題默寫都裁出畫面外了，待補拍 Q1 與底部（或直接在明日 PK-1225-CHI 重測）即過關！",
+      "generalDirection": "請補拍含 Q1（正解 B：之＝腳尺／走＝奔跑）與底部 4 題默寫（絀／及／像戟一樣張開／廉頗與藺相如）的完整照片。",
+      "wrongItems": [
+        {
+          "no": 1,
+          "tag": "12/23 Q7 複測：古文代詞「之」與古今異義",
+          "studentAns": "照片上方裁切未見",
+          "correctAns": "B",
+          "note": "照片上緣裁切到第 1 題無法確認作答，正解為 (B)（反歸取之的「之」指量好的腳尺度；「走」指奔跑、疾馳）。"
+        }
+      ]
+    },
     "PK-1224-MAT": {
       "id": "PK-1224-MAT",
       "date": "2026-12-24",
