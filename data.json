@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-25 19:26"
+    "updatedAt": "2026-12-25 20:33"
   },
   "weeklyQuizzes": [
     {
@@ -4312,9 +4312,10 @@
       "2026-12-22",
       "2026-12-23",
       "2026-12-24",
-      "2026-12-25"
+      "2026-12-25",
+      "2026-12-26"
     ],
-    "latestDate": "2026-12-25",
+    "latestDate": "2026-12-26",
     "sheets": [
       {
         "id": "PK-1208-HIS",
@@ -5221,6 +5222,46 @@
         "subjectId": "geography",
         "subject": "地理",
         "title": "週五・地理隨身單：12/29 B3U5 暖身・東北亞豪雪、洋流漁場與氣候判讀（8題＋快寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-1226-GEO",
+        "date": "2026-12-26",
+        "weekday": "六",
+        "period": "週末場次一（地理）",
+        "subjectId": "geography",
+        "subject": "地理",
+        "title": "週六・地理隨身單：12/29 B3U5 倒數 3 天・東北亞填圖、氣候圖與季風洋流（8題＋快寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-1226-ENG",
+        "date": "2026-12-26",
+        "weekday": "六",
+        "period": "週末場次二（英語）",
+        "subjectId": "english",
+        "subject": "英語",
+        "title": "週六・英語隨身單：12/16 週考三大雷（isn't/will be/to V）× L6 過去式與冠詞復測（8題＋拼寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-1226-MAT",
+        "date": "2026-12-26",
+        "weekday": "六",
+        "period": "週末場次三（數學）",
+        "subjectId": "math",
+        "subject": "數學",
+        "title": "週六・數學隨身單：12/17 週考五大粗心復測（去分母／重根／雙項約分／降次法）× 4-3/5-1（8題＋算式）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-1226-CHI",
+        "date": "2026-12-26",
+        "weekday": "六",
+        "period": "週末場次四（國文）",
+        "subjectId": "chinese",
+        "subject": "國文",
+        "title": "週六・國文隨身單：L8/L9 × 成語 P.180–189 正字 × 歷史典故 ×〈鷸蚌相爭〉（8題＋默寫）",
         "status": "pending"
       }
     ]
