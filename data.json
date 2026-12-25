@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-25 17:45"
+    "updatedAt": "2026-12-25 19:02"
   },
   "weeklyQuizzes": [
     {
@@ -685,10 +685,10 @@
       "title": "數學 4-2 週考卷訂正拍照 ＋ 4-3 應用問題暖身",
       "pages": "拍照上傳 12/17 數學 4-2 週考卷並紅筆訂正錯題；預習【數講 4-3】連續整數與道路平移面積列式。",
       "reason": "週考錯題當週清零・銜接 4-3 應用問題",
-      "status": "pending",
+      "status": "verified",
       "examDocUrl": "",
-      "feedback": "",
-      "conceptCorrection": ""
+      "feedback": "12/17 數學 4-2 週考實卷已收到並完成逐題診斷（75 分，領先班均 +7.22）！最難的第 3～9 題 7/7 全對，實力穩達 95 分水準；失分集中在基礎計算五題（1.(1)、1.(2)、1.(4)、1.(6) 與第 2 題）。",
+      "conceptCorrection": "1. 去分母全項畫箭頭乘完（1.(1) -1/2 同乘 6 得 -3；1.(2) -1/4 同乘 12 得 -3）；2. 判別式 0 必加註「重根」（1.(4) 扣 2 分）；3. 公式解分子前後兩項同時約分（1.(6) (6±2√5)/2 = 3±√5）；4. 高次求值先核對 -3x 正負號並用降次法 m²=3m+1，代入負根得 -√13。"
     },
     {
       "id": "T14",
@@ -1451,12 +1451,12 @@
       "subjectId": "english",
       "subject": "英語",
       "unit": "助動詞簡答混線（Will 答成 aren't）＆ 複數或三單主詞看錯旁邊的字",
-      "evidence": "英講 p.155, 166 ＋ L3/L4 考卷連續扣分",
-      "tip": "記住「誰問就誰答」：Will 問一律答 will / won't，Didn't 後面動詞必還原原形。寫動詞前先用括號框出整個主詞（像 Grace and Irene 是兩個人用 Were；when 子句三單主詞記得加 -s）。",
+      "evidence": "英講 p.155, 166 ＋ L3/L4 考卷連續扣分 ＋ 12/16 B3U5 週考實卷（Q7 is going 誤配 won't、Q19 there will have、Q23 began to dancing）",
+      "tip": "記住「誰問就誰答」：Will 問一律答 will / won't，is going 對應 isn't，Didn't 後面動詞必還原原形。存在句未來式必為 there will be（禁寫 there will have）；begin 後接 to V 或 V-ing（禁混寫 to V-ing）。寫動詞前先用括號框出整個主詞（when 子句三單主詞記得加 -s）。",
       "linkedSchedule": "12/06 T02C、12/14 ENG-07",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "12/24 PK-1224-ENG 選擇 Q1–Q6, Q8 全對（福爾摩斯複測 Q1 秒殺），抓出 Q7 taking the MRT（事物主詞）花時間誤選 spent（正解 took），明日 12/25 PK-1225-ENG 第一題立即複測提醒！",
+      "progressNote": "12/16 英語週考實卷（卷面 85／平台 86，領先班均 +5.51）抓出三大復發地雷：Q7(isn't)、Q19(there will be)、Q23(to dance)，且卷面尚缺第 3 頁；12/24 PK-1224-ENG 選擇 Q1–Q6, Q8 全對（抓出 Q7 took 非 spent），將於 12/26 隨身卷針對復發題複測。",
       "diagram": "assets/diagrams/W06B-english-spend-cost-tense.svg"
     },
     {
@@ -1492,12 +1492,12 @@
       "subjectId": "math",
       "subject": "數學",
       "unit": "算對式子卻在「最後一步」抄錯係數、漏負號、漏 ± 或沒看清題目問誰",
-      "evidence": "過往最後一步計算失誤 ＋ 12/20 PK-1220-MAT 4-3 應用題錯 Q2（四周等寬少算對邊列成 +x）與 Q7（算出 12 公尺忘減原本 5 公尺）",
-      "tip": "動筆前先圈題目最後問什麼（問 x-2 還是 x？問兩根之和還是單根？）；4-2 完全平方式與開平方必寫「±」兩解；公式解分子約分必「前後兩項同時除以分母」（如 (-6 ± 2√7)/2 = -3 ± √7）；代判別式 b²-4ac 先在旁邊寫出 a, b, c 連同負號。",
+      "evidence": "12/17 數學 4-2 週考實卷 75 分（第 3～9 題 7/7 全對，扣的 25 分全集中前段基礎計算：去分母漏乘/抄反、公式解只除前項、漏標重根、高次求值抄錯負號）＋ 12/20 PK-1220-MAT",
+      "tip": "① 去分母全項逐一畫箭頭乘完並核對負號；② 判別式為 0 必加註「重根」；③ 公式解分子約分必「前後兩項同時除以分母」（如 (6 ± 2√5)/2 = 3 ± √5）；④ 高次求值先降次代換（如 m² = 3m + 1）再代負根；⑤ 動筆前先圈題目最後問什麼，4-2 完全平方式必寫「±」兩解。",
       "linkedSchedule": "12/08 T04B、12/17(4-2)與 1/7(4-3~5-1)週考",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "大捷！12/24 PK-1224-MAT 針對昨日五大陷阱（負號／總和／÷2／速率差／薄利多銷）同型複測 8/8 一次滿分秒殺！代表細心防線已顯著強化，接下來延續至 1/7 週考。"
+      "progressNote": "12/17 數學 4-2 週考實卷診斷：最難第 3～9 題 7/7 全對（實力 95 分水準，高於班均 +7.22），但前段基礎計算 1.(1)(2)(4)(6) 與第 2 題合計純粗心吃掉 20 分，將於 12/26 隨身卷加強去分母、重根標註、公式解雙項約分與降次法複測。"
     },
     {
       "id": "W08",
@@ -1603,7 +1603,7 @@
       "accent": "#1E5B88",
       "accentTint": "#EBF3F9",
       "textbook": "期末考：B3U5–6、空美 12 月、英檢通第四回、瞄準句型 U36 & 46｜週考：12/16(U5)、1/6(U6)、1/12(英聽)、1/13(常春藤U35–38)",
-      "oneLineFocus": "12/24 PK-1224-ENG 7/8（Q1 福爾摩斯複測秒殺，僅錯 Q7 事物主詞 took 非 spent）；T19C 已寫完明日帶回補拍，早自習寫完 PK-1225-ENG 迎戰 12/25 字彙週考！",
+      "oneLineFocus": "12/16 英語 B3U5 週考實卷已診斷（卷面 85／平台 86，領先班均 +5.51）：已抓出 Q7(isn't)、Q19(there will be)、Q23(to dance) 三大復發地雷，待補拍第 3 頁；12/25 迎戰課外 38 字彙週考",
       "weight": 5,
       "weeklyAvg": 97.0,
       "prevScore": 88,
@@ -1630,7 +1630,7 @@
       "accent": "#2C4C9E",
       "accentTint": "#EEF2FB",
       "textbook": "期末考 Ch4～5-1｜週考：12/10(4-1)、12/17(4-2)、1/7(4-3~5-1)",
-      "oneLineFocus": "12/24 PK-1224-MAT 針對昨日五大陷阱同型複測 8/8 一次滿分秒殺！4-3 應用問題觀念大通，穩步邁向 1/7 週考",
+      "oneLineFocus": "12/17 數學 4-2 週考實卷診斷 75 分（領先班均 +7.22，第 3～9 題 7/7 全對！實力 95 分但純粗心吃掉 20 分）；後續加強去分母、重根標註與雙項約分，穩邁 1/7 週考",
       "weight": 6,
       "weeklyAvg": 81.7,
       "prevScore": 84,
@@ -1890,7 +1890,7 @@
         "practice": true,
         "explain": false
       },
-      "evidence": "12/06 已完成 p.155–169 訂正與補寫；12/07 T03B 僅上傳網路「四大花費動詞比較表」截圖，未附《英講 p.170–173》手寫作答照（已標為 retry 待補拍）"
+      "evidence": "12/06 完成 p.155–169；12/16 學校週考實卷（卷面 85／平台 86，高於班均 +5.51）第 1–2 頁抓出 Q7(isn't)、Q19(there will be)、Q23(to dance) 三題舊地雷復發，尚缺第 3 頁待補拍"
     },
     {
       "id": "eng-l6",
@@ -1958,7 +1958,7 @@
         "practice": false,
         "explain": false
       },
-      "evidence": "配合家教第 12 回派卷進度推進，12/16 週考前重算錯題"
+      "evidence": "家教第 12 回 10/10 全對；12/17 學校正式週考實卷 75 分（第 3～9 題全對，失分集中在 1.(1)(2) 去分母漏乘抄錯、1.(4) 漏寫重根、1.(6) 雙項約分與 2. 降次法抄反負號）"
     },
     {
       "id": "math-4-3",
@@ -2375,7 +2375,7 @@
     }
   ],
   "gradedPapers": {
-    "updatedAt": "2026-12-24 20:38",
+    "updatedAt": "2026-12-25 19:02",
     "pocketPapers": {
       "PK-1224-SCI": {
         "id": "PK-1224-SCI",
@@ -3491,6 +3491,98 @@
       }
     },
     "schoolPapers": [
+      {
+        "id": "SCH-1217-MAT-W16",
+        "date": "2026-12-17",
+        "category": "school_exam",
+        "categoryLabel": "學校週考",
+        "subjectId": "math",
+        "subject": "數學",
+        "title": "12/17 數學 4-2 學校正式週考（配方法與公式解）",
+        "scoreText": "75 / 100（高於班均 +7.22｜第 3～9 題全對）",
+        "scoreNum": 75,
+        "allCorrect": false,
+        "stampText": "觀念穩・20 分純粗心",
+        "correctSummary": "第 3～9 題較難變化與配方應用題 7/7 全對，核心觀念已達 95 分水準（班平均 67.78，領先 +7.22 分）。",
+        "teacherSummary": "這張週考揭露一個超關鍵的好消息：最難的第 3～9 題竟然 7/7 全對！扣掉的 25 分幾乎全失在前段基礎計算（1.(1) -6 去分母漏乘、1.(2) -6 抄錯負號係數、1.(4) -2 漏寫重根、1.(6) -6 公式解只除前項、2. -5 抄反 -3x 且未用降次法）。只要加上「去分母畫箭頭＋最後 3 分鐘掃雷」習慣，這份卷子本身就是 95 分水準！",
+        "generalDirection": "① 去分母每一項畫箭頭逐一乘完並二次核對負號；② 判別式為 0 必加註「重根」；③ 公式解分子前後兩項同時約分；④ 高次求值優先用降次法 m²=3m+1 代換，避免展開抄錯。",
+        "wrongItems": [
+          {
+            "no": "1.(1)",
+            "label": "去分母同乘 6 漏乘常數項（-6 分）",
+            "studentMistake": "x² - (1/3)x - 1/2 = 0 同乘 6 誤寫 6x² - 2x - 1 = 0（已紅筆改 6x² - 2x - 3 = 0）",
+            "correctAnswer": "(1 ± √19) / 6",
+            "direction": "去分母時每一項（含常數項 -1/2）逐一畫箭頭同乘 6，得到 6x² - 2x - 3 = 0 再代公式解。"
+          },
+          {
+            "no": "1.(2)",
+            "label": "去分母同乘 12 抄錯負號與係數（-6 分）",
+            "studentMistake": "(1/3)x² - x - 1/4 = 0 同乘 12 把 -1/4 抄成 +3（已紅筆改 4x² - 12x - 3 = 0）",
+            "correctAnswer": "(3 ± 2√3) / 2",
+            "direction": "同乘 12 後必逐項回看原式正負號，確認得 4x² - 12x - 3 = 0。"
+          },
+          {
+            "no": "1.(4)",
+            "label": "漏標註「重根」（-2 分）",
+            "studentMistake": "4x² - √48x + 3 = 0 算對 √3/2，但漏寫「重根」兩字",
+            "correctAnswer": "√3 / 2（重根）",
+            "direction": "判別式 b² - 4ac = 0 時，解答必補註「重根」兩字避免白丟 2 分。"
+          },
+          {
+            "no": "1.(6)",
+            "label": "公式解分子約分只除前項（-6 分）",
+            "studentMistake": "2(x² - 3x) = (x+2)(x-2) 得 (6 ± 2√5)/2，約分只除前項誤寫 3 ± 2√5",
+            "correctAnswer": "3 ± √5",
+            "direction": "公式解約分鐵律：分母必須「前後兩項同時約掉」，(6 ± 2√5)/2 = 3 ± √5。"
+          },
+          {
+            "no": "2.",
+            "label": "抄反負號且未用降次法（-5 分）",
+            "studentMistake": "將 x² - 3x - 1 = 0 誤抄成 m² + 3m - 1 = 0 且硬代根號",
+            "correctAnswer": "-√13",
+            "direction": "先確認 m² = 3m + 1，代入 4m² - 10m - 7 = 4(3m+1) - 10m - 7 = 2m - 3，再代負根 m = (3 - √13)/2 得 -√13。"
+          }
+        ]
+      },
+      {
+        "id": "SCH-1216-ENG-W16",
+        "date": "2026-12-16",
+        "category": "school_exam",
+        "categoryLabel": "學校週考",
+        "subjectId": "english",
+        "subject": "英語",
+        "title": "12/16 英語 B3U5 學校正式週考（第 1–2 頁實卷診斷）",
+        "scoreText": "卷面 85／平台 86（高於班均 +5.51｜尚缺第 3 頁）",
+        "scoreNum": 86,
+        "allCorrect": false,
+        "stampText": "高於班均 +5.51",
+        "correctSummary": "第 1–2 頁共 26 題答對 23 題（班平均 80.49，領先 +5.51 分），基礎字彙與閱讀判讀穩健。",
+        "teacherSummary": "第 1–2 頁扣掉的 8 分全都是平時會、一寫快就踩的舊地雷：Q7 同頁 Q5 剛寫對 isn't，隔兩題 is going 卻誤選 won't；Q19 又寫出 there will have；Q23 混寫 began to dancing。另備註：Q17 四個選項具文法瑕疵；第 1 頁空白處有塗鴉發呆字樣，推測寫到中段專注度略有分散。尚缺第 3 頁（第二篇閱讀與手寫／翻譯題）待補拍以完整收錄失分點。",
+        "generalDirection": "考前與交卷前最後 3 分鐘必掃三大地雷：① be going to 簡答對齊 be 動詞（isn't）不跳 won't；② 存在句未來式必寫 there will be（禁 there will have）；③ begin 後接 to V 或 V-ing（禁混寫 to V-ing）。",
+        "wrongItems": [
+          {
+            "no": "Q7",
+            "label": "be going to 簡答對齊 be 動詞（-3 分）",
+            "studentMistake": "Wendy is going shopping..., but Sabrina ___. 誤選 (C) won't",
+            "correctAnswer": "(A) isn't",
+            "direction": "前半句用 is going（be 動詞結構），後半句簡答必對齊 be 動詞 isn't，不可跳成 won't。"
+          },
+          {
+            "no": "Q19",
+            "label": "存在句未來式結構（-3 分）",
+            "studentMistake": "If we play..., there ___ more fun activities... 誤選 (C) will have",
+            "correctAnswer": "(D) will be",
+            "direction": "英文絕沒有 there will have，存在句未來式固定為 there will be。"
+          },
+          {
+            "no": "Q23",
+            "label": "begin 動詞搭配形式（-2 分）",
+            "studentMistake": "began ___ 誤選 (D) to dancing",
+            "correctAnswer": "(C) to dance",
+            "direction": "begin 後接不定詞 to dance 或動名詞 dancing，絕不可混寫成 to dancing。"
+          }
+        ]
+      },
       {
         "id": "SCH-1221-MAT-31",
         "date": "2026-12-21",
