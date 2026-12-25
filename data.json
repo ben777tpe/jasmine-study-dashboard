@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-25 19:08"
+    "updatedAt": "2026-12-25 19:26"
   },
   "weeklyQuizzes": [
     {
@@ -760,10 +760,10 @@
       "title": "英講 L6 交通方式句型轉換 p.201–210",
       "pages": "完成【英講 L6 p.201–210】，熟練 by bus / on foot 與 take a bus / ride a bike / walk 句型互換。",
       "reason": "穩步推進 1/6 B3U6 週考範圍",
-      "status": "pending",
+      "status": "retry",
       "examDocUrl": "",
-      "feedback": "",
-      "conceptCorrection": ""
+      "feedback": "已收到 p.205–206 補交！選擇題 10/10 一次全對，交通方式觀念穩健；手寫題抓出 5 處待訂正＋1 處提醒（尚待補齊 p.201–204 與 p.207–210）。",
+      "conceptCorrection": "1. p.205 二-2：Erica 三單漏 -s → rides；2. p.205 二-3：took taxi 漏 a → took a taxi；3. p.205 二-5 / p.206 二-2：過去式問句一律用 did＋原形 go；4. p.206 三-2：建議補 for（straight for three blocks）；5. p.206 三-3：bridge 勿拼成 brigde。"
     },
     {
       "id": "T15C",
@@ -1465,12 +1465,12 @@
       "subjectId": "english",
       "subject": "英語",
       "unit": "整句翻譯忘記對過去／未來時態 ＆ 片語只背中文導致搭配詞填錯",
-      "evidence": "L4 兩張卷（84/91分）＋ 常春藤 U33 卷（84分）",
-      "tip": "寫翻譯跟改寫題前先圈句尾時間詞（last week / yesterday / tomorrow / at 9:45）確認時態；背課本與常春藤片語一定要連介系詞整組記（On the other hand、team up with、pay in cash、on foot），不要逐字中翻英。",
-      "linkedSchedule": "12/09 T05B、12/27 ENG-14、01/15 ENG-25",
+      "evidence": "L4 兩張卷（84/91分）＋ 常春藤 U33 卷（84分）＋ 12/25 補交英講 L6 p.205–206（選擇 10/10 全對，手寫連錯兩題過去式問句 do/went、took taxi 漏 a、ride 漏 -s、brigde 拼反）",
+      "tip": "寫翻譯跟改寫題前先圈句尾時間詞與原句動詞（went / last weekend / yesterday ➔ 助動詞用 did＋原形 go）；三單現在式必加 -s；take + 單數交通工具必加 a/the；直走街區寫 straight for three blocks；背長字注意字母順序（bridge）。",
+      "linkedSchedule": "12/09 T05B、12/20 T15B、12/27 ENG-14、01/15 ENG-25",
       "addedDate": "2026-12-06",
       "status": "active",
-      "progressNote": "12/24 PK-1224-ENG 7/8 待紅筆訂正 Q7（took 非 spent）並補拍底部 4 字拼寫；T19C 課外 38 字彙模擬卷於學校已完成，明日 12/25 帶回補拍驗收，全力衝刺明日週考！"
+      "progressNote": "12/25 開始補交英講 L6 p.205–206（選擇 10/10 全對，手寫抓出過去式 do/went 雙誤與漏冠詞/三單/bridge 拼寫），紅筆訂正後待續補其餘頁數。"
     },
     {
       "id": "W07",
@@ -1603,7 +1603,7 @@
       "accent": "#1E5B88",
       "accentTint": "#EBF3F9",
       "textbook": "期末考：B3U5–6、空美 12 月、英檢通第四回、瞄準句型 U36 & 46｜週考：12/16(U5)、1/6(U6)、1/12(英聽)、1/13(常春藤U35–38)",
-      "oneLineFocus": "12/16 英語 B3U5 週考實卷已診斷（卷面 85／平台 86，領先班均 +5.51）：已抓出 Q7(isn't)、Q19(there will be)、Q23(to dance) 三大復發地雷，待補拍第 3 頁；12/25 迎戰課外 38 字彙週考",
+      "oneLineFocus": "12/25 補交英講 L6 p.205–206（選擇 10/10 全對！手寫抓出過去式 did+原形、a taxi、三單 -s 與 bridge 拼法待紅筆訂正）；另 12/16 週考待補拍第 3 頁",
       "weight": 5,
       "weeklyAvg": 97.0,
       "prevScore": 88,
@@ -1907,7 +1907,7 @@
         "practice": false,
         "explain": false
       },
-      "evidence": "p.191–224 目前全空白，12/19 起分批推進，12/31 完成段考評量迎戰 1/6 週考"
+      "evidence": "12/25 已補交 p.205–206（選擇 10/10 全對，手寫 5 處時態/冠詞/拼寫待訂正）；其餘頁數分批續補迎戰 1/6 週考"
     },
     {
       "id": "eng-ext-rev3",
@@ -2375,7 +2375,7 @@
     }
   ],
   "gradedPapers": {
-    "updatedAt": "2026-12-25 19:08",
+    "updatedAt": "2026-12-25 19:26",
     "pocketPapers": {
       "PK-1224-SCI": {
         "id": "PK-1224-SCI",
@@ -3491,6 +3491,66 @@
       }
     },
     "schoolPapers": [
+      {
+        "id": "SCH-1225-ENG-L6-P205",
+        "date": "2026-12-25",
+        "category": "school_hw",
+        "categoryLabel": "學校講義",
+        "subjectId": "english",
+        "subject": "英語",
+        "title": "英講 B3L6 p.205–206 交通方式句型與 Challenge 補交",
+        "scoreText": "選擇 10/10 全對・手寫 5 處待訂正",
+        "scoreNum": 76,
+        "allCorrect": false,
+        "stampText": "選擇滿分・手寫時態待訂",
+        "correctSummary": "p.205 與 p.206 語法選擇題 10/10 一次全對！依提示 p.205 二-1、二-4 與 p.206 二-1、二-3（took the metro）及翻譯三-1（rides her scooter）均正確。",
+        "teacherSummary": "非常好的開始！兩頁選擇題 10/10 全對代表交通方式一看選項就會，但手寫題直接抓出最典型的「憑語感直接寫、忘記回頭核對時態與冠詞」：過去式問句連兩題誤用 do（還有一題 did/do 後未還原 go）、三單漏 -s、took taxi 漏 a，以及 bridge 字母寫反成 brigde。用紅筆訂正這幾處就能把 L6 手寫失分一次排雷！",
+        "generalDirection": "① 造問句先圈原句動詞與時間詞（went / last weekend ➔ did + 原形 go）；② 三單現在式必加 -s；③ take + 單數交通工具必加 a/the；④ bridge 正確拼法為 b-r-i-d-g-e。",
+        "wrongItems": [
+          {
+            "no": "p.205 二-2",
+            "label": "現在式第三人稱單數動詞 -s",
+            "studentMistake": "Erica always ride a bicycle to school.",
+            "correctAnswer": "Erica always rides a bicycle to school.",
+            "direction": "主詞 Erica 為第三人稱單數、搭配 always 現在簡單式，動詞須加 -s（rides）。"
+          },
+          {
+            "no": "p.205 二-3",
+            "label": "take + 交通工具漏冠詞 a",
+            "studentMistake": "Maggie and her son took taxi to the temple.",
+            "correctAnswer": "Maggie and her son took a taxi to the temple.",
+            "direction": "by taxi 不加冠詞，但動詞片語 take 後接單數可數交通工具須加 a/the（took a taxi）。"
+          },
+          {
+            "no": "p.205 二-5",
+            "label": "過去式問句助動詞錯誤",
+            "studentMistake": "How do Vivian go to Green Island last weekend?",
+            "correctAnswer": "How did Vivian go to Green Island last weekend?",
+            "direction": "原句為 went / last weekend（過去式），問句助動詞必改用 did。"
+          },
+          {
+            "no": "p.206 二-2",
+            "label": "過去式問句助動詞與原形雙誤",
+            "studentMistake": "How do Betty and Vicky went to the small town?",
+            "correctAnswer": "How did Betty and Vicky go to the small town?",
+            "direction": "原句為 went（過去式），助動詞須用 did，且助動詞後面動詞必還原原形 go。"
+          },
+          {
+            "no": "p.206 三-2",
+            "label": "直走街區介系詞補充提醒",
+            "studentMistake": "Walk straight three blocks, and turn left.",
+            "correctAnswer": "Walk straight for three blocks, and turn left.",
+            "direction": "考卷標準寫法建議補上介系詞 for（Walk/Go straight for three blocks）。"
+          },
+          {
+            "no": "p.206 三-3",
+            "label": "單字拼寫顛倒",
+            "studentMistake": "Cross that brigde...",
+            "correctAnswer": "Cross that bridge, and you can see that park in front of you.",
+            "direction": "橋樑拼法為 b-r-i-d-g-e，注意 d 在 g 前面。"
+          }
+        ]
+      },
       {
         "id": "SCH-1222-HIS-W17",
         "date": "2026-12-22",

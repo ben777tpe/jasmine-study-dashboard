@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25 19:08",
+  "updatedAt": "2026-12-25 19:26",
   "pocketPapers": {
     "PK-1224-SCI": {
       "id": "PK-1224-SCI",
@@ -1115,6 +1115,66 @@
     }
   },
   "schoolPapers": [
+    {
+      "id": "SCH-1225-ENG-L6-P205",
+      "date": "2026-12-25",
+      "category": "school_hw",
+      "categoryLabel": "學校講義",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "英講 B3L6 p.205–206 交通方式句型與 Challenge 補交",
+      "scoreText": "選擇 10/10 全對・手寫 5 處待訂正",
+      "scoreNum": 76,
+      "allCorrect": false,
+      "stampText": "選擇滿分・手寫時態待訂",
+      "correctSummary": "p.205 與 p.206 語法選擇題 10/10 一次全對！依提示 p.205 二-1、二-4 與 p.206 二-1、二-3（took the metro）及翻譯三-1（rides her scooter）均正確。",
+      "teacherSummary": "非常好的開始！兩頁選擇題 10/10 全對代表交通方式一看選項就會，但手寫題直接抓出最典型的「憑語感直接寫、忘記回頭核對時態與冠詞」：過去式問句連兩題誤用 do（還有一題 did/do 後未還原 go）、三單漏 -s、took taxi 漏 a，以及 bridge 字母寫反成 brigde。用紅筆訂正這幾處就能把 L6 手寫失分一次排雷！",
+      "generalDirection": "① 造問句先圈原句動詞與時間詞（went / last weekend ➔ did + 原形 go）；② 三單現在式必加 -s；③ take + 單數交通工具必加 a/the；④ bridge 正確拼法為 b-r-i-d-g-e。",
+      "wrongItems": [
+        {
+          "no": "p.205 二-2",
+          "label": "現在式第三人稱單數動詞 -s",
+          "studentMistake": "Erica always ride a bicycle to school.",
+          "correctAnswer": "Erica always rides a bicycle to school.",
+          "direction": "主詞 Erica 為第三人稱單數、搭配 always 現在簡單式，動詞須加 -s（rides）。"
+        },
+        {
+          "no": "p.205 二-3",
+          "label": "take + 交通工具漏冠詞 a",
+          "studentMistake": "Maggie and her son took taxi to the temple.",
+          "correctAnswer": "Maggie and her son took a taxi to the temple.",
+          "direction": "by taxi 不加冠詞，但動詞片語 take 後接單數可數交通工具須加 a/the（took a taxi）。"
+        },
+        {
+          "no": "p.205 二-5",
+          "label": "過去式問句助動詞錯誤",
+          "studentMistake": "How do Vivian go to Green Island last weekend?",
+          "correctAnswer": "How did Vivian go to Green Island last weekend?",
+          "direction": "原句為 went / last weekend（過去式），問句助動詞必改用 did。"
+        },
+        {
+          "no": "p.206 二-2",
+          "label": "過去式問句助動詞與原形雙誤",
+          "studentMistake": "How do Betty and Vicky went to the small town?",
+          "correctAnswer": "How did Betty and Vicky go to the small town?",
+          "direction": "原句為 went（過去式），助動詞須用 did，且助動詞後面動詞必還原原形 go。"
+        },
+        {
+          "no": "p.206 三-2",
+          "label": "直走街區介系詞補充提醒",
+          "studentMistake": "Walk straight three blocks, and turn left.",
+          "correctAnswer": "Walk straight for three blocks, and turn left.",
+          "direction": "考卷標準寫法建議補上介系詞 for（Walk/Go straight for three blocks）。"
+        },
+        {
+          "no": "p.206 三-3",
+          "label": "單字拼寫顛倒",
+          "studentMistake": "Cross that brigde...",
+          "correctAnswer": "Cross that bridge, and you can see that park in front of you.",
+          "direction": "橋樑拼法為 b-r-i-d-g-e，注意 d 在 g 前面。"
+        }
+      ]
+    },
     {
       "id": "SCH-1222-HIS-W17",
       "date": "2026-12-22",
