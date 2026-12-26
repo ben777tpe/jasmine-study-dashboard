@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-25 20:33"
+    "updatedAt": "2026-12-26 20:32"
   },
   "weeklyQuizzes": [
     {
@@ -4313,9 +4313,10 @@
       "2026-12-23",
       "2026-12-24",
       "2026-12-25",
-      "2026-12-26"
+      "2026-12-26",
+      "2026-12-27"
     ],
-    "latestDate": "2026-12-26",
+    "latestDate": "2026-12-27",
     "sheets": [
       {
         "id": "PK-1208-HIS",
@@ -5262,6 +5263,46 @@
         "subjectId": "chinese",
         "subject": "國文",
         "title": "週六・國文隨身單：L8/L9 × 成語 P.180–189 正字 × 歷史典故 ×〈鷸蚌相爭〉（8題＋默寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-1227-GEO",
+        "date": "2026-12-27",
+        "weekday": "日",
+        "period": "週末場次一（地理 Day 2）",
+        "subjectId": "geography",
+        "subject": "地理",
+        "title": "週日・地理隨身單：12/29 B3U5 倒數 2 天素養・人口農業、南北韓差異與氣候圖（8題＋快寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-1227-MAT",
+        "date": "2026-12-27",
+        "weekday": "日",
+        "period": "週末場次二（數學）",
+        "subjectId": "math",
+        "subject": "數學",
+        "title": "週日・數學隨身單：5-1 統計相對次數入門 × 4-2 雙項約分降次復測 × 4-3 驗根（8題＋算式）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-1227-SCI",
+        "date": "2026-12-27",
+        "weekday": "日",
+        "period": "週末場次三（理化）",
+        "subjectId": "science",
+        "subject": "理化",
+        "title": "週日・理化隨身單：5-3 檢水脫水與 4°C 密度 × 6-2 鐵合金 × 6-3 粒子表與發現史（8題＋快寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-1227-CIV",
+        "date": "2026-12-27",
+        "weekday": "日",
+        "period": "週末場次四（公民）",
+        "subjectId": "civics",
+        "subject": "公民",
+        "title": "週日・公民隨身單：1/5 B3U5 自治團體判定、縣轄市陷阱與 U6 年齡修法（8題＋默寫）",
         "status": "pending"
       }
     ]
