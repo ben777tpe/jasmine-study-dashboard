@@ -19,9 +19,10 @@
     "2026-12-24",
     "2026-12-25",
     "2026-12-26",
-    "2026-12-27"
+    "2026-12-27",
+    "2026-12-28"
   ],
-  "latestDate": "2026-12-27",
+  "latestDate": "2026-12-28",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -1008,6 +1009,46 @@
       "subjectId": "civics",
       "subject": "公民",
       "title": "週日・公民隨身單：1/5 B3U5 自治團體判定、縣轄市陷阱與 U6 年齡修法（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1228-GEO",
+      "date": "2026-12-28",
+      "weekday": "一",
+      "period": "早自習／明日 12/29 地理週考考前必寫",
+      "subjectId": "geography",
+      "subject": "地理",
+      "title": "週一・地理隨身單：明日 12/29 B3U5 週考考前最終快篩（8題＋快寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1228-ENG",
+      "date": "2026-12-28",
+      "weekday": "一",
+      "period": "第一節（08:00–08:45）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週一第1節・英語隨身單：U6 地圖轉向 × 12/16 與 L6 五大錯題再鞏固（8題＋拼寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1228-MAT",
+      "date": "2026-12-28",
+      "weekday": "一",
+      "period": "第二節（08:55–09:40）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週一第2節・數學隨身單：5-1 組中點與組上限折線圖 × 4-2 去分母約分（8題＋算式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1228-CHI",
+      "date": "2026-12-28",
+      "weekday": "一",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週一第8節・國文隨身單：L9〈圖書館〉× 成語絀躁墨假 × 典故 ×〈刻舟求劍〉（8題＋默寫）",
       "status": "pending"
     }
   ]
