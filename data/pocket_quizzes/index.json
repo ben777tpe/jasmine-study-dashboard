@@ -20,9 +20,10 @@
     "2026-12-25",
     "2026-12-26",
     "2026-12-27",
-    "2026-12-28"
+    "2026-12-28",
+    "2026-12-29"
   ],
-  "latestDate": "2026-12-28",
+  "latestDate": "2026-12-29",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -1049,6 +1050,46 @@
       "subjectId": "chinese",
       "subject": "國文",
       "title": "週一第8節・國文隨身單：L9〈圖書館〉× 成語絀躁墨假 × 典故 ×〈刻舟求劍〉（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1229-GEO",
+      "date": "2026-12-29",
+      "weekday": "二",
+      "period": "早自習／今日 12/29 地理週考考前必寫",
+      "subjectId": "geography",
+      "subject": "地理",
+      "title": "週二・地理隨身單：今日 12/29 B3U5 週考進場前終極檢核（8題＋快寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1229-SCI",
+      "date": "2026-12-29",
+      "weekday": "二",
+      "period": "第三節（09:50–10:35）",
+      "subjectId": "science",
+      "subject": "理化",
+      "title": "週二第3節・理化隨身單：碳同素異形體 × 矽半導體 × 離子粒子計算（8題＋快寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1229-MAT",
+      "date": "2026-12-29",
+      "weekday": "二",
+      "period": "第七節（15:20–16:05）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週二第7節・數學隨身單：5-1 中位數組與折線圖 × 4-2 約分重根與降價（8題＋算式）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-1229-ENG",
+      "date": "2026-12-29",
+      "weekday": "二",
+      "period": "第八節（16:15–17:00）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週二第8節・英語隨身單：B3U6 問路轉彎方位 × 過去式與交通上下車（8題＋拼寫）",
       "status": "pending"
     }
   ]
