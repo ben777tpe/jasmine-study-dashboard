@@ -1019,6 +1019,21 @@
       "conceptCorrection": ""
     },
     {
+      "id": "T23C",
+      "date": "2026-12-29",
+      "weekday": "二",
+      "subjectId": "science",
+      "subject": "理化",
+      "unitCode": "6-1～6-4 排雷",
+      "title": "12/28 理化 6-1～6-4 模擬卷 14 題錯題（W02B）訂正 ＋ 12/29 地理週考卷上傳",
+      "pages": "紅筆重寫 12/28 理化 65 分模擬卷四大弱點（族 vs 週期、俗名分類、鋅鋁鈦緻密氧化膜、符號大小寫與殘留鈉處置），並將今日 12/29 地理 B3U5 週考卷拍照上傳。",
+      "reason": "清除 W02B 盲區以銜接明日 12/30 寰宇試題觀摩 B，並保留 12/29 地理週考診斷紀錄",
+      "status": "pending",
+      "examDocUrl": "",
+      "feedback": "",
+      "conceptCorrection": ""
+    },
+    {
       "id": "T24",
       "date": "2026-12-30",
       "weekday": "三",
