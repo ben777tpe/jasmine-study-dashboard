@@ -14,7 +14,7 @@
     "frontTargetAvg": 84.78,
     "topBenchmarkAvg": 87.17,
     "top3TargetAvg": 90.0,
-    "updatedAt": "2026-12-31 10:52"
+    "updatedAt": "2026-12-31 20:32"
   },
   "weeklyQuizzes": [
     {
@@ -4554,9 +4554,10 @@
       "2026-12-28",
       "2026-12-29",
       "2026-12-30",
-      "2026-12-31"
+      "2026-12-31",
+      "2027-01-01"
     ],
-    "latestDate": "2026-12-31",
+    "latestDate": "2027-01-01",
     "sheets": [
       {
         "id": "PK-1208-HIS",
@@ -5713,6 +5714,46 @@
         "subjectId": "science",
         "subject": "理化",
         "title": "週四第8節・理化隨身單：純金 24K vs 18K・鹼金屬保存 vs 處置・同位素粒子表與冷暖對流（8題＋快寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-0101-CHI",
+        "date": "2027-01-01",
+        "weekday": "五",
+        "period": "第一節（08:00–08:45）",
+        "subjectId": "chinese",
+        "subject": "國文",
+        "title": "週五第1節・國文隨身單：PK-1231 兩錯題複測（戟張・迫不及待・再接再厲）× 典故與《戰國策》（8題＋默寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-0101-CIV",
+        "date": "2027-01-01",
+        "weekday": "五",
+        "period": "課餘／1/5(二) 公民 B3U5 週考倒數 4 天",
+        "subjectId": "civics",
+        "subject": "公民",
+        "title": "週五・公民隨身單：均權立法院・6都3市 vs 縣轄市・山地原住民區與選舉年齡全檢（8題＋填空）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-0101-ENG",
+        "date": "2027-01-01",
+        "weekday": "五",
+        "period": "早自習／1/6 英語 B3U6 週考倒數 5 天",
+        "subjectId": "english",
+        "subject": "英語",
+        "title": "週五・英語隨身單：B3U6 條件副詞子句・交通轉換與地圖問路 × 弱讀字母高頻聽寫（8題＋拼寫）",
+        "status": "pending"
+      },
+      {
+        "id": "PK-0101-SCI",
+        "date": "2027-01-01",
+        "weekday": "五",
+        "period": "第三節（09:50–10:35）",
+        "subjectId": "science",
+        "subject": "理化",
+        "title": "週五第3節・理化隨身單：俗名化合物 vs 混合物新名單 × 離子粒子計算 × 熱傳導對流綜合防呆（8題＋速寫）",
         "status": "pending"
       }
     ]
