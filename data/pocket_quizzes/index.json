@@ -24,9 +24,10 @@
     "2026-12-29",
     "2026-12-30",
     "2026-12-31",
-    "2027-01-01"
+    "2027-01-01",
+    "2027-01-02"
   ],
-  "latestDate": "2027-01-01",
+  "latestDate": "2027-01-02",
   "sheets": [
     {
       "id": "PK-1208-HIS",
@@ -1223,6 +1224,46 @@
       "subjectId": "science",
       "subject": "理化",
       "title": "週五第3節・理化隨身單：俗名化合物 vs 混合物新名單 × 離子粒子計算 × 熱傳導對流綜合防呆（8題＋速寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-0102-CHI",
+      "date": "2027-01-02",
+      "weekday": "六",
+      "period": "週末場次一（國文）",
+      "subjectId": "chinese",
+      "subject": "國文",
+      "title": "週六・國文隨身單：1/4 國文週考倒數 2 天：原字注釋 × L8–L9 × 成語正字 ×《晏子春秋》（8題＋默寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-0102-CIV",
+      "date": "2027-01-02",
+      "weekday": "六",
+      "period": "週末場次二（公民）",
+      "subjectId": "civics",
+      "subject": "公民",
+      "title": "週六・公民隨身單：對齊今日 T24D：層級區分・自治團體・監督制衡與財政年齡總檢（8題＋填空）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-0102-ENG",
+      "date": "2027-01-02",
+      "weekday": "六",
+      "period": "週末場次三（英語）",
+      "subjectId": "english",
+      "subject": "英語",
+      "title": "週六・英語隨身單：1/6 B3U6 週考倒數 4 天：問路／方向／交通工具轉換與高頻易錯字（8題＋拼寫）",
+      "status": "pending"
+    },
+    {
+      "id": "PK-0102-MAT",
+      "date": "2027-01-02",
+      "weekday": "六",
+      "period": "週末場次四（數學）",
+      "subjectId": "math",
+      "subject": "數學",
+      "title": "週六・數學隨身單：1/7 數學週考暖身：外框邊寬 × 調價銷量 × 速率列式與 5-1 中位數組（8題＋步驟）",
       "status": "pending"
     }
   ]
